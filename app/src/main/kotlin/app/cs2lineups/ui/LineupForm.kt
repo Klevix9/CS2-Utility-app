@@ -19,7 +19,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -39,6 +38,9 @@ import app.cs2lineups.core.Lineup
 import app.cs2lineups.core.Movement
 import app.cs2lineups.core.Side
 import app.cs2lineups.core.Stance
+import app.cs2lineups.ui.EnhancedChoiceChips
+import app.cs2lineups.ui.EnhancedDot
+import app.cs2lineups.ui.EnhancedTextField
 
 /** Form for adding or editing one of the player's own lineups. */
 @Composable
@@ -81,17 +83,32 @@ fun LineupForm(
             if (initial.aim.description.isBlank()) "Record lineup" else "Edit lineup",
             style = MaterialTheme.typography.headlineSmall,
         )
-        OutlinedTextField(title, { title = it }, label = { Text("Name (e.g. Xbox smoke)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-        ChoiceChips(Grenade.entries, grenade, { it.label }, { grenade = it }, dotColor = { it.color })
-        ChoiceChips(listOf(Side.T, Side.CT, Side.BOTH), side, { it.label }, { side = it })
-        OutlinedTextField(fromName, { fromName = it }, label = { Text("Throw from (e.g. T spawn)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-        OutlinedTextField(targetName, { targetName = it }, label = { Text("Lands at (e.g. Xbox)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+        EnhancedTextField(
+            value = title,
+            onValueChange = { title = it },
+            label = "Name (e.g. Xbox smoke)",
+            modifier = Modifier.fillMaxWidth()
+        )
+        EnhancedChoiceChips(Grenade.entries, grenade, { it.label }, { grenade = it }, dotColor = { it.color })
+        EnhancedChoiceChips(listOf(Side.T, Side.CT, Side.BOTH), side, { it.label }, { side = it })
+        EnhancedTextField(
+            value = fromName,
+            onValueChange = { fromName = it },
+            label = "Throw from (e.g. T spawn)",
+            modifier = Modifier.fillMaxWidth()
+        )
+        EnhancedTextField(
+            value = targetName,
+            onValueChange = { targetName = it },
+            label = "Lands at (e.g. Xbox)",
+            modifier = Modifier.fillMaxWidth()
+        )
         Text("Stance", style = MaterialTheme.typography.labelMedium)
-        ChoiceChips(Stance.entries, stance, { it.label }, { stance = it })
+        EnhancedChoiceChips(Stance.entries, stance, { it.label }, { stance = it })
         Text("Movement", style = MaterialTheme.typography.labelMedium)
-        ChoiceChips(Movement.entries, movement, { it.label }, { movement = it })
+        EnhancedChoiceChips(Movement.entries, movement, { it.label }, { movement = it })
         Text("Throw", style = MaterialTheme.typography.labelMedium)
-        ChoiceChips(Click.entries, click, { it.label.substringBefore(" (") }, { click = it })
+        EnhancedChoiceChips(Click.entries, click, { it.label.substringBefore(" (") }, { click = it })
         OutlinedTextField(
             aim, { aim = it },
             label = { Text("Where to aim") },

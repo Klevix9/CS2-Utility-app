@@ -65,6 +65,14 @@ import app.cs2lineups.core.Targets
 import app.cs2lineups.core.LineupMatch
 import app.cs2lineups.core.Side
 import app.cs2lineups.core.WorldPos
+import app.cs2lineups.ui.EnhancedChoiceChips
+import app.cs2lineups.ui.EnhancedDot
+import app.cs2lineups.ui.EnhancedButton
+import app.cs2lineups.ui.EnhancedTextField
+import app.cs2lineups.ui.EnhancedStepIndicator
+import app.cs2lineups.ui.EnhancedCard
+import app.cs2lineups.ui.EnhancedDivider
+import app.cs2lineups.ui.EnhancedRadarView
 
 private enum class Mode { BROWSE, PICK_FROM, PICK_TARGET }
 
@@ -126,9 +134,11 @@ fun LineupApp(repo: LineupRepository) {
                     Text(map.displayName, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
                 }
                 if (mode == Mode.BROWSE) {
-                    TextButton(onClick = { mode = Mode.PICK_FROM; draft = emptyList(); targetId = null }) {
-                        Text("+ Add lineup")
-                    }
+                    EnhancedButton(
+                        onClick = { mode = Mode.PICK_FROM; draft = emptyList(); targetId = null },
+                        text = "+ Add lineup",
+                        variant = ButtonVariant.Secondary
+                    )
                 }
                 Box {
                     TextButton(onClick = { menuOpen = true }) { Text("⋮") }
@@ -166,14 +176,14 @@ fun LineupApp(repo: LineupRepository) {
                 }
             }
 
-            ChoiceChips(
+            EnhancedChoiceChips(
                 Grenade.entries, grenade, { it.label },
                 { grenade = it; targetId = null },
                 modifier = Modifier.padding(horizontal = 12.dp),
                 dotColor = { it.color },
             )
             if (mode == Mode.BROWSE) {
-                ChoiceChips(
+                EnhancedChoiceChips(
                     listOf<Side?>(null, Side.T, Side.CT), side, { it?.label ?: "Both sides" },
                     { side = it; targetId = null },
                     modifier = Modifier.padding(horizontal = 12.dp),
@@ -197,7 +207,7 @@ fun LineupApp(repo: LineupRepository) {
                 }
             }
 
-            RadarView(
+            EnhancedRadarView(
                 map = map,
                 radarImage = repo.radarImage,
                 targets = if (mode == Mode.BROWSE) targets else emptyList(),
