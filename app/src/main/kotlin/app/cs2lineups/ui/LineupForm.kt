@@ -19,12 +19,14 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
@@ -51,18 +53,18 @@ fun LineupForm(
     onSave: (Lineup) -> Unit,
     onCancel: () -> Unit,
 ) {
-    var title by remember { mutableStateOf(initial.title) }
-    var fromName by remember { mutableStateOf(initial.fromName) }
-    var targetName by remember { mutableStateOf(initial.targetName) }
-    var grenade by remember { mutableStateOf(initial.grenade) }
-    var side by remember { mutableStateOf(initial.side) }
-    var stance by remember { mutableStateOf(initial.stance) }
-    var movement by remember { mutableStateOf(initial.movement) }
-    var click by remember { mutableStateOf(initial.click) }
-    var aim by remember { mutableStateOf(initial.aim.description) }
-    var notes by remember { mutableStateOf(initial.notes.orEmpty()) }
-    var getpos by remember { mutableStateOf("") }
-    var image by remember { mutableStateOf(initial.image) }
+    var title by rememberSaveable { mutableStateOf(initial.title) }
+    var fromName by rememberSaveable { mutableStateOf(initial.fromName) }
+    var targetName by rememberSaveable { mutableStateOf(initial.targetName) }
+    var grenade by rememberSaveable { mutableStateOf(initial.grenade) }
+    var side by rememberSaveable { mutableStateOf(initial.side) }
+    var stance by rememberSaveable { mutableStateOf(initial.stance) }
+    var movement by rememberSaveable { mutableStateOf(initial.movement) }
+    var click by rememberSaveable { mutableStateOf(initial.click) }
+    var aim by rememberSaveable { mutableStateOf(initial.aim.description) }
+    var notes by rememberSaveable { mutableStateOf(initial.notes.orEmpty()) }
+    var getpos by rememberSaveable { mutableStateOf("") }
+    var image by rememberSaveable { mutableStateOf(initial.image) }
     val preview = remember(image) { image?.let(loadImage) }
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
