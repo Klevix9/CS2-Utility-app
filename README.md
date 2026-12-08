@@ -64,6 +64,8 @@ Positions are CS2 world units, exactly as `getpos` prints them (`setpos x y z;se
   "click": "left",               // left | right | both
   "aim": { "description": "…", "pitch": -12.5, "yaw": 88.1 },
   "image": "images/xbox.jpg",    // optional, relative to data/
+  "video": "videos/xbox.mp4",    // optional throw clip, relative to data/
+  "positionHint": "Back into the corner, wall on your left",  // optional
   "notes": "optional",
   "placeholder": false,
   "replaces": "d2-t-smoke-xbox-from-t-spawn"   // optional: the placeholder this records

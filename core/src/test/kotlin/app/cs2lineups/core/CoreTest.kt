@@ -105,6 +105,12 @@ class ExchangeTest {
     }
 
     @Test
+    fun `round trips walkthrough fields`() {
+        val w = l.copy(video = "videos/x.mp4", positionHint = "Back into the corner")
+        assertEquals(listOf(w), LineupExchange.decode(LineupExchange.encode("de_dust2", listOf(w))))
+    }
+
+    @Test
     fun `reads a bare list and a map file`() {
         val dataDir = java.io.File(System.getProperty("dataDir"))
         val mapText = java.io.File(dataDir, "maps/de_dust2.json").readText()

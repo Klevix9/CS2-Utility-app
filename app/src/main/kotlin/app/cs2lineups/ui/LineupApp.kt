@@ -38,6 +38,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -87,6 +89,7 @@ fun LineupApp(repo: LineupRepository) {
     var mode by remember { mutableStateOf(Mode.BROWSE) }
     var draft by remember { mutableStateOf(emptyList<WorldPos>()) }
     var editing by remember { mutableStateOf<Lineup?>(null) }
+    var walkthrough by remember { mutableStateOf<Lineup?>(null) }
     var menuOpen by remember { mutableStateOf(false) }
 
     val snackbar = remember { SnackbarHostState() }
@@ -146,6 +149,11 @@ fun LineupApp(repo: LineupRepository) {
                             text = { Text("Show unrecorded lineups") },
                             trailingIcon = { Checkbox(checked = repo.showUnrecorded, onCheckedChange = null) },
                             onClick = { repo.changeShowUnrecorded(!repo.showUnrecorded); targetId = null },
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Animated walkthrough") },
+                            trailingIcon = { Checkbox(checked = repo.animateWalkthrough, onCheckedChange = null) },
+                            onClick = { repo.changeAnimateWalkthrough(!repo.animateWalkthrough) },
                         )
                         HorizontalDivider()
                         DropdownMenuItem(
@@ -262,6 +270,7 @@ fun LineupApp(repo: LineupRepository) {
                 l = lineup,
                 loadImage = repo::loadImage,
                 mine = repo.isUserLineup(lineup),
+                onWalkthrough = { selected = null; walkthrough = lineup },
                 onEdit = { selected = null; editing = lineup },
                 onDelete = { repo.delete(lineup); selected = null },
                 onRecord = {
@@ -270,6 +279,24 @@ fun LineupApp(repo: LineupRepository) {
                         id = repo.newId(), aim = Aim(""), placeholder = false, replaces = lineup.id,
                     )
                 },
+            )
+        }
+    }
+
+    walkthrough?.let { lineup ->
+        Dialog(
+            onDismissRequest = { walkthrough = null },
+            properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+        ) {
+            LineupWalkthrough(
+                l = lineup,
+                map = map,
+                radarImage = repo.radarImage,
+                me = me,
+                aimImage = remember(lineup.image) { lineup.image?.let(repo::loadImage) },
+                videoPath = remember(lineup.video) { lineup.video?.let(repo::videoPath) },
+                animate = repo.animateWalkthrough,
+                onClose = { walkthrough = null },
             )
         }
     }
@@ -283,6 +310,7 @@ fun LineupApp(repo: LineupRepository) {
             LineupForm(
                 initial = lineup,
                 importImage = repo::importScreenshot,
+                importVideo = repo::importVideo,
                 loadImage = repo::loadImage,
                 onSave = { saved ->
                     repo.save(saved)
@@ -423,6 +451,7 @@ private fun LineupDetail(
     l: Lineup,
     loadImage: (String) -> ImageBitmap?,
     mine: Boolean,
+    onWalkthrough: () -> Unit,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
     onRecord: () -> Unit,
@@ -469,12 +498,14 @@ private fun LineupDetail(
                 modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium),
             )
         }
-        Step(1, "Go to ${l.fromName}", l.fromZ?.let { z ->
+        val setpos = l.fromZ?.let { z ->
             if (l.aim.pitch != null && l.aim.yaw != null) "Practice server: setpos ${l.from.x} ${l.from.y} $z;setang ${l.aim.pitch} ${l.aim.yaw} 0" else null
-        })
+        }
+        Step(1, "Go to ${l.fromName}", listOfNotNull(l.positionHint, setpos).joinToString("\n").ifEmpty { null })
         Step(2, l.stance.label, "Aim: ${l.aim.description}")
         Step(3, l.movement.label, l.click.label)
         l.notes?.let { Field("Notes", it) }
+        Button(onClick = onWalkthrough) { Text("Show walkthrough") }
         if (l.placeholder) {
             Button(onClick = onRecord) { Text("Record this lineup") }
         }
