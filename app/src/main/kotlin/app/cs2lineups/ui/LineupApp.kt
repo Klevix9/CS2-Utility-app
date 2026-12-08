@@ -41,6 +41,7 @@ import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.NavigationDrawerItem
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.key
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -54,6 +55,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.Saver
@@ -81,6 +83,8 @@ import app.cs2lineups.core.Level
 import app.cs2lineups.core.Lineup
 import app.cs2lineups.core.LineupFilter
 import app.cs2lineups.core.LineupSteps
+import app.cs2lineups.core.Playlist
+import app.cs2lineups.core.Playlists
 import app.cs2lineups.core.Radar
 import app.cs2lineups.core.Target
 import app.cs2lineups.core.Targets
@@ -128,6 +132,9 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, m
     var editing by rememberSaveable(stateSaver = jsonSaver<Lineup?>()) { mutableStateOf(null) }
     var mapMenuOpen by remember { mutableStateOf(false) }
     val drawer = rememberDrawerState(DrawerValue.Closed)
+    var playlistsOpen by rememberSaveable { mutableStateOf(false) }
+    var playingId by rememberSaveable { mutableStateOf<String?>(null) }
+    var creatingFrom by rememberSaveable { mutableStateOf<String?>(null) }
 
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -191,6 +198,13 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, m
                     MenuItem("Import lineups…") {
                         fromMenu { importer.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }
                     }
+                    MenuItem("Playlists…") { fromMenu { playlistsOpen = true } }
+                    NavigationDrawerItem(
+                        label = { Text("Show playlists side by side") },
+                        badge = { Checkbox(checked = repo.playlistSideBySide, onCheckedChange = null) },
+                        selected = false,
+                        onClick = { repo.changePlaylistSideBySide(!repo.playlistSideBySide) },
+                    )
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
                     MenuItem("⚙ Settings") { fromMenu { settingsOpen = true } }
                 }
@@ -351,6 +365,13 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, m
                                     id = repo.newId(), aim = Aim(""), placeholder = false, replaces = selected.id,
                                 )
                             },
+                            playlists = repo.playlists,
+                            onToggleIn = { p ->
+                                repo.savePlaylist(if (Playlists.contains(p, selected)) Playlists.without(p, selected) else Playlists.add(p, selected.id))
+                            },
+                            onNewPlaylist = { creatingFrom = selected.id },
+                            sameSpot = Playlists.sameSpot(selected, repo.allLineups),
+                            onOpen = { selectedId = it.id },
                             onClose = { selectedId = null },
                             modifier = m,
                         )
@@ -453,6 +474,17 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, m
             )
         }
     }
+
+    PlaylistSheets(
+        repo = repo,
+        listOpen = playlistsOpen,
+        onCloseList = { playlistsOpen = false },
+        playingId = playingId,
+        onPlay = { playingId = it },
+        creatingFrom = creatingFrom?.let { id -> repo.allLineups.firstOrNull { it.id == id } },
+        onCreated = { p -> creatingFrom = null; toast("Saved playlist \"${p.name}\"") },
+        onCancelCreate = { creatingFrom = null },
+    )
 }
 
 /** Landing spots for the current grenade; reachable ones first when your position is set. */
@@ -604,11 +636,13 @@ private fun LineupDetail(
     onRecord: () -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
+    playlists: List<Playlist>,
+    onToggleIn: (Playlist) -> Unit,
+    onNewPlaylist: () -> Unit,
+    sameSpot: List<Lineup>,
+    onOpen: (Lineup) -> Unit,
 ) {
-    val image = remember(l.image) { l.image?.let(loadImage) }
     var confirmDelete by remember { mutableStateOf(false) }
-    val clipboard = LocalClipboardManager.current
-    val setpos = LineupSteps.setposCommand(l)
     Column(
         modifier
             .fillMaxWidth()
@@ -647,6 +681,43 @@ private fun LineupDetail(
                     .padding(10.dp),
             )
         }
+        ThrowInstructions(l, loadImage, radar)
+        PlaylistButton(l, playlists, onToggleIn, onNewPlaylist)
+        if (sameSpot.isNotEmpty()) {
+            Text("Also from this spot", style = MaterialTheme.typography.titleSmall)
+            for (o in sameSpot) {
+                Row(
+                    Modifier.fillMaxWidth().clickable { onOpen(o) }.padding(vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Dot(o.grenade.color)
+                    Text(o.title, modifier = Modifier.padding(start = 8.dp))
+                }
+            }
+        }
+        if (l.placeholder) {
+            Button(onClick = onRecord) { Text("Record this lineup") }
+        }
+        if (mine) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = onEdit) { Text("Edit") }
+                if (confirmDelete) {
+                    OutlinedButton(onClick = onDelete) { Text("Really delete?") }
+                } else {
+                    TextButton(onClick = { confirmDelete = true }) { Text("Delete") }
+                }
+            }
+        }
+    }
+}
+
+/** Aim screenshot, numbered steps and the practice-server command for one throw. */
+@Composable
+internal fun ThrowInstructions(l: Lineup, loadImage: (String) -> ImageBitmap?, radar: Radar) {
+    val image = remember(l.image) { l.image?.let(loadImage) }
+    val clipboard = LocalClipboardManager.current
+    val setpos = LineupSteps.setposCommand(l)
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         image?.let {
             Image(
                 it, contentDescription = "Aim point", contentScale = ContentScale.FillWidth,
@@ -661,19 +732,6 @@ private fun LineupDetail(
                     onClick = { clipboard.setText(AnnotatedString(setpos)) },
                     modifier = Modifier.padding(start = 32.dp),
                 ) { Text("Copy command") }
-            }
-        }
-        if (l.placeholder) {
-            Button(onClick = onRecord) { Text("Record this lineup") }
-        }
-        if (mine) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = onEdit) { Text("Edit") }
-                if (confirmDelete) {
-                    OutlinedButton(onClick = onDelete) { Text("Really delete?") }
-                } else {
-                    TextButton(onClick = { confirmDelete = true }) { Text("Delete") }
-                }
             }
         }
     }

@@ -220,6 +220,24 @@ class FilterTest {
         assertEquals(Level.UPPER, l("a", Grenade.SMOKE, Side.T, "t", z = -100.0).fromLevel(nuke.radar))
         assertEquals(Level.UPPER, l("a", Grenade.SMOKE, Side.T, "t").fromLevel(nuke.radar))
     }
+
+    @Test fun `playlists round-trip, dedupe, follow recordings and find same-spot throws`() {
+        val p = Playlists.add(Playlists.add(Playlist("p", "B exec", listOf("a")), "c"), "a")
+        assertEquals(listOf("a", "c"), p.lineupIds)
+        assertEquals(listOf(p), Playlists.decode(Playlists.encode(listOf(p))))
+        assertEquals(emptyList(), Playlists.decode(null))
+        assertEquals(emptyList(), Playlists.decode("not json"))
+        assertEquals(listOf("c"), Playlists.remove(p, "a").lineupIds)
+        val recorded = all[2].copy(id = "user-1", placeholder = false, replaces = "c")
+        val ids = Playlists.resolve(p.copy(lineupIds = p.lineupIds + "gone"), all + recorded).map { it.id }
+        assertEquals(listOf("a", "user-1"), ids)
+        val far = all[1].copy(id = "far", from = WorldPos(500.0, 0.0))
+        assertEquals(listOf("b", "c"), Playlists.sameSpot(all[0], all + far).map { it.id })
+        val below = all[1].copy(id = "below", fromZ = -400.0)
+        assertEquals(emptyList(), Playlists.sameSpot(all[0].copy(fromZ = 0.0), listOf(below)))
+        assertTrue(Playlists.contains(p, recorded))
+        assertEquals(listOf("a"), Playlists.without(p, recorded).lineupIds)
+    }
 }
 
 class PracticeConfigTest {
