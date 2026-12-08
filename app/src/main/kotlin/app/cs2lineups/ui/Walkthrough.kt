@@ -135,9 +135,13 @@ fun LineupWalkthrough(
 
             Text(
                 when (step) {
-                    0 -> if (me != null && k < 0.5f) "You're near ${near ?: "your spot"}. Walk to ${l.fromName}."
+                    0 -> if (me != null && k < 0.5f && near != l.fromName) "You're near ${near ?: "your spot"}. Walk to ${l.fromName}."
                     else l.positionHint ?: "Stand at ${l.fromName}, facing ${l.targetName}."
-                    1 -> if (k < AIM_LOCK && aimImage != null) "Find: ${l.aim.description}" else "Aim locked: ${l.aim.description}"
+                    1 -> when {
+                        aimImage == null -> "Throw type below."
+                        k < AIM_LOCK -> "Find: ${l.aim.description}"
+                        else -> "Aim locked: ${l.aim.description}"
+                    }
                     else -> "Lands on ${l.targetName}."
                 },
                 style = MaterialTheme.typography.bodyLarge,
