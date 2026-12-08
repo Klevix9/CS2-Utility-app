@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -66,6 +67,7 @@ fun EnhancedRadarView(
 ) {
     val proj = RadarProjection(map.radar)
     val textMeasurer = rememberTextMeasurer()
+    val scheme = MaterialTheme.colorScheme
     val state by rememberUpdatedState(
         TapState(targets, selectedTarget, options, picking, onMapTap, onTargetTap, onOptionTap)
     )
@@ -74,7 +76,7 @@ fun EnhancedRadarView(
         modifier
             .fillMaxWidth()
             .aspectRatio(1f)
-            .background(MaterialTheme.colorScheme.surface),
+            .background(scheme.surface),
     ) {
         Canvas(
             Modifier
@@ -112,13 +114,13 @@ fun EnhancedRadarView(
             when {
                 radarImage != null ->
                     drawImage(radarImage, dstSize = IntSize(size.width.toInt(), size.height.toInt()))
-                layout != null -> drawLayout(layout, textMeasurer, ::at)
+                layout != null -> drawLayout(layout, textMeasurer, scheme, ::at)
                 else -> drawEnhancedGrid()
             }
 
             me?.let {
                 drawCircle(Color.White, 8.dp.toPx(), at(it))
-                drawCircle(MaterialTheme.colorScheme.primary, 6.dp.toPx(), at(it), style = Stroke(2.dp.toPx()))
+                drawCircle(scheme.primary, 6.dp.toPx(), at(it), style = Stroke(2.dp.toPx()))
             }
 
             for (t in targets) {
@@ -143,11 +145,11 @@ fun EnhancedRadarView(
             }
 
             if (draft.size == 2) {
-                drawLine(MaterialTheme.colorScheme.primary.copy(alpha = 0.7f), at(draft[0]), at(draft[1]), strokeWidth = 3.dp.toPx())
+                drawLine(scheme.primary.copy(alpha = 0.7f), at(draft[0]), at(draft[1]), strokeWidth = 3.dp.toPx())
             }
             draft.forEachIndexed { i, p ->
-                if (i == 0) drawCircle(MaterialTheme.colorScheme.primary, 8.dp.toPx(), at(p))
-                else drawCircle(MaterialTheme.colorScheme.primary, 12.dp.toPx(), at(p), style = Stroke(2.dp.toPx()))
+                if (i == 0) drawCircle(scheme.primary, 8.dp.toPx(), at(p))
+                else drawCircle(scheme.primary, 12.dp.toPx(), at(p), style = Stroke(2.dp.toPx()))
             }
         }
         if (radarImage == null && map.layout == null) {
@@ -183,24 +185,24 @@ private fun DrawScope.drawCentredText(tm: TextMeasurer, text: String, at: Offset
 }
 
 /** Draws the original schematic map with enhanced visual elements. */
-private fun DrawScope.drawLayout(layout: Layout, tm: TextMeasurer, at: (WorldPos) -> Offset) {
+internal fun DrawScope.drawLayout(layout: Layout, tm: TextMeasurer, scheme: ColorScheme, at: (WorldPos) -> Offset) {
     fun path(a: Area) = Path().apply {
         a.points.forEachIndexed { i, p -> val o = at(p); if (i == 0) moveTo(o.x, o.y) else lineTo(o.x, o.y) }
         close()
     }
     val corner = PathEffect.cornerPathEffect(8.dp.toPx())
     // Soft outline first so the joined floor reads as one shape.
-    for (a in layout.areas) drawPath(path(a), MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f), style = Stroke(8.dp.toPx(), pathEffect = corner))
+    for (a in layout.areas) drawPath(path(a), scheme.surfaceVariant.copy(alpha = 0.6f), style = Stroke(8.dp.toPx(), pathEffect = corner))
     for (a in layout.areas) {
         val fill = when (a.kind) {
-            "site" -> MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
-            "spawn" -> MaterialTheme.colorScheme.secondary.copy(alpha = 0.2f)
-            else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
+            "site" -> scheme.primary.copy(alpha = 0.15f)
+            "spawn" -> scheme.secondary.copy(alpha = 0.2f)
+            else -> scheme.surfaceVariant.copy(alpha = 0.3f)
         }
         drawPath(path(a), fill)
     }
     for (a in layout.areas.filter { it.kind == "site" }) {
-        drawPath(path(a), MaterialTheme.colorScheme.primary.copy(alpha = 0.45f), style = Stroke(2.dp.toPx(), pathEffect = corner))
+        drawPath(path(a), scheme.primary.copy(alpha = 0.45f), style = Stroke(2.dp.toPx(), pathEffect = corner))
     }
     val style = TextStyle(color = Color.White.copy(alpha = 0.7f), fontSize = 10.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.8.sp)
     for (c in layout.callouts) {

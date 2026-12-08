@@ -69,7 +69,6 @@ import app.cs2lineups.ui.EnhancedChoiceChips
 import app.cs2lineups.ui.EnhancedDot
 import app.cs2lineups.ui.EnhancedButton
 import app.cs2lineups.ui.EnhancedTextField
-import app.cs2lineups.ui.EnhancedStepIndicator
 import app.cs2lineups.ui.EnhancedCard
 import app.cs2lineups.ui.EnhancedDivider
 import app.cs2lineups.ui.EnhancedRadarView
