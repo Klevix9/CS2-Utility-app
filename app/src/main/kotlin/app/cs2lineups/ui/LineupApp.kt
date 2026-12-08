@@ -369,7 +369,11 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, m
                             },
                             onNewPlaylist = { creatingFrom = selected.id },
                             sameSpot = Playlists.sameSpot(selected, repo.allLineups),
-                            onOpen = { selectedId = it.id },
+                            onOpen = { l ->
+                                selectedId = l.id
+                                // Move the map to that lineup's landing spot (kept as is if filters hide it).
+                                targets.firstOrNull { t -> t.lineups.any { it.id == l.id } }?.let { targetId = it.id }
+                            },
                             onWalkthrough = { walkthroughId = selected.id },
                             onClose = { selectedId = null },
                             modifier = m,
