@@ -783,11 +783,11 @@
       "movement": "still",
       "click": "left",
       "aim": {
-        "description": "Use the exact angle below.",
+        "description": "Aim at any tooth on ceiling",
         "pitch": -53.71,
         "yaw": -90.05
       },
-      "notes": "Position: Stand roughly in front to wall Aim at any tooth on ceiling Left click throw.\nSource: csnades.gg/anubis/hegrenades/water-corner-from-plat (Dec 2026)."
+      "notes": "Position: Stand roughly in front to wall.\nSource: csnades.gg/anubis/hegrenades/water-corner-from-plat (Dec 2026)."
     }
   ]
 }

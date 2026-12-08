@@ -367,11 +367,11 @@
       "movement": "jump",
       "click": "left",
       "aim": {
-        "description": "Use the exact angle below.",
+        "description": "Aim at middle of fork in tree branches",
         "pitch": -48.19,
         "yaw": 119.44
       },
-      "notes": "Position: Stand on corner of box Aim at middle of fork in tree branches Jump + Left click throw.\nSource: csnades.gg/ancient/smokes/ct-alley-from-ruins-b (Dec 2026)."
+      "notes": "Position: Stand on corner of box.\nSource: csnades.gg/ancient/smokes/ct-alley-from-ruins-b (Dec 2026)."
     },
     {
       "id": "an-t-smoke-b-alley-from-ruins",

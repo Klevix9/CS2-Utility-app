@@ -239,11 +239,11 @@
       "movement": "jump",
       "click": "left",
       "aim": {
-        "description": "Use the exact angle below.",
+        "description": "Align black shadow with horizontal white line",
         "pitch": -34.38,
         "yaw": -18.42
       },
-      "notes": "Position: Stand at edge of truck Align black shadow with horizontal white line Jump + Left click throw.\nSource: csnades.gg/nuke/smokes/front-garage-from-t-spawn (Dec 2026)."
+      "notes": "Position: Stand at edge of truck.\nSource: csnades.gg/nuke/smokes/front-garage-from-t-spawn (Dec 2026)."
     },
     {
       "id": "nu-t-smoke-t-red-from-under-silo",
