@@ -37,8 +37,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import androidx.compose.runtime.produceState
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -478,23 +476,20 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, m
     }
 
     walkthroughId?.let { id -> repo.allLineups.firstOrNull { it.id == id } }?.let { lineup ->
-        Dialog(
-            onDismissRequest = { walkthroughId = null },
-            properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
-        ) {
-            LineupWalkthrough(
-                l = lineup,
-                map = map,
-                radarImage = repo.radarImage,
-                me = me,
-                aimImage = remember(lineup.image) { lineup.image?.let(repo::loadImage) },
-                videoPath = produceState<String?>(null, lineup.video) {
-                    value = lineup.video?.let { withContext(Dispatchers.IO) { repo.videoPath(it) } }
-                }.value,
-                animate = repo.animateWalkthrough,
-                onClose = { walkthroughId = null },
-            )
-        }
+        // Full-screen overlay like Settings: a Dialog window wraps its content and pushed the buttons off-screen.
+        BackHandler { walkthroughId = null }
+        LineupWalkthrough(
+            l = lineup,
+            map = map,
+            radarImage = repo.radarImage,
+            me = me,
+            aimImage = remember(lineup.image) { lineup.image?.let(repo::loadImage) },
+            videoPath = produceState<String?>(null, lineup.video) {
+                value = lineup.video?.let { withContext(Dispatchers.IO) { repo.videoPath(it) } }
+            }.value,
+            animate = repo.animateWalkthrough,
+            onClose = { walkthroughId = null },
+        )
     }
 
     PlaylistSheets(

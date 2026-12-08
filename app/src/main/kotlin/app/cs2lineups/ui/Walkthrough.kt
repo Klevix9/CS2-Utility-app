@@ -121,8 +121,9 @@ fun LineupWalkthrough(
             }
             EnhancedChoiceChips(listOf(0, 1, 2), step, { listOf("1 Walk", "2 Aim", "3 Throw")[it] }, { step = it })
 
+            // Takes the height the controls leave, so landscape keeps captions and buttons on screen.
             Box(
-                Modifier.fillMaxWidth().aspectRatio(4f / 3f).clip(MaterialTheme.shapes.medium).background(Palette.ground).clipToBounds(),
+                Modifier.weight(1f, fill = false).fillMaxWidth().aspectRatio(4f / 3f, matchHeightConstraintsFirst = true).clip(MaterialTheme.shapes.medium).background(Palette.ground).clipToBounds(),
             ) {
                 when {
                     step == 0 -> Canvas(Modifier.fillMaxSize()) { walk(l, map, proj, radarImage, me, tm, scheme, k) }
