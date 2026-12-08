@@ -32,6 +32,9 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import androidx.compose.runtime.produceState
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -294,7 +297,9 @@ fun LineupApp(repo: LineupRepository) {
                 radarImage = repo.radarImage,
                 me = me,
                 aimImage = remember(lineup.image) { lineup.image?.let(repo::loadImage) },
-                videoPath = remember(lineup.video) { lineup.video?.let(repo::videoPath) },
+                videoPath = produceState<String?>(null, lineup.video) {
+                    value = lineup.video?.let { withContext(Dispatchers.IO) { repo.videoPath(it) } }
+                }.value,
                 animate = repo.animateWalkthrough,
                 onClose = { walkthrough = null },
             )

@@ -140,13 +140,16 @@ class LineupRepository(private val context: Context, mapId: String) {
         else context.assets.open(path).use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
     }.getOrNull()
 
-    /** A playable file path for a lineup video; bundled clips are copied out of the APK once. */
+    /** A playable file path for a lineup video; bundled clips are copied out of the APK once. Call off the main thread. */
     fun videoPath(path: String): String? = runCatching {
         if (path.startsWith(USER_PREFIX)) return@runCatching userImageFile(path).takeIf { it.exists() }?.path
         val out = File(context.cacheDir, path)
         if (!out.exists()) {
             out.parentFile?.mkdirs()
-            context.assets.open(path).use { input -> out.outputStream().use { input.copyTo(it) } }
+            // Copy then rename, so an interrupted copy never leaves a truncated clip behind.
+            val tmp = File(out.path + ".tmp")
+            context.assets.open(path).use { input -> tmp.outputStream().use { input.copyTo(it) } }
+            tmp.renameTo(out)
         }
         out.path
     }.getOrNull()
