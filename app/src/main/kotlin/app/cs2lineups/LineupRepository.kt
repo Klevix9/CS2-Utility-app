@@ -65,6 +65,15 @@ class LineupRepository(
         prefs.edit().putBoolean("showUnrecorded", show).apply()
     }
 
+    /** Whether the lineup walkthrough animates; off shows each step as a still. */
+    var animateWalkthrough by mutableStateOf(prefs.getBoolean("animateWalkthrough", true))
+        private set
+
+    fun changeAnimateWalkthrough(on: Boolean) {
+        animateWalkthrough = on
+        prefs.edit().putBoolean("animateWalkthrough", on).apply()
+    }
+
     private val favouritesKey = "fav_${map.id}"
 
     /** Ids of the player's starred lineups on this map. */
@@ -117,7 +126,7 @@ class LineupRepository(
 
     /** Writes the player's own lineups to a file they picked. Returns how many were written. */
     fun exportTo(uri: Uri): Int {
-        val list = userLineups.map { it.copy(image = null) }
+        val list = userLineups.map { it.copy(image = null, video = it.video?.takeUnless { v -> v.startsWith(USER_PREFIX) }) }
         context.contentResolver.openOutputStream(uri, "wt")!!.bufferedWriter().use {
             it.write(LineupExchange.encode(map.id, list))
         }
@@ -132,7 +141,7 @@ class LineupRepository(
             .filter { RadarProjection(map.radar).toRadar(it.from).let { (u, v) -> u in 0.0..1.0 && v in 0.0..1.0 } }
             .map { l ->
                 val id = if (l.id in bundledIds || !l.id.startsWith("user-")) newId() else l.id
-                l.copy(id = id, image = null, placeholder = false)
+                l.copy(id = id, image = null, video = l.video?.takeUnless { it.startsWith(USER_PREFIX) }, placeholder = false)
             }
         for (l in incoming) {
             val i = userLineups.indexOfFirst { it.id == l.id }
@@ -156,13 +165,18 @@ class LineupRepository(
         userLineups.removeAll { it.id == lineup.id }
         if (lineup.id in favourites) toggleFavourite(lineup.id)
         if (playlists.any { lineup.id in it.lineupIds }) storePlaylists(playlists.map { Playlists.remove(it, lineup.id) })
-        lineup.image?.takeIf { it.startsWith(USER_PREFIX) }?.let { userImageFile(it).delete() }
+        listOfNotNull(lineup.image, lineup.video).filter { it.startsWith(USER_PREFIX) }.forEach { userImageFile(it).delete() }
         persist()
     }
 
     /** Copies a picked image into app storage and returns its image path for a lineup. */
-    fun importScreenshot(uri: Uri): String? {
-        val name = "$USER_PREFIX${UUID.randomUUID().toString().take(12)}.img"
+    fun importScreenshot(uri: Uri): String? = importMedia(uri, "img")
+
+    /** Copies a picked throw video into app storage and returns its path for a lineup. */
+    fun importVideo(uri: Uri): String? = importMedia(uri, "mp4")
+
+    private fun importMedia(uri: Uri, ext: String): String? {
+        val name = "$USER_PREFIX${UUID.randomUUID().toString().take(12)}.$ext"
         return if (copy(uri, userImageFile(name))) name else null
     }
 
@@ -181,6 +195,20 @@ class LineupRepository(
     fun loadImage(path: String): ImageBitmap? = runCatching {
         if (path.startsWith(USER_PREFIX)) decode(userImageFile(path))
         else context.assets.open(path).use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
+    }.getOrNull()
+
+    /** A playable file path for a lineup video; bundled clips are copied out of the APK once. Call off the main thread. */
+    fun videoPath(path: String): String? = runCatching {
+        if (path.startsWith(USER_PREFIX)) return@runCatching userImageFile(path).takeIf { it.exists() }?.path
+        val out = File(context.cacheDir, path)
+        if (!out.exists()) {
+            out.parentFile?.mkdirs()
+            // Copy then rename, so an interrupted copy never leaves a truncated clip behind.
+            val tmp = File(out.path + ".tmp")
+            context.assets.open(path).use { input -> tmp.outputStream().use { input.copyTo(it) } }
+            tmp.renameTo(out)
+        }
+        out.path
     }.getOrNull()
 
     /** Player-set radar first, then the bundled one, else null (grid fallback). */

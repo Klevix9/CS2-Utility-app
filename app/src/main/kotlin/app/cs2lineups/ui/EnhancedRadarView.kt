@@ -230,7 +230,7 @@ private fun DrawScope.drawCentredText(tm: TextMeasurer, text: String, at: Offset
 }
 
 /** Draws the original schematic map with enhanced visual elements. */
-private fun DrawScope.drawLayout(
+internal fun DrawScope.drawLayout(
     layout: Layout, tm: TextMeasurer,
     primary: Color, secondary: Color, surfaceVariant: Color,
     at: (WorldPos) -> Offset,

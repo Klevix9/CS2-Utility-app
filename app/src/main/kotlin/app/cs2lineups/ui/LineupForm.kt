@@ -49,6 +49,7 @@ import app.cs2lineups.ui.EnhancedTextField
 fun LineupForm(
     initial: Lineup,
     importImage: (Uri) -> String?,
+    importVideo: (Uri) -> String?,
     loadImage: (String) -> ImageBitmap?,
     onSave: (Lineup) -> Unit,
     onCancel: () -> Unit,
@@ -65,10 +66,15 @@ fun LineupForm(
     var notes by rememberSaveable { mutableStateOf(initial.notes.orEmpty()) }
     var getpos by rememberSaveable { mutableStateOf("") }
     var image by rememberSaveable { mutableStateOf(initial.image) }
+    var video by rememberSaveable { mutableStateOf(initial.video) }
+    var positionHint by rememberSaveable { mutableStateOf(initial.positionHint.orEmpty()) }
     val preview = remember(image) { image?.let(loadImage) }
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) importImage(uri)?.let { image = it }
+    }
+    val videoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) importVideo(uri)?.let { video = it }
     }
     val parsed = Getpos.parse(getpos)
 
@@ -97,6 +103,12 @@ fun LineupForm(
             value = fromName,
             onValueChange = { fromName = it },
             label = "Throw from (e.g. T spawn)",
+            modifier = Modifier.fillMaxWidth()
+        )
+        EnhancedTextField(
+            value = positionHint,
+            onValueChange = { positionHint = it },
+            label = "How to stand (e.g. back into the corner, wall on your left)",
             modifier = Modifier.fillMaxWidth()
         )
         EnhancedTextField(
@@ -141,6 +153,12 @@ fun LineupForm(
             }) { Text(if (image == null) "Add aim screenshot" else "Change screenshot") }
             if (image != null) TextButton(onClick = { image = null }) { Text("Remove") }
         }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = {
+                videoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
+            }) { Text(if (video == null) "Add throw video" else "Change video") }
+            if (video != null) TextButton(onClick = { video = null }) { Text("Remove") }
+        }
         Spacer(Modifier.height(4.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(
@@ -164,6 +182,8 @@ fun LineupForm(
                                 yaw = parsed?.yaw ?: initial.aim.yaw,
                             ),
                             image = image,
+                            video = video,
+                            positionHint = positionHint.trim().ifEmpty { null },
                             notes = notes.trim().ifEmpty { null },
                             placeholder = false,
                         )

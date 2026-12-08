@@ -34,6 +34,11 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -134,6 +139,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, m
     val drawer = rememberDrawerState(DrawerValue.Closed)
     var playlistsOpen by rememberSaveable { mutableStateOf(false) }
     var playingId by rememberSaveable { mutableStateOf<String?>(null) }
+    var walkthroughId by rememberSaveable { mutableStateOf<String?>(null) }
     var creatingFrom by rememberSaveable { mutableStateOf<String?>(null) }
 
     val snackbar = remember { SnackbarHostState() }
@@ -199,12 +205,6 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, m
                         fromMenu { importer.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }
                     }
                     MenuItem("Playlists…") { fromMenu { playlistsOpen = true } }
-                    NavigationDrawerItem(
-                        label = { Text("Show playlists side by side") },
-                        badge = { Checkbox(checked = repo.playlistSideBySide, onCheckedChange = null) },
-                        selected = false,
-                        onClick = { repo.changePlaylistSideBySide(!repo.playlistSideBySide) },
-                    )
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
                     MenuItem("⚙ Settings") { fromMenu { settingsOpen = true } }
                 }
@@ -372,6 +372,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, m
                             onNewPlaylist = { creatingFrom = selected.id },
                             sameSpot = Playlists.sameSpot(selected, repo.allLineups),
                             onOpen = { selectedId = it.id },
+                            onWalkthrough = { walkthroughId = selected.id },
                             onClose = { selectedId = null },
                             modifier = m,
                         )
@@ -460,6 +461,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, m
             LineupForm(
                 initial = lineup,
                 importImage = repo::importScreenshot,
+                importVideo = repo::importVideo,
                 loadImage = repo::loadImage,
                 onSave = { saved ->
                     repo.save(saved)
@@ -471,6 +473,26 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, m
                     selectedId = saved.id
                 },
                 onCancel = { editing = null; cancelAdd() },
+            )
+        }
+    }
+
+    walkthroughId?.let { id -> repo.allLineups.firstOrNull { it.id == id } }?.let { lineup ->
+        Dialog(
+            onDismissRequest = { walkthroughId = null },
+            properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+        ) {
+            LineupWalkthrough(
+                l = lineup,
+                map = map,
+                radarImage = repo.radarImage,
+                me = me,
+                aimImage = remember(lineup.image) { lineup.image?.let(repo::loadImage) },
+                videoPath = produceState<String?>(null, lineup.video) {
+                    value = lineup.video?.let { withContext(Dispatchers.IO) { repo.videoPath(it) } }
+                }.value,
+                animate = repo.animateWalkthrough,
+                onClose = { walkthroughId = null },
             )
         }
     }
@@ -634,6 +656,7 @@ private fun LineupDetail(
     onEdit: () -> Unit,
     onDelete: () -> Unit,
     onRecord: () -> Unit,
+    onWalkthrough: () -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     playlists: List<Playlist>,
@@ -670,6 +693,8 @@ private fun LineupDetail(
             "From ${l.fromName} to ${l.targetName}",
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        l.positionHint?.let { Text("Position: $it") }
+        Button(onClick = onWalkthrough) { Text("Show walkthrough") }
         if (l.placeholder) {
             Text(
                 "Not recorded yet. The spot is approximate and there's no aim point. On a practice server, stand here, aim, and tap Record this lineup.",

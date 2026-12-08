@@ -87,6 +87,9 @@ fun SettingsScreen(
                     "Lineups with an approximate spot and no aim screenshot yet.",
                     repo.showUnrecorded,
                 ) { repo.changeShowUnrecorded(it); onShowUnrecordedChanged() }
+                Toggle("Animated walkthrough", "Off shows each walkthrough step as a still.", repo.animateWalkthrough) {
+                    repo.changeAnimateWalkthrough(it)
+                }
 
                 Section("${repo.map.displayName} radar")
                 Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

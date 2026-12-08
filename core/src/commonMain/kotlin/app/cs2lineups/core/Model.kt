@@ -81,6 +81,10 @@ data class Lineup(
     val aim: Aim,
     /** Optional screenshot of the aim point, relative to the data folder. */
     val image: String? = null,
+    /** Optional clip of the throw, relative to the data folder (or a player file). */
+    val video: String? = null,
+    /** How to settle into the spot, e.g. "Back into the corner, wall on your left". */
+    val positionHint: String? = null,
     val notes: String? = null,
     /** True for seeded entries whose coordinates and aim still need recording in-game. */
     val placeholder: Boolean = false,
