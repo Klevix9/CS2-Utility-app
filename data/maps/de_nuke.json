@@ -12,32 +12,6 @@
   },
   "lineups": [
     {
-      "id": "nu-t-smoke-a-main-from-t-roof",
-      "title": "A Main smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": -105.03,
-        "y": -280.03
-      },
-      "fromName": "T Roof",
-      "fromZ": -107.97,
-      "target": {
-        "x": 644.68,
-        "y": -1550.94
-      },
-      "targetName": "A Main",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "both",
-      "aim": {
-        "description": "Stand in corner; Align to red dot and top of window",
-        "pitch": -11.5,
-        "yaw": -58.41
-      },
-      "notes": "Position: Break window.\nSource: csnades.gg/nuke/smokes/a-main-from-t-roof (Dec 2026)."
-    },
-    {
       "id": "nu-t-smoke-secret-far-from-under-silo",
       "title": "Secret Far smoke",
       "grenade": "smoke",
@@ -49,8 +23,8 @@
       "fromName": "Under Silo",
       "fromZ": -351.97,
       "target": {
-        "x": 1118.64,
-        "y": -2220.13
+        "x": 1120.99,
+        "y": -2240.26
       },
       "targetName": "Secret Far",
       "stance": "stand",
@@ -64,134 +38,56 @@
       "notes": "Position: Stand between fences.\nSource: csnades.gg/nuke/smokes/secret-far-from-under-silo (Dec 2026)."
     },
     {
-      "id": "nu-t-smoke-lockers-from-t-spawn-b",
-      "title": "Lockers smoke",
+      "id": "nu-t-smoke-secret-far-from-outside-t-spawn",
+      "title": "Secret Far smoke",
       "grenade": "smoke",
       "side": "t",
       "from": {
-        "x": -940.03,
-        "y": -864.03
-      },
-      "fromName": "T Spawn",
-      "fromZ": -304.97,
-      "target": {
-        "x": 1132.88,
-        "y": -843.26
-      },
-      "targetName": "Lockers",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Aim below dirt at line",
-        "pitch": -37.19,
-        "yaw": 1.33
-      },
-      "notes": "Position: Stand in corner on box.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/smokes/lockers-from-t-spawn-b (Dec 2026)."
-    },
-    {
-      "id": "nu-t-smoke-secret-close-from-outside-t-spawn",
-      "title": "Secret Close smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": -732.88,
-        "y": -1322.14
+        "x": -731.44,
+        "y": -1322.25
       },
       "fromName": "Outside T Spawn",
-      "fromZ": -350.11,
+      "fromZ": -349.64,
       "target": {
-        "x": 886.49,
-        "y": -2199.25
+        "x": 1120.99,
+        "y": -2240.26
       },
-      "targetName": "Secret Close",
+      "targetName": "Secret Far",
       "stance": "stand",
       "movement": "jump",
       "click": "left",
       "aim": {
-        "description": "Align to edge on container and top of silo",
-        "pitch": -24.4,
-        "yaw": -21.9
+        "description": "Aim at corner on container",
+        "pitch": -11.18,
+        "yaw": -22.4
       },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/smokes/secret-close-from-outside-t-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/smokes/secret-far-from-outside-t-spawn (Dec 2026)."
     },
     {
-      "id": "nu-t-smoke-outside-main-from-t-spawn",
-      "title": "Outside Main smoke",
+      "id": "nu-t-smoke-secret-far-from-t-spawn",
+      "title": "Secret Far smoke",
       "grenade": "smoke",
       "side": "t",
       "from": {
-        "x": -1568.03,
-        "y": -1072.06
-      },
-      "fromName": "T Spawn",
-      "fromZ": -352.13,
-      "target": {
-        "x": 973.39,
-        "y": -1796.44
-      },
-      "targetName": "Outside Main",
-      "stance": "stand",
-      "movement": "run_jump",
-      "click": "left",
-      "aim": {
-        "description": "Align to window and end of white wire",
-        "pitch": -18.91,
-        "yaw": -18.06
-      },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/smokes/outside-main-from-t-spawn (Dec 2026)."
-    },
-    {
-      "id": "nu-t-smoke-ramp-from-trophy-b",
-      "title": "Ramp smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": 251.97,
-        "y": -463.7
-      },
-      "fromName": "Trophy",
-      "fromZ": -351.97,
-      "target": {
-        "x": 459.86,
-        "y": 75.84
-      },
-      "targetName": "Ramp",
-      "stance": "stand",
-      "movement": "run",
-      "click": "left",
-      "aim": {
-        "description": "Aim at sign on corner",
-        "pitch": -1.63,
-        "yaw": 107.37
-      },
-      "notes": "Position: Stand in corner.\nBounces before landing.\nForgiving: small aim errors still work.\nSource: csnades.gg/nuke/smokes/ramp-from-trophy-b (Dec 2026)."
-    },
-    {
-      "id": "nu-t-smoke-vent-from-t-spawn-a",
-      "title": "Vent smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": -891.39,
-        "y": -927.03
+        "x": -1066.18,
+        "y": -1142.97
       },
       "fromName": "T Spawn",
       "fromZ": -351.97,
       "target": {
-        "x": 507.08,
-        "y": -1308.08
+        "x": 1120.99,
+        "y": -2240.26
       },
-      "targetName": "Vent",
+      "targetName": "Secret Far",
       "stance": "stand",
       "movement": "jump",
       "click": "left",
       "aim": {
-        "description": "Stand in corner; Align to left of line and top of concrete",
-        "pitch": -15.34,
-        "yaw": -11.16
+        "description": "Aim at corner of wall/wire",
+        "pitch": -44.94,
+        "yaw": -24.9
       },
-      "notes": "Position: Break window.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/smokes/vent-from-t-spawn-a (Dec 2026)."
+      "notes": "Position: Stand at edge of container.\nSource: csnades.gg/nuke/smokes/secret-far-from-t-spawn (Dec 2026)."
     },
     {
       "id": "nu-t-smoke-garage-from-under-silo",
@@ -205,8 +101,8 @@
       "fromName": "Under Silo",
       "fromZ": -351.96,
       "target": {
-        "x": 1342.39,
-        "y": -1894.08
+        "x": 1348.88,
+        "y": -1909.43
       },
       "targetName": "Garage",
       "stance": "stand",
@@ -220,30 +116,56 @@
       "notes": "Position: Stand under left of sign.\nSource: csnades.gg/nuke/smokes/garage-from-under-silo (Dec 2026)."
     },
     {
-      "id": "nu-t-smoke-front-garage-from-t-spawn",
-      "title": "Front Garage smoke",
+      "id": "nu-t-smoke-vent-from-t-spawn-a",
+      "title": "Vent smoke",
       "grenade": "smoke",
       "side": "t",
       "from": {
-        "x": -1268.03,
-        "y": -1161.55
+        "x": -891.39,
+        "y": -927.03
       },
       "fromName": "T Spawn",
-      "fromZ": -352.13,
+      "fromZ": -351.97,
       "target": {
-        "x": 1158.45,
-        "y": -1968.91
+        "x": 513.19,
+        "y": -1311.82
       },
-      "targetName": "Front Garage",
+      "targetName": "Vent",
       "stance": "stand",
       "movement": "jump",
       "click": "left",
       "aim": {
-        "description": "Align black shadow with horizontal white line",
-        "pitch": -34.38,
-        "yaw": -18.42
+        "description": "Stand in corner; Align to left of line and top of concrete",
+        "pitch": -15.34,
+        "yaw": -11.16
       },
-      "notes": "Position: Stand at edge of truck.\nSource: csnades.gg/nuke/smokes/front-garage-from-t-spawn (Dec 2026)."
+      "notes": "Position: Break window.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/smokes/vent-from-t-spawn-a (Dec 2026)."
+    },
+    {
+      "id": "nu-t-smoke-vent-from-t-spawn-b",
+      "title": "Vent smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1180.17,
+        "y": -876.03
+      },
+      "fromName": "T Spawn",
+      "fromZ": -351.97,
+      "target": {
+        "x": 513.19,
+        "y": -1311.82
+      },
+      "targetName": "Vent",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Stand at 4th window; Crouch, aim to right of top of line",
+        "pitch": -19.72,
+        "yaw": -10.65
+      },
+      "notes": "Position: Shoot windows.\nCrouch-jump while throwing.\nSource: csnades.gg/nuke/smokes/vent-from-t-spawn-b (Dec 2026)."
     },
     {
       "id": "nu-t-smoke-t-red-from-under-silo",
@@ -257,8 +179,8 @@
       "fromName": "Under Silo",
       "fromZ": -351.97,
       "target": {
-        "x": 428.57,
-        "y": -2057.81
+        "x": 427.93,
+        "y": -2073.61
       },
       "targetName": "T Red",
       "stance": "stand",
@@ -272,32 +194,6 @@
       "notes": "Position: Run along shadow.\nBounces before landing.\nForgiving: small aim errors still work.\nSource: csnades.gg/nuke/smokes/t-red-from-under-silo (Dec 2026)."
     },
     {
-      "id": "nu-t-smoke-heaven-from-silo",
-      "title": "Heaven smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": -19.66,
-        "y": -1461.65
-      },
-      "fromName": "Silo",
-      "fromZ": 17.17,
-      "target": {
-        "x": 1048.87,
-        "y": -378.64
-      },
-      "targetName": "Heaven",
-      "stance": "stand",
-      "movement": "still",
-      "click": "left",
-      "aim": {
-        "description": "Shoot window; Aim at left of tip of blue",
-        "pitch": -21.66,
-        "yaw": 47.2
-      },
-      "notes": "Position: Stand on silo support.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/smokes/heaven-from-silo (Dec 2026)."
-    },
-    {
       "id": "nu-t-smoke-ct-red-from-under-silo",
       "title": "CT Red smoke",
       "grenade": "smoke",
@@ -309,8 +205,8 @@
       "fromName": "Under Silo",
       "fromZ": -351.97,
       "target": {
-        "x": 1135.87,
-        "y": -1503.96
+        "x": 1144.32,
+        "y": -1512.42
       },
       "targetName": "CT Red",
       "stance": "stand",
@@ -324,6 +220,136 @@
       "notes": "Position: Stand next to line on dot.\nSource: csnades.gg/nuke/smokes/ct-red-from-under-silo (Dec 2026)."
     },
     {
+      "id": "nu-t-smoke-a-main-from-t-roof",
+      "title": "A Main smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -105.03,
+        "y": -280.03
+      },
+      "fromName": "T Roof",
+      "fromZ": -107.97,
+      "target": {
+        "x": 649.63,
+        "y": -1558.98
+      },
+      "targetName": "A Main",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "both",
+      "aim": {
+        "description": "Stand in corner; Align to red dot and top of window",
+        "pitch": -11.5,
+        "yaw": -58.41
+      },
+      "notes": "Position: Break window.\nSource: csnades.gg/nuke/smokes/a-main-from-t-roof (Dec 2026)."
+    },
+    {
+      "id": "nu-t-smoke-outside-main-from-outside-t-spawn",
+      "title": "Outside Main smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -732.88,
+        "y": -1322.14
+      },
+      "fromName": "Outside T Spawn",
+      "fromZ": -349.63,
+      "target": {
+        "x": 978.37,
+        "y": -1809.3
+      },
+      "targetName": "Outside Main",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to railing and silo border",
+        "pitch": -18.4,
+        "yaw": -11.94
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/smokes/outside-main-from-outside-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "nu-t-smoke-garage-from-outside-t-spawn",
+      "title": "Garage smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -916.57,
+        "y": -992.03
+      },
+      "fromName": "Outside T Spawn",
+      "fromZ": -351.46,
+      "target": {
+        "x": 1348.88,
+        "y": -1909.43
+      },
+      "targetName": "Garage",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to shadow and 2nd ladder rung",
+        "pitch": -20.38,
+        "yaw": -20.68
+      },
+      "notes": "Position: Stand at edge of wall.\nSource: csnades.gg/nuke/smokes/garage-from-outside-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "nu-t-smoke-heaven-from-silo",
+      "title": "Heaven smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -19.66,
+        "y": -1461.65
+      },
+      "fromName": "Silo",
+      "fromZ": 17.17,
+      "target": {
+        "x": 1066.16,
+        "y": -368.5
+      },
+      "targetName": "Heaven",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Shoot window; Aim at left of tip of blue",
+        "pitch": -21.66,
+        "yaw": 47.2
+      },
+      "notes": "Position: Stand on silo support.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/smokes/heaven-from-silo (Dec 2026)."
+    },
+    {
+      "id": "nu-t-smoke-lockers-from-t-spawn-b",
+      "title": "Lockers smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -940.03,
+        "y": -864.03
+      },
+      "fromName": "T Spawn",
+      "fromZ": -304.97,
+      "target": {
+        "x": 1146.82,
+        "y": -840.92
+      },
+      "targetName": "Lockers",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim below dirt at line",
+        "pitch": -37.19,
+        "yaw": 1.33
+      },
+      "notes": "Position: Stand in corner on box.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/smokes/lockers-from-t-spawn-b (Dec 2026)."
+    },
+    {
       "id": "nu-t-smoke-top-a-main-from-t-spawn",
       "title": "Top A Main smoke",
       "grenade": "smoke",
@@ -335,8 +361,8 @@
       "fromName": "T Spawn",
       "fromZ": -343.78,
       "target": {
-        "x": 822.53,
-        "y": -1638.55
+        "x": 827.87,
+        "y": -1648.46
       },
       "targetName": "Top A Main",
       "stance": "stand",
@@ -350,6 +376,136 @@
       "notes": "Position: Stand at pillar.\nSource: csnades.gg/nuke/smokes/top-a-main-from-t-spawn (Dec 2026)."
     },
     {
+      "id": "nu-t-smoke-ramp-from-trophy-a",
+      "title": "Ramp smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 251.97,
+        "y": -352.28
+      },
+      "fromName": "Trophy",
+      "fromZ": -351.97,
+      "target": {
+        "x": 367.92,
+        "y": 252.05
+      },
+      "targetName": "Ramp",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim at corner of door",
+        "pitch": -8.55,
+        "yaw": 131.84
+      },
+      "notes": "Position: Stand under logo.\nBounces before landing.\nSource: csnades.gg/nuke/smokes/ramp-from-trophy-a (Dec 2026)."
+    },
+    {
+      "id": "nu-t-smoke-secret-close-from-under-silo",
+      "title": "Secret Close smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -353.2,
+        "y": -1857.87
+      },
+      "fromName": "Under Silo",
+      "fromZ": -351.97,
+      "target": {
+        "x": 887.56,
+        "y": -2218.48
+      },
+      "targetName": "Secret Close",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of box",
+        "pitch": -2.32,
+        "yaw": -10.39
+      },
+      "notes": "Position: Stand between fences.\nSource: csnades.gg/nuke/smokes/secret-close-from-under-silo (Dec 2026)."
+    },
+    {
+      "id": "nu-t-smoke-a-main-from-under-silo",
+      "title": "A Main smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -247.07,
+        "y": -2016.68
+      },
+      "fromName": "Under Silo",
+      "fromZ": -351.97,
+      "target": {
+        "x": 827.87,
+        "y": -1648.46
+      },
+      "targetName": "A Main",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Align blue box and grey box line; Align with box and top wire",
+        "pitch": -19.51,
+        "yaw": 9.88
+      },
+      "notes": "Position: Stand roughly at fence.\nThrow: Run + Left click throw, let go at bottom wire.\nBounces before landing.\nSource: csnades.gg/nuke/smokes/a-main-from-under-silo (Dec 2026)."
+    },
+    {
+      "id": "nu-t-smoke-ramp-from-trophy-b",
+      "title": "Ramp smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 251.97,
+        "y": -463.7
+      },
+      "fromName": "Trophy",
+      "fromZ": -351.97,
+      "target": {
+        "x": 477.23,
+        "y": 94.83
+      },
+      "targetName": "Ramp",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim at sign on corner",
+        "pitch": -1.63,
+        "yaw": 107.37
+      },
+      "notes": "Position: Stand in corner.\nBounces before landing.\nForgiving: small aim errors still work.\nSource: csnades.gg/nuke/smokes/ramp-from-trophy-b (Dec 2026)."
+    },
+    {
+      "id": "nu-ct-smoke-t-red-from-ct-red",
+      "title": "T Red smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 1507.75,
+        "y": -1152.74
+      },
+      "fromName": "CT Red",
+      "fromZ": -351.97,
+      "target": {
+        "x": 607.15,
+        "y": -1900.49
+      },
+      "targetName": "T Red",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim at blue box",
+        "pitch": 1.69,
+        "yaw": -134.53
+      },
+      "notes": "Position: Stand roughly here.\nThrow: Run + Left click throw, release at CT red.\nForgiving: small aim errors still work.\nSource: csnades.gg/nuke/smokes/t-red-from-ct-red (Dec 2026)."
+    },
+    {
       "id": "nu-ct-smoke-squeaky-from-heaven",
       "title": "Squeaky smoke",
       "grenade": "smoke",
@@ -361,8 +517,8 @@
       "fromName": "Heaven",
       "fromZ": -63.97,
       "target": {
-        "x": 322.56,
-        "y": -1253.72
+        "x": 327.95,
+        "y": -1256.13
       },
       "targetName": "Squeaky",
       "stance": "stand",
@@ -387,8 +543,8 @@
       "fromName": "CT Spawn",
       "fromZ": -277.63,
       "target": {
-        "x": 249.15,
-        "y": -1623.24
+        "x": 251.0,
+        "y": -1631.5
       },
       "targetName": "Top Silo",
       "stance": "stand",
@@ -402,6 +558,136 @@
       "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/smokes/top-silo-from-ct-spawn (Dec 2026)."
     },
     {
+      "id": "nu-t-smoke-lockers-from-t-spawn-a",
+      "title": "Lockers smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1350.73,
+        "y": -931.94
+      },
+      "fromName": "T Spawn",
+      "fromZ": -351.97,
+      "target": {
+        "x": 1146.82,
+        "y": -840.92
+      },
+      "targetName": "Lockers",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at air conduit",
+        "pitch": -18.5,
+        "yaw": 0.32
+      },
+      "notes": "Position: Stand in corner.\nThrow: Run + Jump + Left click throw, release at box.\nSource: csnades.gg/nuke/smokes/lockers-from-t-spawn-a (Dec 2026)."
+    },
+    {
+      "id": "nu-ct-smoke-double-doors-from-b-ramp",
+      "title": "Double Doors smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 402.87,
+        "y": 12.15
+      },
+      "fromName": "B Ramp",
+      "fromZ": -575.97,
+      "target": {
+        "x": 901.72,
+        "y": -951.35
+      },
+      "targetName": "Double Doors",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim at wall",
+        "pitch": 5.73,
+        "yaw": -59.95
+      },
+      "notes": "Position: Stand at wall.\nSource: csnades.gg/nuke/smokes/double-doors-from-b-ramp (Dec 2026)."
+    },
+    {
+      "id": "nu-t-smoke-decon-cross-from-back-vents",
+      "title": "Decon Cross smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 361.7,
+        "y": -1679.97
+      },
+      "fromName": "Back Vents",
+      "fromZ": -673.5,
+      "target": {
+        "x": 404.59,
+        "y": -1177.77
+      },
+      "targetName": "Decon Cross",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Stand at left of sign; Align to sink and sign",
+        "pitch": -0.81,
+        "yaw": 143.43
+      },
+      "notes": "Position: Have door open.\nBounces before landing.\nSource: csnades.gg/nuke/smokes/decon-cross-from-back-vents (Dec 2026)."
+    },
+    {
+      "id": "nu-t-smoke-secret-close-from-outside-t-spawn",
+      "title": "Secret Close smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -732.88,
+        "y": -1322.14
+      },
+      "fromName": "Outside T Spawn",
+      "fromZ": -350.11,
+      "target": {
+        "x": 887.56,
+        "y": -2218.48
+      },
+      "targetName": "Secret Close",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to edge on container and top of silo",
+        "pitch": -24.4,
+        "yaw": -21.9
+      },
+      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/smokes/secret-close-from-outside-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "nu-t-smoke-a-main-from-t-roof-b",
+      "title": "A Main smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -28.89,
+        "y": -338.03
+      },
+      "fromName": "T Roof",
+      "fromZ": -51.56,
+      "target": {
+        "x": 649.63,
+        "y": -1558.98
+      },
+      "targetName": "A Main",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "both",
+      "aim": {
+        "description": "Stand on right vent; Aim at to left side of ladder notch",
+        "pitch": -2.86,
+        "yaw": -61.55
+      },
+      "notes": "Position: Break glass.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/smokes/a-main-from-t-roof-b (Dec 2026)."
+    },
+    {
       "id": "nu-t-smoke-outside-garage-from-outside-t-spawn",
       "title": "Outside Garage smoke",
       "grenade": "smoke",
@@ -413,8 +699,8 @@
       "fromName": "Outside T Spawn",
       "fromZ": -349.63,
       "target": {
-        "x": 1342.39,
-        "y": -1894.08
+        "x": 1348.88,
+        "y": -1909.43
       },
       "targetName": "Outside Garage",
       "stance": "stand",
@@ -428,30 +714,264 @@
       "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/smokes/outside-garage-from-outside-t-spawn (Dec 2026)."
     },
     {
-      "id": "nu-t-flash-a-site-from-t-roof-a",
-      "title": "A Site flash",
-      "grenade": "flash",
-      "side": "t",
+      "id": "nu-ct-smoke-trophy-from-ramp",
+      "title": "Trophy smoke",
+      "grenade": "smoke",
+      "side": "ct",
       "from": {
-        "x": 1.29,
-        "y": -769.65
+        "x": 773.94,
+        "y": 907.95
       },
-      "fromName": "T Roof",
-      "fromZ": -30.73,
+      "fromName": "Ramp",
+      "fromZ": -415.97,
       "target": {
-        "x": 715.81,
-        "y": -679.44
+        "x": 166.94,
+        "y": -232.51
       },
-      "targetName": "A Site",
+      "targetName": "Trophy",
       "stance": "stand",
       "movement": "jump",
       "click": "left",
       "aim": {
-        "description": "Stand in middle; Align to window and railing",
-        "pitch": 3.7,
-        "yaw": 13.68
+        "description": "Aim at right of white middle ramp",
+        "pitch": 10.31,
+        "yaw": -119.92
       },
-      "notes": "Position: Shoot window.\nSource: csnades.gg/nuke/flashbangs/a-site-from-t-roof-a (Dec 2026)."
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/smokes/trophy-from-ramp (Dec 2026)."
+    },
+    {
+      "id": "nu-t-smoke-lockers-from-under-silo",
+      "title": "Lockers smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -137.98,
+        "y": -2167.97
+      },
+      "fromName": "Under Silo",
+      "fromZ": -351.97,
+      "target": {
+        "x": 1146.82,
+        "y": -840.92
+      },
+      "targetName": "Lockers",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Crouch, aim between dots, uncrouch",
+        "pitch": -6.73,
+        "yaw": 28.16
+      },
+      "notes": "Position: Stand in corner.\nThrow: Run + Jump + Left click throw, release when aiming at box.\nSource: csnades.gg/nuke/smokes/lockers-from-under-silo (Dec 2026)."
+    },
+    {
+      "id": "nu-t-smoke-secret-far-from-t-spawn-b",
+      "title": "Secret Far smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1268.03,
+        "y": -1164.98
+      },
+      "fromName": "T Spawn",
+      "fromZ": -351.97,
+      "target": {
+        "x": 1120.99,
+        "y": -2240.26
+      },
+      "targetName": "Secret Far",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at second notch from left",
+        "pitch": -37.72,
+        "yaw": -22.87
+      },
+      "notes": "Position: Stand at edge of truck.\nSource: csnades.gg/nuke/smokes/secret-far-from-t-spawn-b (Dec 2026)."
+    },
+    {
+      "id": "nu-t-smoke-outside-main-from-t-spawn",
+      "title": "Outside Main smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1568.03,
+        "y": -1072.06
+      },
+      "fromName": "T Spawn",
+      "fromZ": -352.13,
+      "target": {
+        "x": 978.37,
+        "y": -1809.3
+      },
+      "targetName": "Outside Main",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to window and end of white wire",
+        "pitch": -18.91,
+        "yaw": -18.06
+      },
+      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/smokes/outside-main-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "nu-t-smoke-front-garage-from-t-spawn",
+      "title": "Front Garage smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1268.03,
+        "y": -1161.55
+      },
+      "fromName": "T Spawn",
+      "fromZ": -352.13,
+      "target": {
+        "x": 1163.16,
+        "y": -1985.03
+      },
+      "targetName": "Front Garage",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align black shadow with horizontal white line",
+        "pitch": -34.38,
+        "yaw": -18.42
+      },
+      "notes": "Position: Stand at edge of truck.\nSource: csnades.gg/nuke/smokes/front-garage-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "nu-t-smoke-top-main-from-t-spawn-b",
+      "title": "Top Main smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1351.75,
+        "y": -1048.25
+      },
+      "fromName": "T Spawn",
+      "fromZ": -352.13,
+      "target": {
+        "x": 827.87,
+        "y": -1648.46
+      },
+      "targetName": "Top Main",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at left edge of left lightbulb",
+        "pitch": -44.91,
+        "yaw": -18.11
+      },
+      "notes": "Position: Stand at line on wall.\nSource: csnades.gg/nuke/smokes/top-main-from-t-spawn-b (Dec 2026)."
+    },
+    {
+      "id": "nu-t-smoke-outside-main-from-t-spawn-b",
+      "title": "Outside Main smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1351.87,
+        "y": -1049.2
+      },
+      "fromName": "T Spawn",
+      "fromZ": -352.13,
+      "target": {
+        "x": 978.37,
+        "y": -1809.3
+      },
+      "targetName": "Outside Main",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at right edge of left lightbulb",
+        "pitch": -44.86,
+        "yaw": -19.53
+      },
+      "notes": "Position: Stand at line in wall.\nSource: csnades.gg/nuke/smokes/outside-main-from-t-spawn-b (Dec 2026)."
+    },
+    {
+      "id": "nu-t-smoke-front-garage-from-t-spawn-b",
+      "title": "Front Garage smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1351.91,
+        "y": -1049.56
+      },
+      "fromName": "T Spawn",
+      "fromZ": -352.13,
+      "target": {
+        "x": 1163.16,
+        "y": -1985.03
+      },
+      "targetName": "Front Garage",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top-left corner of railing",
+        "pitch": -30.59,
+        "yaw": -22.05
+      },
+      "notes": "Position: Stand at line on wall.\nSource: csnades.gg/nuke/smokes/front-garage-from-t-spawn-b (Dec 2026)."
+    },
+    {
+      "id": "nu-t-smoke-a-main-from-t-roof-c",
+      "title": "A Main smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -137.47,
+        "y": -532.28
+      },
+      "fromName": "T Roof",
+      "fromZ": -108.13,
+      "target": {
+        "x": 649.63,
+        "y": -1558.98
+      },
+      "targetName": "A Main",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "both",
+      "aim": {
+        "description": "Align center of emblem with blue line, then a little left",
+        "pitch": -7.13,
+        "yaw": -47.25
+      },
+      "notes": "Position: Shoot window, stand in corner of pipe.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/smokes/a-main-from-t-roof-c (Dec 2026)."
+    },
+    {
+      "id": "nu-t-flash-ramp-from-trophy",
+      "title": "Ramp flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": 217.83,
+        "y": -390.03
+      },
+      "fromName": "Trophy",
+      "fromZ": -351.97,
+      "target": {
+        "x": 415.38,
+        "y": 87.13
+      },
+      "targetName": "Ramp",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim at sign",
+        "pitch": -1.79,
+        "yaw": 106.18
+      },
+      "notes": "Position: Stand roughly under logo.\nBounces before landing.\nForgiving: small aim errors still work.\nSource: csnades.gg/nuke/flashbangs/ramp-from-trophy (Dec 2026)."
     },
     {
       "id": "nu-t-flash-hut-from-lobby-a",
@@ -465,8 +985,8 @@
       "fromName": "Lobby",
       "fromZ": -351.97,
       "target": {
-        "x": 429.8,
-        "y": -821.27
+        "x": 439.48,
+        "y": -816.87
       },
       "targetName": "Hut",
       "stance": "stand",
@@ -480,6 +1000,58 @@
       "notes": "Position: Stand roughly at corner.\nBounces before landing.\nForgiving: small aim errors still work.\nSource: csnades.gg/nuke/flashbangs/hut-from-lobby-a (Dec 2026)."
     },
     {
+      "id": "nu-t-flash-hut-from-lobby",
+      "title": "Hut flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": 160.03,
+        "y": -1119.97
+      },
+      "fromName": "Lobby",
+      "fromZ": -351.97,
+      "target": {
+        "x": 439.48,
+        "y": -816.87
+      },
+      "targetName": "Hut",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top left corner",
+        "pitch": -3.68,
+        "yaw": 29.15
+      },
+      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work.\nSource: csnades.gg/nuke/flashbangs/hut-from-lobby (Dec 2026)."
+    },
+    {
+      "id": "nu-ct-flash-a-site-from-heaven",
+      "title": "A Site flash",
+      "grenade": "flash",
+      "side": "ct",
+      "from": {
+        "x": 1269.97,
+        "y": -459.97
+      },
+      "fromName": "Heaven",
+      "fromZ": -63.96,
+      "target": {
+        "x": 894.39,
+        "y": -387.79
+      },
+      "targetName": "A Site",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim below at intersection of lines",
+        "pitch": 12.71,
+        "yaw": 165.67
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/flashbangs/a-site-from-heaven (Dec 2026)."
+    },
+    {
       "id": "nu-ct-flash-vent-from-tetris",
       "title": "Vent flash",
       "grenade": "flash",
@@ -491,8 +1063,8 @@
       "fromName": "Tetris",
       "fromZ": -351.97,
       "target": {
-        "x": 446.31,
-        "y": -1452.36
+        "x": 450.83,
+        "y": -1458.32
       },
       "targetName": "Vent",
       "stance": "stand",
@@ -517,8 +1089,8 @@
       "fromName": "A Main Roof",
       "fromZ": -175.97,
       "target": {
-        "x": 918.09,
-        "y": -1641.72
+        "x": 924.01,
+        "y": -1651.91
       },
       "targetName": "A Main",
       "stance": "stand",
@@ -532,56 +1104,134 @@
       "notes": "Position: Stand at intersection of lines.\nForgiving: small aim errors still work.\nSource: csnades.gg/nuke/flashbangs/a-main-from-a-main-roof (Dec 2026)."
     },
     {
-      "id": "nu-t-flash-ramp-from-trophy",
-      "title": "Ramp flash",
+      "id": "nu-t-flash-a-site-from-t-roof-a",
+      "title": "A Site flash",
       "grenade": "flash",
       "side": "t",
       "from": {
-        "x": 217.83,
-        "y": -390.03
+        "x": 1.29,
+        "y": -769.65
       },
-      "fromName": "Trophy",
-      "fromZ": -351.97,
+      "fromName": "T Roof",
+      "fromZ": -30.73,
       "target": {
-        "x": 398.47,
-        "y": 68.12
+        "x": 728.48,
+        "y": -673.41
       },
-      "targetName": "Ramp",
+      "targetName": "A Site",
       "stance": "stand",
-      "movement": "run",
+      "movement": "jump",
       "click": "left",
       "aim": {
-        "description": "Aim at sign",
-        "pitch": -1.79,
-        "yaw": 106.18
+        "description": "Stand in middle; Align to window and railing",
+        "pitch": 3.7,
+        "yaw": 13.68
       },
-      "notes": "Position: Stand roughly under logo.\nBounces before landing.\nForgiving: small aim errors still work.\nSource: csnades.gg/nuke/flashbangs/ramp-from-trophy (Dec 2026)."
+      "notes": "Position: Shoot window.\nSource: csnades.gg/nuke/flashbangs/a-site-from-t-roof-a (Dec 2026)."
     },
     {
-      "id": "nu-ct-molotov-a-site-from-heaven",
-      "title": "A Site molotov",
-      "grenade": "molotov",
-      "side": "ct",
+      "id": "nu-t-flash-a-site-from-t-roof-b",
+      "title": "A Site flash",
+      "grenade": "flash",
+      "side": "t",
       "from": {
-        "x": 1259.97,
-        "y": -471.97
+        "x": -29.39,
+        "y": -338.03
       },
-      "fromName": "Heaven",
-      "fromZ": -63.97,
+      "fromName": "T Roof",
+      "fromZ": -50.93,
       "target": {
-        "x": 701.59,
-        "y": -554.02
+        "x": 728.48,
+        "y": -673.41
       },
       "targetName": "A Site",
       "stance": "stand",
       "movement": "still",
       "click": "left",
       "aim": {
-        "description": "Align to yellow sign and frame",
-        "pitch": 2.21,
-        "yaw": 146.81
+        "description": "Stand in middle of right conduit",
+        "pitch": -23.83,
+        "yaw": -33.28
       },
-      "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/nuke/molotovs/a-site-from-heaven (Dec 2026)."
+      "notes": "Position: Shoot window.\nThrow: Aim at top of triangle.\nSource: csnades.gg/nuke/flashbangs/a-site-from-t-roof-b (Dec 2026)."
+    },
+    {
+      "id": "nu-t-flash-t-red-from-under-silo",
+      "title": "T Red flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": -228.68,
+        "y": -1719.74
+      },
+      "fromName": "Under Silo",
+      "fromZ": -351.97,
+      "target": {
+        "x": 380.17,
+        "y": -1987.48
+      },
+      "targetName": "T Red",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top of fence",
+        "pitch": -6.32,
+        "yaw": -65.4
+      },
+      "notes": "Position: Stand roughly here.\nBounces before landing.\nForgiving: small aim errors still work.\nSource: csnades.gg/nuke/flashbangs/t-red-from-under-silo (Dec 2026)."
+    },
+    {
+      "id": "nu-ct-flash-a-site-from-ct-spawn",
+      "title": "A Site flash",
+      "grenade": "flash",
+      "side": "ct",
+      "from": {
+        "x": 1846.78,
+        "y": -280.05
+      },
+      "fromName": "CT Spawn",
+      "fromZ": -287.97,
+      "target": {
+        "x": 894.39,
+        "y": -387.79
+      },
+      "targetName": "A Site",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at light",
+        "pitch": -27.6,
+        "yaw": -168.27
+      },
+      "notes": "Position: Stand to left of danger sign.\nSource: csnades.gg/nuke/flashbangs/a-site-from-ct-spawn (Dec 2026)."
+    },
+    {
+      "id": "nu-ct-flash-a-site-from-heaven-b",
+      "title": "A Site flash",
+      "grenade": "flash",
+      "side": "ct",
+      "from": {
+        "x": 1259.97,
+        "y": -316.03
+      },
+      "fromName": "Heaven",
+      "fromZ": -63.97,
+      "target": {
+        "x": 894.39,
+        "y": -387.79
+      },
+      "targetName": "A Site",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at corner",
+        "pitch": 20.48,
+        "yaw": -147.31
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/flashbangs/a-site-from-heaven-b (Dec 2026)."
     },
     {
       "id": "nu-t-molotov-top-hut-from-t-roof-a",
@@ -595,8 +1245,8 @@
       "fromName": "T Roof",
       "fromZ": 42.03,
       "target": {
-        "x": 396.66,
-        "y": -1039.23
+        "x": 404.32,
+        "y": -1038.31
       },
       "targetName": "Top Hut",
       "stance": "stand",
@@ -610,84 +1260,6 @@
       "notes": "Position: Break window.\nThrow: Run + Left click throw, release late.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/molotovs/top-hut-from-t-roof-a (Dec 2026)."
     },
     {
-      "id": "nu-t-molotov-hut-roof-from-silo",
-      "title": "Hut Roof molotov",
-      "grenade": "molotov",
-      "side": "t",
-      "from": {
-        "x": -19.4,
-        "y": -1461.6
-      },
-      "fromName": "Silo",
-      "fromZ": 17.18,
-      "target": {
-        "x": 396.66,
-        "y": -1039.23
-      },
-      "targetName": "Hut Roof",
-      "stance": "stand",
-      "movement": "still",
-      "click": "left",
-      "aim": {
-        "description": "Aim at top of line",
-        "pitch": -11.13,
-        "yaw": 29.82
-      },
-      "notes": "Position: Stand on silo support.\nSource: csnades.gg/nuke/molotovs/hut-roof-from-silo (Dec 2026)."
-    },
-    {
-      "id": "nu-t-molotov-heaven-from-t-roof",
-      "title": "Heaven molotov",
-      "grenade": "molotov",
-      "side": "t",
-      "from": {
-        "x": 1.73,
-        "y": -1008.0
-      },
-      "fromName": "T Roof",
-      "fromZ": 17.03,
-      "target": {
-        "x": 1103.61,
-        "y": -407.87
-      },
-      "targetName": "Heaven",
-      "stance": "crouch",
-      "movement": "walk",
-      "click": "left",
-      "aim": {
-        "description": "Stand on middle of lip; Crouch, aim at 45\u00b0 of metal",
-        "pitch": -17.68,
-        "yaw": 26.69
-      },
-      "notes": "Position: Shoot window.\nThrow: Crouch walk backwards + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/molotovs/heaven-from-t-roof (Dec 2026)."
-    },
-    {
-      "id": "nu-t-molotov-back-vent-from-t-roof",
-      "title": "Back Vent molotov",
-      "grenade": "molotov",
-      "side": "t",
-      "from": {
-        "x": -284.06,
-        "y": -784.03
-      },
-      "fromName": "T Roof",
-      "fromZ": -96.2,
-      "target": {
-        "x": 917.02,
-        "y": -1405.49
-      },
-      "targetName": "Back Vent",
-      "stance": "stand",
-      "movement": "run_jump",
-      "click": "left",
-      "aim": {
-        "description": "Stand at railing; Aim edge of metal",
-        "pitch": -2.75,
-        "yaw": -23.9
-      },
-      "notes": "Position: Shoot window.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/molotovs/back-vent-from-t-roof (Dec 2026)."
-    },
-    {
       "id": "nu-ct-molotov-hut-from-heaven",
       "title": "Hut molotov",
       "grenade": "molotov",
@@ -699,8 +1271,8 @@
       "fromName": "Heaven",
       "fromZ": -63.97,
       "target": {
-        "x": 389.25,
-        "y": -910.08
+        "x": 397.94,
+        "y": -907.03
       },
       "targetName": "Hut",
       "stance": "stand",
@@ -714,30 +1286,394 @@
       "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/molotovs/hut-from-heaven (Dec 2026)."
     },
     {
-      "id": "nu-ct-he-trophy-from-ramp-a",
-      "title": "Trophy HE",
-      "grenade": "he",
+      "id": "nu-ct-molotov-a-site-from-heaven",
+      "title": "A Site molotov",
+      "grenade": "molotov",
       "side": "ct",
       "from": {
-        "x": 699.58,
-        "y": 44.06
+        "x": 1259.97,
+        "y": -471.97
       },
-      "fromName": "Ramp",
-      "fromZ": -351.97,
+      "fromName": "Heaven",
+      "fromZ": -63.97,
       "target": {
-        "x": 168.15,
-        "y": -313.33
+        "x": 715.22,
+        "y": -545.91
       },
-      "targetName": "Trophy",
+      "targetName": "A Site",
       "stance": "stand",
-      "movement": "run",
+      "movement": "still",
       "click": "left",
       "aim": {
-        "description": "Align to corner and ceiling",
-        "pitch": -8.41,
-        "yaw": 171.14
+        "description": "Align to yellow sign and frame",
+        "pitch": 2.21,
+        "yaw": 146.81
       },
-      "notes": "Position: Stand roughly here.\nBounces before landing.\nSource: csnades.gg/nuke/hegrenades/trophy-from-ramp-a (Dec 2026)."
+      "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/nuke/molotovs/a-site-from-heaven (Dec 2026)."
+    },
+    {
+      "id": "nu-t-molotov-heaven-from-t-roof",
+      "title": "Heaven molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 1.73,
+        "y": -1008.0
+      },
+      "fromName": "T Roof",
+      "fromZ": 17.03,
+      "target": {
+        "x": 1121.0,
+        "y": -398.34
+      },
+      "targetName": "Heaven",
+      "stance": "crouch",
+      "movement": "walk",
+      "click": "left",
+      "aim": {
+        "description": "Stand on middle of lip; Crouch, aim at 45\u00b0 of metal",
+        "pitch": -17.68,
+        "yaw": 26.69
+      },
+      "notes": "Position: Shoot window.\nThrow: Crouch walk backwards + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/molotovs/heaven-from-t-roof (Dec 2026)."
+    },
+    {
+      "id": "nu-t-molotov-a-site-from-t-roof",
+      "title": "A Site molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": -113.03,
+        "y": -736.21
+      },
+      "fromName": "T Roof",
+      "fromZ": -107.97,
+      "target": {
+        "x": 715.22,
+        "y": -545.91
+      },
+      "targetName": "A Site",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Stand at edge of wall; Align to railing and first step",
+        "pitch": -1.58,
+        "yaw": 10.83
+      },
+      "notes": "Position: Shoot window.\nSource: csnades.gg/nuke/molotovs/a-site-from-t-roof (Dec 2026)."
+    },
+    {
+      "id": "nu-t-molotov-rafters-from-t-roof",
+      "title": "Rafters molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": -22.42,
+        "y": -824.95
+      },
+      "fromName": "T Roof",
+      "fromZ": 42.04,
+      "target": {
+        "x": 337.47,
+        "y": -547.09
+      },
+      "targetName": "Rafters",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Stand at tip of line; Aim at top of line",
+        "pitch": -7.41,
+        "yaw": 15.17
+      },
+      "notes": "Position: Shoot window.\nSource: csnades.gg/nuke/molotovs/rafters-from-t-roof (Dec 2026)."
+    },
+    {
+      "id": "nu-ct-molotov-dark-from-b-ramp",
+      "title": "Dark molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": 847.99,
+        "y": 95.97
+      },
+      "fromName": "B Ramp",
+      "fromZ": -575.97,
+      "target": {
+        "x": 866.83,
+        "y": -344.22
+      },
+      "targetName": "Dark",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Align to box and floor",
+        "pitch": 8.34,
+        "yaw": -91.1
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/molotovs/dark-from-b-ramp (Dec 2026)."
+    },
+    {
+      "id": "nu-ct-molotov-squeaky-from-heaven",
+      "title": "Squeaky molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": 1008.14,
+        "y": -457.97
+      },
+      "fromName": "Heaven",
+      "fromZ": -63.97,
+      "target": {
+        "x": 396.43,
+        "y": -1312.18
+      },
+      "targetName": "Squeaky",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at bottom of second window frame",
+        "pitch": -1.04,
+        "yaw": -120.54
+      },
+      "notes": "Position: Stand at frame.\nSource: csnades.gg/nuke/molotovs/squeaky-from-heaven (Dec 2026)."
+    },
+    {
+      "id": "nu-t-molotov-hut-roof-from-silo",
+      "title": "Hut Roof molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": -19.4,
+        "y": -1461.6
+      },
+      "fromName": "Silo",
+      "fromZ": 17.18,
+      "target": {
+        "x": 404.32,
+        "y": -1038.31
+      },
+      "targetName": "Hut Roof",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top of line",
+        "pitch": -11.13,
+        "yaw": 29.82
+      },
+      "notes": "Position: Stand on silo support.\nSource: csnades.gg/nuke/molotovs/hut-roof-from-silo (Dec 2026)."
+    },
+    {
+      "id": "nu-ct-molotov-silo-from-ct-red",
+      "title": "Silo molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": 1487.97,
+        "y": -1711.97
+      },
+      "fromName": "CT Red",
+      "fromZ": -351.97,
+      "target": {
+        "x": 216.65,
+        "y": -1635.36
+      },
+      "targetName": "Silo",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at line on silo",
+        "pitch": -12.9,
+        "yaw": 173.07
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/molotovs/silo-from-ct-red (Dec 2026)."
+    },
+    {
+      "id": "nu-t-molotov-behind-t-red-from-under-silo",
+      "title": "Behind T Red molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": -423.09,
+        "y": -1753.28
+      },
+      "fromName": "Under Silo",
+      "fromZ": -351.97,
+      "target": {
+        "x": 860.2,
+        "y": -2188.55
+      },
+      "targetName": "Behind T Red",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at bottom corner of box",
+        "pitch": 7.14,
+        "yaw": -19.57
+      },
+      "notes": "Position: Stand between fences.\nSource: csnades.gg/nuke/molotovs/behind-t-red-from-under-silo (Dec 2026)."
+    },
+    {
+      "id": "nu-ct-molotov-outside-from-outside-ct",
+      "title": "Outside molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": 1783.28,
+        "y": -1014.48
+      },
+      "fromName": "Outside CT",
+      "fromZ": -287.97,
+      "target": {
+        "x": 228.28,
+        "y": -2198.03
+      },
+      "targetName": "Outside",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at corner",
+        "pitch": 7.81,
+        "yaw": -144.15
+      },
+      "notes": "Position: Stand roughly on ramp.\nThrow: Walk + Jump + Left click throw, release at end of ramp.\nWalk forward, then jump-throw.\nSource: csnades.gg/nuke/molotovs/outside-from-outside-ct (Dec 2026)."
+    },
+    {
+      "id": "nu-ct-molotov-top-a-main-from-ct-red",
+      "title": "Top A Main molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": 1604.46,
+        "y": -1520.86
+      },
+      "fromName": "CT Red",
+      "fromZ": -351.97,
+      "target": {
+        "x": 553.08,
+        "y": -1664.32
+      },
+      "targetName": "Top A Main",
+      "stance": "stand",
+      "movement": "walk",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top left of loop",
+        "pitch": -18.77,
+        "yaw": -175.04
+      },
+      "notes": "Position: Align lamps to top of box and loop to building.\nSource: csnades.gg/nuke/molotovs/top-a-main-from-ct-red (Dec 2026)."
+    },
+    {
+      "id": "nu-t-molotov-back-vent-from-t-roof",
+      "title": "Back Vent molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": -284.06,
+        "y": -784.03
+      },
+      "fromName": "T Roof",
+      "fromZ": -96.2,
+      "target": {
+        "x": 924.91,
+        "y": -1411.82
+      },
+      "targetName": "Back Vent",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Stand at railing; Aim edge of metal",
+        "pitch": -2.75,
+        "yaw": -23.9
+      },
+      "notes": "Position: Shoot window.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/molotovs/back-vent-from-t-roof (Dec 2026)."
+    },
+    {
+      "id": "nu-t-molotov-top-hut-from-t-roof",
+      "title": "Top Hut molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": -512.18,
+        "y": -1184.92
+      },
+      "fromName": "T Roof",
+      "fromZ": -90.98,
+      "target": {
+        "x": 404.32,
+        "y": -1038.31
+      },
+      "targetName": "Top Hut",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to middle of second window, at blue",
+        "pitch": 1.45,
+        "yaw": 3.22
+      },
+      "notes": "Position: Stand at corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/molotovs/top-hut-from-t-roof (Dec 2026)."
+    },
+    {
+      "id": "nu-t-molotov-secret-entry-from-mini",
+      "title": "Secret Entry molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 815.97,
+        "y": -1552.03
+      },
+      "fromName": "Mini",
+      "fromZ": -351.97,
+      "target": {
+        "x": 1230.37,
+        "y": -2378.72
+      },
+      "targetName": "Secret Entry",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim to top right corner of light",
+        "pitch": -6.76,
+        "yaw": -63.27
+      },
+      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work.\nSource: csnades.gg/nuke/molotovs/secret-entry-from-mini (Dec 2026)."
+    },
+    {
+      "id": "nu-t-molotov-a-site-from-t-roof-b",
+      "title": "A Site molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": -137.47,
+        "y": -532.28
+      },
+      "fromName": "T Roof",
+      "fromZ": -108.13,
+      "target": {
+        "x": 715.22,
+        "y": -545.91
+      },
+      "targetName": "A Site",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Stand in corner; Align to ladder rung and between white and dark lines",
+        "pitch": -1.68,
+        "yaw": -5.29
+      },
+      "notes": "Position: Break window.\nSource: csnades.gg/nuke/molotovs/a-site-from-t-roof-b (Dec 2026)."
     },
     {
       "id": "nu-ct-he-silo-from-a-main",
@@ -751,8 +1687,8 @@
       "fromName": "A Main",
       "fromZ": -351.97,
       "target": {
-        "x": 214.88,
-        "y": -1590.2
+        "x": 216.79,
+        "y": -1597.85
       },
       "targetName": "Silo",
       "stance": "stand",
@@ -766,6 +1702,84 @@
       "notes": "Position: Stand at edge of wall.\nSource: csnades.gg/nuke/hegrenades/silo-from-a-main (Dec 2026)."
     },
     {
+      "id": "nu-ct-he-dark-from-b-ramp",
+      "title": "Dark HE",
+      "grenade": "he",
+      "side": "ct",
+      "from": {
+        "x": 847.99,
+        "y": 95.97
+      },
+      "fromName": "B Ramp",
+      "fromZ": -575.97,
+      "target": {
+        "x": 823.35,
+        "y": -332.75
+      },
+      "targetName": "Dark",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Align to box and floor",
+        "pitch": 8.32,
+        "yaw": -91.11
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/hegrenades/dark-from-b-ramp (Dec 2026)."
+    },
+    {
+      "id": "nu-ct-he-trophy-from-ramp-a",
+      "title": "Trophy HE",
+      "grenade": "he",
+      "side": "ct",
+      "from": {
+        "x": 699.58,
+        "y": 44.06
+      },
+      "fromName": "Ramp",
+      "fromZ": -351.97,
+      "target": {
+        "x": 180.42,
+        "y": -299.99
+      },
+      "targetName": "Trophy",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Align to corner and ceiling",
+        "pitch": -8.41,
+        "yaw": 171.14
+      },
+      "notes": "Position: Stand roughly here.\nBounces before landing.\nSource: csnades.gg/nuke/hegrenades/trophy-from-ramp-a (Dec 2026)."
+    },
+    {
+      "id": "nu-ct-he-trophy-from-ramp-b",
+      "title": "Trophy HE",
+      "grenade": "he",
+      "side": "ct",
+      "from": {
+        "x": 656.91,
+        "y": 722.09
+      },
+      "fromName": "Ramp",
+      "fromZ": -415.97,
+      "target": {
+        "x": 180.42,
+        "y": -299.99
+      },
+      "targetName": "Trophy",
+      "stance": "stand",
+      "movement": "walk",
+      "click": "left",
+      "aim": {
+        "description": "Aim at middle light",
+        "pitch": -13.48,
+        "yaw": -118.95
+      },
+      "notes": "Position: Stand roughly on line.\nSource: csnades.gg/nuke/hegrenades/trophy-from-ramp-b (Dec 2026)."
+    },
+    {
       "id": "nu-t-he-t-red-from-under-silo",
       "title": "T Red HE",
       "grenade": "he",
@@ -777,8 +1791,8 @@
       "fromName": "Under Silo",
       "fromZ": -351.96,
       "target": {
-        "x": 845.48,
-        "y": -2184.71
+        "x": 846.4,
+        "y": -2203.6
       },
       "targetName": "T Red",
       "stance": "stand",
@@ -790,6 +1804,32 @@
         "yaw": -17.12
       },
       "notes": "Position: Stand on line.\nSource: csnades.gg/nuke/hegrenades/t-red-from-under-silo (Dec 2026)."
+    },
+    {
+      "id": "nu-t-he-squeaky-door-from-lobby",
+      "title": "Squeaky Door HE",
+      "grenade": "he",
+      "side": "t",
+      "from": {
+        "x": -422.55,
+        "y": -834.96
+      },
+      "fromName": "Lobby",
+      "fromZ": -351.97,
+      "target": {
+        "x": 231.73,
+        "y": -1275.19
+      },
+      "targetName": "Squeaky Door",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top left of sign",
+        "pitch": -1.92,
+        "yaw": -44.4
+      },
+      "notes": "Position: Stand roughly here.\nSource: csnades.gg/nuke/hegrenades/squeaky-door-from-lobby (Dec 2026)."
     }
   ]
 }

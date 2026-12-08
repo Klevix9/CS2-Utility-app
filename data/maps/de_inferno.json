@@ -10,32 +10,6 @@
   },
   "lineups": [
     {
-      "id": "in-ct-smoke-bottom-mid-from-ct-spawn-2",
-      "title": "Bottom Mid smoke",
-      "grenade": "smoke",
-      "side": "ct",
-      "from": {
-        "x": 2493.0,
-        "y": 2090.0
-      },
-      "fromName": "CT Spawn 2",
-      "fromZ": 196.27,
-      "target": {
-        "x": 446.58,
-        "y": 569.16
-      },
-      "targetName": "Bottom Mid",
-      "stance": "stand",
-      "movement": "run_jump",
-      "click": "left",
-      "aim": {
-        "description": "Aim at tip of roof",
-        "pitch": -29.4,
-        "yaw": -140.11
-      },
-      "notes": "Position: Spawn #2.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/smokes/bottom-mid-from-ct-spawn-2 (Dec 2026)."
-    },
-    {
       "id": "in-t-smoke-ct-from-banana",
       "title": "CT smoke",
       "grenade": "smoke",
@@ -47,8 +21,8 @@
       "fromName": "Banana",
       "fromZ": 169.63,
       "target": {
-        "x": 948.31,
-        "y": 2706.41
+        "x": 945.67,
+        "y": 2698.58
       },
       "targetName": "CT",
       "stance": "stand",
@@ -62,58 +36,6 @@
       "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/ct-from-banana (Dec 2026)."
     },
     {
-      "id": "in-t-smoke-moto-from-alt-mid",
-      "title": "Moto smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": 729.03,
-        "y": 183.91
-      },
-      "fromName": "Alt-Mid",
-      "fromZ": 154.54,
-      "target": {
-        "x": 2304.02,
-        "y": 872.83
-      },
-      "targetName": "Moto",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Aim at bottom of wood to left of window",
-        "pitch": -56.06,
-        "yaw": 23.41
-      },
-      "notes": "Position: Stand at right of garage door.\nSource: csnades.gg/inferno/smokes/moto-from-alt-mid (Dec 2026)."
-    },
-    {
-      "id": "in-t-smoke-arches-from-mid",
-      "title": "Arches smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": 844.31,
-        "y": 711.97
-      },
-      "fromName": "Mid",
-      "fromZ": 160.03,
-      "target": {
-        "x": 1442.03,
-        "y": 1016.19
-      },
-      "targetName": "Arches",
-      "stance": "stand",
-      "movement": "run_jump",
-      "click": "left",
-      "aim": {
-        "description": "Aim 45\u00b0 from top of line",
-        "pitch": -7.48,
-        "yaw": -44.13
-      },
-      "notes": "Position: Stand at left of wood/middle of truck.\nBounces before landing.\nSource: csnades.gg/inferno/smokes/arches-from-mid (Dec 2026)."
-    },
-    {
       "id": "in-t-smoke-coffins-from-half-wall-a",
       "title": "Coffins smoke",
       "grenade": "smoke",
@@ -125,8 +47,8 @@
       "fromName": "Half-Wall",
       "fromZ": 198.03,
       "target": {
-        "x": 484.25,
-        "y": 3187.91
+        "x": 481.99,
+        "y": 3180.14
       },
       "targetName": "Coffins",
       "stance": "stand",
@@ -140,264 +62,108 @@
       "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/coffins-from-half-wall-a (Dec 2026)."
     },
     {
-      "id": "in-ct-smoke-half-wall-from-ct-spawn",
-      "title": "Half Wall smoke",
-      "grenade": "smoke",
-      "side": "ct",
-      "from": {
-        "x": 2537.32,
-        "y": 2468.38
-      },
-      "fromName": "CT Spawn",
-      "fromZ": 188.24,
-      "target": {
-        "x": 310.32,
-        "y": 1800.96
-      },
-      "targetName": "Half Wall",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Aim a bit right of intersection of buildings",
-        "pitch": -25.92,
-        "yaw": -165.32
-      },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/half-wall-from-ct-spawn (Dec 2026)."
-    },
-    {
-      "id": "in-t-smoke-pit-from-alt-mid",
-      "title": "Pit smoke",
+      "id": "in-t-smoke-arches-from-alt-mid",
+      "title": "Arches smoke",
       "grenade": "smoke",
       "side": "t",
       "from": {
-        "x": 187.97,
-        "y": -197.97
+        "x": 356.97,
+        "y": -293.97
       },
       "fromName": "Alt Mid",
-      "fromZ": 131.31,
+      "fromZ": 161.28,
       "target": {
-        "x": 2555.74,
-        "y": -116.51
+        "x": 1440.99,
+        "y": 1012.36
       },
-      "targetName": "Pit",
+      "targetName": "Arches",
       "stance": "stand",
       "movement": "jump",
       "click": "left",
       "aim": {
-        "description": "Aim 45\u00b0 to top right of \"A\"",
-        "pitch": -22.1,
-        "yaw": 3.94
+        "description": "Align to dot and edge of building",
+        "pitch": -20.12,
+        "yaw": 42.9
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/pit-from-alt-mid (Dec 2026)."
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/arches-from-alt-mid (Dec 2026)."
     },
     {
-      "id": "in-t-smoke-arch-from-alt-mid",
-      "title": "Arch smoke",
+      "id": "in-t-smoke-ct-from-banana-b",
+      "title": "CT smoke",
       "grenade": "smoke",
       "side": "t",
       "from": {
-        "x": 807.03,
-        "y": -290.97
+        "x": 371.23,
+        "y": 1661.56
       },
-      "fromName": "Alt Mid",
-      "fromZ": 153.03,
+      "fromName": "Banana",
+      "fromZ": 198.03,
       "target": {
-        "x": 1826.08,
-        "y": 1345.19
+        "x": 945.67,
+        "y": 2698.58
       },
-      "targetName": "Arch",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Crouch, align to left of \"V\" and gutter, uncrouch",
-        "pitch": -55.32,
-        "yaw": 56.48
-      },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/arch-from-alt-mid (Dec 2026)."
-    },
-    {
-      "id": "in-t-smoke-library-from-alt-mid",
-      "title": "Library smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": 807.03,
-        "y": -290.97
-      },
-      "fromName": "Alt Mid",
-      "fromZ": 153.03,
-      "target": {
-        "x": 2502.87,
-        "y": 1119.73
-      },
-      "targetName": "Library",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Aim at top right of door frame",
-        "pitch": -48.68,
-        "yaw": 40.79
-      },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/library-from-alt-mid (Dec 2026)."
-    },
-    {
-      "id": "in-ct-smoke-b-entrance-from-ct",
-      "title": "B Entrance smoke",
-      "grenade": "smoke",
-      "side": "ct",
-      "from": {
-        "x": 1441.97,
-        "y": 2983.97
-      },
-      "fromName": "CT",
-      "fromZ": 192.03,
-      "target": {
-        "x": 777.37,
-        "y": 2390.79
-      },
-      "targetName": "B Entrance",
+      "targetName": "CT",
       "stance": "stand",
       "movement": "still",
       "click": "left",
       "aim": {
-        "description": "Aim at brick/light pole",
-        "pitch": -16.61,
-        "yaw": -148.7
+        "description": "Aim at tip",
+        "pitch": -32.23,
+        "yaw": 64.7
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/b-entrance-from-ct (Dec 2026)."
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/ct-from-banana-b (Dec 2026)."
     },
     {
-      "id": "in-ct-smoke-top-mid-from-ct-spawn",
-      "title": "Top Mid smoke",
-      "grenade": "smoke",
-      "side": "ct",
-      "from": {
-        "x": 2552.34,
-        "y": 2193.37
-      },
-      "fromName": "CT Spawn",
-      "fromZ": 200.9,
-      "target": {
-        "x": 1062.86,
-        "y": 526.93
-      },
-      "targetName": "Top Mid",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Aim 1/3rd of the way of round support",
-        "pitch": -25.74,
-        "yaw": -125.36
-      },
-      "notes": "Position: Stand at edge of building.\nSource: csnades.gg/inferno/smokes/top-mid-from-ct-spawn (Dec 2026)."
-    },
-    {
-      "id": "in-t-smoke-boiler-from-alt-mid",
-      "title": "Boiler smoke",
+      "id": "in-t-smoke-ct-from-car",
+      "title": "CT smoke",
       "grenade": "smoke",
       "side": "t",
       "from": {
-        "x": 729.03,
-        "y": 243.91
+        "x": 479.28,
+        "y": 2017.97
       },
-      "fromName": "Alt Mid",
-      "fromZ": 155.57,
+      "fromName": "Car",
+      "fromZ": 200.03,
       "target": {
-        "x": 1410.65,
-        "y": 334.07
+        "x": 945.67,
+        "y": 2698.58
       },
-      "targetName": "Boiler",
-      "stance": "stand",
-      "movement": "still",
-      "click": "left",
-      "aim": {
-        "description": "Aim between windows",
-        "pitch": -19.71,
-        "yaw": 41.7
-      },
-      "notes": "Position: Stand at middle of window.\nBounces before landing.\nForgiving: small aim errors still work.\nSource: csnades.gg/inferno/smokes/boiler-from-alt-mid (Dec 2026)."
-    },
-    {
-      "id": "in-t-smoke-ct-boost-from-logs",
-      "title": "CT Boost smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": 120.59,
-        "y": 1593.89
-      },
-      "fromName": "Logs",
-      "fromZ": 169.64,
-      "target": {
-        "x": 948.31,
-        "y": 2706.41
-      },
-      "targetName": "CT Boost",
-      "stance": "stand",
-      "movement": "still",
-      "click": "left",
-      "aim": {
-        "description": "Align carefully to left tip and arch",
-        "pitch": -33.21,
-        "yaw": 59.1
-      },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/smokes/ct-boost-from-logs (Dec 2026)."
-    },
-    {
-      "id": "in-t-smoke-hay-from-apts-a",
-      "title": "Hay smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": 1475.56,
-        "y": -274.53
-      },
-      "fromName": "Apts",
-      "fromZ": 320.03,
-      "target": {
-        "x": 2092.31,
-        "y": -47.06
-      },
-      "targetName": "Hay",
-      "stance": "stand",
-      "movement": "still",
-      "click": "left",
-      "aim": {
-        "description": "Align to line and door frame",
-        "pitch": -3.22,
-        "yaw": -16.67
-      },
-      "notes": "Position: Stand at middle-right of door.\nBounces before landing.\nSource: csnades.gg/inferno/smokes/hay-from-apts-a (Dec 2026)."
-    },
-    {
-      "id": "in-both-smoke-front-graveyard-from-arch",
-      "title": "Front Graveyard smoke",
-      "grenade": "smoke",
-      "side": "both",
-      "from": {
-        "x": 1964.95,
-        "y": 1235.97
-      },
-      "fromName": "Arch",
-      "fromZ": 236.91,
-      "target": {
-        "x": 2314.2,
-        "y": 282.21
-      },
-      "targetName": "Front Graveyard",
+      "targetName": "CT",
       "stance": "stand",
       "movement": "jump",
       "click": "both",
       "aim": {
-        "description": "Aim at dot on wall",
-        "pitch": -3.77,
-        "yaw": -54.13
+        "description": "Aim at tip of \"H\"",
+        "pitch": -6.09,
+        "yaw": 62.54
       },
-      "notes": "Position: Stand at left of door frame.\nSource: csnades.gg/inferno/smokes/front-graveyard-from-arch (Dec 2026)."
+      "notes": "Position: Stand in corner of barrel and wood.\nSource: csnades.gg/inferno/smokes/ct-from-car (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-ct-from-t-spawn",
+      "title": "CT smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -858.97,
+        "y": 450.64
+      },
+      "fromName": "T Spawn",
+      "fromZ": 35.41,
+      "target": {
+        "x": 945.67,
+        "y": 2698.58
+      },
+      "targetName": "CT",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to dot and first antenna",
+        "pitch": -41.44,
+        "yaw": 52.16
+      },
+      "notes": "Position: Stand in corner.\nWalk forward, then jump-throw.\nSource: csnades.gg/inferno/smokes/ct-from-t-spawn (Dec 2026)."
     },
     {
       "id": "in-t-smoke-b-site-from-banana",
@@ -411,8 +177,8 @@
       "fromName": "Banana",
       "fromZ": 169.63,
       "target": {
-        "x": 554.51,
-        "y": 2688.75
+        "x": 552.92,
+        "y": 2682.45
       },
       "targetName": "B Site",
       "stance": "stand",
@@ -426,6 +192,1150 @@
       "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/smokes/b-site-from-banana (Dec 2026)."
     },
     {
+      "id": "in-t-smoke-moto-from-alt-mid",
+      "title": "Moto smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 729.03,
+        "y": 183.91
+      },
+      "fromName": "Alt-Mid",
+      "fromZ": 154.54,
+      "target": {
+        "x": 2301.0,
+        "y": 866.29
+      },
+      "targetName": "Moto",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at bottom of wood to left of window",
+        "pitch": -56.06,
+        "yaw": 23.41
+      },
+      "notes": "Position: Stand at right of garage door.\nSource: csnades.gg/inferno/smokes/moto-from-alt-mid (Dec 2026)."
+    },
+    {
+      "id": "in-both-smoke-moto-from-pit",
+      "title": "Moto smoke",
+      "grenade": "smoke",
+      "side": "both",
+      "from": {
+        "x": 2628.97,
+        "y": -305.99
+      },
+      "fromName": "Pit",
+      "fromZ": 171.99,
+      "target": {
+        "x": 2301.0,
+        "y": 866.29
+      },
+      "targetName": "Moto",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "both",
+      "aim": {
+        "description": "Align to right of barrel and stone",
+        "pitch": -9.55,
+        "yaw": 99.84
+      },
+      "notes": "Position: Stand at center of wooden door.\nSource: csnades.gg/inferno/smokes/moto-from-pit (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-top-mid-from-t-spawn",
+      "title": "Top Mid smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -610.03,
+        "y": 579.42
+      },
+      "fromName": "T Spawn",
+      "fromZ": 38.56,
+      "target": {
+        "x": 1063.64,
+        "y": 526.2
+      },
+      "targetName": "Top Mid",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at lower flower pot",
+        "pitch": -43.23,
+        "yaw": -1.63
+      },
+      "notes": "Position: Stand at railing.\nSource: csnades.gg/inferno/smokes/top-mid-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-arches-from-mid",
+      "title": "Arches smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 844.31,
+        "y": 711.97
+      },
+      "fromName": "Mid",
+      "fromZ": 160.03,
+      "target": {
+        "x": 1440.99,
+        "y": 1012.36
+      },
+      "targetName": "Arches",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim 45\u00b0 from top of line",
+        "pitch": -7.48,
+        "yaw": -44.13
+      },
+      "notes": "Position: Stand at left of wood/middle of truck.\nBounces before landing.\nSource: csnades.gg/inferno/smokes/arches-from-mid (Dec 2026)."
+    },
+    {
+      "id": "in-ct-smoke-b-entrance-from-moto",
+      "title": "B Entrance smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 2417.97,
+        "y": 797.02
+      },
+      "fromName": "Moto",
+      "fromZ": 227.29,
+      "target": {
+        "x": 775.71,
+        "y": 2384.68
+      },
+      "targetName": "B Entrance",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim above right of triangle",
+        "pitch": -24.73,
+        "yaw": 139.48
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/b-entrance-from-moto (Dec 2026)."
+    },
+    {
+      "id": "in-ct-smoke-half-wall-from-ct-spawn",
+      "title": "Half Wall smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 2537.32,
+        "y": 2468.38
+      },
+      "fromName": "CT Spawn",
+      "fromZ": 188.24,
+      "target": {
+        "x": 310.88,
+        "y": 1798.63
+      },
+      "targetName": "Half Wall",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim a bit right of intersection of buildings",
+        "pitch": -25.92,
+        "yaw": -165.32
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/half-wall-from-ct-spawn (Dec 2026)."
+    },
+    {
+      "id": "in-ct-smoke-b-entrance-from-ct",
+      "title": "B Entrance smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 1441.97,
+        "y": 2983.97
+      },
+      "fromName": "CT",
+      "fromZ": 192.03,
+      "target": {
+        "x": 775.71,
+        "y": 2384.68
+      },
+      "targetName": "B Entrance",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at brick/light pole",
+        "pitch": -16.61,
+        "yaw": -148.7
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/b-entrance-from-ct (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-arch-from-alt-mid",
+      "title": "Arch smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 807.03,
+        "y": -290.97
+      },
+      "fromName": "Alt Mid",
+      "fromZ": 153.03,
+      "target": {
+        "x": 1823.49,
+        "y": 1338.8
+      },
+      "targetName": "Arch",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Crouch, align to left of \"V\" and gutter, uncrouch",
+        "pitch": -55.32,
+        "yaw": 56.48
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/arch-from-alt-mid (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-boiler-from-alt-mid",
+      "title": "Boiler smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 729.03,
+        "y": 243.91
+      },
+      "fromName": "Alt Mid",
+      "fromZ": 155.57,
+      "target": {
+        "x": 1410.86,
+        "y": 332.71
+      },
+      "targetName": "Boiler",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim between windows",
+        "pitch": -19.71,
+        "yaw": 41.7
+      },
+      "notes": "Position: Stand at middle of window.\nBounces before landing.\nForgiving: small aim errors still work.\nSource: csnades.gg/inferno/smokes/boiler-from-alt-mid (Dec 2026)."
+    },
+    {
+      "id": "in-ct-smoke-top-mid-from-ct-spawn",
+      "title": "Top Mid smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 2552.34,
+        "y": 2193.37
+      },
+      "fromName": "CT Spawn",
+      "fromZ": 200.9,
+      "target": {
+        "x": 1063.64,
+        "y": 526.2
+      },
+      "targetName": "Top Mid",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim 1/3rd of the way of round support",
+        "pitch": -25.74,
+        "yaw": -125.36
+      },
+      "notes": "Position: Stand at edge of building.\nSource: csnades.gg/inferno/smokes/top-mid-from-ct-spawn (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-hay-from-apts-a",
+      "title": "Hay smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1475.56,
+        "y": -274.53
+      },
+      "fromName": "Apts",
+      "fromZ": 320.03,
+      "target": {
+        "x": 2091.41,
+        "y": -49.64
+      },
+      "targetName": "Hay",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Align to line and door frame",
+        "pitch": -3.22,
+        "yaw": -16.67
+      },
+      "notes": "Position: Stand at middle-right of door.\nBounces before landing.\nSource: csnades.gg/inferno/smokes/hay-from-apts-a (Dec 2026)."
+    },
+    {
+      "id": "in-ct-smoke-stairs-from-ct-spawn",
+      "title": "Stairs smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 2035.97,
+        "y": 1914.97
+      },
+      "fromName": "CT Spawn",
+      "fromZ": 200.5,
+      "target": {
+        "x": 64.38,
+        "y": 864.64
+      },
+      "targetName": "Stairs",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at bar under wood",
+        "pitch": -38.58,
+        "yaw": -158.16
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/stairs-from-ct-spawn (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-library-from-alt-mid",
+      "title": "Library smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 807.03,
+        "y": -290.97
+      },
+      "fromName": "Alt Mid",
+      "fromZ": 153.03,
+      "target": {
+        "x": 2498.91,
+        "y": 1111.6
+      },
+      "targetName": "Library",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top right of door frame",
+        "pitch": -48.68,
+        "yaw": 40.79
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/library-from-alt-mid (Dec 2026)."
+    },
+    {
+      "id": "in-both-smoke-front-graveyard-from-arch",
+      "title": "Front Graveyard smoke",
+      "grenade": "smoke",
+      "side": "both",
+      "from": {
+        "x": 1964.95,
+        "y": 1235.97
+      },
+      "fromName": "Arch",
+      "fromZ": 236.91,
+      "target": {
+        "x": 2312.16,
+        "y": 277.67
+      },
+      "targetName": "Front Graveyard",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "both",
+      "aim": {
+        "description": "Aim at dot on wall",
+        "pitch": -3.77,
+        "yaw": -54.13
+      },
+      "notes": "Position: Stand at left of door frame.\nSource: csnades.gg/inferno/smokes/front-graveyard-from-arch (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-arch-from-t-spawn",
+      "title": "Arch smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -859.97,
+        "y": 612.1
+      },
+      "fromName": "T Spawn",
+      "fromZ": 40.31,
+      "target": {
+        "x": 1418.79,
+        "y": 734.17
+      },
+      "targetName": "Arch",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at dot in antenna",
+        "pitch": -28.17,
+        "yaw": 4.35
+      },
+      "notes": "Position: Stand at sign.\nThrow: Run + Jump + Left click throw (Release quickly).\nSource: csnades.gg/inferno/smokes/arch-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-pit-from-alt-mid",
+      "title": "Pit smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 187.97,
+        "y": -197.97
+      },
+      "fromName": "Alt Mid",
+      "fromZ": 131.31,
+      "target": {
+        "x": 2553.76,
+        "y": -120.57
+      },
+      "targetName": "Pit",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim 45\u00b0 to top right of \"A\"",
+        "pitch": -22.1,
+        "yaw": 3.94
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/pit-from-alt-mid (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-ct-boost-from-banana",
+      "title": "CT Boost smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 296.95,
+        "y": 1579.13
+      },
+      "fromName": "Banana",
+      "fromZ": 187.31,
+      "target": {
+        "x": 945.67,
+        "y": 2698.58
+      },
+      "targetName": "CT Boost",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim slightly above inner corner",
+        "pitch": -28.93,
+        "yaw": 62.15
+      },
+      "notes": "Position: Stand to left of panel.\nSource: csnades.gg/inferno/smokes/ct-boost-from-banana (Dec 2026)."
+    },
+    {
+      "id": "in-ct-smoke-half-wall-from-church",
+      "title": "Half Wall smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 1074.69,
+        "y": 3270.38
+      },
+      "fromName": "Church",
+      "fromZ": 212.42,
+      "target": {
+        "x": 310.88,
+        "y": 1798.63
+      },
+      "targetName": "Half Wall",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim left of middle of line in window",
+        "pitch": -42.84,
+        "yaw": -120.27
+      },
+      "notes": "Position: Stand on left chair.\nSource: csnades.gg/inferno/smokes/half-wall-from-church (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-ct-from-banana-c",
+      "title": "CT smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 371.23,
+        "y": 1661.55
+      },
+      "fromName": "Banana",
+      "fromZ": 198.03,
+      "target": {
+        "x": 945.67,
+        "y": 2698.58
+      },
+      "targetName": "CT",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to bottom of arrow and \"B\"",
+        "pitch": 2.26,
+        "yaw": 67.62
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/ct-from-banana-c (Dec 2026)."
+    },
+    {
+      "id": "in-ct-smoke-b-entrace-from-coffins",
+      "title": "B Entrace smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 795.97,
+        "y": 3593.97
+      },
+      "fromName": "Coffins",
+      "fromZ": 196.03,
+      "target": {
+        "x": 775.71,
+        "y": 2384.68
+      },
+      "targetName": "B Entrace",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at middle of tip of building",
+        "pitch": -71.15,
+        "yaw": -93.38
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/b-entrace-from-coffins (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-library-from-t-spawn",
+      "title": "Library smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -858.97,
+        "y": 450.69
+      },
+      "fromName": "T Spawn",
+      "fromZ": 35.41,
+      "target": {
+        "x": 1962.84,
+        "y": 1119.05
+      },
+      "targetName": "Library",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Release at bottom of window; Aim at tip of flower pot",
+        "pitch": -35.1,
+        "yaw": 9.93
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/library-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-boiler-from-t-spawn",
+      "title": "Boiler smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -850.98,
+        "y": 787.97
+      },
+      "fromName": "T Spawn",
+      "fromZ": 40.11,
+      "target": {
+        "x": 1410.86,
+        "y": 332.71
+      },
+      "targetName": "Boiler",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at bottom of antenna; Release at bottom of border",
+        "pitch": -22.8,
+        "yaw": -9.43
+      },
+      "notes": "Position: Stand in corner.\nWalk forward, then jump-throw.\nSource: csnades.gg/inferno/smokes/boiler-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "in-ct-smoke-half-wall-from-coffins",
+      "title": "Half Wall smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 511.5,
+        "y": 3195.03
+      },
+      "fromName": "Coffins",
+      "fromZ": 231.11,
+      "target": {
+        "x": 310.88,
+        "y": 1798.63
+      },
+      "targetName": "Half Wall",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Align to tip of antenna and bottom of lamp. Requires full-screen crosshair",
+        "pitch": -57.18,
+        "yaw": -95.96
+      },
+      "notes": "Position: Stand behind coffins.\nSource: csnades.gg/inferno/smokes/half-wall-from-coffins (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-coffins-from-banana",
+      "title": "Coffins smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 369.46,
+        "y": 1664.05
+      },
+      "fromName": "Banana",
+      "fromZ": 196.58,
+      "target": {
+        "x": 481.99,
+        "y": 3180.14
+      },
+      "targetName": "Coffins",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to dot and top of wall",
+        "pitch": -18.38,
+        "yaw": 85.92
+      },
+      "notes": "Position: Stand in corner.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/smokes/coffins-from-banana (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-pit-from-alt-mid-2",
+      "title": "Pit smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 729.03,
+        "y": 183.53
+      },
+      "fromName": "Alt Mid",
+      "fromZ": 154.52,
+      "target": {
+        "x": 2364.17,
+        "y": -83.05
+      },
+      "targetName": "Pit",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim between metal lines",
+        "pitch": -60.74,
+        "yaw": -5.92
+      },
+      "notes": "Position: Stand to right of door.\nSource: csnades.gg/inferno/smokes/pit-from-alt-mid-2 (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-ct-boost-from-logs",
+      "title": "CT Boost smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 120.59,
+        "y": 1593.89
+      },
+      "fromName": "Logs",
+      "fromZ": 169.64,
+      "target": {
+        "x": 945.67,
+        "y": 2698.58
+      },
+      "targetName": "CT Boost",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Align carefully to left tip and arch",
+        "pitch": -33.21,
+        "yaw": 59.1
+      },
+      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/smokes/ct-boost-from-logs (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-deep-ct-from-car",
+      "title": "Deep CT smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 340.33,
+        "y": 2021.45
+      },
+      "fromName": "Car",
+      "fromZ": 201.1,
+      "target": {
+        "x": 1481.34,
+        "y": 2814.32
+      },
+      "targetName": "Deep CT",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim to left side of \"O\"",
+        "pitch": -12.46,
+        "yaw": 46.78
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/deep-ct-from-car (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-arches-from-under-light-room",
+      "title": "Arches smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 857.37,
+        "y": 102.35
+      },
+      "fromName": "Under Light Room",
+      "fromZ": 237.03,
+      "target": {
+        "x": 1440.99,
+        "y": 1012.36
+      },
+      "targetName": "Arches",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim between second antenna tip and roof",
+        "pitch": -62.69,
+        "yaw": 60.31
+      },
+      "notes": "Position: Stand off the edge at wall.\nSource: csnades.gg/inferno/smokes/arches-from-under-light-room (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-mid-arches-from-mid",
+      "title": "Mid Arches smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 736.01,
+        "y": 711.97
+      },
+      "fromName": "Mid",
+      "fromZ": 161.74,
+      "target": {
+        "x": 1962.84,
+        "y": 1119.05
+      },
+      "targetName": "Mid Arches",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "both",
+      "aim": {
+        "description": "Aim to pipe and tip sticking out of building",
+        "pitch": -62.09,
+        "yaw": 21.3
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/mid-arches-from-mid (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-arch-from-bottom-mid",
+      "title": "Arch smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 205.97,
+        "y": 434.03
+      },
+      "fromName": "Bottom Mid",
+      "fromZ": 146.03,
+      "target": {
+        "x": 1823.49,
+        "y": 1338.8
+      },
+      "targetName": "Arch",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at gutter between wire and notch",
+        "pitch": -59.16,
+        "yaw": 20.5
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/arch-from-bottom-mid (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-library-from-bottom-mid",
+      "title": "Library smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 205.97,
+        "y": 434.03
+      },
+      "fromName": "Bottom Mid",
+      "fromZ": 146.03,
+      "target": {
+        "x": 2498.91,
+        "y": 1111.6
+      },
+      "targetName": "Library",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at gray box on antenna",
+        "pitch": -32.96,
+        "yaw": 18.02
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/library-from-bottom-mid (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-hay-from-alt-mid-3",
+      "title": "Hay smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 263.03,
+        "y": -217.8
+      },
+      "fromName": "Alt Mid",
+      "fromZ": 160.8,
+      "target": {
+        "x": 2091.41,
+        "y": -49.64
+      },
+      "targetName": "Hay",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of flower pot",
+        "pitch": -17.22,
+        "yaw": 2.85
+      },
+      "notes": "Position: Crouch at edge of wall, aligned to metal box.\nSource: csnades.gg/inferno/smokes/hay-from-alt-mid-3 (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-moto-from-alt-mid-b",
+      "title": "Moto smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 263.03,
+        "y": -216.74
+      },
+      "fromName": "Alt Mid",
+      "fromZ": 160.8,
+      "target": {
+        "x": 2301.0,
+        "y": 866.29
+      },
+      "targetName": "Moto",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to tip of building and notch",
+        "pitch": -28.73,
+        "yaw": 24.65
+      },
+      "notes": "Position: Crouch at edge of wall, aligned to metal box, uncrouch.\nSource: csnades.gg/inferno/smokes/moto-from-alt-mid-b (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-arches-from-alt-mid-b",
+      "title": "Arches smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 263.03,
+        "y": -217.96
+      },
+      "fromName": "Alt Mid",
+      "fromZ": 160.8,
+      "target": {
+        "x": 1440.99,
+        "y": 1012.36
+      },
+      "targetName": "Arches",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to bottom of black line and horizontal line",
+        "pitch": -23.53,
+        "yaw": 41.54
+      },
+      "notes": "Position: Stand at edge.\nSource: csnades.gg/inferno/smokes/arches-from-alt-mid-b (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-pit-from-mid",
+      "title": "Pit smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 546.03,
+        "y": 705.97
+      },
+      "fromName": "Mid",
+      "fromZ": 160.67,
+      "target": {
+        "x": 2364.17,
+        "y": -83.05
+      },
+      "targetName": "Pit",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top-right of white square on wall",
+        "pitch": -9.2,
+        "yaw": -19.5
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/pit-from-mid (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-moto-from-boiler",
+      "title": "Moto smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1290.79,
+        "y": 307.03
+      },
+      "fromName": "Boiler",
+      "fromZ": 193.37,
+      "target": {
+        "x": 2301.0,
+        "y": 866.29
+      },
+      "targetName": "Moto",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "both",
+      "aim": {
+        "description": "Aim at dark spot",
+        "pitch": -16.2,
+        "yaw": 25.96
+      },
+      "notes": "Position: Stand at doorframe.\nSource: csnades.gg/inferno/smokes/moto-from-boiler (Dec 2026)."
+    },
+    {
+      "id": "in-t-smoke-coffins-from-banana-b",
+      "title": "Coffins smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 369.5,
+        "y": 1664.06
+      },
+      "fromName": "Banana",
+      "fromZ": 196.6,
+      "target": {
+        "x": 481.99,
+        "y": 3180.14
+      },
+      "targetName": "Coffins",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim between the two cracks in wall, then a bit right",
+        "pitch": -1.26,
+        "yaw": 82.27
+      },
+      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/smokes/coffins-from-banana-b (Dec 2026)."
+    },
+    {
+      "id": "in-ct-smoke-bottom-mid-from-ct-spawn-1",
+      "title": "Bottom Mid smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 2472.35,
+        "y": 2005.97
+      },
+      "fromName": "CT Spawn 1",
+      "fromZ": 197.82,
+      "target": {
+        "x": 448.89,
+        "y": 570.58
+      },
+      "targetName": "Bottom Mid",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim where beam meets roof",
+        "pitch": -31.23,
+        "yaw": -141.43
+      },
+      "notes": "Position: Spawn #1.\nSource: csnades.gg/inferno/smokes/bottom-mid-from-ct-spawn-1 (Dec 2026)."
+    },
+    {
+      "id": "in-ct-smoke-bottom-mid-from-ct-spawn-2",
+      "title": "Bottom Mid smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 2493.0,
+        "y": 2090.0
+      },
+      "fromName": "CT Spawn 2",
+      "fromZ": 196.27,
+      "target": {
+        "x": 448.89,
+        "y": 570.58
+      },
+      "targetName": "Bottom Mid",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of roof",
+        "pitch": -29.4,
+        "yaw": -140.11
+      },
+      "notes": "Position: Spawn #2.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/smokes/bottom-mid-from-ct-spawn-2 (Dec 2026)."
+    },
+    {
+      "id": "in-ct-smoke-bottom-mid-from-ct-spawn-3",
+      "title": "Bottom Mid smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 2456.83,
+        "y": 2153.16
+      },
+      "fromName": "CT Spawn 3",
+      "fromZ": 196.06,
+      "target": {
+        "x": 448.89,
+        "y": 570.58
+      },
+      "targetName": "Bottom Mid",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim between tree and tip of roof",
+        "pitch": -29.36,
+        "yaw": -137.64
+      },
+      "notes": "Position: Spawn #3.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/smokes/bottom-mid-from-ct-spawn-3 (Dec 2026)."
+    },
+    {
+      "id": "in-ct-smoke-bottom-mid-from-ct-spawn-4",
+      "title": "Bottom Mid smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 2397.0,
+        "y": 2079.0
+      },
+      "fromName": "CT Spawn 4",
+      "fromZ": 196.64,
+      "target": {
+        "x": 448.89,
+        "y": 570.58
+      },
+      "targetName": "Bottom Mid",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of building",
+        "pitch": -27.16,
+        "yaw": -140.27
+      },
+      "notes": "Position: Spawn #4.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/smokes/bottom-mid-from-ct-spawn-4 (Dec 2026)."
+    },
+    {
+      "id": "in-ct-smoke-bottom-mid-from-ct-spawn-5",
+      "title": "Bottom Mid smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 2353.0,
+        "y": 1977.0
+      },
+      "fromName": "CT Spawn 5",
+      "fromZ": 199.13,
+      "target": {
+        "x": 448.89,
+        "y": 570.58
+      },
+      "targetName": "Bottom Mid",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top corner of 2nd plank",
+        "pitch": -34.67,
+        "yaw": -139.97
+      },
+      "notes": "Position: Spawn #5.\nSource: csnades.gg/inferno/smokes/bottom-mid-from-ct-spawn-5 (Dec 2026)."
+    },
+    {
+      "id": "in-ct-smoke-bottom-mid-from-ct-spawn-6",
+      "title": "Bottom Mid smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 2292.06,
+        "y": 2027.69
+      },
+      "fromName": "CT Spawn 6",
+      "fromZ": 199.47,
+      "target": {
+        "x": 448.89,
+        "y": 570.58
+      },
+      "targetName": "Bottom Mid",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at middle of crack",
+        "pitch": -27.92,
+        "yaw": -138.84
+      },
+      "notes": "Position: Spawn #6.\nSource: csnades.gg/inferno/smokes/bottom-mid-from-ct-spawn-6 (Dec 2026)."
+    },
+    {
+      "id": "in-ct-flash-top-banana-from-ct",
+      "title": "Top Banana flash",
+      "grenade": "flash",
+      "side": "ct",
+      "from": {
+        "x": 1148.03,
+        "y": 2798.27
+      },
+      "fromName": "CT",
+      "fromZ": 189.27,
+      "target": {
+        "x": 420.47,
+        "y": 2204.1
+      },
+      "targetName": "Top Banana",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim between border tips",
+        "pitch": -29.86,
+        "yaw": -146.88
+      },
+      "notes": "Position: Stand at edge of wall.\nForgiving: small aim errors still work.\nSource: csnades.gg/inferno/flashbangs/top-banana-from-ct (Dec 2026)."
+    },
+    {
       "id": "in-ct-flash-banana-from-front-sandbags",
       "title": "Banana flash",
       "grenade": "flash",
@@ -437,8 +1347,8 @@
       "fromName": "Front Sandbags",
       "fromZ": 200.03,
       "target": {
-        "x": 314.93,
-        "y": 1819.26
+        "x": 315.44,
+        "y": 1816.85
       },
       "targetName": "Banana",
       "stance": "stand",
@@ -452,6 +1362,32 @@
       "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/flashbangs/banana-from-front-sandbags (Dec 2026)."
     },
     {
+      "id": "in-ct-flash-b-entrance-from-ct",
+      "title": "B Entrance flash",
+      "grenade": "flash",
+      "side": "ct",
+      "from": {
+        "x": 1313.97,
+        "y": 2645.03
+      },
+      "fromName": "CT",
+      "fromZ": 198.24,
+      "target": {
+        "x": 825.65,
+        "y": 2658.16
+      },
+      "targetName": "B Entrance",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim where pipe attaches to wall",
+        "pitch": -27.27,
+        "yaw": -172.71
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/flashbangs/b-entrance-from-ct (Dec 2026)."
+    },
+    {
       "id": "in-ct-flash-short-from-pit",
       "title": "Short flash",
       "grenade": "flash",
@@ -463,8 +1399,8 @@
       "fromName": "Pit",
       "fromZ": 162.78,
       "target": {
-        "x": 1489.71,
-        "y": 141.65
+        "x": 1490.04,
+        "y": 140.66
       },
       "targetName": "Short",
       "stance": "stand",
@@ -489,8 +1425,8 @@
       "fromName": "Underpass",
       "fromZ": 75.77,
       "target": {
-        "x": 1336.25,
-        "y": 508.17
+        "x": 1336.35,
+        "y": 506.48
       },
       "targetName": "Top Mid",
       "stance": "stand",
@@ -515,8 +1451,8 @@
       "fromName": "Apts",
       "fromZ": 320.03,
       "target": {
-        "x": 2102.22,
-        "y": -459.13
+        "x": 2101.99,
+        "y": -460.32
       },
       "targetName": "Balcony",
       "stance": "stand",
@@ -530,30 +1466,108 @@
       "notes": "Position: Stand at wood pillar.\nSource: csnades.gg/inferno/flashbangs/balcony-from-apts (Dec 2026)."
     },
     {
-      "id": "in-ct-flash-top-banana-from-ct",
-      "title": "Top Banana flash",
+      "id": "in-t-flash-banana-from-t-spawn",
+      "title": "Banana flash",
       "grenade": "flash",
-      "side": "ct",
+      "side": "t",
       "from": {
-        "x": 1148.03,
-        "y": 2798.27
+        "x": -669.55,
+        "y": 512.41
       },
-      "fromName": "CT",
-      "fromZ": 189.27,
+      "fromName": "T Spawn",
+      "fromZ": 34.82,
       "target": {
-        "x": 420.89,
-        "y": 2208.25
+        "x": 77.78,
+        "y": 1006.01
       },
-      "targetName": "Top Banana",
+      "targetName": "Banana",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim above dirt in arch",
+        "pitch": -12.98,
+        "yaw": 43.01
+      },
+      "notes": "Position: Stand at edge of wall.\nSource: csnades.gg/inferno/flashbangs/banana-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "in-t-flash-boiler-from-apts",
+      "title": "Boiler flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": 1265.97,
+        "y": -82.34
+      },
+      "fromName": "Apts",
+      "fromZ": 301.87,
+      "target": {
+        "x": 1355.45,
+        "y": 319.32
+      },
+      "targetName": "Boiler",
       "stance": "stand",
       "movement": "still",
       "click": "left",
       "aim": {
-        "description": "Aim between border tips",
-        "pitch": -29.86,
-        "yaw": -146.88
+        "description": "Align to left of light and dot",
+        "pitch": 5.08,
+        "yaw": 116.85
       },
-      "notes": "Position: Stand at edge of wall.\nForgiving: small aim errors still work.\nSource: csnades.gg/inferno/flashbangs/top-banana-from-ct (Dec 2026)."
+      "notes": "Position: Stand at radiator.\nBounces before landing.\nSource: csnades.gg/inferno/flashbangs/boiler-from-apts (Dec 2026)."
+    },
+    {
+      "id": "in-t-flash-arches-from-safe-plant",
+      "title": "Arches flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": 1819.03,
+        "y": 273.69
+      },
+      "fromName": "Safe Plant",
+      "fromZ": 223.96,
+      "target": {
+        "x": 2110.7,
+        "y": 1122.81
+      },
+      "targetName": "Arches",
+      "stance": "crouch",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Crouch, aim at top left of building",
+        "pitch": -20.88,
+        "yaw": 69.01
+      },
+      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work.\nSource: csnades.gg/inferno/flashbangs/arches-from-safe-plant (Dec 2026)."
+    },
+    {
+      "id": "in-t-molotov-1st-oranges-from-car",
+      "title": "1st Oranges molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 409.33,
+        "y": 2009.15
+      },
+      "fromName": "Car",
+      "fromZ": 200.03,
+      "target": {
+        "x": 391.76,
+        "y": 2505.38
+      },
+      "targetName": "1st Oranges",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top of second tile",
+        "pitch": -41.11,
+        "yaw": 90.0
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/molotovs/1st-oranges-from-car (Dec 2026)."
     },
     {
       "id": "in-t-molotov-new-box-from-car",
@@ -567,8 +1581,8 @@
       "fromName": "Car",
       "fromZ": 200.03,
       "target": {
-        "x": 31.03,
-        "y": 2643.83
+        "x": 30.87,
+        "y": 2639.63
       },
       "targetName": "New Box",
       "stance": "stand",
@@ -582,30 +1596,56 @@
       "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/molotovs/new-box-from-car (Dec 2026)."
     },
     {
-      "id": "in-t-molotov-dark-from-banana",
-      "title": "Dark molotov",
+      "id": "in-ct-molotov-new-box-from-ct",
+      "title": "New Box molotov",
       "grenade": "molotov",
-      "side": "t",
+      "side": "ct",
       "from": {
-        "x": 368.97,
-        "y": 1663.04
+        "x": 1313.97,
+        "y": 2645.04
       },
-      "fromName": "Banana",
-      "fromZ": 198.03,
+      "fromName": "CT",
+      "fromZ": 198.23,
       "target": {
-        "x": 62.7,
-        "y": 3138.24
+        "x": 30.87,
+        "y": 2639.63
       },
-      "targetName": "Dark",
+      "targetName": "New Box",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim to left of edge/tip",
+        "pitch": -17.53,
+        "yaw": -179.07
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/molotovs/new-box-from-ct (Dec 2026)."
+    },
+    {
+      "id": "in-both-molotov-mini-pit-from-short",
+      "title": "Mini Pit molotov",
+      "grenade": "molotov",
+      "side": "both",
+      "from": {
+        "x": 1744.54,
+        "y": -89.97
+      },
+      "fromName": "Short",
+      "fromZ": 206.03,
+      "target": {
+        "x": 2138.28,
+        "y": -250.64
+      },
+      "targetName": "Mini Pit",
       "stance": "stand",
       "movement": "jump",
       "click": "left",
       "aim": {
-        "description": "Crouch, align dark dot and edge of plank",
-        "pitch": 2.63,
-        "yaw": 99.02
+        "description": "Aim above wood near edge of wall",
+        "pitch": 7.87,
+        "yaw": 55.34
       },
-      "notes": "Position: Stand in corner.\nCrouch-jump while throwing.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/molotovs/dark-from-banana (Dec 2026)."
+      "notes": "Position: Stand on flower pot.\nBounces before landing.\nSource: csnades.gg/inferno/molotovs/mini-pit-from-short (Dec 2026)."
     },
     {
       "id": "in-ct-molotov-car-from-oranges",
@@ -619,8 +1659,8 @@
       "fromName": "Oranges",
       "fromZ": 343.04,
       "target": {
-        "x": 444.33,
-        "y": 2029.65
+        "x": 444.15,
+        "y": 2026.03
       },
       "targetName": "Car",
       "stance": "stand",
@@ -634,58 +1674,6 @@
       "notes": "Position: Stand on corner.\nSource: csnades.gg/inferno/molotovs/car-from-oranges (Dec 2026)."
     },
     {
-      "id": "in-ct-molotov-pit-from-arch-side",
-      "title": "Pit molotov",
-      "grenade": "molotov",
-      "side": "ct",
-      "from": {
-        "x": 2062.18,
-        "y": 1235.97
-      },
-      "fromName": "Arch Side",
-      "fromZ": 240.35,
-      "target": {
-        "x": 2555.75,
-        "y": -121.08
-      },
-      "targetName": "Pit",
-      "stance": "stand",
-      "movement": "run",
-      "click": "left",
-      "aim": {
-        "description": "Align to second brick and tip of building",
-        "pitch": -13.46,
-        "yaw": -63.49
-      },
-      "notes": "Position: Stand at brick, between door and edge.\nSource: csnades.gg/inferno/molotovs/pit-from-arch-side (Dec 2026)."
-    },
-    {
-      "id": "in-t-molotov-oranges-from-car",
-      "title": "Oranges molotov",
-      "grenade": "molotov",
-      "side": "t",
-      "from": {
-        "x": 479.27,
-        "y": 2017.97
-      },
-      "fromName": "Car",
-      "fromZ": 200.03,
-      "target": {
-        "x": 392.63,
-        "y": 2510.46
-      },
-      "targetName": "Oranges",
-      "stance": "stand",
-      "movement": "still",
-      "click": "left",
-      "aim": {
-        "description": "Aim at bottom right corner of pipe",
-        "pitch": -37.57,
-        "yaw": 136.3
-      },
-      "notes": "Position: Stand in corner of chair.\nSource: csnades.gg/inferno/molotovs/oranges-from-car (Dec 2026)."
-    },
-    {
       "id": "in-ct-molotov-banana-from-top-banana",
       "title": "Banana molotov",
       "grenade": "molotov",
@@ -697,8 +1685,8 @@
       "fromName": "Top Banana",
       "fromZ": 200.03,
       "target": {
-        "x": 172.1,
-        "y": 1302.15
+        "x": 173.86,
+        "y": 1302.05
       },
       "targetName": "Banana",
       "stance": "stand",
@@ -712,6 +1700,344 @@
       "notes": "Position: Stand roughly at tip of shadow.\nSource: csnades.gg/inferno/molotovs/banana-from-top-banana (Dec 2026)."
     },
     {
+      "id": "in-t-molotov-quad-from-top-mid",
+      "title": "Quad molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 1136.35,
+        "y": 587.97
+      },
+      "fromName": "Top Mid",
+      "fromZ": 179.43,
+      "target": {
+        "x": 1453.52,
+        "y": 3.98
+      },
+      "targetName": "Quad",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim at roof support",
+        "pitch": -19.88,
+        "yaw": -44.79
+      },
+      "notes": "Position: Stand at middle of garage door.\nThrow: Run + Left click throw, release after a step.\nBounces before landing.\nSource: csnades.gg/inferno/molotovs/quad-from-top-mid (Dec 2026)."
+    },
+    {
+      "id": "in-t-molotov-car-from-bottom-banana",
+      "title": "Car molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 153.89,
+        "y": 942.92
+      },
+      "fromName": "Bottom Banana",
+      "fromZ": 144.97,
+      "target": {
+        "x": 444.15,
+        "y": 2026.03
+      },
+      "targetName": "Car",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Align with black window and wood",
+        "pitch": -15.71,
+        "yaw": 87.57
+      },
+      "notes": "Position: Stand next to door.\nThrow: Run + Left click throw, release at light.\nBounces before landing.\nSource: csnades.gg/inferno/molotovs/car-from-bottom-banana (Dec 2026)."
+    },
+    {
+      "id": "in-t-molotov-second-oranges-from-car",
+      "title": "Second Oranges molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 479.28,
+        "y": 2017.97
+      },
+      "fromName": "Car",
+      "fromZ": 200.03,
+      "target": {
+        "x": 230.0,
+        "y": 2510.81
+      },
+      "targetName": "Second Oranges",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim between roof tiles",
+        "pitch": -39.31,
+        "yaw": 115.42
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/molotovs/second-oranges-from-car (Dec 2026)."
+    },
+    {
+      "id": "in-ct-molotov-pit-from-arch-side",
+      "title": "Pit molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": 2062.18,
+        "y": 1235.97
+      },
+      "fromName": "Arch Side",
+      "fromZ": 240.35,
+      "target": {
+        "x": 2553.77,
+        "y": -125.13
+      },
+      "targetName": "Pit",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Align to second brick and tip of building",
+        "pitch": -13.46,
+        "yaw": -63.49
+      },
+      "notes": "Position: Stand at brick, between door and edge.\nSource: csnades.gg/inferno/molotovs/pit-from-arch-side (Dec 2026)."
+    },
+    {
+      "id": "in-t-molotov-coffins-from-half-wall-b",
+      "title": "Coffins molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 457.27,
+        "y": 1833.31
+      },
+      "fromName": "Half Wall",
+      "fromZ": 200.03,
+      "target": {
+        "x": 505.05,
+        "y": 3193.7
+      },
+      "targetName": "Coffins",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of \"A\"",
+        "pitch": 0.79,
+        "yaw": 84.97
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/molotovs/coffins-from-half-wall-b (Dec 2026)."
+    },
+    {
+      "id": "in-t-molotov-oranges-from-car",
+      "title": "Oranges molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 479.27,
+        "y": 2017.97
+      },
+      "fromName": "Car",
+      "fromZ": 200.03,
+      "target": {
+        "x": 391.76,
+        "y": 2505.38
+      },
+      "targetName": "Oranges",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at bottom right corner of pipe",
+        "pitch": -37.57,
+        "yaw": 136.3
+      },
+      "notes": "Position: Stand in corner of chair.\nSource: csnades.gg/inferno/molotovs/oranges-from-car (Dec 2026)."
+    },
+    {
+      "id": "in-t-molotov-pit-from-short",
+      "title": "Pit molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 1322.03,
+        "y": 213.21
+      },
+      "fromName": "Short",
+      "fromZ": 201.96,
+      "target": {
+        "x": 2553.77,
+        "y": -125.13
+      },
+      "targetName": "Pit",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at rock",
+        "pitch": 12.51,
+        "yaw": -23.25
+      },
+      "notes": "Position: Align to corner.\nSource: csnades.gg/inferno/molotovs/pit-from-short (Dec 2026)."
+    },
+    {
+      "id": "in-t-molotov-dark-from-banana",
+      "title": "Dark molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 368.97,
+        "y": 1663.04
+      },
+      "fromName": "Banana",
+      "fromZ": 198.03,
+      "target": {
+        "x": 61.62,
+        "y": 3132.21
+      },
+      "targetName": "Dark",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Crouch, align dark dot and edge of plank",
+        "pitch": 2.63,
+        "yaw": 99.02
+      },
+      "notes": "Position: Stand in corner.\nCrouch-jump while throwing.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/molotovs/dark-from-banana (Dec 2026)."
+    },
+    {
+      "id": "in-t-molotov-dark-from-sandbags",
+      "title": "Dark molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 662.97,
+        "y": 1880.03
+      },
+      "fromName": "Sandbags",
+      "fromZ": 233.87,
+      "target": {
+        "x": 61.62,
+        "y": 3132.21
+      },
+      "targetName": "Dark",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim bottom left part of \"H\"",
+        "pitch": 4.23,
+        "yaw": 115.14
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/molotovs/dark-from-sandbags (Dec 2026)."
+    },
+    {
+      "id": "in-ct-he-banana-from-b-entrance",
+      "title": "Banana HE",
+      "grenade": "he",
+      "side": "ct",
+      "from": {
+        "x": 863.97,
+        "y": 2381.44
+      },
+      "fromName": "B Entrance",
+      "fromZ": 202.55,
+      "target": {
+        "x": 136.7,
+        "y": 1361.57
+      },
+      "targetName": "Banana",
+      "stance": "stand",
+      "movement": "run",
+      "click": "both",
+      "aim": {
+        "description": "Aim at tip of railing",
+        "pitch": -22.76,
+        "yaw": -125.49
+      },
+      "notes": "Position: Stand at right of door frame.\nSource: csnades.gg/inferno/hegrenades/banana-from-b-entrance (Dec 2026)."
+    },
+    {
+      "id": "in-ct-he-new-box-from-ct",
+      "title": "New Box HE",
+      "grenade": "he",
+      "side": "ct",
+      "from": {
+        "x": 1313.97,
+        "y": 2645.03
+      },
+      "fromName": "CT",
+      "fromZ": 198.23,
+      "target": {
+        "x": 30.95,
+        "y": 2616.82
+      },
+      "targetName": "New Box",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim right of tip of border",
+        "pitch": -16.67,
+        "yaw": -179.15
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/hegrenades/new-box-from-ct (Dec 2026)."
+    },
+    {
+      "id": "in-ct-he-b-default-from-outside-church",
+      "title": "B Default HE",
+      "grenade": "he",
+      "side": "ct",
+      "from": {
+        "x": 1342.08,
+        "y": 2967.91
+      },
+      "fromName": "Outside Church",
+      "fromZ": 192.03,
+      "target": {
+        "x": 570.8,
+        "y": 2869.41
+      },
+      "targetName": "B Default",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim in middle of bottom border",
+        "pitch": 4.31,
+        "yaw": -139.82
+      },
+      "notes": "Position: Stand roughly here.\nBounces before landing.\nSource: csnades.gg/inferno/hegrenades/b-default-from-outside-church (Dec 2026)."
+    },
+    {
+      "id": "in-ct-he-car-from-dark",
+      "title": "Car HE",
+      "grenade": "he",
+      "side": "ct",
+      "from": {
+        "x": 179.63,
+        "y": 3019.59
+      },
+      "fromName": "Dark",
+      "fromZ": 224.74,
+      "target": {
+        "x": 434.94,
+        "y": 2016.96
+      },
+      "targetName": "Car",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at intersection of lines",
+        "pitch": -13.32,
+        "yaw": -76.3
+      },
+      "notes": "Position: Stand at wheelbarrow.\nSource: csnades.gg/inferno/hegrenades/car-from-dark (Dec 2026)."
+    },
+    {
       "id": "in-ct-he-ramp-from-mid",
       "title": "Ramp HE",
       "grenade": "he",
@@ -723,8 +2049,8 @@
       "fromName": "Mid",
       "fromZ": 196.9,
       "target": {
-        "x": -26.42,
-        "y": 844.64
+        "x": -23.37,
+        "y": 846.87
       },
       "targetName": "Ramp",
       "stance": "stand",
@@ -749,8 +2075,8 @@
       "fromName": "Car",
       "fromZ": 200.03,
       "target": {
-        "x": 457.5,
-        "y": 2505.78
+        "x": 456.47,
+        "y": 2500.47
       },
       "targetName": "First Orange",
       "stance": "stand",
@@ -764,30 +2090,30 @@
       "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/hegrenades/first-orange-from-car (Dec 2026)."
     },
     {
-      "id": "in-ct-he-banana-from-b-entrance",
-      "title": "Banana HE",
+      "id": "in-t-he-mini-pit-from-short",
+      "title": "Mini Pit HE",
       "grenade": "he",
-      "side": "ct",
+      "side": "t",
       "from": {
-        "x": 863.97,
-        "y": 2381.44
+        "x": 1746.05,
+        "y": -89.97
       },
-      "fromName": "B Entrance",
-      "fromZ": 202.55,
+      "fromName": "Short",
+      "fromZ": 206.03,
       "target": {
-        "x": 134.94,
-        "y": 1361.73
+        "x": 2119.72,
+        "y": -227.73
       },
-      "targetName": "Banana",
+      "targetName": "Mini Pit",
       "stance": "stand",
-      "movement": "run",
-      "click": "both",
+      "movement": "jump",
+      "click": "left",
       "aim": {
-        "description": "Aim at tip of railing",
-        "pitch": -22.76,
-        "yaw": -125.49
+        "description": "Aim stone/floor under middle of first wood",
+        "pitch": 12.53,
+        "yaw": 55.72
       },
-      "notes": "Position: Stand at right of door frame.\nSource: csnades.gg/inferno/hegrenades/banana-from-b-entrance (Dec 2026)."
+      "notes": "Position: Stand on flower pot.\nWalk forward, then jump-throw.\nSource: csnades.gg/inferno/hegrenades/mini-pit-from-short (Dec 2026)."
     }
   ]
 }

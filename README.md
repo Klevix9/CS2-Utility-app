@@ -2,7 +2,7 @@
 
 An Android app for CS2 grenade lineups. Pick a grenade, tap where you're standing on the radar, and see the lineups you can throw from there: where to aim, stance, movement and which click, plus an optional aim screenshot.
 
-Maps: Dust II, Mirage, Inferno, Nuke, Ancient, Anubis and Cache (the CS2 Premier pool, which FACEIT's pool also contains). Switch maps by tapping the map name. Every map ships with Valve's CS2 radar image. Every map ships with 24–30 well-known community lineups (smokes, flashes, molotovs and HEs for both sides) with the exact `setpos`/`setang`, where to aim and how to throw; see [docs/LINEUP_SOURCES.md](docs/LINEUP_SOURCES.md). Dust II also keeps its remaining *unrecorded* placeholder spots. The lineup data and logic are kept apart from the Android UI so a desktop companion can reuse them later.
+Maps: Dust II, Mirage, Inferno, Nuke, Ancient, Anubis and Cache (the CS2 Premier pool, which FACEIT's pool also contains). Switch maps by tapping the map name. Every map ships with Valve's CS2 radar image. Every map ships with community lineups (566 in all, 36–114 per map) (smokes, flashes, molotovs and HEs for both sides) with the exact `setpos`/`setang`, where to aim and how to throw; see [docs/LINEUP_SOURCES.md](docs/LINEUP_SOURCES.md). Dust II also keeps its remaining *unrecorded* placeholder spots. The lineup data and logic are kept apart from the Android UI so a desktop companion can reuse them later.
 
 ## Install
 

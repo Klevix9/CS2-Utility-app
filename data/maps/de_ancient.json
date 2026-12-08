@@ -21,8 +21,8 @@
       "fromName": "T Spawn",
       "fromZ": -82.97,
       "target": {
-        "x": -515.42,
-        "y": 264.52
+        "x": -522.94,
+        "y": 265.2
       },
       "targetName": "Top Mid",
       "stance": "stand",
@@ -36,188 +36,6 @@
       "notes": "Position: Stand at center of pillar.\nSource: csnades.gg/ancient/smokes/top-mid-from-t-spawn (Dec 2026)."
     },
     {
-      "id": "an-ct-smoke-b-doors-from-b-site",
-      "title": "B Doors smoke",
-      "grenade": "smoke",
-      "side": "ct",
-      "from": {
-        "x": 1345.98,
-        "y": 516.03
-      },
-      "fromName": "B Site",
-      "fromZ": 193.67,
-      "target": {
-        "x": 1077.12,
-        "y": -961.12
-      },
-      "targetName": "B Doors",
-      "stance": "stand",
-      "movement": "still",
-      "click": "left",
-      "aim": {
-        "description": "Aim at tip of bottom branch",
-        "pitch": -18.12,
-        "yaw": -102.0
-      },
-      "notes": "Position: Stand at edge of wall where slope meets eye.\nSource: csnades.gg/ancient/smokes/b-doors-from-b-site (Dec 2026)."
-    },
-    {
-      "id": "an-ct-smoke-bottom-mid-from-ct-spawn-1",
-      "title": "Bottom Mid smoke",
-      "grenade": "smoke",
-      "side": "ct",
-      "from": {
-        "x": -192.0,
-        "y": 1696.0
-      },
-      "fromName": "CT Spawn 1",
-      "fromZ": 88.77,
-      "target": {
-        "x": -936.66,
-        "y": -741.12
-      },
-      "targetName": "Bottom Mid",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Find line to top right of hole in the wall, then aim in middle of brick to the left",
-        "pitch": -30.04,
-        "yaw": -108.8
-      },
-      "notes": "Position: Spawn #1.\nWalk forward, then jump-throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/ancient/smokes/bottom-mid-from-ct-spawn-1 (Dec 2026)."
-    },
-    {
-      "id": "an-ct-smoke-a-main-from-big-box",
-      "title": "A Main smoke",
-      "grenade": "smoke",
-      "side": "ct",
-      "from": {
-        "x": -1599.03,
-        "y": 1187.97
-      },
-      "fromName": "Big Box",
-      "fromZ": 116.03,
-      "target": {
-        "x": -2048.74,
-        "y": 339.92
-      },
-      "targetName": "A Main",
-      "stance": "stand",
-      "movement": "still",
-      "click": "left",
-      "aim": {
-        "description": "Align to edge of bricks and top of wall",
-        "pitch": -13.47,
-        "yaw": -120.88
-      },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/a-main-from-big-box (Dec 2026)."
-    },
-    {
-      "id": "an-t-smoke-back-alley-from-ruins-corner",
-      "title": "Back Alley smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": 1255.97,
-        "y": -1479.97
-      },
-      "fromName": "Ruins",
-      "fromZ": 82.21,
-      "target": {
-        "x": 1178.97,
-        "y": 321.85
-      },
-      "targetName": "Back Alley",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Aim in middle of decoration",
-        "pitch": -5.38,
-        "yaw": 93.46
-      },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/back-alley-from-ruins-corner (Dec 2026)."
-    },
-    {
-      "id": "an-ct-smoke-b-ramp-from-ct-spawn",
-      "title": "B Ramp smoke",
-      "grenade": "smoke",
-      "side": "ct",
-      "from": {
-        "x": -66.03,
-        "y": 1771.97
-      },
-      "fromName": "CT Spawn",
-      "fromZ": 99.08,
-      "target": {
-        "x": 1253.27,
-        "y": -382.26
-      },
-      "targetName": "B Ramp",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Align to lines on bricks",
-        "pitch": -39.1,
-        "yaw": -56.06
-      },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/b-ramp-from-ct-spawn (Dec 2026)."
-    },
-    {
-      "id": "an-t-smoke-donut-tunnel-from-outside-a",
-      "title": "Donut Tunnel smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": -1934.71,
-        "y": -862.03
-      },
-      "fromName": "Outside A",
-      "fromZ": 49.7,
-      "target": {
-        "x": -1358.99,
-        "y": 410.64
-      },
-      "targetName": "Donut Tunnel",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Aim at black square",
-        "pitch": -32.1,
-        "yaw": 74.69
-      },
-      "notes": "Position: Stand in middle of railing.\nBounces before landing.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/ancient/smokes/donut-tunnel-from-outside-a (Dec 2026)."
-    },
-    {
-      "id": "an-ct-smoke-elbow-from-ct-spawn",
-      "title": "Elbow smoke",
-      "grenade": "smoke",
-      "side": "ct",
-      "from": {
-        "x": -646.97,
-        "y": 1308.03
-      },
-      "fromName": "CT Spawn",
-      "fromZ": 93.68,
-      "target": {
-        "x": -936.66,
-        "y": -741.12
-      },
-      "targetName": "Elbow",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Align to tip of leaf and edge of bricks",
-        "pitch": -43.95,
-        "yaw": -98.5
-      },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/elbow-from-ct-spawn (Dec 2026)."
-    },
-    {
       "id": "an-t-smoke-ct-from-outside-a",
       "title": "CT smoke",
       "grenade": "smoke",
@@ -229,8 +47,8 @@
       "fromName": "Outside A",
       "fromZ": 49.85,
       "target": {
-        "x": -1102.39,
-        "y": 1090.37
+        "x": -1109.02,
+        "y": 1088.53
       },
       "targetName": "CT",
       "stance": "stand",
@@ -244,6 +62,58 @@
       "notes": "Position: Stand at middle of railing.\nSource: csnades.gg/ancient/smokes/ct-from-outside-a (Dec 2026)."
     },
     {
+      "id": "an-t-smoke-back-alley-from-ruins",
+      "title": "Back Alley smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 914.95,
+        "y": -1479.97
+      },
+      "fromName": "Ruins",
+      "fromZ": 73.28,
+      "target": {
+        "x": 1175.63,
+        "y": 331.73
+      },
+      "targetName": "Back Alley",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim between decorations",
+        "pitch": -7.67,
+        "yaw": 83.74
+      },
+      "notes": "Position: Stand at leaf.\nSource: csnades.gg/ancient/smokes/back-alley-from-ruins (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-donut-tunnel-from-outside-a",
+      "title": "Donut Tunnel smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1934.71,
+        "y": -862.03
+      },
+      "fromName": "Outside A",
+      "fromZ": 49.7,
+      "target": {
+        "x": -1368.12,
+        "y": 406.88
+      },
+      "targetName": "Donut Tunnel",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at black square",
+        "pitch": -32.1,
+        "yaw": 74.69
+      },
+      "notes": "Position: Stand in middle of railing.\nBounces before landing.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/ancient/smokes/donut-tunnel-from-outside-a (Dec 2026)."
+    },
+    {
       "id": "an-t-smoke-temple-from-outside-a",
       "title": "Temple smoke",
       "grenade": "smoke",
@@ -255,8 +125,8 @@
       "fromName": "Outside A",
       "fromZ": 30.07,
       "target": {
-        "x": -1663.37,
-        "y": 1161.71
+        "x": -1671.13,
+        "y": 1156.9
       },
       "targetName": "Temple",
       "stance": "stand",
@@ -270,136 +140,6 @@
       "notes": "Position: Stand at top of bush.\nSource: csnades.gg/ancient/smokes/temple-from-outside-a (Dec 2026)."
     },
     {
-      "id": "an-t-smoke-cave-from-ruins",
-      "title": "Cave smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": 1255.97,
-        "y": -1479.97
-      },
-      "fromName": "Ruins",
-      "fromZ": 83.83,
-      "target": {
-        "x": 602.33,
-        "y": 195.45
-      },
-      "targetName": "Cave",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Aim at bottom square decoration",
-        "pitch": -11.33,
-        "yaw": 110.76
-      },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/cave-from-ruins (Dec 2026)."
-    },
-    {
-      "id": "an-t-smoke-donut-from-t-mid",
-      "title": "Donut smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": -1116.03,
-        "y": -1100.63
-      },
-      "fromName": "T Mid",
-      "fromZ": 68.31,
-      "target": {
-        "x": -970.38,
-        "y": -133.78
-      },
-      "targetName": "Donut",
-      "stance": "stand",
-      "movement": "still",
-      "click": "left",
-      "aim": {
-        "description": "Aim at rope on planks",
-        "pitch": -60.84,
-        "yaw": 80.81
-      },
-      "notes": "Position: Stand below right of window.\nSource: csnades.gg/ancient/smokes/donut-from-t-mid (Dec 2026)."
-    },
-    {
-      "id": "an-t-smoke-deep-donut-from-outside-mid",
-      "title": "Deep Donut smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": -1485.03,
-        "y": -1317.91
-      },
-      "fromName": "Outside Mid",
-      "fromZ": 41.53,
-      "target": {
-        "x": -1362.14,
-        "y": 38.06
-      },
-      "targetName": "Deep Donut",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Aim at center of bottom right black square",
-        "pitch": -46.03,
-        "yaw": 83.92
-      },
-      "notes": "Position: Stand at brick.\nSource: csnades.gg/ancient/smokes/deep-donut-from-outside-mid (Dec 2026)."
-    },
-    {
-      "id": "an-t-smoke-ct-alley-from-ruins-b",
-      "title": "CT Alley smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": 1129.18,
-        "y": -1403.83
-      },
-      "fromName": "Ruins",
-      "fromZ": 124.03,
-      "target": {
-        "x": -52.57,
-        "y": 740.99
-      },
-      "targetName": "CT Alley",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Aim at middle of fork in tree branches",
-        "pitch": -48.19,
-        "yaw": 119.44
-      },
-      "notes": "Position: Stand on corner of box.\nSource: csnades.gg/ancient/smokes/ct-alley-from-ruins-b (Dec 2026)."
-    },
-    {
-      "id": "an-t-smoke-b-alley-from-ruins",
-      "title": "B Alley smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": 1255.97,
-        "y": -1479.97
-      },
-      "fromName": "Ruins",
-      "fromZ": 83.79,
-      "target": {
-        "x": 670.25,
-        "y": 475.77
-      },
-      "targetName": "B Alley",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Aim at bottom left corner of rectangle",
-        "pitch": -11.48,
-        "yaw": 109.4
-      },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/b-alley-from-ruins (Dec 2026)."
-    },
-    {
       "id": "an-ct-smoke-a-stairs-from-ct-spawn",
       "title": "A Stairs smoke",
       "grenade": "smoke",
@@ -411,8 +151,8 @@
       "fromName": "CT Spawn",
       "fromZ": 131.15,
       "target": {
-        "x": -1792.97,
-        "y": -328.14
+        "x": -1805.19,
+        "y": -334.84
       },
       "targetName": "A Stairs",
       "stance": "stand",
@@ -426,6 +166,1462 @@
       "notes": "Position: Stand at edge of wall.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/ancient/smokes/a-stairs-from-ct-spawn (Dec 2026)."
     },
     {
+      "id": "an-t-smoke-plat-from-outside-a",
+      "title": "Plat smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -2143.97,
+        "y": -1003.97
+      },
+      "fromName": "Outside A",
+      "fromZ": 51.32,
+      "target": {
+        "x": -2067.44,
+        "y": 1193.24
+      },
+      "targetName": "Plat",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Crouch, aim to right of hole in leaf",
+        "pitch": -50.17,
+        "yaw": 88.09
+      },
+      "notes": "Position: Stand in corner.\nCrouch-jump while throwing.\nSource: csnades.gg/ancient/smokes/plat-from-outside-a (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-top-mid-from-elbow",
+      "title": "Top Mid smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1050.37,
+        "y": -792.03
+      },
+      "fromName": "Elbow",
+      "fromZ": 98.13,
+      "target": {
+        "x": -522.94,
+        "y": 265.2
+      },
+      "targetName": "Top Mid",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at branch above shadow",
+        "pitch": -55.2,
+        "yaw": 60.27
+      },
+      "notes": "Position: Stand at edge of wall.\nSource: csnades.gg/ancient/smokes/top-mid-from-elbow (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-elbow-from-ct-spawn",
+      "title": "Elbow smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -646.97,
+        "y": 1308.03
+      },
+      "fromName": "CT Spawn",
+      "fromZ": 93.68,
+      "target": {
+        "x": -947.99,
+        "y": -743.51
+      },
+      "targetName": "Elbow",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to tip of leaf and edge of bricks",
+        "pitch": -43.95,
+        "yaw": -98.5
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/elbow-from-ct-spawn (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-b-ramp-from-ct-spawn",
+      "title": "B Ramp smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -66.03,
+        "y": 1771.97
+      },
+      "fromName": "CT Spawn",
+      "fromZ": 99.08,
+      "target": {
+        "x": 1248.14,
+        "y": -372.53
+      },
+      "targetName": "B Ramp",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to lines on bricks",
+        "pitch": -39.1,
+        "yaw": -56.06
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/b-ramp-from-ct-spawn (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-elbow-from-top-mid",
+      "title": "Elbow smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -457.4,
+        "y": 302.03
+      },
+      "fromName": "Top Mid",
+      "fromZ": 225.05,
+      "target": {
+        "x": -947.99,
+        "y": -743.51
+      },
+      "targetName": "Elbow",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at bright brick",
+        "pitch": -9.42,
+        "yaw": -107.83
+      },
+      "notes": "Position: Stand at edge of wall.\nSource: csnades.gg/ancient/smokes/elbow-from-top-mid (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-elbow-from-a-site",
+      "title": "Elbow smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -1171.61,
+        "y": 1159.8
+      },
+      "fromName": "A Site",
+      "fromZ": 117.2,
+      "target": {
+        "x": -947.99,
+        "y": -743.51
+      },
+      "targetName": "Elbow",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top side of leaf",
+        "pitch": -26.55,
+        "yaw": -83.11
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/elbow-from-a-site (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-a-long-from-a-site",
+      "title": "A Long smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -1170.52,
+        "y": 992.84
+      },
+      "fromName": "A Site",
+      "fromZ": 117.01,
+      "target": {
+        "x": -2059.7,
+        "y": 332.37
+      },
+      "targetName": "A Long",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim where tree and branch meet",
+        "pitch": -21.32,
+        "yaw": -148.37
+      },
+      "notes": "Position: Stand at edge of wall.\nForgiving: small aim errors still work.\nSource: csnades.gg/ancient/smokes/a-long-from-a-site (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-a-main-from-big-box",
+      "title": "A Main smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -1599.03,
+        "y": 1187.97
+      },
+      "fromName": "Big Box",
+      "fromZ": 116.03,
+      "target": {
+        "x": -2059.7,
+        "y": 332.37
+      },
+      "targetName": "A Main",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Align to edge of bricks and top of wall",
+        "pitch": -13.47,
+        "yaw": -120.88
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/a-main-from-big-box (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-back-alley-from-catwalk",
+      "title": "Back Alley smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 503.97,
+        "y": -903.97
+      },
+      "fromName": "Catwalk",
+      "fromZ": 191.14,
+      "target": {
+        "x": 1175.63,
+        "y": 331.73
+      },
+      "targetName": "Back Alley",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim right of top plank",
+        "pitch": -33.59,
+        "yaw": 64.54
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/back-alley-from-catwalk (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-back-alley-from-ruins-corner",
+      "title": "Back Alley smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1255.97,
+        "y": -1479.97
+      },
+      "fromName": "Ruins",
+      "fromZ": 82.21,
+      "target": {
+        "x": 1175.63,
+        "y": 331.73
+      },
+      "targetName": "Back Alley",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim in middle of decoration",
+        "pitch": -5.38,
+        "yaw": 93.46
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/back-alley-from-ruins-corner (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-ct-alley-from-ruins",
+      "title": "CT Alley smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1255.97,
+        "y": -1479.97
+      },
+      "fromName": "Ruins",
+      "fromZ": 81.04,
+      "target": {
+        "x": 536.87,
+        "y": 874.18
+      },
+      "targetName": "CT Alley",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim between decorations",
+        "pitch": -9.17,
+        "yaw": 106.19
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/ct-alley-from-ruins (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-t-upper-from-b-site",
+      "title": "T Upper smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 746.67,
+        "y": 437.65
+      },
+      "fromName": "B Site",
+      "fromZ": 192.65,
+      "target": {
+        "x": 548.32,
+        "y": -819.94
+      },
+      "targetName": "T Upper",
+      "stance": "stand",
+      "movement": "walk",
+      "click": "left",
+      "aim": {
+        "description": "Aim at dark spot",
+        "pitch": -18.38,
+        "yaw": -96.74
+      },
+      "notes": "Position: Stand at middle of brick.\nSource: csnades.gg/ancient/smokes/t-upper-from-b-site (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-cubby-from-t-spawn",
+      "title": "Cubby smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -632.03,
+        "y": -2066.19
+      },
+      "fromName": "T Spawn",
+      "fromZ": -82.97,
+      "target": {
+        "x": -199.6,
+        "y": -199.37
+      },
+      "targetName": "Cubby",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top of arch",
+        "pitch": -28.4,
+        "yaw": 80.08
+      },
+      "notes": "Position: Stand at middle of wall.\nSource: csnades.gg/ancient/smokes/cubby-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-cat-from-t-spawn",
+      "title": "Cat smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -391.97,
+        "y": -2038.82
+      },
+      "fromName": "T Spawn",
+      "fromZ": -82.97,
+      "target": {
+        "x": -167.48,
+        "y": -774.78
+      },
+      "targetName": "Cat",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to bottom line and tree",
+        "pitch": -19.25,
+        "yaw": 82.68
+      },
+      "notes": "Position: Stand at right of wall.\nSource: csnades.gg/ancient/smokes/cat-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-b-ramp-from-b-entry",
+      "title": "B Ramp smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 445.82,
+        "y": 935.97
+      },
+      "fromName": "B Entry",
+      "fromZ": 172.66,
+      "target": {
+        "x": 1248.14,
+        "y": -372.53
+      },
+      "targetName": "B Ramp",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of branch",
+        "pitch": -17.2,
+        "yaw": -52.53
+      },
+      "notes": "Position: Stand at back wall at middle of box.\nForgiving: small aim errors still work.\nSource: csnades.gg/ancient/smokes/b-ramp-from-b-entry (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-cave-from-ruins",
+      "title": "Cave smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1255.97,
+        "y": -1479.97
+      },
+      "fromName": "Ruins",
+      "fromZ": 83.83,
+      "target": {
+        "x": 597.26,
+        "y": 202.12
+      },
+      "targetName": "Cave",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at bottom square decoration",
+        "pitch": -11.33,
+        "yaw": 110.76
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/cave-from-ruins (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-cave-from-ruins-b",
+      "title": "Cave smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1195.46,
+        "y": -1337.52
+      },
+      "fromName": "Ruins",
+      "fromZ": 66.36,
+      "target": {
+        "x": 597.26,
+        "y": 202.12
+      },
+      "targetName": "Cave",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim between shadow and door",
+        "pitch": -8.93,
+        "yaw": 110.13
+      },
+      "notes": "Position: Stand at middle of box.\nSource: csnades.gg/ancient/smokes/cave-from-ruins-b (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-b-alley-from-ruins",
+      "title": "B Alley smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1255.97,
+        "y": -1479.97
+      },
+      "fromName": "Ruins",
+      "fromZ": 83.79,
+      "target": {
+        "x": 666.13,
+        "y": 483.03
+      },
+      "targetName": "B Alley",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at bottom left corner of rectangle",
+        "pitch": -11.48,
+        "yaw": 109.4
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/b-alley-from-ruins (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-jaguar-from-t-spawn",
+      "title": "Jaguar smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -735.97,
+        "y": -2135.72
+      },
+      "fromName": "T Spawn",
+      "fromZ": -102.07,
+      "target": {
+        "x": 200.57,
+        "y": -709.88
+      },
+      "targetName": "Jaguar",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at dark brick corner above light spot",
+        "pitch": -23.39,
+        "yaw": 54.02
+      },
+      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/ancient/smokes/jaguar-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-b-doors-from-b-site",
+      "title": "B Doors smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 1345.98,
+        "y": 516.03
+      },
+      "fromName": "B Site",
+      "fromZ": 193.67,
+      "target": {
+        "x": 1069.96,
+        "y": -952.81
+      },
+      "targetName": "B Doors",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of bottom branch",
+        "pitch": -18.12,
+        "yaw": -102.0
+      },
+      "notes": "Position: Stand at edge of wall where slope meets eye.\nSource: csnades.gg/ancient/smokes/b-doors-from-b-site (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-donut-from-t-mid",
+      "title": "Donut smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1116.03,
+        "y": -1100.63
+      },
+      "fromName": "T Mid",
+      "fromZ": 68.31,
+      "target": {
+        "x": -980.1,
+        "y": -135.87
+      },
+      "targetName": "Donut",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at rope on planks",
+        "pitch": -60.84,
+        "yaw": 80.81
+      },
+      "notes": "Position: Stand below right of window.\nSource: csnades.gg/ancient/smokes/donut-from-t-mid (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-donut-from-t-spawn",
+      "title": "Donut smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -216.03,
+        "y": -1950.94
+      },
+      "fromName": "T Spawn",
+      "fromZ": -103.35,
+      "target": {
+        "x": -980.1,
+        "y": -135.87
+      },
+      "targetName": "Donut",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at dot between bricks",
+        "pitch": -32.13,
+        "yaw": 108.05
+      },
+      "notes": "Position: Stand at line between signs.\nSource: csnades.gg/ancient/smokes/donut-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-temple-from-outside-a-b",
+      "title": "Temple smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1933.16,
+        "y": -861.09
+      },
+      "fromName": "Outside A",
+      "fromZ": 47.0,
+      "target": {
+        "x": -1671.13,
+        "y": 1156.9
+      },
+      "targetName": "Temple",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of leaf",
+        "pitch": -49.46,
+        "yaw": 81.4
+      },
+      "notes": "Position: Stand at middle of railing.\nSource: csnades.gg/ancient/smokes/temple-from-outside-a-b (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-deep-donut-from-outside-mid",
+      "title": "Deep Donut smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1485.03,
+        "y": -1317.91
+      },
+      "fromName": "Outside Mid",
+      "fromZ": 41.53,
+      "target": {
+        "x": -1372.31,
+        "y": 33.98
+      },
+      "targetName": "Deep Donut",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at center of bottom right black square",
+        "pitch": -46.03,
+        "yaw": 83.92
+      },
+      "notes": "Position: Stand at brick.\nSource: csnades.gg/ancient/smokes/deep-donut-from-outside-mid (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-deep-donut-from-outside-a-main",
+      "title": "Deep Donut smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1689.03,
+        "y": -614.03
+      },
+      "fromName": "Outside A Main",
+      "fromZ": 140.87,
+      "target": {
+        "x": -1372.31,
+        "y": 33.98
+      },
+      "targetName": "Deep Donut",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at inner corner",
+        "pitch": -79.37,
+        "yaw": 55.67
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/deep-donut-from-outside-a-main (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-top-mid-from-ruins",
+      "title": "Top Mid smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1255.97,
+        "y": -1479.97
+      },
+      "fromName": "Ruins",
+      "fromZ": 83.83,
+      "target": {
+        "x": -522.94,
+        "y": 265.2
+      },
+      "targetName": "Top Mid",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim where wall and plant meet",
+        "pitch": -34.28,
+        "yaw": 136.3
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/top-mid-from-ruins (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-bottom-mid-from-ct-spawn-1",
+      "title": "Bottom Mid smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -192.0,
+        "y": 1696.0
+      },
+      "fromName": "CT Spawn 1",
+      "fromZ": 88.77,
+      "target": {
+        "x": -947.99,
+        "y": -743.51
+      },
+      "targetName": "Bottom Mid",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Find line to top right of hole in the wall, then aim in middle of brick to the left",
+        "pitch": -30.04,
+        "yaw": -108.8
+      },
+      "notes": "Position: Spawn #1.\nWalk forward, then jump-throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/ancient/smokes/bottom-mid-from-ct-spawn-1 (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-bottom-mid-from-ct-spawn-3",
+      "title": "Bottom Mid smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -352.0,
+        "y": 1728.0
+      },
+      "fromName": "CT Spawn 3",
+      "fromZ": 91.64,
+      "target": {
+        "x": -947.99,
+        "y": -743.51
+      },
+      "targetName": "Bottom Mid",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim to top right of hole between bricks, then aim a bit left",
+        "pitch": -29.54,
+        "yaw": -105.26
+      },
+      "notes": "Position: Spawn #3.\nWalk forward, then jump-throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/ancient/smokes/bottom-mid-from-ct-spawn-3 (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-bottom-mid-from-ct-spawn-2",
+      "title": "Bottom Mid smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -256.0,
+        "y": 1727.64
+      },
+      "fromName": "CT Spawn 2",
+      "fromZ": 88.93,
+      "target": {
+        "x": -947.99,
+        "y": -743.51
+      },
+      "targetName": "Bottom Mid",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim between 2 holes, then aim up to brick, then a bit right of center",
+        "pitch": -29.16,
+        "yaw": -106.96
+      },
+      "notes": "Position: Spawn #2.\nWalk forward, then jump-throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/ancient/smokes/bottom-mid-from-ct-spawn-2 (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-bottom-mid-from-ct-spawn-4",
+      "title": "Bottom Mid smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -448.0,
+        "y": 1728.0
+      },
+      "fromName": "CT Spawn 4",
+      "fromZ": 93.34,
+      "target": {
+        "x": -947.99,
+        "y": -743.51
+      },
+      "targetName": "Bottom Mid",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at the line on brick, aim at bottom left at dark spot",
+        "pitch": -29.04,
+        "yaw": -103.02
+      },
+      "notes": "Position: Spawn #4.\nWalk forward, then jump-throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/ancient/smokes/bottom-mid-from-ct-spawn-4 (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-bottom-mid-from-ct-spawn-5",
+      "title": "Bottom Mid smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -512.0,
+        "y": 1696.0
+      },
+      "fromName": "CT Spawn 5",
+      "fromZ": 88.76,
+      "target": {
+        "x": -947.99,
+        "y": -743.51
+      },
+      "targetName": "Bottom Mid",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at hole, then to center of brick",
+        "pitch": -30.88,
+        "yaw": -101.81
+      },
+      "notes": "Position: Spawn #5.\nWalk forward, then jump-throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/ancient/smokes/bottom-mid-from-ct-spawn-5 (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-ct-from-t-spawn",
+      "title": "CT smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -632.03,
+        "y": -2098.38
+      },
+      "fromName": "T Spawn",
+      "fromZ": -90.55,
+      "target": {
+        "x": -1109.02,
+        "y": 1088.53
+      },
+      "targetName": "CT",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim between light and dark leaves",
+        "pitch": -39.06,
+        "yaw": 99.83
+      },
+      "notes": "Position: Stand to right pillar at brick.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/ancient/smokes/ct-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-back-alley-from-catwalk-b",
+      "title": "Back Alley smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 580.03,
+        "y": -736.38
+      },
+      "fromName": "Catwalk",
+      "fromZ": 171.24,
+      "target": {
+        "x": 1175.63,
+        "y": 331.73
+      },
+      "targetName": "Back Alley",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "both",
+      "aim": {
+        "description": "Aim in thin dark line",
+        "pitch": 1.23,
+        "yaw": 58.77
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/back-alley-from-catwalk-b (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-top-mid-from-t-spawn-2",
+      "title": "Top Mid smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -392.0,
+        "y": -2224.0
+      },
+      "fromName": "T Spawn 2",
+      "fromZ": -99.26,
+      "target": {
+        "x": -522.94,
+        "y": 265.2
+      },
+      "targetName": "Top Mid",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top of leaf as shown",
+        "pitch": -28.66,
+        "yaw": 92.41
+      },
+      "notes": "Position: Spawn #2.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/ancient/smokes/top-mid-from-t-spawn-2 (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-top-mid-from-t-spawn-1",
+      "title": "Top Mid smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -520.0,
+        "y": -2224.0
+      },
+      "fromName": "T Spawn 1",
+      "fromZ": -99.26,
+      "target": {
+        "x": -522.94,
+        "y": 265.2
+      },
+      "targetName": "Top Mid",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim below second brick to left of green dot; Move until aligned with stem of plant",
+        "pitch": -39.58,
+        "yaw": 88.65
+      },
+      "notes": "Position: Spawn #1.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/ancient/smokes/top-mid-from-t-spawn-1 (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-top-mid-from-t-spawn-3",
+      "title": "Top Mid smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -584.05,
+        "y": -2288.0
+      },
+      "fromName": "T Spawn 3",
+      "fromZ": -98.8,
+      "target": {
+        "x": -522.94,
+        "y": 265.2
+      },
+      "targetName": "Top Mid",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to leaf and wood plank",
+        "pitch": -34.71,
+        "yaw": 88.6
+      },
+      "notes": "Position: Spawn #3.\nThrow: Run + Jump + Left click throw, release instantly.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/ancient/smokes/top-mid-from-t-spawn-3 (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-top-mid-from-t-spawn-4",
+      "title": "Top Mid smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -456.0,
+        "y": -2288.0
+      },
+      "fromName": "T Spawn 4",
+      "fromZ": -99.26,
+      "target": {
+        "x": -522.94,
+        "y": 265.2
+      },
+      "targetName": "Top Mid",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top of black line between bricks; Move right until aligned with tip of leaf",
+        "pitch": -30.37,
+        "yaw": 92.06
+      },
+      "notes": "Position: Spawn #4.\nThrow: Run + Jump + Left click throw, release instantly.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/ancient/smokes/top-mid-from-t-spawn-4 (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-top-mid-from-t-spawn-5",
+      "title": "Top Mid smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -328.0,
+        "y": -2288.0
+      },
+      "fromName": "T Spawn 5",
+      "fromZ": -99.26,
+      "target": {
+        "x": -522.94,
+        "y": 265.2
+      },
+      "targetName": "Top Mid",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim above leaves",
+        "pitch": -31.99,
+        "yaw": 94.44
+      },
+      "notes": "Position: Spawn #5.\nThrow: Run + Jump + Left click throw, release instantly.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/ancient/smokes/top-mid-from-t-spawn-5 (Dec 2026)."
+    },
+    {
+      "id": "an-t-smoke-ct-alley-from-ruins-b",
+      "title": "CT Alley smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1129.18,
+        "y": -1403.83
+      },
+      "fromName": "Ruins",
+      "fromZ": 124.03,
+      "target": {
+        "x": -57.67,
+        "y": 744.55
+      },
+      "targetName": "CT Alley",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at middle of fork in tree branches",
+        "pitch": -48.19,
+        "yaw": 119.44
+      },
+      "notes": "Position: Stand on corner of box.\nSource: csnades.gg/ancient/smokes/ct-alley-from-ruins-b (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-b-doors-from-ct-spawn",
+      "title": "B Doors smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -285.52,
+        "y": 1771.97
+      },
+      "fromName": "CT Spawn",
+      "fromZ": 90.44,
+      "target": {
+        "x": 1069.96,
+        "y": -952.81
+      },
+      "targetName": "B Doors",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of building",
+        "pitch": -21.87,
+        "yaw": -49.7
+      },
+      "notes": "Position: Stand at edge.\nThrow: Run + Jump + Left click throw, release halfway of crosshair to foliage.\nSource: csnades.gg/ancient/smokes/b-doors-from-ct-spawn (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-b-doors-from-ct-spawn-1",
+      "title": "B Doors smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -192.0,
+        "y": 1696.0
+      },
+      "fromName": "CT Spawn 1",
+      "fromZ": 88.63,
+      "target": {
+        "x": 1069.96,
+        "y": -952.81
+      },
+      "targetName": "B Doors",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top of leaf above dark line",
+        "pitch": -17.05,
+        "yaw": -51.15
+      },
+      "notes": "Position: Spawn #1.\nThrow: Run + Jump + Left click throw, release at middle of brick.\nSource: csnades.gg/ancient/smokes/b-doors-from-ct-spawn-1 (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-b-doors-from-ct-spawn-2",
+      "title": "B Doors smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -256.0,
+        "y": 1727.64
+      },
+      "fromName": "CT Spawn 2",
+      "fromZ": 88.82,
+      "target": {
+        "x": 1069.96,
+        "y": -952.81
+      },
+      "targetName": "B Doors",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of building",
+        "pitch": -22.76,
+        "yaw": -49.39
+      },
+      "notes": "Position: Spawn #2.\nThrow: Run + Jump + Left click throw, release at leaf.\nSource: csnades.gg/ancient/smokes/b-doors-from-ct-spawn-2 (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-b-doors-from-ct-spawn-3",
+      "title": "B Doors smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -352.0,
+        "y": 1728.0
+      },
+      "fromName": "CT Spawn 3",
+      "fromZ": 91.55,
+      "target": {
+        "x": 1069.96,
+        "y": -952.81
+      },
+      "targetName": "B Doors",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top tip of building",
+        "pitch": -28.14,
+        "yaw": -46.46
+      },
+      "notes": "Position: Spawn #3.\nThrow: Run + Jump + Left click throw, release halfway between tips.\nSource: csnades.gg/ancient/smokes/b-doors-from-ct-spawn-3 (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-b-doors-from-ct-spawn-4",
+      "title": "B Doors smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -448.0,
+        "y": 1728.0
+      },
+      "fromName": "CT Spawn 4",
+      "fromZ": 93.24,
+      "target": {
+        "x": 1069.96,
+        "y": -952.81
+      },
+      "targetName": "B Doors",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at middle bottom of window; Aim at middle bottom of window",
+        "pitch": -15.17,
+        "yaw": -49.06
+      },
+      "notes": "Position: Spawn #4.\nThrow: Run + Jump + Left click throw, release at big dots.\nSource: csnades.gg/ancient/smokes/b-doors-from-ct-spawn-4 (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-b-doors-from-ct-spawn-5",
+      "title": "B Doors smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -512.0,
+        "y": 1696.0
+      },
+      "fromName": "CT Spawn 5",
+      "fromZ": 88.68,
+      "target": {
+        "x": 1069.96,
+        "y": -952.81
+      },
+      "targetName": "B Doors",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim a bit left from bottom right corner of window",
+        "pitch": -15.34,
+        "yaw": -46.84
+      },
+      "notes": "Position: Spawn #5.\nThrow: Run + Jump + Left click throw, release at big dots/leaf.\nSource: csnades.gg/ancient/smokes/b-doors-from-ct-spawn-5 (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-bottom-mid-from-ct-spawn-5-b",
+      "title": "Bottom Mid smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -512.0,
+        "y": 1696.0
+      },
+      "fromName": "CT Spawn 5",
+      "fromZ": 88.68,
+      "target": {
+        "x": -947.99,
+        "y": -743.51
+      },
+      "targetName": "Bottom Mid",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim above \"U\"",
+        "pitch": -26.95,
+        "yaw": -101.7
+      },
+      "notes": "Position: Spawn #5.\nWalk forward, then jump-throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/ancient/smokes/bottom-mid-from-ct-spawn-5-b (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-a-main-from-ct-spawn-b",
+      "title": "A Main smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -286.1,
+        "y": 1771.97
+      },
+      "fromName": "CT Spawn",
+      "fromZ": 90.48,
+      "target": {
+        "x": -2059.7,
+        "y": 332.37
+      },
+      "targetName": "A Main",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of leaf",
+        "pitch": -33.39,
+        "yaw": -145.23
+      },
+      "notes": "Position: Stand at edge.\nSource: csnades.gg/ancient/smokes/a-main-from-ct-spawn-b (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-donut-tunnel-from-ct-spawn-b",
+      "title": "Donut Tunnel smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -286.04,
+        "y": 1771.97
+      },
+      "fromName": "CT Spawn",
+      "fromZ": 90.47,
+      "target": {
+        "x": -1368.12,
+        "y": 406.88
+      },
+      "targetName": "Donut Tunnel",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "both",
+      "aim": {
+        "description": "Align to center of leaf and top of mountain",
+        "pitch": -30.56,
+        "yaw": -130.43
+      },
+      "notes": "Position: Stand at edge.\nThrow: Walk + Jump + Left+Right click throw, release halfway to leaf.\nWalk forward, then jump-throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/ancient/smokes/donut-tunnel-from-ct-spawn-b (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-a-site-from-ct-spawn",
+      "title": "A Site smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -66.03,
+        "y": 1771.97
+      },
+      "fromName": "CT Spawn",
+      "fromZ": 99.03,
+      "target": {
+        "x": -1396.24,
+        "y": 871.81
+      },
+      "targetName": "A Site",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at first dark square",
+        "pitch": -21.88,
+        "yaw": -148.77
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/a-site-from-ct-spawn (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-b-ramp-from-back-alley",
+      "title": "B Ramp smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 1004.03,
+        "y": 970.97
+      },
+      "fromName": "Back Alley",
+      "fromZ": 164.12,
+      "target": {
+        "x": 1248.14,
+        "y": -372.53
+      },
+      "targetName": "B Ramp",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top of corner brick",
+        "pitch": 0.64,
+        "yaw": -55.79
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/b-ramp-from-back-alley (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-a-main-from-ct-spawn",
+      "title": "A Main smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -409.1,
+        "y": 1771.97
+      },
+      "fromName": "CT Spawn",
+      "fromZ": 96.0,
+      "target": {
+        "x": -2059.7,
+        "y": 332.37
+      },
+      "targetName": "A Main",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim to top-left quarter of leaf",
+        "pitch": -43.14,
+        "yaw": -143.47
+      },
+      "notes": "Position: Stand under leaf.\nForgiving: small aim errors still work.\nSource: csnades.gg/ancient/smokes/a-main-from-ct-spawn (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-a-main-from-ct-d",
+      "title": "A Main smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -66.03,
+        "y": 1290.03
+      },
+      "fromName": "CT Spawn",
+      "fromZ": 94.73,
+      "target": {
+        "x": -2059.7,
+        "y": 332.37
+      },
+      "targetName": "A Main",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at dark line below dark square",
+        "pitch": -21.99,
+        "yaw": -157.79
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/a-main-from-ct-d (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-a-main-from-ct-spawn-a",
+      "title": "A Main smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -66.03,
+        "y": 1771.97
+      },
+      "fromName": "CT Spawn",
+      "fromZ": 99.03,
+      "target": {
+        "x": -2059.7,
+        "y": 332.37
+      },
+      "targetName": "A Main",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at right peak",
+        "pitch": -27.74,
+        "yaw": -147.46
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/smokes/a-main-from-ct-spawn-a (Dec 2026)."
+    },
+    {
+      "id": "an-ct-smoke-donut-tunnel-from-ct-spawn",
+      "title": "Donut Tunnel smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -410.05,
+        "y": 1771.97
+      },
+      "fromName": "CT Spawn",
+      "fromZ": 96.03,
+      "target": {
+        "x": -1368.12,
+        "y": 406.88
+      },
+      "targetName": "Donut Tunnel",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "both",
+      "aim": {
+        "description": "Aim where mountain and leaf meet",
+        "pitch": -27.56,
+        "yaw": -127.48
+      },
+      "notes": "Position: Stand under middle leaf.\nThrow: Walk + Jump + Left+Right click throw, release halfway down plant.\nWalk forward, then jump-throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/ancient/smokes/donut-tunnel-from-ct-spawn (Dec 2026)."
+    },
+    {
+      "id": "an-ct-flash-donut-from-donut",
+      "title": "Donut flash",
+      "grenade": "flash",
+      "side": "ct",
+      "from": {
+        "x": -1485.03,
+        "y": -101.61
+      },
+      "fromName": "Donut",
+      "fromZ": 170.46,
+      "target": {
+        "x": -1194.43,
+        "y": -113.12
+      },
+      "targetName": "Donut",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at dark spot",
+        "pitch": -74.13,
+        "yaw": 178.54
+      },
+      "notes": "Position: Stand at left edge of wall.\nBounces before landing.\nSource: csnades.gg/ancient/flashbangs/donut-from-donut (Dec 2026)."
+    },
+    {
+      "id": "an-t-flash-b-site-from-vent",
+      "title": "B Site flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": 378.03,
+        "y": -307.97
+      },
+      "fromName": "Vent",
+      "fromZ": 242.99,
+      "target": {
+        "x": 682.0,
+        "y": -262.74
+      },
+      "targetName": "B Site",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "right",
+      "aim": {
+        "description": "Aim left of dot",
+        "pitch": -15.4,
+        "yaw": -0.16
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/flashbangs/b-site-from-vent (Dec 2026)."
+    },
+    {
       "id": "an-t-flash-mid-from-t-mid",
       "title": "Mid flash",
       "grenade": "flash",
@@ -437,8 +1633,8 @@
       "fromName": "T Mid",
       "fromZ": 72.26,
       "target": {
-        "x": -554.07,
-        "y": -448.31
+        "x": -563.67,
+        "y": -448.41
       },
       "targetName": "Mid",
       "stance": "stand",
@@ -463,8 +1659,8 @@
       "fromName": "Jaguar",
       "fromZ": 249.32,
       "target": {
-        "x": 213.37,
-        "y": -814.92
+        "x": 204.57,
+        "y": -811.15
       },
       "targetName": "Catwalk",
       "stance": "stand",
@@ -478,32 +1674,6 @@
       "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/ancient/flashbangs/catwalk-from-jaguar (Dec 2026)."
     },
     {
-      "id": "an-t-flash-b-site-from-vent",
-      "title": "B Site flash",
-      "grenade": "flash",
-      "side": "t",
-      "from": {
-        "x": 378.03,
-        "y": -307.97
-      },
-      "fromName": "Vent",
-      "fromZ": 242.99,
-      "target": {
-        "x": 688.16,
-        "y": -269.5
-      },
-      "targetName": "B Site",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "right",
-      "aim": {
-        "description": "Aim left of dot",
-        "pitch": -15.4,
-        "yaw": -0.16
-      },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/flashbangs/b-site-from-vent (Dec 2026)."
-    },
-    {
       "id": "an-ct-flash-b-ramp-from-cave",
       "title": "B Ramp flash",
       "grenade": "flash",
@@ -515,8 +1685,8 @@
       "fromName": "Cave",
       "fromZ": 218.03,
       "target": {
-        "x": 1240.71,
-        "y": -193.61
+        "x": 1236.09,
+        "y": -183.8
       },
       "targetName": "B Ramp",
       "stance": "stand",
@@ -530,82 +1700,238 @@
       "notes": "Position: Stand to right of wood.\nSource: csnades.gg/ancient/flashbangs/b-ramp-from-cave (Dec 2026)."
     },
     {
-      "id": "an-ct-flash-donut-from-donut",
-      "title": "Donut flash",
+      "id": "an-ct-flash-cat-from-donut",
+      "title": "Cat flash",
       "grenade": "flash",
       "side": "ct",
       "from": {
-        "x": -1485.03,
-        "y": -101.61
+        "x": -794.44,
+        "y": -235.97
       },
       "fromName": "Donut",
-      "fromZ": 170.46,
+      "fromZ": 136.09,
       "target": {
-        "x": -1184.27,
-        "y": -109.88
+        "x": -171.52,
+        "y": -760.98
       },
-      "targetName": "Donut",
+      "targetName": "Cat",
       "stance": "stand",
       "movement": "still",
       "click": "left",
       "aim": {
-        "description": "Aim at dark spot",
-        "pitch": -74.13,
-        "yaw": 178.54
+        "description": "Aim at tip of building",
+        "pitch": -22.68,
+        "yaw": -37.58
       },
-      "notes": "Position: Stand at left edge of wall.\nBounces before landing.\nSource: csnades.gg/ancient/flashbangs/donut-from-donut (Dec 2026)."
+      "notes": "Position: Stand at edge of wall.\nSource: csnades.gg/ancient/flashbangs/cat-from-donut (Dec 2026)."
     },
     {
-      "id": "an-ct-molotov-mid-catwalk-from-b-entry",
-      "title": "Mid Catwalk molotov",
-      "grenade": "molotov",
-      "side": "ct",
-      "from": {
-        "x": 746.74,
-        "y": 715.36
-      },
-      "fromName": "B Entry",
-      "fromZ": 189.94,
-      "target": {
-        "x": 701.4,
-        "y": -747.96
-      },
-      "targetName": "Mid Catwalk",
-      "stance": "stand",
-      "movement": "run",
-      "click": "left",
-      "aim": {
-        "description": "Align to tip of building and top/tip of leaves",
-        "pitch": -17.74,
-        "yaw": -93.79
-      },
-      "notes": "Position: Stand at middle of bricks.\nThrow: Run + Left click throw, release at top of leaves.\nSource: csnades.gg/ancient/molotovs/mid-catwalk-from-b-entry (Dec 2026)."
-    },
-    {
-      "id": "an-t-molotov-wood-from-b-door",
-      "title": "Wood molotov",
-      "grenade": "molotov",
+      "id": "an-t-flash-b-pillar-from-b-doors",
+      "title": "B Pillar flash",
+      "grenade": "flash",
       "side": "t",
       "from": {
         "x": 1159.97,
-        "y": -919.19
+        "y": -919.18
       },
-      "fromName": "B Door",
-      "fromZ": 70.16,
+      "fromName": "B Doors",
+      "fromZ": 70.19,
       "target": {
-        "x": 700.24,
-        "y": -260.35
+        "x": 694.28,
+        "y": 82.55
       },
-      "targetName": "Wood",
+      "targetName": "B Pillar",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to left of panel and bottom of \"B\"",
+        "pitch": -4.14,
+        "yaw": 113.38
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/flashbangs/b-pillar-from-b-doors (Dec 2026)."
+    },
+    {
+      "id": "an-t-flash-jaguar-from-catwalk",
+      "title": "Jaguar flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": 338.03,
+        "y": -736.03
+      },
+      "fromName": "Catwalk",
+      "fromZ": 250.03,
+      "target": {
+        "x": 204.66,
+        "y": -585.58
+      },
+      "targetName": "Jaguar",
       "stance": "stand",
       "movement": "still",
       "click": "left",
       "aim": {
-        "description": "Aim where buildings meet",
-        "pitch": -30.13,
-        "yaw": 137.42
+        "description": "Align to 3rd line and bottom of circle",
+        "pitch": -13.96,
+        "yaw": -97.41
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/molotovs/wood-from-b-door (Dec 2026)."
+      "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/ancient/flashbangs/jaguar-from-catwalk (Dec 2026)."
+    },
+    {
+      "id": "an-t-flash-a-site-from-a-main",
+      "title": "A Site flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": -2167.66,
+        "y": -442.97
+      },
+      "fromName": "A Main",
+      "fromZ": 138.86,
+      "target": {
+        "x": -2047.54,
+        "y": 410.65
+      },
+      "targetName": "A Site",
+      "stance": "crouch",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Crouch, aim at dark spot",
+        "pitch": -9.33,
+        "yaw": 76.48
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/flashbangs/a-site-from-a-main (Dec 2026)."
+    },
+    {
+      "id": "an-t-flash-b-site-from-ruins-box",
+      "title": "B Site flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": 1131.16,
+        "y": -1352.73
+      },
+      "fromName": "Ruins Box",
+      "fromZ": 124.03,
+      "target": {
+        "x": 1147.07,
+        "y": -285.19
+      },
+      "targetName": "B Site",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at line on box",
+        "pitch": 3.62,
+        "yaw": 91.13
+      },
+      "notes": "Position: Stand at intersection of lines.\nSource: csnades.gg/ancient/flashbangs/b-site-from-ruins-box (Dec 2026)."
+    },
+    {
+      "id": "an-t-flash-mid-from-t-spawn",
+      "title": "Mid flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": -735.97,
+        "y": -1946.99
+      },
+      "fromName": "T Spawn",
+      "fromZ": -101.91,
+      "target": {
+        "x": -563.84,
+        "y": -853.53
+      },
+      "targetName": "Mid",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to bottom line and tree",
+        "pitch": -23.07,
+        "yaw": 85.14
+      },
+      "notes": "Position: Stand at edge of bricks.\nSource: csnades.gg/ancient/flashbangs/mid-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "an-ct-flash-mid-from-wood",
+      "title": "Mid flash",
+      "grenade": "flash",
+      "side": "ct",
+      "from": {
+        "x": 743.97,
+        "y": -318.97
+      },
+      "fromName": "Wood",
+      "fromZ": 203.26,
+      "target": {
+        "x": -264.32,
+        "y": -227.07
+      },
+      "targetName": "Mid",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to line on wood and brick line, crouch",
+        "pitch": -11.29,
+        "yaw": 177.62
+      },
+      "notes": "Position: Stand in corner.\nCrouch-jump while throwing.\nSource: csnades.gg/ancient/flashbangs/mid-from-wood (Dec 2026)."
+    },
+    {
+      "id": "an-ct-flash-catwalk-from-jaguar-b",
+      "title": "Catwalk flash",
+      "grenade": "flash",
+      "side": "ct",
+      "from": {
+        "x": 104.03,
+        "y": -635.97
+      },
+      "fromName": "Jaguar",
+      "fromZ": 219.73,
+      "target": {
+        "x": 204.57,
+        "y": -811.15
+      },
+      "targetName": "Catwalk",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "right",
+      "aim": {
+        "description": "Aim at floor below dark circle",
+        "pitch": 22.08,
+        "yaw": -34.94
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/flashbangs/catwalk-from-jaguar-b (Dec 2026)."
+    },
+    {
+      "id": "an-ct-flash-b-ramp-from-cave-b",
+      "title": "B Ramp flash",
+      "grenade": "flash",
+      "side": "ct",
+      "from": {
+        "x": 378.03,
+        "y": -288.03
+      },
+      "fromName": "Cave",
+      "fromZ": 236.76,
+      "target": {
+        "x": 1236.09,
+        "y": -183.8
+      },
+      "targetName": "B Ramp",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim between light spots, then down below white line",
+        "pitch": -27.87,
+        "yaw": -0.48
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/flashbangs/b-ramp-from-cave-b (Dec 2026)."
     },
     {
       "id": "an-ct-molotov-elbow-from-top-mid",
@@ -619,8 +1945,8 @@
       "fromName": "Top Mid",
       "fromZ": 231.59,
       "target": {
-        "x": -1053.57,
-        "y": -777.43
+        "x": -1065.28,
+        "y": -780.48
       },
       "targetName": "Elbow",
       "stance": "stand",
@@ -634,32 +1960,6 @@
       "notes": "Position: Stand at right of wall.\nSource: csnades.gg/ancient/molotovs/elbow-from-top-mid (Dec 2026)."
     },
     {
-      "id": "an-t-molotov-a-default-from-a-main",
-      "title": "A Default molotov",
-      "grenade": "molotov",
-      "side": "t",
-      "from": {
-        "x": -1963.89,
-        "y": 340.03
-      },
-      "fromName": "A Main",
-      "fromZ": 152.03,
-      "target": {
-        "x": -1121.94,
-        "y": 828.25
-      },
-      "targetName": "A Default",
-      "stance": "stand",
-      "movement": "walk",
-      "click": "left",
-      "aim": {
-        "description": "Aim at tip of border",
-        "pitch": -17.63,
-        "yaw": 41.28
-      },
-      "notes": "Position: Stand at edge of wall.\nSource: csnades.gg/ancient/molotovs/a-default-from-a-main (Dec 2026)."
-    },
-    {
       "id": "an-t-molotov-pillar-from-b-doors",
       "title": "Pillar molotov",
       "grenade": "molotov",
@@ -671,8 +1971,8 @@
       "fromName": "B Doors",
       "fromZ": 70.33,
       "target": {
-        "x": 691.18,
-        "y": 158.28
+        "x": 686.22,
+        "y": 165.4
       },
       "targetName": "Pillar",
       "stance": "stand",
@@ -686,6 +1986,32 @@
       "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/molotovs/pillar-from-b-doors (Dec 2026)."
     },
     {
+      "id": "an-t-molotov-a-default-from-a-main",
+      "title": "A Default molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": -1963.89,
+        "y": 340.03
+      },
+      "fromName": "A Main",
+      "fromZ": 152.03,
+      "target": {
+        "x": -1129.34,
+        "y": 826.1
+      },
+      "targetName": "A Default",
+      "stance": "stand",
+      "movement": "walk",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of border",
+        "pitch": -17.63,
+        "yaw": 41.28
+      },
+      "notes": "Position: Stand at edge of wall.\nSource: csnades.gg/ancient/molotovs/a-default-from-a-main (Dec 2026)."
+    },
+    {
       "id": "an-t-molotov-long-alley-from-catwalk",
       "title": "Long Alley molotov",
       "grenade": "molotov",
@@ -697,8 +2023,8 @@
       "fromName": "Catwalk",
       "fromZ": 179.68,
       "target": {
-        "x": 1243.55,
-        "y": 312.38
+        "x": 1240.33,
+        "y": 322.6
       },
       "targetName": "Long Alley",
       "stance": "stand",
@@ -712,6 +2038,214 @@
       "notes": "Position: Stand at edge of wall.\nSource: csnades.gg/ancient/molotovs/long-alley-from-catwalk (Dec 2026)."
     },
     {
+      "id": "an-t-molotov-wood-from-b-door",
+      "title": "Wood molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 1159.97,
+        "y": -919.19
+      },
+      "fromName": "B Door",
+      "fromZ": 70.16,
+      "target": {
+        "x": 694.14,
+        "y": -253.52
+      },
+      "targetName": "Wood",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim where buildings meet",
+        "pitch": -30.13,
+        "yaw": 137.42
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/molotovs/wood-from-b-door (Dec 2026)."
+    },
+    {
+      "id": "an-t-molotov-wood-from-ruins",
+      "title": "Wood molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 1247.0,
+        "y": -1471.02
+      },
+      "fromName": "Ruins",
+      "fromZ": 79.31,
+      "target": {
+        "x": 694.14,
+        "y": -253.52
+      },
+      "targetName": "Wood",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to decoration and door frame",
+        "pitch": 0.32,
+        "yaw": 114.07
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/molotovs/wood-from-ruins (Dec 2026)."
+    },
+    {
+      "id": "an-ct-molotov-lower-catwalk-from-b-entry",
+      "title": "Lower Catwalk molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": 602.03,
+        "y": 756.03
+      },
+      "fromName": "B Entry",
+      "fromZ": 178.96,
+      "target": {
+        "x": 997.25,
+        "y": -750.34
+      },
+      "targetName": "Lower Catwalk",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to dark line and dark spot between bricks",
+        "pitch": 9.42,
+        "yaw": -80.84
+      },
+      "notes": "Position: Stand at corner edge.\nSource: csnades.gg/ancient/molotovs/lower-catwalk-from-b-entry (Dec 2026)."
+    },
+    {
+      "id": "an-ct-molotov-mid-catwalk-from-b-entry",
+      "title": "Mid Catwalk molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": 746.74,
+        "y": 715.36
+      },
+      "fromName": "B Entry",
+      "fromZ": 189.94,
+      "target": {
+        "x": 693.94,
+        "y": -741.5
+      },
+      "targetName": "Mid Catwalk",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Align to tip of building and top/tip of leaves",
+        "pitch": -17.74,
+        "yaw": -93.79
+      },
+      "notes": "Position: Stand at middle of bricks.\nThrow: Run + Left click throw, release at top of leaves.\nSource: csnades.gg/ancient/molotovs/mid-catwalk-from-b-entry (Dec 2026)."
+    },
+    {
+      "id": "an-ct-molotov-mid-catwalk-from-b-entry-b",
+      "title": "Mid Catwalk molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": 746.87,
+        "y": 719.7
+      },
+      "fromName": "B Entry",
+      "fromZ": 189.97,
+      "target": {
+        "x": 693.94,
+        "y": -741.5
+      },
+      "targetName": "Mid Catwalk",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim between tree and wall",
+        "pitch": -16.78,
+        "yaw": -95.31
+      },
+      "notes": "Position: Stand at wall.\nSource: csnades.gg/ancient/molotovs/mid-catwalk-from-b-entry-b (Dec 2026)."
+    },
+    {
+      "id": "an-ct-molotov-mid-catwalk-from-b-entry-c",
+      "title": "Mid Catwalk molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": 746.67,
+        "y": 713.22
+      },
+      "fromName": "B Entry",
+      "fromZ": 190.57,
+      "target": {
+        "x": 693.94,
+        "y": -741.5
+      },
+      "targetName": "Mid Catwalk",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "both",
+      "aim": {
+        "description": "Aim to left of wall corner",
+        "pitch": 2.77,
+        "yaw": -95.48
+      },
+      "notes": "Position: Stand at wall.\nSource: csnades.gg/ancient/molotovs/mid-catwalk-from-b-entry-c (Dec 2026)."
+    },
+    {
+      "id": "an-ct-molotov-boost-from-ct-spawn",
+      "title": "Boost molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": -66.03,
+        "y": 1771.97
+      },
+      "fromName": "CT Spawn",
+      "fromZ": 99.03,
+      "target": {
+        "x": -1808.91,
+        "y": 456.98
+      },
+      "targetName": "Boost",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at dark brick",
+        "pitch": 0.19,
+        "yaw": -142.78
+      },
+      "notes": "Position: Stand in corner.\nThrow: Run + Jump + Left click throw, release halfway to brick on floor.\nSource: csnades.gg/ancient/molotovs/boost-from-ct-spawn (Dec 2026)."
+    },
+    {
+      "id": "an-ct-he-lower-catwalk-from-b-site",
+      "title": "Lower Catwalk HE",
+      "grenade": "he",
+      "side": "ct",
+      "from": {
+        "x": 648.03,
+        "y": 257.02
+      },
+      "fromName": "B Site",
+      "fromZ": 193.63,
+      "target": {
+        "x": 827.4,
+        "y": -741.34
+      },
+      "targetName": "Lower Catwalk",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "right",
+      "aim": {
+        "description": "Aim between lines",
+        "pitch": 19.9,
+        "yaw": -79.49
+      },
+      "notes": "Position: Stand at brick at edge of door frame.\nThrow: Run + Jump + Right click throw, release at blue line.\nSource: csnades.gg/ancient/hegrenades/lower-catwalk-from-b-site (Dec 2026)."
+    },
+    {
       "id": "an-ct-he-back-wood-from-b-site",
       "title": "Back Wood HE",
       "grenade": "he",
@@ -723,8 +2257,8 @@
       "fromName": "B Site",
       "fromZ": 194.38,
       "target": {
-        "x": 700.97,
-        "y": -568.56
+        "x": 694.02,
+        "y": -561.96
       },
       "targetName": "Back Wood",
       "stance": "stand",
@@ -738,6 +2272,32 @@
       "notes": "Position: Stand in corner.\nSource: csnades.gg/ancient/hegrenades/back-wood-from-b-site (Dec 2026)."
     },
     {
+      "id": "an-t-he-b-long-from-mid-catwalk",
+      "title": "B Long HE",
+      "grenade": "he",
+      "side": "t",
+      "from": {
+        "x": 530.6,
+        "y": -859.97
+      },
+      "fromName": "Mid Catwalk",
+      "fromZ": 179.66,
+      "target": {
+        "x": 1228.2,
+        "y": 322.59
+      },
+      "targetName": "B Long",
+      "stance": "stand",
+      "movement": "walk",
+      "click": "left",
+      "aim": {
+        "description": "Aim at bottom of bucket",
+        "pitch": -16.92,
+        "yaw": 58.5
+      },
+      "notes": "Position: Stand at edge of wall.\nSource: csnades.gg/ancient/hegrenades/b-long-from-mid-catwalk (Dec 2026)."
+    },
+    {
       "id": "an-ct-he-boost-from-b-long",
       "title": "Boost HE",
       "grenade": "he",
@@ -749,8 +2309,8 @@
       "fromName": "B Long",
       "fromZ": 186.97,
       "target": {
-        "x": 1161.12,
-        "y": -653.28
+        "x": 1155.02,
+        "y": -644.26
       },
       "targetName": "Boost",
       "stance": "crouch",
@@ -764,6 +2324,32 @@
       "notes": "Position: Stand on brick.\nSource: csnades.gg/ancient/hegrenades/boost-from-b-long (Dec 2026)."
     },
     {
+      "id": "an-ct-he-jaguar-rush-from-donut",
+      "title": "Jaguar Rush HE",
+      "grenade": "he",
+      "side": "ct",
+      "from": {
+        "x": -941.25,
+        "y": -116.03
+      },
+      "fromName": "Donut",
+      "fromZ": 157.29,
+      "target": {
+        "x": 196.49,
+        "y": -783.54
+      },
+      "targetName": "Jaguar Rush",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of building",
+        "pitch": -17.77,
+        "yaw": -37.58
+      },
+      "notes": "Position: Stand at edge of wall.\nThrow: Run + Left click throw, release at middle bricks.\nSource: csnades.gg/ancient/hegrenades/jaguar-rush-from-donut (Dec 2026)."
+    },
+    {
       "id": "an-t-he-stairs-from-t-mid",
       "title": "Stairs HE",
       "grenade": "he",
@@ -775,8 +2361,8 @@
       "fromName": "T Mid",
       "fromZ": 73.72,
       "target": {
-        "x": -522.25,
-        "y": -255.25
+        "x": -531.24,
+        "y": -255.02
       },
       "targetName": "Stairs",
       "stance": "stand",
@@ -788,6 +2374,32 @@
         "yaw": 53.47
       },
       "notes": "Position: Stand at edge.\nSource: csnades.gg/ancient/hegrenades/stairs-from-t-mid (Dec 2026)."
+    },
+    {
+      "id": "an-ct-he-mid-catwalk-from-b-site",
+      "title": "Mid Catwalk HE",
+      "grenade": "he",
+      "side": "ct",
+      "from": {
+        "x": 648.03,
+        "y": 362.68
+      },
+      "fromName": "B Site",
+      "fromZ": 183.77,
+      "target": {
+        "x": 827.4,
+        "y": -741.34
+      },
+      "targetName": "Mid Catwalk",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim left of corner",
+        "pitch": -11.59,
+        "yaw": -77.17
+      },
+      "notes": "Position: Stand at brick on wall.\nThrow: Run + Left click throw, release when character steps up on blue step.\nSource: csnades.gg/ancient/hegrenades/mid-catwalk-from-b-site (Dec 2026)."
     }
   ]
 }

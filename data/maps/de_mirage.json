@@ -10,136 +10,6 @@
   },
   "lineups": [
     {
-      "id": "mi-t-smoke-window-from-t-spawn-1",
-      "title": "Window smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": 1296.0,
-        "y": 32.0
-      },
-      "fromName": "T Spawn 1",
-      "fromZ": -103.97,
-      "target": {
-        "x": -1168.67,
-        "y": -624.34
-      },
-      "targetName": "Window",
-      "stance": "stand",
-      "movement": "run_jump",
-      "click": "left",
-      "aim": {
-        "description": "Aim at red corner",
-        "pitch": -28.91,
-        "yaw": -165.96
-      },
-      "notes": "Position: Spawn #1.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-1 (Dec 2026)."
-    },
-    {
-      "id": "mi-t-smoke-jungle-and-connector-from-t-roof-a",
-      "title": "Jungle And Connector smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": 815.97,
-        "y": -1416.2
-      },
-      "fromName": "T Roof",
-      "fromZ": -44.97,
-      "target": {
-        "x": -678.28,
-        "y": -1574.36
-      },
-      "targetName": "Jungle And Connector",
-      "stance": "stand",
-      "movement": "still",
-      "click": "left",
-      "aim": {
-        "description": "Aim 1/4 down from trapezoid, left of it",
-        "pitch": -28.11,
-        "yaw": -173.48
-      },
-      "notes": "Position: Stand at pillar between windows.\nSource: csnades.gg/mirage/smokes/jungle-and-connector-from-t-roof-a (Dec 2026)."
-    },
-    {
-      "id": "mi-t-smoke-stairs-from-a-ramp",
-      "title": "Stairs smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": 1148.77,
-        "y": -1183.97
-      },
-      "fromName": "A Ramp",
-      "fromZ": -143.17,
-      "target": {
-        "x": -478.13,
-        "y": -1566.96
-      },
-      "targetName": "Stairs",
-      "stance": "stand",
-      "movement": "still",
-      "click": "left",
-      "aim": {
-        "description": "Aim in center of gap/rectangle",
-        "pitch": -41.64,
-        "yaw": -165.24
-      },
-      "notes": "Position: Stand in front of edge.\nSource: csnades.gg/mirage/smokes/stairs-from-a-ramp (Dec 2026)."
-    },
-    {
-      "id": "mi-t-smoke-mid-window-from-t-spawn-a",
-      "title": "Mid Window smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": 1422.97,
-        "y": 34.83
-      },
-      "fromName": "T Spawn",
-      "fromZ": -103.97,
-      "target": {
-        "x": -1168.67,
-        "y": -624.34
-      },
-      "targetName": "Mid Window",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Crouch, aim at bottom of door frame",
-        "pitch": -24.19,
-        "yaw": -166.49
-      },
-      "notes": "Position: Stand in corner next to trash can.\nThrow: Crouch walk 3/4th down border, Jump + Left click throw.\nCrouch-jump while throwing.\nSource: csnades.gg/mirage/smokes/mid-window-from-t-spawn-a (Dec 2026)."
-    },
-    {
-      "id": "mi-t-smoke-jungle-from-tetris",
-      "title": "Jungle smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": -31.92,
-        "y": -1418.03
-      },
-      "fromName": "Tetris",
-      "fromZ": -104.38,
-      "target": {
-        "x": -924.82,
-        "y": -1460.25
-      },
-      "targetName": "Jungle",
-      "stance": "stand",
-      "movement": "still",
-      "click": "left",
-      "aim": {
-        "description": "Aim at gap",
-        "pitch": -70.38,
-        "yaw": -179.0
-      },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/jungle-from-tetris (Dec 2026)."
-    },
-    {
       "id": "mi-t-smoke-ticket-booth-from-tetris",
       "title": "Ticket Booth smoke",
       "grenade": "smoke",
@@ -151,8 +21,8 @@
       "fromName": "Tetris",
       "fromZ": -104.37,
       "target": {
-        "x": -932.43,
-        "y": -2358.82
+        "x": -940.37,
+        "y": -2364.61
       },
       "targetName": "Ticket Booth",
       "stance": "stand",
@@ -166,30 +36,56 @@
       "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/ticket-booth-from-tetris (Dec 2026)."
     },
     {
-      "id": "mi-ct-smoke-catwalk-from-b-short",
+      "id": "mi-t-smoke-top-mid-from-t-spawn",
+      "title": "Top Mid smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1422.97,
+        "y": 70.97
+      },
+      "fromName": "T Spawn",
+      "fromZ": -55.7,
+      "target": {
+        "x": -144.58,
+        "y": -422.97
+      },
+      "targetName": "Top Mid",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of antenna",
+        "pitch": -33.43,
+        "yaw": -160.99
+      },
+      "notes": "Position: Stand in corner on garbage.\nSource: csnades.gg/mirage/smokes/top-mid-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-catwalk-from-top-mid",
       "title": "Catwalk smoke",
       "grenade": "smoke",
-      "side": "ct",
+      "side": "t",
       "from": {
-        "x": -1066.05,
-        "y": 296.52
+        "x": 360.08,
+        "y": -691.97
       },
-      "fromName": "B Short",
-      "fromZ": -100.44,
+      "fromName": "Top Mid",
+      "fromZ": -100.12,
       "target": {
-        "x": -563.22,
-        "y": -406.94
+        "x": -822.2,
+        "y": -208.77
       },
       "targetName": "Catwalk",
       "stance": "stand",
       "movement": "still",
       "click": "left",
       "aim": {
-        "description": "Aim at middle of shadow/crack",
-        "pitch": -7.49,
-        "yaw": -56.92
+        "description": "Aim at bottom tip of antenna",
+        "pitch": -23.79,
+        "yaw": 160.85
       },
-      "notes": "Position: Stand at right of door frame.\nSource: csnades.gg/mirage/smokes/catwalk-from-b-short (Dec 2026)."
+      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/smokes/catwalk-from-top-mid (Dec 2026)."
     },
     {
       "id": "mi-t-smoke-market-window-from-back-alley",
@@ -203,8 +99,8 @@
       "fromName": "Back Alley",
       "fromZ": -71.65,
       "target": {
-        "x": -1912.7,
-        "y": -322.51
+        "x": -1919.85,
+        "y": -311.35
       },
       "targetName": "Market Window",
       "stance": "stand",
@@ -218,108 +114,56 @@
       "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/market-window-from-back-alley (Dec 2026)."
     },
     {
-      "id": "mi-ct-smoke-palace-from-ct-spawn",
-      "title": "Palace smoke",
+      "id": "mi-t-smoke-ticket-booth-from-a-ramp",
+      "title": "Ticket Booth smoke",
       "grenade": "smoke",
-      "side": "ct",
+      "side": "t",
       "from": {
-        "x": -2031.97,
-        "y": -1764.76
+        "x": 872.44,
+        "y": -1036.03
       },
-      "fromName": "CT Spawn",
-      "fromZ": -226.73,
+      "fromName": "A Ramp",
+      "fromZ": -194.96,
       "target": {
-        "x": 47.67,
-        "y": -2156.08
+        "x": -940.37,
+        "y": -2364.61
       },
-      "targetName": "Palace",
+      "targetName": "Ticket Booth",
       "stance": "stand",
       "movement": "jump",
       "click": "left",
       "aim": {
-        "description": "Aim at top left of inner window",
-        "pitch": -28.19,
-        "yaw": -10.93
+        "description": "Aim at bottom corner of border",
+        "pitch": -13.9,
+        "yaw": -142.19
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/palace-from-ct-spawn (Dec 2026)."
+      "notes": "Position: Stand aligned to middle of door.\nSource: csnades.gg/mirage/smokes/ticket-booth-from-a-ramp (Dec 2026)."
     },
     {
-      "id": "mi-t-smoke-right-arch-from-back-alley",
-      "title": "Right Arch smoke",
+      "id": "mi-t-smoke-jungle-from-tetris",
+      "title": "Jungle smoke",
       "grenade": "smoke",
       "side": "t",
       "from": {
-        "x": -606.32,
-        "y": 615.97
+        "x": -31.92,
+        "y": -1418.03
       },
-      "fromName": "Back Alley",
-      "fromZ": -16.0,
+      "fromName": "Tetris",
+      "fromZ": -104.38,
       "target": {
-        "x": -1479.76,
-        "y": 450.94
+        "x": -931.3,
+        "y": -1460.61
       },
-      "targetName": "Right Arch",
+      "targetName": "Jungle",
       "stance": "stand",
       "movement": "still",
       "click": "left",
       "aim": {
-        "description": "Aim between edge and stick",
-        "pitch": -72.6,
-        "yaw": -171.37
+        "description": "Aim at gap",
+        "pitch": -70.38,
+        "yaw": -179.0
       },
-      "notes": "Position: Stand at right side of window.\nSource: csnades.gg/mirage/smokes/right-arch-from-back-alley (Dec 2026)."
-    },
-    {
-      "id": "mi-t-smoke-bench-from-back-alley",
-      "title": "Bench smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": -539.52,
-        "y": 520.03
-      },
-      "fromName": "Back Alley",
-      "fromZ": -16.63,
-      "target": {
-        "x": -2331.22,
-        "y": 487.59
-      },
-      "targetName": "Bench",
-      "stance": "stand",
-      "movement": "still",
-      "click": "left",
-      "aim": {
-        "description": "Aim a bit right of tip of building",
-        "pitch": -41.38,
-        "yaw": -178.65
-      },
-      "notes": "Position: Stand at plank.\nSource: csnades.gg/mirage/smokes/bench-from-back-alley (Dec 2026)."
-    },
-    {
-      "id": "mi-t-smoke-connector-from-t-spawn",
-      "title": "Connector smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": 1383.83,
-        "y": 70.97
-      },
-      "fromName": "T Spawn",
-      "fromZ": -103.97,
-      "target": {
-        "x": -671.44,
-        "y": -882.02
-      },
-      "targetName": "Connector",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Align to middle of door and bottom of border",
-        "pitch": -20.8,
-        "yaw": -157.15
-      },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/connector-from-t-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/jungle-from-tetris (Dec 2026)."
     },
     {
       "id": "mi-t-smoke-market-door-from-back-alley",
@@ -333,8 +177,8 @@
       "fromName": "Back Alley",
       "fromZ": -10.75,
       "target": {
-        "x": -2325.74,
-        "y": -326.27
+        "x": -2333.94,
+        "y": -313.21
       },
       "targetName": "Market Door",
       "stance": "stand",
@@ -348,30 +192,602 @@
       "notes": "Position: Stand next to garbage.\nSource: csnades.gg/mirage/smokes/market-door-from-back-alley (Dec 2026)."
     },
     {
-      "id": "mi-t-smoke-left-arch-from-back-alley-b",
+      "id": "mi-ct-smoke-palace-from-ct-spawn",
+      "title": "Palace smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -2031.97,
+        "y": -1764.76
+      },
+      "fromName": "CT Spawn",
+      "fromZ": -226.73,
+      "target": {
+        "x": 42.54,
+        "y": -2165.2
+      },
+      "targetName": "Palace",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top left of inner window",
+        "pitch": -28.19,
+        "yaw": -10.93
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/palace-from-ct-spawn (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-left-arch-from-back-alley",
       "title": "Left Arch smoke",
       "grenade": "smoke",
       "side": "t",
       "from": {
-        "x": -148.03,
-        "y": 353.03
+        "x": -731.51,
+        "y": 524.03
       },
       "fromName": "Back Alley",
-      "fromZ": 16.44,
+      "fromZ": -16.63,
       "target": {
-        "x": -1476.49,
-        "y": 185.79
+        "x": -1481.72,
+        "y": 198.01
       },
       "targetName": "Left Arch",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Crouch and aim at left tip of lamp",
+        "pitch": -34.36,
+        "yaw": 140.79
+      },
+      "notes": "Position: Stand in front of wood.\nCrouch-jump while throwing.\nBounces before landing.\nSource: csnades.gg/mirage/smokes/left-arch-from-back-alley (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-smoke-palace-from-outside-market",
+      "title": "Palace smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -1711.97,
+        "y": -760.73
+      },
+      "fromName": "Outside Market",
+      "fromZ": -103.97,
+      "target": {
+        "x": 42.54,
+        "y": -2165.2
+      },
+      "targetName": "Palace",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim next to tip of plank",
+        "pitch": -23.47,
+        "yaw": -38.54
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/palace-from-outside-market (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-right-arch-from-back-alley",
+      "title": "Right Arch smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -606.32,
+        "y": 615.97
+      },
+      "fromName": "Back Alley",
+      "fromZ": -16.0,
+      "target": {
+        "x": -1484.57,
+        "y": 464.79
+      },
+      "targetName": "Right Arch",
       "stance": "stand",
       "movement": "still",
       "click": "left",
       "aim": {
-        "description": "Align to middle of arch/dot and corner of rug",
-        "pitch": -62.09,
-        "yaw": -173.26
+        "description": "Aim between edge and stick",
+        "pitch": -72.6,
+        "yaw": -171.37
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/left-arch-from-back-alley-b (Dec 2026)."
+      "notes": "Position: Stand at right side of window.\nSource: csnades.gg/mirage/smokes/right-arch-from-back-alley (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-ticket-booth-from-t-spawn-fence",
+      "title": "Ticket Booth smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1258.12,
+        "y": -871.97
+      },
+      "fromName": "T Spawn Fence",
+      "fromZ": -79.97,
+      "target": {
+        "x": -940.37,
+        "y": -2364.61
+      },
+      "targetName": "Ticket Booth",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at edge of invisible triangle",
+        "pitch": -27.0,
+        "yaw": -144.54
+      },
+      "notes": "Position: Stand at grill.\nSource: csnades.gg/mirage/smokes/ticket-booth-from-t-spawn-fence (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-jungle-and-connector-from-t-roof-a",
+      "title": "Jungle And Connector smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 815.97,
+        "y": -1416.2
+      },
+      "fromName": "T Roof",
+      "fromZ": -44.97,
+      "target": {
+        "x": -684.32,
+        "y": -1576.56
+      },
+      "targetName": "Jungle And Connector",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim 1/4 down from trapezoid, left of it",
+        "pitch": -28.11,
+        "yaw": -173.48
+      },
+      "notes": "Position: Stand at pillar between windows.\nSource: csnades.gg/mirage/smokes/jungle-and-connector-from-t-roof-a (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-jungle-and-connector-from-t-roof-b",
+      "title": "Jungle And Connector smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 815.97,
+        "y": -1459.04
+      },
+      "fromName": "T Roof",
+      "fromZ": -44.97,
+      "target": {
+        "x": -684.32,
+        "y": -1576.56
+      },
+      "targetName": "Jungle And Connector",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Align to line and 1/3 up pillar",
+        "pitch": -26.88,
+        "yaw": -174.57
+      },
+      "notes": "Position: Stand between last 2 pillars, aligned to shadow.\nSource: csnades.gg/mirage/smokes/jungle-and-connector-from-t-roof-b (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-bottom-connector-from-apts-ramp",
+      "title": "Bottom Connector smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1135.97,
+        "y": 647.98
+      },
+      "fromName": "Apts Ramp",
+      "fromZ": -197.38,
+      "target": {
+        "x": -676.35,
+        "y": -880.04
+      },
+      "targetName": "Bottom Connector",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at empty spot between carpet decorations",
+        "pitch": -31.14,
+        "yaw": -140.85
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/bottom-connector-from-apts-ramp (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-smoke-catwalk-from-b-short",
+      "title": "Catwalk smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -1066.05,
+        "y": 296.52
+      },
+      "fromName": "B Short",
+      "fromZ": -100.44,
+      "target": {
+        "x": -567.09,
+        "y": -402.57
+      },
+      "targetName": "Catwalk",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at middle of shadow/crack",
+        "pitch": -7.49,
+        "yaw": -56.92
+      },
+      "notes": "Position: Stand at right of door frame.\nSource: csnades.gg/mirage/smokes/catwalk-from-b-short (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-top-of-ticket-booth-from-a-ramp",
+      "title": "Top Of Ticket Booth smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1087.04,
+        "y": -1017.0
+      },
+      "fromName": "A Ramp",
+      "fromZ": -196.23,
+      "target": {
+        "x": -940.37,
+        "y": -2364.61
+      },
+      "targetName": "Top Of Ticket Booth",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim to left of stick",
+        "pitch": -29.22,
+        "yaw": -143.68
+      },
+      "notes": "Position: Stand at corner.\nSource: csnades.gg/mirage/smokes/top-of-ticket-booth-from-a-ramp (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-stairs-from-a-ramp",
+      "title": "Stairs smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1148.77,
+        "y": -1183.97
+      },
+      "fromName": "A Ramp",
+      "fromZ": -143.17,
+      "target": {
+        "x": -483.64,
+        "y": -1570.05
+      },
+      "targetName": "Stairs",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim in center of gap/rectangle",
+        "pitch": -41.64,
+        "yaw": -165.24
+      },
+      "notes": "Position: Stand in front of edge.\nSource: csnades.gg/mirage/smokes/stairs-from-a-ramp (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-mid-window-from-t-spawn-b",
+      "title": "Mid Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1422.97,
+        "y": 36.47
+      },
+      "fromName": "T Spawn",
+      "fromZ": -103.97,
+      "target": {
+        "x": -1174.42,
+        "y": -618.47
+      },
+      "targetName": "Mid Window",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top right of window, a bit to the left",
+        "pitch": -30.81,
+        "yaw": -165.15
+      },
+      "notes": "Position: Stand in corner.\nThrow: Hold D (Right) for 0.5s, Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/mid-window-from-t-spawn-b (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-mid-window-from-t-spawn-a",
+      "title": "Mid Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1422.97,
+        "y": 34.83
+      },
+      "fromName": "T Spawn",
+      "fromZ": -103.97,
+      "target": {
+        "x": -1174.42,
+        "y": -618.47
+      },
+      "targetName": "Mid Window",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Crouch, aim at bottom of door frame",
+        "pitch": -24.19,
+        "yaw": -166.49
+      },
+      "notes": "Position: Stand in corner next to trash can.\nThrow: Crouch walk 3/4th down border, Jump + Left click throw.\nCrouch-jump while throwing.\nSource: csnades.gg/mirage/smokes/mid-window-from-t-spawn-a (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-mid-window-from-underpass",
+      "title": "Mid Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -968.03,
+        "y": -313.99
+      },
+      "fromName": "Underpass",
+      "fromZ": -303.97,
+      "target": {
+        "x": -1174.42,
+        "y": -618.47
+      },
+      "targetName": "Mid Window",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at ridge in window",
+        "pitch": -38.3,
+        "yaw": -111.7
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/mid-window-from-underpass (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-jungle-and-connector-from-palace",
+      "title": "Jungle And Connector smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 16.09,
+        "y": -2360.04
+      },
+      "fromName": "Palace",
+      "fromZ": 24.03,
+      "target": {
+        "x": -684.32,
+        "y": -1576.56
+      },
+      "targetName": "Jungle And Connector",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim above left of plank",
+        "pitch": -11.65,
+        "yaw": 79.8
+      },
+      "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/mirage/smokes/jungle-and-connector-from-palace (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-smoke-b-apts-from-market-window",
+      "title": "B Apts smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -1953.47,
+        "y": -317.51
+      },
+      "fromName": "Market Window",
+      "fromZ": -103.98,
+      "target": {
+        "x": -1474.5,
+        "y": 753.74
+      },
+      "targetName": "B Apts",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at edge of border",
+        "pitch": -21.73,
+        "yaw": 71.28
+      },
+      "notes": "Position: Stand at edge of doorframe.\nSource: csnades.gg/mirage/smokes/b-apts-from-market-window (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-jungle-and-connector-from-underpass",
+      "title": "Jungle And Connector smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -968.03,
+        "y": -380.01
+      },
+      "fromName": "Underpass",
+      "fromZ": -289.96,
+      "target": {
+        "x": -684.32,
+        "y": -1576.56
+      },
+      "targetName": "Jungle And Connector",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of pole tip",
+        "pitch": -58.95,
+        "yaw": -75.99
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/jungle-and-connector-from-underpass (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-bench-from-back-alley",
+      "title": "Bench smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -539.52,
+        "y": 520.03
+      },
+      "fromName": "Back Alley",
+      "fromZ": -16.63,
+      "target": {
+        "x": -2338.13,
+        "y": 505.63
+      },
+      "targetName": "Bench",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim a bit right of tip of building",
+        "pitch": -41.38,
+        "yaw": -178.65
+      },
+      "notes": "Position: Stand at plank.\nSource: csnades.gg/mirage/smokes/bench-from-back-alley (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-smoke-back-apts-from-b-site",
+      "title": "Back Apts smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -2268.78,
+        "y": 587.18
+      },
+      "fromName": "B Site",
+      "fromZ": -93.05,
+      "target": {
+        "x": -950.44,
+        "y": 562.46
+      },
+      "targetName": "Back Apts",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Align roughly to pillar and border",
+        "pitch": -10.29,
+        "yaw": -0.82
+      },
+      "notes": "Position: Stand roughly here.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/smokes/back-apts-from-b-site (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-b-short-from-back-alley",
+      "title": "B Short smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -160.03,
+        "y": 887.97
+      },
+      "fromName": "Back Alley",
+      "fromZ": -71.65,
+      "target": {
+        "x": -1195.75,
+        "y": 189.33
+      },
+      "targetName": "B Short",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of building",
+        "pitch": -45.79,
+        "yaw": -134.5
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/b-short-from-back-alley (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-mid-window-from-t-roof",
+      "title": "Mid Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1127.97,
+        "y": -1208.22
+      },
+      "fromName": "T Roof",
+      "fromZ": -44.97,
+      "target": {
+        "x": -1174.42,
+        "y": -618.47
+      },
+      "targetName": "Mid Window",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to end of wire and bottom of loop",
+        "pitch": -21.3,
+        "yaw": 166.89
+      },
+      "notes": "Position: Stand at pole.\nSource: csnades.gg/mirage/smokes/mid-window-from-t-roof (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-right-arch-from-outside-t-apts",
+      "title": "Right Arch smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 496.03,
+        "y": 679.97
+      },
+      "fromName": "Outside T Apts",
+      "fromZ": -71.97,
+      "target": {
+        "x": -1484.57,
+        "y": 464.79
+      },
+      "targetName": "Right Arch",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim between tip and divet, aligned to edge of building",
+        "pitch": -51.5,
+        "yaw": -172.09
+      },
+      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/right-arch-from-outside-t-apts (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-b-site-from-back-alley",
+      "title": "B Site smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -623.68,
+        "y": 615.97
+      },
+      "fromName": "Back Alley",
+      "fromZ": -16.02,
+      "target": {
+        "x": -2056.87,
+        "y": 415.46
+      },
+      "targetName": "B Site",
+      "stance": "crouch",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Crouch, aim between 2 supports",
+        "pitch": -44.83,
+        "yaw": -171.11
+      },
+      "notes": "Position: Stand in middle of window.\nSource: csnades.gg/mirage/smokes/b-site-from-back-alley (Dec 2026)."
     },
     {
       "id": "mi-ct-smoke-apts-from-ct-spawn",
@@ -385,8 +801,8 @@
       "fromName": "CT Spawn",
       "fromZ": -238.68,
       "target": {
-        "x": -1751.17,
-        "y": 745.49
+        "x": -1756.2,
+        "y": 762.41
       },
       "targetName": "Apts",
       "stance": "stand",
@@ -400,30 +816,966 @@
       "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/apts-from-ct-spawn (Dec 2026)."
     },
     {
-      "id": "mi-t-flash-a-ramp-from-a-ramp",
-      "title": "A Ramp flash",
-      "grenade": "flash",
+      "id": "mi-ct-smoke-apts-from-market",
+      "title": "Apts smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -1951.97,
+        "y": -666.26
+      },
+      "fromName": "Market",
+      "fromZ": -103.97,
+      "target": {
+        "x": -1756.2,
+        "y": 762.41
+      },
+      "targetName": "Apts",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of shadow",
+        "pitch": 9.62,
+        "yaw": 81.5
+      },
+      "notes": "Position: Stand in corner.\nThrow: Run + Jump + Left click throw, release after a step.\nSource: csnades.gg/mirage/smokes/apts-from-market (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-deep-stairs-from-t-spawn",
+      "title": "Deep Stairs smoke",
+      "grenade": "smoke",
       "side": "t",
       "from": {
-        "x": 836.16,
-        "y": -1036.03
+        "x": 1422.97,
+        "y": 34.83
       },
-      "fromName": "A Ramp",
-      "fromZ": -194.1,
+      "fromName": "T Spawn",
+      "fromZ": -103.97,
       "target": {
-        "x": 88.37,
-        "y": -1518.97
+        "x": -534.2,
+        "y": -1443.85
       },
-      "targetName": "A Ramp",
+      "targetName": "Deep Stairs",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim between top of windows",
+        "pitch": -27.19,
+        "yaw": -151.02
+      },
+      "notes": "Position: Stand in corner.\nThrow: Walk + Jump + Left click throw, release at rug.\nWalk forward, then jump-throw.\nSource: csnades.gg/mirage/smokes/deep-stairs-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-connector-from-t-spawn",
+      "title": "Connector smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1383.83,
+        "y": 70.97
+      },
+      "fromName": "T Spawn",
+      "fromZ": -103.97,
+      "target": {
+        "x": -676.35,
+        "y": -880.04
+      },
+      "targetName": "Connector",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to middle of door and bottom of border",
+        "pitch": -20.8,
+        "yaw": -157.15
+      },
+      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/connector-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-left-arch-from-back-alley-b",
+      "title": "Left Arch smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -148.03,
+        "y": 353.03
+      },
+      "fromName": "Back Alley",
+      "fromZ": 16.44,
+      "target": {
+        "x": -1481.72,
+        "y": 198.01
+      },
+      "targetName": "Left Arch",
       "stance": "stand",
       "movement": "still",
       "click": "left",
       "aim": {
-        "description": "Aim at top of lamp",
-        "pitch": -39.12,
-        "yaw": -148.34
+        "description": "Align to middle of arch/dot and corner of rug",
+        "pitch": -62.09,
+        "yaw": -173.26
       },
-      "notes": "Position: Stand to left of door frame.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/flashbangs/a-ramp-from-a-ramp (Dec 2026)."
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/left-arch-from-back-alley-b (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-stairs-from-a-ramp-b",
+      "title": "Stairs smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 908.41,
+        "y": -1036.03
+      },
+      "fromName": "A Ramp",
+      "fromZ": -194.62,
+      "target": {
+        "x": -483.64,
+        "y": -1570.05
+      },
+      "targetName": "Stairs",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of building",
+        "pitch": -65.01,
+        "yaw": -159.9
+      },
+      "notes": "Position: Stand at right of door frame.\nSource: csnades.gg/mirage/smokes/stairs-from-a-ramp-b (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-jungle-from-a-ramp",
+      "title": "Jungle smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 907.89,
+        "y": -1036.03
+      },
+      "fromName": "A Ramp",
+      "fromZ": -194.62,
+      "target": {
+        "x": -684.32,
+        "y": -1576.56
+      },
+      "targetName": "Jungle",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at right of rope holder",
+        "pitch": -56.23,
+        "yaw": -161.66
+      },
+      "notes": "Position: Stand at right of door frame.\nSource: csnades.gg/mirage/smokes/jungle-from-a-ramp (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-ticket-booth-from-a-ramp-b",
+      "title": "Ticket Booth smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 907.59,
+        "y": -1036.03
+      },
+      "fromName": "A Ramp",
+      "fromZ": -194.62,
+      "target": {
+        "x": -940.37,
+        "y": -2364.61
+      },
+      "targetName": "Ticket Booth",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at corner of dark brick",
+        "pitch": -12.09,
+        "yaw": -142.7
+      },
+      "notes": "Position: Stand at right of door frame.\nSource: csnades.gg/mirage/smokes/ticket-booth-from-a-ramp-b (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-jungle-from-back-alley",
+      "title": "Jungle smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -463.97,
+        "y": 775.3
+      },
+      "fromName": "Back Alley",
+      "fromZ": -7.97,
+      "target": {
+        "x": -684.32,
+        "y": -1576.56
+      },
+      "targetName": "Jungle",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to left of tip of leaves and antenna",
+        "pitch": -46.51,
+        "yaw": -95.0
+      },
+      "notes": "Position: Stand at gray pipe.\nSource: csnades.gg/mirage/smokes/jungle-from-back-alley (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-window-from-t-spawn-c",
+      "title": "Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1389.44,
+        "y": 70.94
+      },
+      "fromName": "T Spawn",
+      "fromZ": -103.97,
+      "target": {
+        "x": -1174.42,
+        "y": -618.47
+      },
+      "targetName": "Window",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top corner of fence",
+        "pitch": -28.9,
+        "yaw": -162.63
+      },
+      "notes": "Position: Stand in corner to left of trash.\nThrow: Hold D (Right), Jump + Left click throw.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-c (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-smoke-a-ramp-from-ct-spawn",
+      "title": "A Ramp smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -2026.4,
+        "y": -2029.97
+      },
+      "fromName": "CT Spawn",
+      "fromZ": -237.85,
+      "target": {
+        "x": 242.43,
+        "y": -1502.87
+      },
+      "targetName": "A Ramp",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim above leftmost support",
+        "pitch": -23.65,
+        "yaw": 15.2
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/a-ramp-from-ct-spawn (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-jungle-from-a-ramp-b",
+      "title": "Jungle smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1087.94,
+        "y": -1016.11
+      },
+      "fromName": "A Ramp",
+      "fromZ": -196.11,
+      "target": {
+        "x": -684.32,
+        "y": -1576.56
+      },
+      "targetName": "Jungle",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at bottom right of chimney",
+        "pitch": -25.81,
+        "yaw": -164.37
+      },
+      "notes": "Position: Stand at center of corner.\nSource: csnades.gg/mirage/smokes/jungle-from-a-ramp-b (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-stairs-from-back-alley",
+      "title": "Stairs smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -370.05,
+        "y": 887.97
+      },
+      "fromName": "Back Alley",
+      "fromZ": -19.97,
+      "target": {
+        "x": -483.64,
+        "y": -1570.05
+      },
+      "targetName": "Stairs",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim above tip of antenna",
+        "pitch": -39.4,
+        "yaw": -93.03
+      },
+      "notes": "Position: Stand on edge.\nSource: csnades.gg/mirage/smokes/stairs-from-back-alley (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-mid-window-from-t-roof-b",
+      "title": "Mid Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1239.97,
+        "y": -1159.97
+      },
+      "fromName": "T Roof",
+      "fromZ": -191.4,
+      "target": {
+        "x": -1174.42,
+        "y": -618.47
+      },
+      "targetName": "Mid Window",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim right of dirt",
+        "pitch": -27.56,
+        "yaw": 168.31
+      },
+      "notes": "Position: Stand in corner.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/mid-window-from-t-roof-b (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-window-from-back-alley-b",
+      "title": "Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -160.03,
+        "y": 887.97
+      },
+      "fromName": "Back Alley",
+      "fromZ": -71.63,
+      "target": {
+        "x": -1919.85,
+        "y": -311.35
+      },
+      "targetName": "Window",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at chip on edge of building",
+        "pitch": -48.32,
+        "yaw": -146.48
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/window-from-back-alley-b (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-window-from-t-spawn-d",
+      "title": "Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1455.38,
+        "y": -153.09
+      },
+      "fromName": "T Spawn",
+      "fromZ": -83.97,
+      "target": {
+        "x": -1174.42,
+        "y": -618.47
+      },
+      "targetName": "Window",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Crouch, align to top of chair and edge of window",
+        "pitch": -23.01,
+        "yaw": -170.05
+      },
+      "notes": "Position: Stand at middle of door.\nThrow: Crouch walk + Jump + Left click throw, release at bottom of chair.\nCrouch-jump while throwing.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-d (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-market-door-from-back-alley-b",
+      "title": "Market Door smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -160.03,
+        "y": 887.97
+      },
+      "fromName": "Back Alley",
+      "fromZ": -71.65,
+      "target": {
+        "x": -2333.94,
+        "y": -313.21
+      },
+      "targetName": "Market Door",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of wood",
+        "pitch": -42.08,
+        "yaw": -152.02
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/market-door-from-back-alley-b (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-bench-from-back-alley-b",
+      "title": "Bench smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -160.03,
+        "y": 887.97
+      },
+      "fromName": "Back Alley",
+      "fromZ": -71.65,
+      "target": {
+        "x": -2338.13,
+        "y": 505.63
+      },
+      "targetName": "Bench",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim in between corner of window and plank",
+        "pitch": -44.62,
+        "yaw": -166.45
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/bench-from-back-alley-b (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-jungle-and-connector-from-back-alley",
+      "title": "Jungle And Connector smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -369.28,
+        "y": 887.97
+      },
+      "fromName": "Back Alley",
+      "fromZ": -19.97,
+      "target": {
+        "x": -684.32,
+        "y": -1576.56
+      },
+      "targetName": "Jungle And Connector",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim above top tip of antenna",
+        "pitch": -40.76,
+        "yaw": -96.54
+      },
+      "notes": "Position: Stand on edge.\nSource: csnades.gg/mirage/smokes/jungle-and-connector-from-back-alley (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-stairs-from-t-spawn",
+      "title": "Stairs smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1422.97,
+        "y": -367.97
+      },
+      "fromName": "T Spawn",
+      "fromZ": -104.13,
+      "target": {
+        "x": -483.64,
+        "y": -1570.05
+      },
+      "targetName": "Stairs",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to right of dirt line and horizontal line",
+        "pitch": -46.86,
+        "yaw": -146.53
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/stairs-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-jungle-from-t-spawn",
+      "title": "Jungle smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1422.97,
+        "y": -367.97
+      },
+      "fromName": "T Spawn",
+      "fromZ": -103.97,
+      "target": {
+        "x": -684.32,
+        "y": -1576.56
+      },
+      "targetName": "Jungle",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim where wood and border meet",
+        "pitch": -35.55,
+        "yaw": -148.86
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/jungle-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-stairs-from-t-roof",
+      "title": "Stairs smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 814.97,
+        "y": -1548.99
+      },
+      "fromName": "T Roof",
+      "fromZ": -44.97,
+      "target": {
+        "x": -483.64,
+        "y": -1570.05
+      },
+      "targetName": "Stairs",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "both",
+      "aim": {
+        "description": "Aim at top right corner of brick",
+        "pitch": -4.9,
+        "yaw": -178.5
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/stairs-from-t-roof (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-jungle-and-connector-from-t-roof-c",
+      "title": "Jungle and Connector smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 814.97,
+        "y": -1548.95
+      },
+      "fromName": "T Roof",
+      "fromZ": -44.97,
+      "target": {
+        "x": -684.32,
+        "y": -1576.56
+      },
+      "targetName": "Jungle and Connector",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at left corner of pillar",
+        "pitch": -29.32,
+        "yaw": -176.9
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/jungle-and-connector-from-t-roof-c (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-market-window-from-default-b",
+      "title": "Market Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1969.03,
+        "y": 450.03
+      },
+      "fromName": "Default B",
+      "fromZ": -95.97,
+      "target": {
+        "x": -1919.85,
+        "y": -311.35
+      },
+      "targetName": "Market Window",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at center of bar between 2 corners",
+        "pitch": -5.21,
+        "yaw": -138.94
+      },
+      "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/mirage/smokes/market-window-from-default-b (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-window-from-t-spawn-1",
+      "title": "Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1296.0,
+        "y": 32.0
+      },
+      "fromName": "T Spawn 1",
+      "fromZ": -103.97,
+      "target": {
+        "x": -1174.42,
+        "y": -618.47
+      },
+      "targetName": "Window",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at red corner",
+        "pitch": -28.91,
+        "yaw": -165.96
+      },
+      "notes": "Position: Spawn #1.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-1 (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-window-from-t-spawn-2",
+      "title": "Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1296.0,
+        "y": -352.0
+      },
+      "fromName": "T Spawn 2",
+      "fromZ": -103.97,
+      "target": {
+        "x": -1174.42,
+        "y": -618.47
+      },
+      "targetName": "Window",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim between the two spots on the wall",
+        "pitch": -42.46,
+        "yaw": -173.25
+      },
+      "notes": "Position: Spawn #2.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-2 (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-window-from-t-spawn-3",
+      "title": "Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1216.0,
+        "y": -16.0
+      },
+      "fromName": "T Spawn 3",
+      "fromZ": -101.94,
+      "target": {
+        "x": -1174.42,
+        "y": -618.47
+      },
+      "targetName": "Window",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to left of doorframe and middle of railing",
+        "pitch": -44.58,
+        "yaw": -165.67
+      },
+      "notes": "Position: Spawn #3.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-3 (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-window-from-t-spawn-4",
+      "title": "Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1216.0,
+        "y": -115.0
+      },
+      "fromName": "T Spawn 4",
+      "fromZ": -102.95,
+      "target": {
+        "x": -1174.42,
+        "y": -618.47
+      },
+      "targetName": "Window",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim between both circles on carpet",
+        "pitch": -44.46,
+        "yaw": -167.67
+      },
+      "notes": "Position: Spawn #4.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-4 (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-window-from-t-spawn-5",
+      "title": "Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1216.0,
+        "y": -211.0
+      },
+      "fromName": "T Spawn 5",
+      "fromZ": -100.62,
+      "target": {
+        "x": -1174.42,
+        "y": -618.47
+      },
+      "targetName": "Window",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to top of white mark and metal tip in railing",
+        "pitch": -46.03,
+        "yaw": -170.32
+      },
+      "notes": "Position: Spawn #5.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-5 (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-window-from-t-spawn-6",
+      "title": "Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1216.0,
+        "y": -307.0
+      },
+      "fromName": "T Spawn 6",
+      "fromZ": -100.81,
+      "target": {
+        "x": -1174.42,
+        "y": -618.47
+      },
+      "targetName": "Window",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to left of window frame and top of dirt spot; Move right until aiming under 3rd railing pole",
+        "pitch": -46.43,
+        "yaw": -170.93
+      },
+      "notes": "Position: Spawn #6.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-6 (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-window-from-t-spawn-7",
+      "title": "Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1136.0,
+        "y": 32.0
+      },
+      "fromName": "T Spawn 7",
+      "fromZ": -100.79,
+      "target": {
+        "x": -1174.42,
+        "y": -618.47
+      },
+      "targetName": "Window",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Align with square mark and tip of fence; Move back until aiming at dark brick",
+        "pitch": -45.48,
+        "yaw": -164.38
+      },
+      "notes": "Position: Spawn #7.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-7 (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-window-from-t-spawn-8",
+      "title": "Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1136.05,
+        "y": -63.97
+      },
+      "fromName": "T Spawn 8",
+      "fromZ": -100.7,
+      "target": {
+        "x": -1174.42,
+        "y": -618.47
+      },
+      "targetName": "Window",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to dirt inside \"A\" and red lines; Move back until aiming at bottom of railing",
+        "pitch": -42.43,
+        "yaw": -166.3
+      },
+      "notes": "Position: Spawn #8.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-8 (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-window-from-t-spawn-9",
+      "title": "Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1136.05,
+        "y": -160.02
+      },
+      "fromName": "T Spawn 9",
+      "fromZ": -100.67,
+      "target": {
+        "x": -1174.42,
+        "y": -618.47
+      },
+      "targetName": "Window",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at dark spot, aligning both lines coming from window; Move back until aiming swirl in railing",
+        "pitch": -42.88,
+        "yaw": -168.19
+      },
+      "notes": "Position: Spawn #9.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-9 (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-window-from-t-spawn-10",
+      "title": "Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1136.0,
+        "y": -256.0
+      },
+      "fromName": "T Spawn 10",
+      "fromZ": -100.84,
+      "target": {
+        "x": -1174.42,
+        "y": -618.47
+      },
+      "targetName": "Window",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Align between 2 dark dots and bottom of dirt line; Move back until aiming at bottom of border",
+        "pitch": -27.58,
+        "yaw": -171.16
+      },
+      "notes": "Position: Spawn #10.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-10 (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-triple-from-a-ramp",
+      "title": "Triple smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 935.81,
+        "y": -1032.23
+      },
+      "fromName": "A Ramp",
+      "fromZ": -195.13,
+      "target": {
+        "x": -772.17,
+        "y": -2043.02
+      },
+      "targetName": "Triple",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of pillar",
+        "pitch": -29.29,
+        "yaw": -148.52
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/triple-from-a-ramp (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-catwalk-from-t-spawn",
+      "title": "Catwalk smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1422.97,
+        "y": 36.47
+      },
+      "fromName": "T Spawn",
+      "fromZ": -104.13,
+      "target": {
+        "x": -822.2,
+        "y": -208.77
+      },
+      "targetName": "Catwalk",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim where buildings meet",
+        "pitch": -29.74,
+        "yaw": -173.69
+      },
+      "notes": "Position: Stand to right of trash can.\nSource: csnades.gg/mirage/smokes/catwalk-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-window-from-t-spawn-e",
+      "title": "Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1422.94,
+        "y": 36.43
+      },
+      "fromName": "T Spawn",
+      "fromZ": -103.97,
+      "target": {
+        "x": -1174.42,
+        "y": -618.47
+      },
+      "targetName": "Window",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at center of cross",
+        "pitch": -37.24,
+        "yaw": -164.37
+      },
+      "notes": "Position: Stand in corner.\nThrow: Hold D (right) for 0.5s Jump + Left click throw.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-e (Dec 2026)."
+    },
+    {
+      "id": "mi-t-smoke-connector-from-t-spawn-b",
+      "title": "Connector smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1422.97,
+        "y": 36.47
+      },
+      "fromName": "T Spawn",
+      "fromZ": -104.13,
+      "target": {
+        "x": -676.35,
+        "y": -880.04
+      },
+      "targetName": "Connector",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at first bottom corner on carpet",
+        "pitch": -19.95,
+        "yaw": -157.93
+      },
+      "notes": "Position: Stand to right of trash can.\nSource: csnades.gg/mirage/smokes/connector-from-t-spawn-b (Dec 2026)."
     },
     {
       "id": "mi-t-flash-b-site-from-back-alley",
@@ -437,8 +1789,8 @@
       "fromName": "Back Alley",
       "fromZ": -7.4,
       "target": {
-        "x": -1675.75,
-        "y": 417.75
+        "x": -1681.11,
+        "y": 432.32
       },
       "targetName": "B Site",
       "stance": "stand",
@@ -452,56 +1804,212 @@
       "notes": "Position: Stand roughly at line.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/flashbangs/b-site-from-back-alley (Dec 2026)."
     },
     {
-      "id": "mi-t-flash-mid-from-outside-t-apts",
-      "title": "Mid flash",
+      "id": "mi-t-flash-b-site-from-back-apts",
+      "title": "B Site flash",
       "grenade": "flash",
       "side": "t",
       "from": {
-        "x": 494.65,
-        "y": 596.45
+        "x": -1016.59,
+        "y": 527.45
       },
-      "fromName": "Outside T Apts",
-      "fromZ": -67.87,
+      "fromName": "Back Apts",
+      "fromZ": -15.97,
       "target": {
-        "x": -128.8,
-        "y": -381.07
+        "x": -1658.92,
+        "y": 591.54
+      },
+      "targetName": "B Site",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top middle of wall",
+        "pitch": -7.08,
+        "yaw": 143.02
+      },
+      "notes": "Position: Stand at corner.\nBounces before landing.\nSource: csnades.gg/mirage/flashbangs/b-site-from-back-apts (Dec 2026)."
+    },
+    {
+      "id": "mi-t-flash-b-site-from-apts",
+      "title": "B Site flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": -1471.97,
+        "y": 664.03
+      },
+      "fromName": "Apts",
+      "fromZ": 16.03,
+      "target": {
+        "x": -1658.92,
+        "y": 591.54
+      },
+      "targetName": "B Site",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim on small mark",
+        "pitch": -5.66,
+        "yaw": 110.63
+      },
+      "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/mirage/flashbangs/b-site-from-apts (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-flash-mid-from-b-short",
+      "title": "Mid flash",
+      "grenade": "flash",
+      "side": "ct",
+      "from": {
+        "x": -934.62,
+        "y": 118.46
+      },
+      "fromName": "B Short",
+      "fromZ": -107.67,
+      "target": {
+        "x": -682.17,
+        "y": -368.71
       },
       "targetName": "Mid",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at second pillar",
+        "pitch": -37.55,
+        "yaw": -55.72
+      },
+      "notes": "Position: Align middle of box to second pillar.\nSource: csnades.gg/mirage/flashbangs/mid-from-b-short (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-flash-tetris-from-under-balcony",
+      "title": "Tetris flash",
+      "grenade": "flash",
+      "side": "ct",
+      "from": {
+        "x": 150.97,
+        "y": -1914.14
+      },
+      "fromName": "Under Balcony",
+      "fromZ": -103.97,
+      "target": {
+        "x": -44.57,
+        "y": -1686.85
+      },
+      "targetName": "Tetris",
       "stance": "stand",
       "movement": "jump",
       "click": "left",
       "aim": {
-        "description": "Aim at top left of splash/dirt",
-        "pitch": -2.7,
-        "yaw": -133.45
+        "description": "Aim at right half of plank",
+        "pitch": -14.74,
+        "yaw": -104.51
       },
-      "notes": "Position: Stand at middle of wood.\nSource: csnades.gg/mirage/flashbangs/mid-from-outside-t-apts (Dec 2026)."
+      "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/mirage/flashbangs/tetris-from-under-balcony (Dec 2026)."
     },
     {
-      "id": "mi-both-flash-underpass-from-connector",
-      "title": "Underpass flash",
+      "id": "mi-t-flash-a-ramp-from-a-ramp",
+      "title": "A Ramp flash",
       "grenade": "flash",
-      "side": "both",
+      "side": "t",
       "from": {
-        "x": -608.03,
-        "y": -909.38
+        "x": 836.16,
+        "y": -1036.03
       },
-      "fromName": "Connector",
-      "fromZ": -171.57,
+      "fromName": "A Ramp",
+      "fromZ": -194.1,
       "target": {
-        "x": -1010.51,
-        "y": -458.59
+        "x": 84.36,
+        "y": -1524.4
       },
-      "targetName": "Underpass",
+      "targetName": "A Ramp",
       "stance": "stand",
       "movement": "still",
-      "click": "both",
+      "click": "left",
       "aim": {
-        "description": "Aim at lamp",
-        "pitch": -20.47,
-        "yaw": 130.59
+        "description": "Aim at top of lamp",
+        "pitch": -39.12,
+        "yaw": -148.34
       },
-      "notes": "Position: Stand at middle of stairs at wall.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/flashbangs/underpass-from-connector (Dec 2026)."
+      "notes": "Position: Stand to left of door frame.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/flashbangs/a-ramp-from-a-ramp (Dec 2026)."
+    },
+    {
+      "id": "mi-t-flash-balcony-from-palace",
+      "title": "Balcony flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": 367.97,
+        "y": -2143.64
+      },
+      "fromName": "Palace",
+      "fromZ": 24.03,
+      "target": {
+        "x": -0.09,
+        "y": -2153.89
+      },
+      "targetName": "Balcony",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Stand at edge of pillar; Aim at spot",
+        "pitch": -8.25,
+        "yaw": -127.36
+      },
+      "notes": "Position: Notice this spot.\nBounces before landing.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/flashbangs/balcony-from-palace (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-flash-a-ramp-from-jungle",
+      "title": "A Ramp flash",
+      "grenade": "flash",
+      "side": "ct",
+      "from": {
+        "x": -1119.97,
+        "y": -1527.04
+      },
+      "fromName": "Jungle",
+      "fromZ": -96.85,
+      "target": {
+        "x": 306.05,
+        "y": -1580.96
+      },
+      "targetName": "A Ramp",
+      "stance": "stand",
+      "movement": "walk",
+      "click": "left",
+      "aim": {
+        "description": "Align to line and wood",
+        "pitch": -10.63,
+        "yaw": -1.78
+      },
+      "notes": "Position: Stand in corner.\nThrow: Walk + Left click throw, release at wood.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/flashbangs/a-ramp-from-jungle (Dec 2026)."
+    },
+    {
+      "id": "mi-t-flash-connector-from-top-mid-boxes",
+      "title": "Connector flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": 360.07,
+        "y": -691.97
+      },
+      "fromName": "Top Mid Boxes",
+      "fromZ": -100.11,
+      "target": {
+        "x": -667.46,
+        "y": -813.39
+      },
+      "targetName": "Connector",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim to left of middle of stick",
+        "pitch": -12.63,
+        "yaw": -175.67
+      },
+      "notes": "Position: Stand in cart corner.\nSource: csnades.gg/mirage/flashbangs/connector-from-top-mid-boxes (Dec 2026)."
     },
     {
       "id": "mi-ct-flash-mid-window-from-jungle",
@@ -515,8 +2023,8 @@
       "fromName": "Jungle",
       "fromZ": -103.97,
       "target": {
-        "x": -1092.25,
-        "y": -683.24
+        "x": -1097.9,
+        "y": -678.09
       },
       "targetName": "Mid Window",
       "stance": "stand",
@@ -530,6 +2038,240 @@
       "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/flashbangs/mid-window-from-jungle (Dec 2026)."
     },
     {
+      "id": "mi-t-flash-mid-from-outside-t-apts",
+      "title": "Mid flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": 494.65,
+        "y": 596.45
+      },
+      "fromName": "Outside T Apts",
+      "fromZ": -67.87,
+      "target": {
+        "x": -131.53,
+        "y": -378.57
+      },
+      "targetName": "Mid",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top left of splash/dirt",
+        "pitch": -2.7,
+        "yaw": -133.45
+      },
+      "notes": "Position: Stand at middle of wood.\nSource: csnades.gg/mirage/flashbangs/mid-from-outside-t-apts (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-flash-stairs-from-stairs",
+      "title": "Stairs flash",
+      "grenade": "flash",
+      "side": "ct",
+      "from": {
+        "x": -496.04,
+        "y": -1309.03
+      },
+      "fromName": "Stairs",
+      "fromZ": -95.97,
+      "target": {
+        "x": -513.49,
+        "y": -1562.5
+      },
+      "targetName": "Stairs",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at bottom of wood",
+        "pitch": -57.22,
+        "yaw": 90.71
+      },
+      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/flashbangs/stairs-from-stairs (Dec 2026)."
+    },
+    {
+      "id": "mi-t-flash-underpass-from-back-alley-stairs",
+      "title": "Underpass flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": -416.94,
+        "y": 412.87
+      },
+      "fromName": "Back Alley Stairs",
+      "fromZ": -53.93,
+      "target": {
+        "x": -951.09,
+        "y": 440.19
+      },
+      "targetName": "Underpass",
+      "stance": "stand",
+      "movement": "walk",
+      "click": "right",
+      "aim": {
+        "description": "Aim at right half of bricks",
+        "pitch": -10.32,
+        "yaw": 173.28
+      },
+      "notes": "Position: Throw from stairs.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/flashbangs/underpass-from-back-alley-stairs (Dec 2026)."
+    },
+    {
+      "id": "mi-t-flash-window-from-top-mid-boxes",
+      "title": "Window flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": 502.97,
+        "y": -627.42
+      },
+      "fromName": "Top Mid Boxes",
+      "fromZ": -96.52,
+      "target": {
+        "x": -1191.6,
+        "y": -636.92
+      },
+      "targetName": "Window",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim at edge of building",
+        "pitch": -14.18,
+        "yaw": -178.1
+      },
+      "notes": "Position: Align to cart corner.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/flashbangs/window-from-top-mid-boxes (Dec 2026)."
+    },
+    {
+      "id": "mi-t-flash-b-short-from-catwalk",
+      "title": "B Short flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": -335.27,
+        "y": -332.03
+      },
+      "fromName": "Catwalk",
+      "fromZ": -101.73,
+      "target": {
+        "x": -799.36,
+        "y": 72.71
+      },
+      "targetName": "B Short",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim on B panel",
+        "pitch": 4.22,
+        "yaw": -165.68
+      },
+      "notes": "Position: Stand roughly between windows.\nBounces before landing.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/flashbangs/b-short-from-catwalk (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-flash-top-mid-from-triple",
+      "title": "Top Mid flash",
+      "grenade": "flash",
+      "side": "ct",
+      "from": {
+        "x": -877.53,
+        "y": -2367.06
+      },
+      "fromName": "Triple",
+      "fromZ": -105.15,
+      "target": {
+        "x": -35.89,
+        "y": -856.95
+      },
+      "targetName": "Top Mid",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim between dots, at line",
+        "pitch": -13.4,
+        "yaw": 60.33
+      },
+      "notes": "Position: Stand roughly here.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/flashbangs/top-mid-from-triple (Dec 2026)."
+    },
+    {
+      "id": "mi-t-flash-a-ramp-from-t-spawn",
+      "title": "A Ramp flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": 1391.97,
+        "y": -820.45
+      },
+      "fromName": "T Spawn",
+      "fromZ": -103.97,
+      "target": {
+        "x": 84.36,
+        "y": -1524.4
+      },
+      "targetName": "A Ramp",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at corner",
+        "pitch": 0.61,
+        "yaw": -148.27
+      },
+      "notes": "Position: Stand to left of window.\nSource: csnades.gg/mirage/flashbangs/a-ramp-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "mi-both-flash-underpass-from-connector",
+      "title": "Underpass flash",
+      "grenade": "flash",
+      "side": "both",
+      "from": {
+        "x": -608.03,
+        "y": -909.38
+      },
+      "fromName": "Connector",
+      "fromZ": -171.57,
+      "target": {
+        "x": -1015.59,
+        "y": -452.45
+      },
+      "targetName": "Underpass",
+      "stance": "stand",
+      "movement": "still",
+      "click": "both",
+      "aim": {
+        "description": "Aim at lamp",
+        "pitch": -20.47,
+        "yaw": 130.59
+      },
+      "notes": "Position: Stand at middle of stairs at wall.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/flashbangs/underpass-from-connector (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-molotov-a-ramp-from-triple-box",
+      "title": "A Ramp molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": -897.99,
+        "y": -2331.14
+      },
+      "fromName": "Triple Box",
+      "fromZ": -104.99,
+      "target": {
+        "x": 280.71,
+        "y": -1528.98
+      },
+      "targetName": "A Ramp",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim at right windows",
+        "pitch": -16.47,
+        "yaw": 43.68
+      },
+      "notes": "Position: Stand roughly on the stairs.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/molotovs/a-ramp-from-triple-box (Dec 2026)."
+    },
+    {
       "id": "mi-t-molotov-dark-from-tetris",
       "title": "Dark molotov",
       "grenade": "molotov",
@@ -541,8 +2283,8 @@
       "fromName": "Tetris",
       "fromZ": -104.37,
       "target": {
-        "x": 61.02,
-        "y": -2001.4
+        "x": 56.17,
+        "y": -2009.64
       },
       "targetName": "Dark",
       "stance": "crouch",
@@ -556,30 +2298,82 @@
       "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/mirage/molotovs/dark-from-tetris (Dec 2026)."
     },
     {
-      "id": "mi-ct-molotov-underpass-from-catwalk",
-      "title": "Underpass molotov",
+      "id": "mi-t-molotov-triple-box-from-tetris",
+      "title": "Triple Box molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": -31.92,
+        "y": -1418.03
+      },
+      "fromName": "Tetris",
+      "fromZ": -104.38,
+      "target": {
+        "x": -759.7,
+        "y": -2106.06
+      },
+      "targetName": "Triple Box",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at corner",
+        "pitch": -19.26,
+        "yaw": -137.6
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/molotovs/triple-box-from-tetris (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-molotov-firebox-from-stairs",
+      "title": "Firebox molotov",
       "grenade": "molotov",
       "side": "ct",
       "from": {
-        "x": -752.03,
-        "y": 292.97
+        "x": -543.13,
+        "y": -1309.03
       },
-      "fromName": "Catwalk",
-      "fromZ": -101.82,
+      "fromName": "Stairs",
+      "fromZ": -101.97,
       "target": {
-        "x": -1010.49,
-        "y": -454.9
+        "x": -227.44,
+        "y": -2360.37
       },
-      "targetName": "Underpass",
+      "targetName": "Firebox",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at first stair",
+        "pitch": -15.87,
+        "yaw": -73.78
+      },
+      "notes": "Position: Stand in middle of light plank.\nSource: csnades.gg/mirage/molotovs/firebox-from-stairs (Dec 2026)."
+    },
+    {
+      "id": "mi-t-molotov-dark-from-palace-safe",
+      "title": "Dark molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 567.97,
+        "y": -2224.03
+      },
+      "fromName": "Palace",
+      "fromZ": 24.03,
+      "target": {
+        "x": 56.17,
+        "y": -2009.64
+      },
+      "targetName": "Dark",
       "stance": "stand",
       "movement": "run",
       "click": "left",
       "aim": {
-        "description": "Aim next to arrow/panel",
-        "pitch": 0.28,
-        "yaw": -102.94
+        "description": "Aim at top middle of corner",
+        "pitch": -9.68,
+        "yaw": -164.34
       },
-      "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/mirage/molotovs/underpass-from-catwalk (Dec 2026)."
+      "notes": "Position: Stand at edge of middle pillar.\nThrow: Run + Left click throw, release at doorframe.\nBounces before landing.\nSource: csnades.gg/mirage/molotovs/dark-from-palace-safe (Dec 2026)."
     },
     {
       "id": "mi-t-molotov-van-from-b-apts",
@@ -593,8 +2387,8 @@
       "fromName": "B Apts",
       "fromZ": -15.94,
       "target": {
-        "x": -2164.19,
-        "y": 749.09
+        "x": -2170.25,
+        "y": 767.95
       },
       "targetName": "Van",
       "stance": "stand",
@@ -608,56 +2402,30 @@
       "notes": "Position: Stand roughly at couch.\nSource: csnades.gg/mirage/molotovs/van-from-b-apts (Dec 2026)."
     },
     {
-      "id": "mi-t-molotov-window-from-top-mid-boxes",
-      "title": "Window molotov",
+      "id": "mi-t-molotov-bench-from-b-apts",
+      "title": "Bench molotov",
       "grenade": "molotov",
       "side": "t",
       "from": {
-        "x": 502.97,
-        "y": -629.5
+        "x": -1346.34,
+        "y": 756.23
       },
-      "fromName": "Top Mid Boxes",
-      "fromZ": -96.52,
+      "fromName": "B Apts",
+      "fromZ": -15.97,
       "target": {
-        "x": -1181.46,
-        "y": -628.02
+        "x": -2573.78,
+        "y": 343.66
       },
-      "targetName": "Window",
+      "targetName": "Bench",
       "stance": "stand",
       "movement": "run",
       "click": "left",
       "aim": {
-        "description": "Aim at bottom of antenna",
-        "pitch": -13.77,
-        "yaw": 179.75
+        "description": "Aim middle of window",
+        "pitch": -6.77,
+        "yaw": -161.05
       },
-      "notes": "Position: Stand behind cart.\nSource: csnades.gg/mirage/molotovs/window-from-top-mid-boxes (Dec 2026)."
-    },
-    {
-      "id": "mi-ct-molotov-top-mid-boxes-from-window-blind",
-      "title": "Top Mid Boxes molotov",
-      "grenade": "molotov",
-      "side": "ct",
-      "from": {
-        "x": -1247.97,
-        "y": -924.03
-      },
-      "fromName": "Window",
-      "fromZ": -103.96,
-      "target": {
-        "x": 427.94,
-        "y": -664.53
-      },
-      "targetName": "Top Mid Boxes",
-      "stance": "stand",
-      "movement": "run",
-      "click": "left",
-      "aim": {
-        "description": "Align vertically to line and aim straight; Move to back wall of window",
-        "pitch": -17.39,
-        "yaw": 0.43
-      },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/molotovs/top-mid-boxes-from-window-blind (Dec 2026)."
+      "notes": "Position: Stand in middle.\nSource: csnades.gg/mirage/molotovs/bench-from-b-apts (Dec 2026)."
     },
     {
       "id": "mi-ct-molotov-b-apts-from-b-site",
@@ -671,8 +2439,8 @@
       "fromName": "B Site",
       "fromZ": -95.97,
       "target": {
-        "x": -1431.91,
-        "y": 719.78
+        "x": -1436.18,
+        "y": 735.05
       },
       "targetName": "B Apts",
       "stance": "stand",
@@ -686,30 +2454,368 @@
       "notes": "Position: Stand roughly here.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/molotovs/b-apts-from-b-site (Dec 2026)."
     },
     {
-      "id": "mi-t-he-jungle-from-underpass",
-      "title": "Jungle HE",
+      "id": "mi-ct-molotov-underpass-from-catwalk",
+      "title": "Underpass molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": -752.03,
+        "y": 292.97
+      },
+      "fromName": "Catwalk",
+      "fromZ": -101.82,
+      "target": {
+        "x": -1015.57,
+        "y": -448.74
+      },
+      "targetName": "Underpass",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim next to arrow/panel",
+        "pitch": 0.28,
+        "yaw": -102.94
+      },
+      "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/mirage/molotovs/underpass-from-catwalk (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-molotov-chair-from-b-short",
+      "title": "Chair molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": -1042.08,
+        "y": 295.97
+      },
+      "fromName": "B Short",
+      "fromZ": -100.85,
+      "target": {
+        "x": -326.37,
+        "y": -892.71
+      },
+      "targetName": "Chair",
+      "stance": "stand",
+      "movement": "walk",
+      "click": "left",
+      "aim": {
+        "description": "Aim at antenna",
+        "pitch": -15.58,
+        "yaw": -58.09
+      },
+      "notes": "Position: Stand at right of doorframe.\nSource: csnades.gg/mirage/molotovs/chair-from-b-short (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-molotov-underpass-from-jungle",
+      "title": "Underpass molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": -1291.97,
+        "y": -1063.63
+      },
+      "fromName": "Jungle",
+      "fromZ": -103.97,
+      "target": {
+        "x": -1015.57,
+        "y": -448.74
+      },
+      "targetName": "Underpass",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at middle of window",
+        "pitch": 0.11,
+        "yaw": 63.78
+      },
+      "notes": "Position: Stand at middle of right plank.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/molotovs/underpass-from-jungle (Dec 2026)."
+    },
+    {
+      "id": "mi-t-molotov-window-from-top-mid-boxes",
+      "title": "Window molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 502.97,
+        "y": -629.5
+      },
+      "fromName": "Top Mid Boxes",
+      "fromZ": -96.52,
+      "target": {
+        "x": -1187.25,
+        "y": -622.12
+      },
+      "targetName": "Window",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim at bottom of antenna",
+        "pitch": -13.77,
+        "yaw": 179.75
+      },
+      "notes": "Position: Stand behind cart.\nSource: csnades.gg/mirage/molotovs/window-from-top-mid-boxes (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-molotov-a-default-from-top-connector",
+      "title": "A Default molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": -618.03,
+        "y": -1255.19
+      },
+      "fromName": "Top Connector",
+      "fromZ": -103.97,
+      "target": {
+        "x": -316.2,
+        "y": -2193.24
+      },
+      "targetName": "A Default",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at stairs corner",
+        "pitch": -13.66,
+        "yaw": -71.64
+      },
+      "notes": "Position: Stand at left of top connector.\nSource: csnades.gg/mirage/molotovs/a-default-from-top-connector (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-molotov-top-mid-boxes-from-window-blind",
+      "title": "Top Mid Boxes molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": -1247.97,
+        "y": -924.03
+      },
+      "fromName": "Window",
+      "fromZ": -103.96,
+      "target": {
+        "x": 426.16,
+        "y": -666.34
+      },
+      "targetName": "Top Mid Boxes",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Align vertically to line and aim straight; Move to back wall of window",
+        "pitch": -17.39,
+        "yaw": 0.43
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/molotovs/top-mid-boxes-from-window-blind (Dec 2026)."
+    },
+    {
+      "id": "mi-t-molotov-empty-pillar-from-b-apts",
+      "title": "Empty Pillar molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": -1421.04,
+        "y": 807.97
+      },
+      "fromName": "B Apts",
+      "fromZ": 0.73,
+      "target": {
+        "x": -2217.37,
+        "y": -65.49
+      },
+      "targetName": "Empty Pillar",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim at dark spot between grill",
+        "pitch": -8.55,
+        "yaw": -142.44
+      },
+      "notes": "Position: Stand at second step up.\nSource: csnades.gg/mirage/molotovs/empty-pillar-from-b-apts (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-molotov-tetris-from-behind-triple",
+      "title": "Tetris molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": -890.26,
+        "y": -2308.12
+      },
+      "fromName": "Behind Triple",
+      "fromZ": -106.34,
+      "target": {
+        "x": -69.12,
+        "y": -1486.67
+      },
+      "targetName": "Tetris",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of building",
+        "pitch": -20.24,
+        "yaw": 46.56
+      },
+      "notes": "Position: Stand at edge.\nSource: csnades.gg/mirage/molotovs/tetris-from-behind-triple (Dec 2026)."
+    },
+    {
+      "id": "mi-t-molotov-default-a-from-ramp",
+      "title": "Default A molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 243.46,
+        "y": -1436.03
+      },
+      "fromName": "Ramp",
+      "fromZ": -111.97,
+      "target": {
+        "x": -316.2,
+        "y": -2193.24
+      },
+      "targetName": "Default A",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Align to hole in wall and top border",
+        "pitch": -16.2,
+        "yaw": -122.12
+      },
+      "notes": "Position: Stand at wall.\nSource: csnades.gg/mirage/molotovs/default-a-from-ramp (Dec 2026)."
+    },
+    {
+      "id": "mi-t-molotov-market-from-default-b",
+      "title": "Market molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": -1969.03,
+        "y": 450.03
+      },
+      "fromName": "Default B",
+      "fromZ": -95.97,
+      "target": {
+        "x": -1920.4,
+        "y": -415.09
+      },
+      "targetName": "Market",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "both",
+      "aim": {
+        "description": "Align to bright line and center of vertical plank",
+        "pitch": 6.27,
+        "yaw": -86.7
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/molotovs/market-from-default-b (Dec 2026)."
+    },
+    {
+      "id": "mi-t-molotov-top-ladder-from-under-chair",
+      "title": "Top Ladder molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": -384.13,
+        "y": -788.97
+      },
+      "fromName": "Under Chair",
+      "fromZ": -199.25,
+      "target": {
+        "x": -1103.52,
+        "y": -129.72
+      },
+      "targetName": "Top Ladder",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim a bit below center of vertical white box",
+        "pitch": 6.51,
+        "yaw": 129.45
+      },
+      "notes": "Position: Stand at wall under line.\nThrow: Run + Left click throw, release late.\nSource: csnades.gg/mirage/molotovs/top-ladder-from-under-chair (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-he-top-mid-boxes-from-window",
+      "title": "Top Mid Boxes HE",
+      "grenade": "he",
+      "side": "ct",
+      "from": {
+        "x": -1247.97,
+        "y": -924.04
+      },
+      "fromName": "Window",
+      "fromZ": -103.97,
+      "target": {
+        "x": 396.34,
+        "y": -655.09
+      },
+      "targetName": "Top Mid Boxes",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Align to line and dirt on wall",
+        "pitch": -15.73,
+        "yaw": 0.71
+      },
+      "notes": "Position: Stand in corner.\nThrow: Walk to back of window, Run + Left click throw.\nSource: csnades.gg/mirage/hegrenades/top-mid-boxes-from-window (Dec 2026)."
+    },
+    {
+      "id": "mi-t-he-window-from-top-mid-boxes",
+      "title": "Window HE",
       "grenade": "he",
       "side": "t",
       "from": {
-        "x": -1057.12,
-        "y": -380.03
+        "x": 502.97,
+        "y": -626.64
       },
-      "fromName": "Underpass",
-      "fromZ": -199.97,
+      "fromName": "Top Mid Boxes",
+      "fromZ": -96.52,
       "target": {
-        "x": -1261.33,
-        "y": -1493.46
+        "x": -1187.33,
+        "y": -636.94
       },
-      "targetName": "Jungle",
+      "targetName": "Window",
       "stance": "stand",
-      "movement": "jump",
+      "movement": "run",
       "click": "left",
       "aim": {
-        "description": "Aim at above white dirt, aligned to dot",
-        "pitch": 8.28,
-        "yaw": -99.86
+        "description": "Aim at edge of building",
+        "pitch": -14.14,
+        "yaw": -178.11
       },
-      "notes": "Position: Stand at edge of underpass wall.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/hegrenades/jungle-from-underpass (Dec 2026)."
+      "notes": "Position: Align to cart corner.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/hegrenades/window-from-top-mid-boxes (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-he-a-ramp-from-jungle",
+      "title": "A Ramp HE",
+      "grenade": "he",
+      "side": "ct",
+      "from": {
+        "x": -1119.97,
+        "y": -1527.05
+      },
+      "fromName": "Jungle",
+      "fromZ": -96.85,
+      "target": {
+        "x": 327.67,
+        "y": -1529.19
+      },
+      "targetName": "A Ramp",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim at wooden stick",
+        "pitch": -8.69,
+        "yaw": -1.83
+      },
+      "notes": "Position: Stand in corner.\nThrow: Run + Left click throw, release at stairs.\nSource: csnades.gg/mirage/hegrenades/a-ramp-from-jungle (Dec 2026)."
     },
     {
       "id": "mi-ct-he-default-from-top-connector",
@@ -723,8 +2829,8 @@
       "fromName": "Top Connector",
       "fromZ": -103.97,
       "target": {
-        "x": -369.81,
-        "y": -2207.72
+        "x": -376.08,
+        "y": -2215.21
       },
       "targetName": "Default",
       "stance": "stand",
@@ -738,6 +2844,32 @@
       "notes": "Position: Stand at edge of wall.\nSource: csnades.gg/mirage/hegrenades/default-from-top-connector (Dec 2026)."
     },
     {
+      "id": "mi-ct-he-deep-apts-from-van",
+      "title": "Deep Apts HE",
+      "grenade": "he",
+      "side": "ct",
+      "from": {
+        "x": -2325.24,
+        "y": 812.55
+      },
+      "fromName": "Van",
+      "fromZ": -57.08,
+      "target": {
+        "x": -1099.22,
+        "y": 681.68
+      },
+      "targetName": "Deep Apts",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Align to deep ceiling and door frame",
+        "pitch": -14.64,
+        "yaw": -7.62
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/hegrenades/deep-apts-from-van (Dec 2026)."
+    },
+    {
       "id": "mi-ct-he-tetris-from-jungle",
       "title": "Tetris HE",
       "grenade": "he",
@@ -749,8 +2881,8 @@
       "fromName": "Jungle",
       "fromZ": -96.85,
       "target": {
-        "x": -77.64,
-        "y": -1504.27
+        "x": -82.04,
+        "y": -1508.84
       },
       "targetName": "Tetris",
       "stance": "stand",
@@ -762,6 +2894,84 @@
         "yaw": 0.43
       },
       "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/hegrenades/tetris-from-jungle (Dec 2026)."
+    },
+    {
+      "id": "mi-t-he-jungle-from-underpass",
+      "title": "Jungle HE",
+      "grenade": "he",
+      "side": "t",
+      "from": {
+        "x": -1057.12,
+        "y": -380.03
+      },
+      "fromName": "Underpass",
+      "fromZ": -199.97,
+      "target": {
+        "x": -1268.71,
+        "y": -1492.46
+      },
+      "targetName": "Jungle",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at above white dirt, aligned to dot",
+        "pitch": 8.28,
+        "yaw": -99.86
+      },
+      "notes": "Position: Stand at edge of underpass wall.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/hegrenades/jungle-from-underpass (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-he-underpass-from-catwalk",
+      "title": "Underpass HE",
+      "grenade": "he",
+      "side": "ct",
+      "from": {
+        "x": -752.03,
+        "y": 292.97
+      },
+      "fromName": "Catwalk",
+      "fromZ": -101.82,
+      "target": {
+        "x": -1007.01,
+        "y": -445.08
+      },
+      "targetName": "Underpass",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim to right of B panel",
+        "pitch": 1.15,
+        "yaw": -102.98
+      },
+      "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/mirage/hegrenades/underpass-from-catwalk (Dec 2026)."
+    },
+    {
+      "id": "mi-ct-he-chair-from-b-short",
+      "title": "Chair HE",
+      "grenade": "he",
+      "side": "ct",
+      "from": {
+        "x": -1067.28,
+        "y": 296.63
+      },
+      "fromName": "B Short",
+      "fromZ": -100.43,
+      "target": {
+        "x": -330.54,
+        "y": -874.17
+      },
+      "targetName": "Chair",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim at antenna",
+        "pitch": -15.41,
+        "yaw": -57.46
+      },
+      "notes": "Position: Stand at right of door frame.\nSource: csnades.gg/mirage/hegrenades/chair-from-b-short (Dec 2026)."
     }
   ]
 }
