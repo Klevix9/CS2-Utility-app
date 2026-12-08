@@ -8,5 +8,786 @@
     "scale": 5.22,
     "sizePx": 1024
   },
-  "lineups": []
+  "lineups": [
+    {
+      "id": "au-t-smoke-top-mid-from-t-spawn",
+      "title": "Top Mid smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -299.21,
+        "y": -1723.97
+      },
+      "fromName": "T Spawn",
+      "fromZ": 65.87,
+      "target": {
+        "x": -116.26,
+        "y": 448.75
+      },
+      "targetName": "Top Mid",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim to top left of wood pole",
+        "pitch": -8.48,
+        "yaw": 80.72
+      },
+      "notes": "Position: Stand at middle pillar.\nSource: csnades.gg/anubis/smokes/top-mid-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "au-t-smoke-ebox-from-t-spawn-b",
+      "title": "EBox smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -568.03,
+        "y": -1279.03
+      },
+      "fromName": "T Spawn",
+      "fromZ": 66.03,
+      "target": {
+        "x": -690.8,
+        "y": 322.25
+      },
+      "targetName": "EBox",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at lowest part of tarp",
+        "pitch": -31.11,
+        "yaw": 95.5
+      },
+      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/anubis/smokes/ebox-from-t-spawn-b (Dec 2026)."
+    },
+    {
+      "id": "au-t-smoke-b-site-from-ruins-d",
+      "title": "B Site smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1016.03,
+        "y": -201.04
+      },
+      "fromName": "Ruins",
+      "fromZ": 64.03,
+      "target": {
+        "x": -1252.46,
+        "y": 771.29
+      },
+      "targetName": "B Site",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at small edge/V",
+        "pitch": -47.93,
+        "yaw": 125.47
+      },
+      "notes": "Position: Stand at door.\nBounces before landing.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/anubis/smokes/b-site-from-ruins-d (Dec 2026)."
+    },
+    {
+      "id": "au-t-smoke-heaven-from-t-upper",
+      "title": "Heaven smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1493.97,
+        "y": 157.03
+      },
+      "fromName": "T Upper",
+      "fromZ": 64.03,
+      "target": {
+        "x": 1039.23,
+        "y": 2145.82
+      },
+      "targetName": "Heaven",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim between round decorations",
+        "pitch": -20.23,
+        "yaw": 101.99
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/anubis/smokes/heaven-from-t-upper (Dec 2026)."
+    },
+    {
+      "id": "au-t-smoke-temple-from-ruins",
+      "title": "Temple smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1239.05,
+        "y": -343.73
+      },
+      "fromName": "Ruins",
+      "fromZ": 86.57,
+      "target": {
+        "x": -940.81,
+        "y": 1083.71
+      },
+      "targetName": "Temple",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at first decoration",
+        "pitch": -46.65,
+        "yaw": 73.84
+      },
+      "notes": "Position: Stand at edge of first step.\nSource: csnades.gg/anubis/smokes/temple-from-ruins (Dec 2026)."
+    },
+    {
+      "id": "au-ct-smoke-bridge-from-ct-spawn",
+      "title": "Bridge smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -368.95,
+        "y": 2360.89
+      },
+      "fromName": "CT Spawn",
+      "fromZ": 88.03,
+      "target": {
+        "x": -118.05,
+        "y": 42.76
+      },
+      "targetName": "Bridge",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip",
+        "pitch": -31.76,
+        "yaw": -82.27
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/anubis/smokes/bridge-from-ct-spawn (Dec 2026)."
+    },
+    {
+      "id": "au-t-smoke-connector-from-t-upper",
+      "title": "Connector smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1279.32,
+        "y": 571.97
+      },
+      "fromName": "T Upper",
+      "fromZ": 65.79,
+      "target": {
+        "x": 580.41,
+        "y": 1294.31
+      },
+      "targetName": "Connector",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top of arch",
+        "pitch": -11.48,
+        "yaw": 125.52
+      },
+      "notes": "Position: Stand at edge of wall.\nSource: csnades.gg/anubis/smokes/connector-from-t-upper (Dec 2026)."
+    },
+    {
+      "id": "au-t-smoke-mid-from-t-spawn",
+      "title": "Mid smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -299.56,
+        "y": -1725.97
+      },
+      "fromName": "T Spawn",
+      "fromZ": 69.24,
+      "target": {
+        "x": -116.26,
+        "y": 448.75
+      },
+      "targetName": "Mid",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim to middle right of last rectangle",
+        "pitch": -10.77,
+        "yaw": 80.99
+      },
+      "notes": "Position: Stand at middle pillar.\nSource: csnades.gg/anubis/smokes/mid-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "au-t-smoke-ct-from-ruins",
+      "title": "CT smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1321.33,
+        "y": -491.97
+      },
+      "fromName": "Ruins",
+      "fromZ": 161.13,
+      "target": {
+        "x": -1215.37,
+        "y": 971.59
+      },
+      "targetName": "CT",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim between last decorations",
+        "pitch": -35.33,
+        "yaw": 80.22
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/anubis/smokes/ct-from-ruins (Dec 2026)."
+    },
+    {
+      "id": "au-t-smoke-back-site-from-ruins-b",
+      "title": "Back Site smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1016.03,
+        "y": -200.5
+      },
+      "fromName": "Ruins",
+      "fromZ": 64.03,
+      "target": {
+        "x": -917.26,
+        "y": 564.57
+      },
+      "targetName": "Back Site",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim between first decorations",
+        "pitch": -28.16,
+        "yaw": 126.11
+      },
+      "notes": "Position: Stand in middle of door.\nBounces before landing.\nSource: csnades.gg/anubis/smokes/back-site-from-ruins-b (Dec 2026)."
+    },
+    {
+      "id": "au-ct-smoke-b-main-from-ct-spawn",
+      "title": "B Main smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -368.94,
+        "y": 2360.89
+      },
+      "fromName": "CT Spawn",
+      "fromZ": 88.03,
+      "target": {
+        "x": -1564.51,
+        "y": 366.38
+      },
+      "targetName": "B Main",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top right of brick/where lines meet",
+        "pitch": -19.5,
+        "yaw": -119.05
+      },
+      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/anubis/smokes/b-main-from-ct-spawn (Dec 2026)."
+    },
+    {
+      "id": "au-ct-smoke-canals-from-ct-spawn",
+      "title": "Canals smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -368.95,
+        "y": 2360.9
+      },
+      "fromName": "CT Spawn",
+      "fromZ": 88.03,
+      "target": {
+        "x": 477.06,
+        "y": 143.5
+      },
+      "targetName": "Canals",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to right of dark line and bottom border",
+        "pitch": -30.44,
+        "yaw": -71.98
+      },
+      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/anubis/smokes/canals-from-ct-spawn (Dec 2026)."
+    },
+    {
+      "id": "au-ct-smoke-a-main-from-ct-spawn",
+      "title": "A Main smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -890.44,
+        "y": 2157.36
+      },
+      "fromName": "CT Spawn",
+      "fromZ": 80.06,
+      "target": {
+        "x": 1333.43,
+        "y": 854.88
+      },
+      "targetName": "A Main",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align to top right of brick and top of building",
+        "pitch": -22.65,
+        "yaw": -31.57
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/anubis/smokes/a-main-from-ct-spawn (Dec 2026)."
+    },
+    {
+      "id": "au-t-smoke-platform-from-water",
+      "title": "Platform smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1149.97,
+        "y": 610.03
+      },
+      "fromName": "Water",
+      "fromZ": -124.83,
+      "target": {
+        "x": 928.09,
+        "y": 1570.62
+      },
+      "targetName": "Platform",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at crack at wall",
+        "pitch": -5.44,
+        "yaw": 117.8
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/anubis/smokes/platform-from-water (Dec 2026)."
+    },
+    {
+      "id": "au-t-smoke-mid-b-door-from-street",
+      "title": "Mid B Door smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 837.97,
+        "y": -717.94
+      },
+      "fromName": "Street",
+      "fromZ": 52.03,
+      "target": {
+        "x": 69.62,
+        "y": 1553.02
+      },
+      "targetName": "Mid B Door",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at 4th square",
+        "pitch": -33.08,
+        "yaw": 107.76
+      },
+      "notes": "Position: Stand between phones.\nSource: csnades.gg/anubis/smokes/mid-b-door-from-street (Dec 2026)."
+    },
+    {
+      "id": "au-t-smoke-window-from-t-spawn",
+      "title": "Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -79.72,
+        "y": -1300.03
+      },
+      "fromName": "T Spawn",
+      "fromZ": 66.03,
+      "target": {
+        "x": 255.89,
+        "y": 411.49
+      },
+      "targetName": "Window",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at corner",
+        "pitch": -28.75,
+        "yaw": 83.54
+      },
+      "notes": "Position: Stand at edge.\nSource: csnades.gg/anubis/smokes/window-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "au-t-flash-a-main-from-water",
+      "title": "A Main flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": 732.03,
+        "y": 520.03
+      },
+      "fromName": "Water",
+      "fromZ": -87.97,
+      "target": {
+        "x": 1618.09,
+        "y": 910.43
+      },
+      "targetName": "A Main",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip",
+        "pitch": -6.75,
+        "yaw": 29.05
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/anubis/flashbangs/a-main-from-water (Dec 2026)."
+    },
+    {
+      "id": "au-t-flash-bridge-from-ruins",
+      "title": "Bridge flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": -706.21,
+        "y": -705.84
+      },
+      "fromName": "Ruins",
+      "fromZ": 170.54,
+      "target": {
+        "x": -133.02,
+        "y": 166.15
+      },
+      "targetName": "Bridge",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at line on bricks",
+        "pitch": 8.13,
+        "yaw": 63.83
+      },
+      "notes": "Position: Stand at edge.\nSource: csnades.gg/anubis/flashbangs/bridge-from-ruins (Dec 2026)."
+    },
+    {
+      "id": "au-t-flash-b-site-from-ruins",
+      "title": "B Site flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": -1016.03,
+        "y": -200.75
+      },
+      "fromName": "Ruins",
+      "fromZ": 64.03,
+      "target": {
+        "x": -1311.11,
+        "y": 370.64
+      },
+      "targetName": "B Site",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at edge/shadow",
+        "pitch": -48.45,
+        "yaw": 122.51
+      },
+      "notes": "Position: Stand at middle of door.\nSource: csnades.gg/anubis/flashbangs/b-site-from-ruins (Dec 2026)."
+    },
+    {
+      "id": "au-ct-flash-water-from-heaven",
+      "title": "Water flash",
+      "grenade": "flash",
+      "side": "ct",
+      "from": {
+        "x": 750.03,
+        "y": 2040.54
+      },
+      "fromName": "Heaven",
+      "fromZ": 24.03,
+      "target": {
+        "x": 883.81,
+        "y": 912.96
+      },
+      "targetName": "Water",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of rock",
+        "pitch": -21.47,
+        "yaw": -81.19
+      },
+      "notes": "Position: Stand at middle of pillar.\nSource: csnades.gg/anubis/flashbangs/water-from-heaven (Dec 2026)."
+    },
+    {
+      "id": "au-t-flash-a-site-from-water",
+      "title": "A Site flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": 867.64,
+        "y": 678.73
+      },
+      "fromName": "Water",
+      "fromZ": -124.82,
+      "target": {
+        "x": 1316.09,
+        "y": 1610.4
+      },
+      "targetName": "A Site",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at intersection of brick lines",
+        "pitch": -6.91,
+        "yaw": 62.0
+      },
+      "notes": "Position: Stand on lily pad flower.\nSource: csnades.gg/anubis/flashbangs/a-site-from-water (Dec 2026)."
+    },
+    {
+      "id": "au-t-molotov-backsite-from-ebox-b",
+      "title": "Backsite molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": -789.97,
+        "y": 52.03
+      },
+      "fromName": "EBox",
+      "fromZ": -27.54,
+      "target": {
+        "x": -668.91,
+        "y": 594.55
+      },
+      "targetName": "Backsite",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at notch on wire",
+        "pitch": -23.75,
+        "yaw": 72.05
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/anubis/molotovs/backsite-from-ebox-b (Dec 2026)."
+    },
+    {
+      "id": "au-t-molotov-top-mid-from-bridge",
+      "title": "Top Mid molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": -530.42,
+        "y": -340.03
+      },
+      "fromName": "Bridge",
+      "fromZ": 130.03,
+      "target": {
+        "x": -83.87,
+        "y": 756.99
+      },
+      "targetName": "Top Mid",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at center of light bricks on building",
+        "pitch": -16.37,
+        "yaw": 63.63
+      },
+      "notes": "Position: Stand at edge of wall, align with notch in bricks.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/anubis/molotovs/top-mid-from-bridge (Dec 2026)."
+    },
+    {
+      "id": "au-t-molotov-plat-from-a-main",
+      "title": "Plat molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 1803.97,
+        "y": 1560.02
+      },
+      "fromName": "A Main",
+      "fromZ": -87.3,
+      "target": {
+        "x": 835.19,
+        "y": 1612.05
+      },
+      "targetName": "Plat",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim between decorations",
+        "pitch": -25.49,
+        "yaw": 175.69
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/anubis/molotovs/plat-from-a-main (Dec 2026)."
+    },
+    {
+      "id": "au-t-molotov-b-pillar-from-ruins-b",
+      "title": "B Pillar molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": -1016.03,
+        "y": -49.25
+      },
+      "fromName": "Ruins",
+      "fromZ": 64.03,
+      "target": {
+        "x": -1063.13,
+        "y": 318.4
+      },
+      "targetName": "B Pillar",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim below dark spot",
+        "pitch": -54.59,
+        "yaw": 103.2
+      },
+      "notes": "Position: Stand at black dot.\nSource: csnades.gg/anubis/molotovs/b-pillar-from-ruins-b (Dec 2026)."
+    },
+    {
+      "id": "au-t-molotov-window-from-ruins",
+      "title": "Window molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": -1151.93,
+        "y": -1143.98
+      },
+      "fromName": "Ruins",
+      "fromZ": 128.03,
+      "target": {
+        "x": 271.91,
+        "y": 524.5
+      },
+      "targetName": "Window",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim left of corner of stairs",
+        "pitch": 9.26,
+        "yaw": 47.99
+      },
+      "notes": "Position: Stand in corner.\nThrow: Run + Jump + Left click throw Release at 2nd stair.\nSource: csnades.gg/anubis/molotovs/window-from-ruins (Dec 2026)."
+    },
+    {
+      "id": "au-ct-molotov-b-default-from-sniper",
+      "title": "B Default molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": -1146.14,
+        "y": 1759.91
+      },
+      "fromName": "Sniper",
+      "fromZ": 112.03,
+      "target": {
+        "x": -1180.88,
+        "y": 586.04
+      },
+      "targetName": "B Default",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at scaffolding between pillar and bricks",
+        "pitch": -8.4,
+        "yaw": -92.14
+      },
+      "notes": "Position: Stand at pillar/corner.\nSource: csnades.gg/anubis/molotovs/b-default-from-sniper (Dec 2026)."
+    },
+    {
+      "id": "au-ct-he-a-main-from-plat",
+      "title": "A Main HE",
+      "grenade": "he",
+      "side": "ct",
+      "from": {
+        "x": 935.19,
+        "y": 1566.77
+      },
+      "fromName": "Plat",
+      "fromZ": -23.97,
+      "target": {
+        "x": 1235.19,
+        "y": 855.22
+      },
+      "targetName": "A Main",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at intersection of lines",
+        "pitch": -1.49,
+        "yaw": -63.74
+      },
+      "notes": "Position: Stand at middle of railing.\nSource: csnades.gg/anubis/hegrenades/a-main-from-plat (Dec 2026)."
+    },
+    {
+      "id": "au-t-he-b-pillar-from-ruins",
+      "title": "B Pillar HE",
+      "grenade": "he",
+      "side": "t",
+      "from": {
+        "x": -1016.03,
+        "y": -48.59
+      },
+      "fromName": "Ruins",
+      "fromZ": 64.03,
+      "target": {
+        "x": -1026.82,
+        "y": 343.97
+      },
+      "targetName": "B Pillar",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at line below dark spot",
+        "pitch": -54.69,
+        "yaw": 103.11
+      },
+      "notes": "Position: Stand at dark notch.\nSource: csnades.gg/anubis/hegrenades/b-pillar-from-ruins (Dec 2026)."
+    },
+    {
+      "id": "au-ct-he-water-corner-from-plat",
+      "title": "Water Corner HE",
+      "grenade": "he",
+      "side": "ct",
+      "from": {
+        "x": 866.94,
+        "y": 1291.04
+      },
+      "fromName": "Plat",
+      "fromZ": -24.13,
+      "target": {
+        "x": 847.23,
+        "y": 825.72
+      },
+      "targetName": "Water Corner",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Use the exact angle below.",
+        "pitch": -53.71,
+        "yaw": -90.05
+      },
+      "notes": "Position: Stand roughly in front to wall Aim at any tooth on ceiling Left click throw.\nSource: csnades.gg/anubis/hegrenades/water-corner-from-plat (Dec 2026)."
+    }
+  ]
 }

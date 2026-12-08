@@ -23,6 +23,28 @@ class CoreTest {
     }
 
     @Test
+    fun `bundled lineups have unique ids, sit on the radar and recorded ones have setpos and setang`() {
+        for (f in File(dataDir, "maps").listFiles { f -> f.extension == "json" }!!) {
+            val m = MapParser.parse(f.readText())
+            val proj = RadarProjection(m.radar)
+            assertEquals(m.lineups.size, m.lineups.map { it.id }.toSet().size, "duplicate ids in ${f.name}")
+            for (l in m.lineups) {
+                for (p in listOf(l.from, l.target)) {
+                    val (u, v) = proj.toRadar(p)
+                    assertTrue(u in 0.0..1.0 && v in 0.0..1.0, "${l.id} is off the ${m.id} radar")
+                }
+                if (!l.placeholder) {
+                    assertTrue(l.fromZ != null && l.aim.pitch != null && l.aim.yaw != null, "${l.id} lacks setpos/setang")
+                    assertTrue(l.aim.description.isNotBlank(), "${l.id} has no aim text")
+                }
+            }
+        }
+        val real = File(dataDir, "maps").listFiles { f -> f.extension == "json" }!!
+            .associate { it.nameWithoutExtension to MapParser.parse(it.readText()).lineups.count { l -> !l.placeholder } }
+        assertTrue(real.values.all { it >= 20 }, "every map ships real lineups: $real")
+    }
+
+    @Test
     fun `bundled radar images are square at sizePx`() {
         for (f in File(dataDir, "maps").listFiles { f -> f.extension == "json" }!!) {
             val r = MapParser.parse(f.readText()).radar

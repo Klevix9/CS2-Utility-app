@@ -480,29 +480,6 @@
   },
   "lineups": [
     {
-      "id": "d2-t-smoke-xbox-from-t-spawn",
-      "title": "Xbox smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": -358,
-        "y": -771
-      },
-      "fromName": "T spawn",
-      "target": {
-        "x": -358,
-        "y": 1347
-      },
-      "targetName": "Xbox",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Not recorded yet. Stand here on a practice server, find the aim point and save it with getpos."
-      },
-      "placeholder": true
-    },
-    {
       "id": "d2-t-smoke-xbox-from-top-mid",
       "title": "Xbox smoke",
       "grenade": "smoke",
@@ -542,29 +519,6 @@
       "targetName": "Xbox",
       "stance": "stand",
       "movement": "run_jump",
-      "click": "left",
-      "aim": {
-        "description": "Not recorded yet. Stand here on a practice server, find the aim point and save it with getpos."
-      },
-      "placeholder": true
-    },
-    {
-      "id": "d2-t-smoke-ct-cross-from-outside-long",
-      "title": "CT cross smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": 498,
-        "y": -95
-      },
-      "fromName": "Outside long",
-      "target": {
-        "x": 408,
-        "y": 2293
-      },
-      "targetName": "CT cross",
-      "stance": "stand",
-      "movement": "jump",
       "click": "left",
       "aim": {
         "description": "Not recorded yet. Stand here on a practice server, find the aim point and save it with getpos."
@@ -618,29 +572,6 @@
       "placeholder": true
     },
     {
-      "id": "d2-t-smoke-short-stairs-from-t-spawn",
-      "title": "Short stairs smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": -358,
-        "y": -771
-      },
-      "fromName": "T spawn",
-      "target": {
-        "x": 137,
-        "y": 2068
-      },
-      "targetName": "Short stairs",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Not recorded yet. Stand here on a practice server, find the aim point and save it with getpos."
-      },
-      "placeholder": true
-    },
-    {
       "id": "d2-t-smoke-short-stairs-from-top-mid",
       "title": "Short stairs smoke",
       "grenade": "smoke",
@@ -657,29 +588,6 @@
       "targetName": "Short stairs",
       "stance": "stand",
       "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Not recorded yet. Stand here on a practice server, find the aim point and save it with getpos."
-      },
-      "placeholder": true
-    },
-    {
-      "id": "d2-t-smoke-b-doors-from-upper-tunnels",
-      "title": "B doors smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": -1845,
-        "y": 1211
-      },
-      "fromName": "Upper tunnels",
-      "target": {
-        "x": -1214,
-        "y": 2113
-      },
-      "targetName": "B doors",
-      "stance": "stand",
-      "movement": "still",
       "click": "left",
       "aim": {
         "description": "Not recorded yet. Stand here on a practice server, find the aim point and save it with getpos."
@@ -733,29 +641,6 @@
       "placeholder": true
     },
     {
-      "id": "d2-t-smoke-b-window-from-outside-tunnels",
-      "title": "B window smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": -1755,
-        "y": -5
-      },
-      "fromName": "Outside tunnels",
-      "target": {
-        "x": -1395,
-        "y": 2924
-      },
-      "targetName": "B window",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Not recorded yet. Stand here on a practice server, find the aim point and save it with getpos."
-      },
-      "placeholder": true
-    },
-    {
       "id": "d2-t-smoke-b-window-from-upper-tunnels",
       "title": "B window smoke",
       "grenade": "smoke",
@@ -779,29 +664,6 @@
       "placeholder": true
     },
     {
-      "id": "d2-t-smoke-mid-doors-from-top-mid",
-      "title": "Mid doors smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": -403,
-        "y": 40
-      },
-      "fromName": "Top mid",
-      "target": {
-        "x": -403,
-        "y": 1842
-      },
-      "targetName": "Mid doors",
-      "stance": "stand",
-      "movement": "still",
-      "click": "left",
-      "aim": {
-        "description": "Not recorded yet. Stand here on a practice server, find the aim point and save it with getpos."
-      },
-      "placeholder": true
-    },
-    {
       "id": "d2-t-smoke-mid-doors-from-t-spawn-right",
       "title": "Mid doors smoke",
       "grenade": "smoke",
@@ -816,29 +678,6 @@
         "y": 1842
       },
       "targetName": "Mid doors",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Not recorded yet. Stand here on a practice server, find the aim point and save it with getpos."
-      },
-      "placeholder": true
-    },
-    {
-      "id": "d2-ct-smoke-long-doors-from-long-a",
-      "title": "Long doors smoke",
-      "grenade": "smoke",
-      "side": "ct",
-      "from": {
-        "x": 1264,
-        "y": 1887
-      },
-      "fromName": "Long A",
-      "target": {
-        "x": 633,
-        "y": 536
-      },
-      "targetName": "Long doors",
       "stance": "stand",
       "movement": "jump",
       "click": "left",
@@ -910,29 +749,6 @@
       "targetName": "Top mid",
       "stance": "stand",
       "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Not recorded yet. Stand here on a practice server, find the aim point and save it with getpos."
-      },
-      "placeholder": true
-    },
-    {
-      "id": "d2-ct-smoke-tunnel-exit-from-b-site",
-      "title": "Tunnel exit smoke",
-      "grenade": "smoke",
-      "side": "ct",
-      "from": {
-        "x": -1710,
-        "y": 2473
-      },
-      "fromName": "B site",
-      "target": {
-        "x": -1845,
-        "y": 1752
-      },
-      "targetName": "Tunnel exit",
-      "stance": "stand",
-      "movement": "still",
       "click": "left",
       "aim": {
         "description": "Not recorded yet. Stand here on a practice server, find the aim point and save it with getpos."
@@ -1262,29 +1078,6 @@
       "placeholder": true
     },
     {
-      "id": "d2-t-molotov-goose-from-long-a",
-      "title": "Goose molotov",
-      "grenade": "molotov",
-      "side": "t",
-      "from": {
-        "x": 1264,
-        "y": 1887
-      },
-      "fromName": "Long A",
-      "target": {
-        "x": 1354,
-        "y": 2833
-      },
-      "targetName": "Goose",
-      "stance": "stand",
-      "movement": "still",
-      "click": "left",
-      "aim": {
-        "description": "Not recorded yet. Stand here on a practice server, find the aim point and save it with getpos."
-      },
-      "placeholder": true
-    },
-    {
       "id": "d2-t-molotov-b-car-from-upper-tunnels",
       "title": "B car molotov",
       "grenade": "molotov",
@@ -1515,29 +1308,6 @@
       "placeholder": true
     },
     {
-      "id": "d2-t-he-mid-doors-from-top-mid",
-      "title": "Mid doors HE",
-      "grenade": "he",
-      "side": "t",
-      "from": {
-        "x": -403,
-        "y": 40
-      },
-      "fromName": "Top mid",
-      "target": {
-        "x": -403,
-        "y": 1842
-      },
-      "targetName": "Mid doors",
-      "stance": "stand",
-      "movement": "still",
-      "click": "left",
-      "aim": {
-        "description": "Not recorded yet. Stand here on a practice server, find the aim point and save it with getpos."
-      },
-      "placeholder": true
-    },
-    {
       "id": "d2-ct-he-long-doors-from-long-a",
       "title": "Long doors HE",
       "grenade": "he",
@@ -1554,29 +1324,6 @@
       "targetName": "Long doors",
       "stance": "stand",
       "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Not recorded yet. Stand here on a practice server, find the aim point and save it with getpos."
-      },
-      "placeholder": true
-    },
-    {
-      "id": "d2-ct-he-tunnel-stairs-from-b-platform",
-      "title": "Tunnel stairs HE",
-      "grenade": "he",
-      "side": "ct",
-      "from": {
-        "x": -1259,
-        "y": 2698
-      },
-      "fromName": "B platform",
-      "target": {
-        "x": -1800,
-        "y": 1617
-      },
-      "targetName": "Tunnel stairs",
-      "stance": "stand",
-      "movement": "still",
       "click": "left",
       "aim": {
         "description": "Not recorded yet. Stand here on a practice server, find the aim point and save it with getpos."
@@ -1605,6 +1352,797 @@
         "description": "Not recorded yet. Stand here on a practice server, find the aim point and save it with getpos."
       },
       "placeholder": true
+    },
+    {
+      "id": "d2-t-smoke-xbox-from-t-spawn-corner",
+      "title": "XBox smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -299.97,
+        "y": -1161.93
+      },
+      "fromName": "T Spawn Corner",
+      "fromZ": 136.26,
+      "target": {
+        "x": -307.27,
+        "y": 1431.45
+      },
+      "targetName": "XBox",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align above antenna and to shadow line",
+        "pitch": -16.52,
+        "yaw": 90.55
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/dust2/smokes/xbox-from-t-spawn-corner (Dec 2026).",
+      "replaces": "d2-t-smoke-xbox-from-t-spawn"
+    },
+    {
+      "id": "d2-t-smoke-b-doors-from-outside-b-tunnels",
+      "title": "B Doors smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1332.02,
+        "y": 491.95
+      },
+      "fromName": "Outside B Tunnels",
+      "fromZ": 71.87,
+      "target": {
+        "x": -1333.34,
+        "y": 2201.06
+      },
+      "targetName": "B Doors",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim in inner corner of large spot",
+        "pitch": -54.97,
+        "yaw": 88.34
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/dust2/smokes/b-doors-from-outside-b-tunnels (Dec 2026).",
+      "replaces": "d2-t-smoke-b-doors-from-upper-tunnels"
+    },
+    {
+      "id": "d2-t-smoke-a-cross-from-long-doors",
+      "title": "A Cross smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 860.03,
+        "y": 790.03
+      },
+      "fromName": "Long Doors",
+      "fromZ": 65.4,
+      "target": {
+        "x": 1222.65,
+        "y": 2157.68
+      },
+      "targetName": "A Cross",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Align to lamp and wire",
+        "pitch": -25.43,
+        "yaw": 43.54
+      },
+      "notes": "Position: Stand in corner.\nThrow: Run + Left click throw, release halfway to lamp.\nBounces before landing.\nSource: csnades.gg/dust2/smokes/a-cross-from-long-doors (Dec 2026)."
+    },
+    {
+      "id": "d2-ct-smoke-long-doors-from-car",
+      "title": "Long Doors smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 1783.87,
+        "y": 2080.02
+      },
+      "fromName": "Car",
+      "fromZ": 67.51,
+      "target": {
+        "x": 627.26,
+        "y": 765.58
+      },
+      "targetName": "Long Doors",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at bottom right of window",
+        "pitch": -7.31,
+        "yaw": -132.51
+      },
+      "notes": "Position: Stand below taxi sign.\nSource: csnades.gg/dust2/smokes/long-doors-from-car (Dec 2026).",
+      "replaces": "d2-ct-smoke-long-doors-from-long-a"
+    },
+    {
+      "id": "d2-t-smoke-ct-spawn-from-xbox",
+      "title": "CT Spawn smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -275.03,
+        "y": 1345.42
+      },
+      "fromName": "XBox",
+      "fromZ": -58.54,
+      "target": {
+        "x": -198.06,
+        "y": 2142.48
+      },
+      "targetName": "CT Spawn",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim between the dots",
+        "pitch": -37.48,
+        "yaw": 131.79
+      },
+      "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/dust2/smokes/ct-spawn-from-xbox (Dec 2026).",
+      "replaces": "d2-t-smoke-short-stairs-from-t-spawn"
+    },
+    {
+      "id": "d2-t-smoke-mid-doors-from-t-spawn-railing",
+      "title": "Mid Doors smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -438.51,
+        "y": -1043.1
+      },
+      "fromName": "T Spawn Railing",
+      "fromZ": 192.03,
+      "target": {
+        "x": -423.43,
+        "y": 1620.46
+      },
+      "targetName": "Mid Doors",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim to top left of square",
+        "pitch": -4.39,
+        "yaw": 88.64
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/dust2/smokes/mid-doors-from-t-spawn-railing (Dec 2026).",
+      "replaces": "d2-t-smoke-mid-doors-from-top-mid"
+    },
+    {
+      "id": "d2-t-smoke-short-from-short",
+      "title": "Short smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 489.97,
+        "y": 1446.03
+      },
+      "fromName": "Short",
+      "fromZ": 64.42,
+      "target": {
+        "x": 497.85,
+        "y": 2186.02
+      },
+      "targetName": "Short",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top of railing in gap",
+        "pitch": -6.5,
+        "yaw": 88.29
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/dust2/smokes/short-from-short (Dec 2026).",
+      "replaces": "d2-t-smoke-ct-cross-from-outside-long"
+    },
+    {
+      "id": "d2-t-smoke-b-window-from-outside-b-tunnels",
+      "title": "B Window smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1332.03,
+        "y": 491.97
+      },
+      "fromName": "Outside B Tunnels",
+      "fromZ": 72.03,
+      "target": {
+        "x": -1317.77,
+        "y": 2680.03
+      },
+      "targetName": "B Window",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at left of bottom dot",
+        "pitch": -49.1,
+        "yaw": 89.17
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/dust2/smokes/b-window-from-outside-b-tunnels (Dec 2026).",
+      "replaces": "d2-t-smoke-b-window-from-outside-tunnels"
+    },
+    {
+      "id": "d2-ct-smoke-ct-mid-from-ct-spawn",
+      "title": "CT Mid smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": 289.4,
+        "y": 2377.31
+      },
+      "fromName": "CT Spawn",
+      "fromZ": -56.76,
+      "target": {
+        "x": -453.11,
+        "y": 2234.13
+      },
+      "targetName": "CT Mid",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim inside box at top right",
+        "pitch": -5.44,
+        "yaw": -141.8
+      },
+      "notes": "Position: Stand roughly in spawn.\nBounces before landing.\nSource: csnades.gg/dust2/smokes/ct-mid-from-ct-spawn (Dec 2026)."
+    },
+    {
+      "id": "d2-t-smoke-long-corner-from-outside-a-long",
+      "title": "Long Corner smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 649.57,
+        "y": -186.75
+      },
+      "fromName": "Outside A Long",
+      "fromZ": 61.96,
+      "target": {
+        "x": 1241.29,
+        "y": 1118.74
+      },
+      "targetName": "Long Corner",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at intersection of building and leaf",
+        "pitch": -37.64,
+        "yaw": 69.33
+      },
+      "notes": "Position: Stand at corner of taxi.\nSource: csnades.gg/dust2/smokes/long-corner-from-outside-a-long (Dec 2026)."
+    },
+    {
+      "id": "d2-t-smoke-ct-spawn-boost-from-xbox",
+      "title": "CT Spawn Boost smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -275.03,
+        "y": 1345.42
+      },
+      "fromName": "XBox",
+      "fromZ": -58.54,
+      "target": {
+        "x": -198.06,
+        "y": 2142.48
+      },
+      "targetName": "CT Spawn Boost",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Crouch, aim at right edge of small middle plank, next to dot",
+        "pitch": -11.13,
+        "yaw": 129.58
+      },
+      "notes": "Position: Stand in corner.\nThrow: Uncrouch, Jump + Left click throw.\nBounces before landing.\nSource: csnades.gg/dust2/smokes/ct-spawn-boost-from-xbox (Dec 2026)."
+    },
+    {
+      "id": "d2-ct-smoke-bottom-mid-from-ct-mid",
+      "title": "Bottom Mid smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -337.03,
+        "y": 2423.97
+      },
+      "fromName": "CT Mid",
+      "fromZ": -27.88,
+      "target": {
+        "x": -383.96,
+        "y": 1230.59
+      },
+      "targetName": "Bottom Mid",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of scaffolding",
+        "pitch": -21.13,
+        "yaw": -101.76
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/dust2/smokes/bottom-mid-from-ct-mid (Dec 2026)."
+    },
+    {
+      "id": "d2-t-smoke-car-from-outside-a-long",
+      "title": "Car smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 572.03,
+        "y": -395.97
+      },
+      "fromName": "Outside A Long",
+      "fromZ": 71.96,
+      "target": {
+        "x": 1601.95,
+        "y": 1832.19
+      },
+      "targetName": "Car",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at bottom left of tree",
+        "pitch": -8.22,
+        "yaw": 66.12
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/dust2/smokes/car-from-outside-a-long (Dec 2026)."
+    },
+    {
+      "id": "d2-t-smoke-tunnels-entry-from-upper-tunnels",
+      "title": "Tunnels Entry smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -1833.73,
+        "y": 1225.17
+      },
+      "fromName": "Upper Tunnels",
+      "fromZ": 96.13,
+      "target": {
+        "x": -1845.94,
+        "y": 1985.87
+      },
+      "targetName": "Tunnels Entry",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim between dirts",
+        "pitch": -11.4,
+        "yaw": 119.49
+      },
+      "notes": "Position: Stand in middle of box.\nBounces before landing.\nSource: csnades.gg/dust2/smokes/tunnels-entry-from-upper-tunnels (Dec 2026)."
+    },
+    {
+      "id": "d2-ct-smoke-b-tunnels-from-ct-mid",
+      "title": "B Tunnels smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -337.03,
+        "y": 2423.97
+      },
+      "fromName": "CT Mid",
+      "fromZ": -27.87,
+      "target": {
+        "x": -1985.46,
+        "y": 1790.0
+      },
+      "targetName": "B Tunnels",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim between first two door planks",
+        "pitch": -4.92,
+        "yaw": -162.73
+      },
+      "notes": "Position: Stand in corner.\nWalk forward, then jump-throw.\nSource: csnades.gg/dust2/smokes/b-tunnels-from-ct-mid (Dec 2026).",
+      "replaces": "d2-ct-smoke-tunnel-exit-from-b-site"
+    },
+    {
+      "id": "d2-t-smoke-hinge-from-mid-doors",
+      "title": "Hinge smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": -489.97,
+        "y": 1582.37
+      },
+      "fromName": "Mid Doors",
+      "fromZ": -61.08,
+      "target": {
+        "x": -423.43,
+        "y": 1620.46
+      },
+      "targetName": "Hinge",
+      "stance": "stand",
+      "movement": "still",
+      "click": "both",
+      "aim": {
+        "description": "Aim at bottom of rectangle in circle",
+        "pitch": -79.46,
+        "yaw": 114.61
+      },
+      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/dust2/smokes/hinge-from-mid-doors (Dec 2026)."
+    },
+    {
+      "id": "d2-t-flash-a-long-from-outside-long",
+      "title": "A Long flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": 363.97,
+        "y": -383.96
+      },
+      "fromName": "Outside Long",
+      "fromZ": 66.73,
+      "target": {
+        "x": 1056.29,
+        "y": 350.13
+      },
+      "targetName": "A Long",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at bottom left of palm tree",
+        "pitch": -7.04,
+        "yaw": 49.58
+      },
+      "notes": "Position: Stand at edge of wall.\nSource: csnades.gg/dust2/flashbangs/a-long-from-outside-long (Dec 2026)."
+    },
+    {
+      "id": "d2-ct-flash-long-doors-from-ct-cross",
+      "title": "Long Doors flash",
+      "grenade": "flash",
+      "side": "ct",
+      "from": {
+        "x": 1249.81,
+        "y": 2038.03
+      },
+      "fromName": "CT Cross",
+      "fromZ": 65.39,
+      "target": {
+        "x": 1312.3,
+        "y": 1082.34
+      },
+      "targetName": "Long Doors",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim above plus/cross",
+        "pitch": -42.12,
+        "yaw": -81.23
+      },
+      "notes": "Position: Stand at edge of wall.\nSource: csnades.gg/dust2/flashbangs/long-doors-from-ct-cross (Dec 2026)."
+    },
+    {
+      "id": "d2-ct-flash-b-site-from-ct-mid",
+      "title": "B Site flash",
+      "grenade": "flash",
+      "side": "ct",
+      "from": {
+        "x": -569.97,
+        "y": 2079.82
+      },
+      "fromName": "CT Mid",
+      "fromZ": -55.37,
+      "target": {
+        "x": -1463.24,
+        "y": 2202.13
+      },
+      "targetName": "B Site",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Align to door gap and wire",
+        "pitch": -35.95,
+        "yaw": 170.93
+      },
+      "notes": "Position: Stand at edge of wall.\nForgiving: small aim errors still work.\nSource: csnades.gg/dust2/flashbangs/b-site-from-ct-mid (Dec 2026)."
+    },
+    {
+      "id": "d2-t-flash-a-site-from-a-short",
+      "title": "A Site flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": 255.46,
+        "y": 1515.97
+      },
+      "fromName": "A Short",
+      "fromZ": 65.38,
+      "target": {
+        "x": 749.36,
+        "y": 2197.39
+      },
+      "targetName": "A Site",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at bottom tip of lamp",
+        "pitch": -28.61,
+        "yaw": 61.01
+      },
+      "notes": "Position: Stand at edge of wall.\nSource: csnades.gg/dust2/flashbangs/a-site-from-a-short (Dec 2026)."
+    },
+    {
+      "id": "d2-t-flash-short-from-lower-tunnels",
+      "title": "Short flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": -521.26,
+        "y": 1382.03
+      },
+      "fromName": "Lower Tunnels",
+      "fromZ": -48.29,
+      "target": {
+        "x": 373.03,
+        "y": 1658.7
+      },
+      "targetName": "Short",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at tip of building",
+        "pitch": -39.25,
+        "yaw": -6.45
+      },
+      "notes": "Position: Stand at middle of door frame.\nSource: csnades.gg/dust2/flashbangs/short-from-lower-tunnels (Dec 2026)."
+    },
+    {
+      "id": "d2-t-molotov-short-from-lower-tunnel",
+      "title": "Short molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": -520.89,
+        "y": 1382.03
+      },
+      "fromName": "Lower Tunnel",
+      "fromZ": -48.27,
+      "target": {
+        "x": 384.62,
+        "y": 1501.89
+      },
+      "targetName": "Short",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at corner of box",
+        "pitch": -6.08,
+        "yaw": -2.05
+      },
+      "notes": "Position: Stand in door frame.\nSource: csnades.gg/dust2/molotovs/short-from-lower-tunnel (Dec 2026)."
+    },
+    {
+      "id": "d2-ct-molotov-back-plat-from-outside-b-doors",
+      "title": "Back Plat molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": -1062.03,
+        "y": 2070.03
+      },
+      "fromName": "Outside B Doors",
+      "fromZ": 130.03,
+      "target": {
+        "x": -2015.16,
+        "y": 3070.82
+      },
+      "targetName": "Back Plat",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim between middle and bottom rivet",
+        "pitch": 10.24,
+        "yaw": 136.73
+      },
+      "notes": "Position: Stand at corner on top of box.\nSource: csnades.gg/dust2/molotovs/back-plat-from-outside-b-doors (Dec 2026)."
+    },
+    {
+      "id": "d2-both-molotov-a-default-from-plat",
+      "title": "A Default molotov",
+      "grenade": "molotov",
+      "side": "both",
+      "from": {
+        "x": 1768.97,
+        "y": 704.8
+      },
+      "fromName": "Plat",
+      "fromZ": 107.64,
+      "target": {
+        "x": 1157.45,
+        "y": 2453.73
+      },
+      "targetName": "A Default",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at line in white spot",
+        "pitch": 5.32,
+        "yaw": 108.67
+      },
+      "notes": "Position: Stand on stairs, align to edge.\nThrow: Run + Jump + Left click throw, release after 1 step.\nSource: csnades.gg/dust2/molotovs/a-default-from-plat (Dec 2026)."
+    },
+    {
+      "id": "d2-t-molotov-car-from-long-doors",
+      "title": "Car molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 847.6,
+        "y": 790.03
+      },
+      "fromName": "Long Doors",
+      "fromZ": 111.04,
+      "target": {
+        "x": 1719.76,
+        "y": 1907.34
+      },
+      "targetName": "Car",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top of black square next to door",
+        "pitch": 5.79,
+        "yaw": 54.69
+      },
+      "notes": "Position: Stand in corner on barrel.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/dust2/molotovs/car-from-long-doors (Dec 2026)."
+    },
+    {
+      "id": "d2-ct-molotov-under-b-window-from-scaffolding",
+      "title": "Under B Window molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": -1273.97,
+        "y": 2575.97
+      },
+      "fromName": "Scaffolding",
+      "fromZ": 128.82,
+      "target": {
+        "x": -1476.53,
+        "y": 2757.45
+      },
+      "targetName": "Under B Window",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at middle of shadow",
+        "pitch": 0.81,
+        "yaw": 10.79
+      },
+      "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/dust2/molotovs/under-b-window-from-scaffolding (Dec 2026)."
+    },
+    {
+      "id": "d2-t-molotov-goose-from-cat-stairs",
+      "title": "Goose molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 273.05,
+        "y": 1690.8
+      },
+      "fromName": "Cat Stairs",
+      "fromZ": 105.15,
+      "target": {
+        "x": 1152.12,
+        "y": 2941.83
+      },
+      "targetName": "Goose",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim right of corner",
+        "pitch": 0.65,
+        "yaw": 57.13
+      },
+      "notes": "Position: Stand on 4th step.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/dust2/molotovs/goose-from-cat-stairs (Dec 2026).",
+      "replaces": "d2-t-molotov-goose-from-long-a"
+    },
+    {
+      "id": "d2-ct-he-b-main-from-b-site",
+      "title": "B Main HE",
+      "grenade": "he",
+      "side": "ct",
+      "from": {
+        "x": -1662.78,
+        "y": 2737.28
+      },
+      "fromName": "B Site",
+      "fromZ": 74.79,
+      "target": {
+        "x": -1987.25,
+        "y": 1503.46
+      },
+      "targetName": "B Main",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim above top of door arch",
+        "pitch": -12.28,
+        "yaw": -108.71
+      },
+      "notes": "Position: Stand next to box.\nSource: csnades.gg/dust2/hegrenades/b-main-from-b-site (Dec 2026).",
+      "replaces": "d2-ct-he-tunnel-stairs-from-b-platform"
+    },
+    {
+      "id": "d2-t-he-short-from-lower-tunnels",
+      "title": "Short HE",
+      "grenade": "he",
+      "side": "t",
+      "from": {
+        "x": -522.38,
+        "y": 1382.03
+      },
+      "fromName": "Lower Tunnels",
+      "fromZ": -48.34,
+      "target": {
+        "x": 342.49,
+        "y": 1466.42
+      },
+      "targetName": "Short",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at box corner",
+        "pitch": -5.87,
+        "yaw": -2.17
+      },
+      "notes": "Position: Stand at edge of wall.\nSource: csnades.gg/dust2/hegrenades/short-from-lower-tunnels (Dec 2026)."
+    },
+    {
+      "id": "d2-t-he-mid-doors-from-xbox",
+      "title": "Mid Doors HE",
+      "grenade": "he",
+      "side": "t",
+      "from": {
+        "x": -275.03,
+        "y": 1345.4
+      },
+      "fromName": "XBox",
+      "fromZ": -58.62,
+      "target": {
+        "x": -427.64,
+        "y": 1616.02
+      },
+      "targetName": "Mid Doors",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at box corner",
+        "pitch": -37.31,
+        "yaw": 59.88
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/dust2/hegrenades/mid-doors-from-xbox (Dec 2026).",
+      "replaces": "d2-t-he-mid-doors-from-top-mid"
     }
   ]
 }
