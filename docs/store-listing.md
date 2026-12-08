@@ -14,7 +14,8 @@ Plan your utility between rounds. Pick a grenade, tap the spot you want it to la
 • Step-by-step throw instructions with optional aim screenshots
 • Record your own lineups: paste the output of getpos for an exact spot and angle
 • Share lineups with your team by exporting and importing a file
-• Works offline, no account, no ads
+• Works offline with no account needed, no ads
+• Optional free account backs up your lineups and syncs them between devices
 
 CS2 Utility is an unofficial fan-made tool. It is not affiliated with or endorsed by Valve Corporation. Counter-Strike is a trademark of Valve Corporation.
 

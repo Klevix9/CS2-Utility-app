@@ -1,12 +1,26 @@
 # Privacy policy
 
-_Last updated: 18 November 2026_
+_Last updated: 8 December 2026_
 
-CS2 Utility does not collect, store on any server, or share any personal data.
+CS2 Utility works fully without an account. Accounts are optional and only exist so you can back up and sync your own lineups.
 
-- The app has no accounts, analytics, ads or tracking.
-- It doesn't use the internet.
+## If you use the app as a guest
+
+- The app collects nothing, has no analytics, ads or tracking, and doesn't use the internet.
 - Lineups you create, screenshots you attach and a radar image you choose are stored only on your device, in the app's private storage. Uninstalling the app deletes them.
+
+## If you sign in
+
+- We store your **email address**, used only to send you sign-in codes.
+- We store the **lineups you created, your starred (favourite) lineups and the aim screenshots you attached**, so they can sync to your other devices.
+- This data is stored with our hosting provider, Supabase, and only your account can read it.
+- We don't sell or share it, and we don't use it for ads or analytics.
+- Your app settings and a radar image you choose are not uploaded.
+- **Deleting your data:** Settings → Account → Delete account removes your account, your backed-up lineups and your screenshots from the server. Lineups already on your device stay there.
+- Signing out stops syncing. Your lineups stay on the device.
+
+## Files and images
+
 - When you export lineups, the app writes a file to the place you pick. When you import, it reads only the file you pick.
 - Picking images uses Android's photo picker, so the app only sees the images you choose.
 

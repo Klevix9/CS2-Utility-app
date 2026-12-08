@@ -230,3 +230,17 @@ class PracticeConfigTest {
         assertTrue(lines.first() == "sv_cheats 1")
     }
 }
+
+class CloudMergeTest {
+    private fun l(id: String, title: String) =
+        Lineup(id = id, title = title, grenade = Grenade.SMOKE, from = WorldPos(0.0, 0.0), fromName = "", target = WorldPos(1.0, 1.0), targetName = "", aim = Aim(""))
+
+    @Test fun `sign-in merge keeps both sides and prefers this device on the same id`() {
+        val merged = CloudMerge.lineups(
+            local = listOf(l("a", "phone"), l("b", "phone")),
+            remote = listOf(l("b", "cloud"), l("c", "cloud")),
+        )
+        assertEquals(listOf("a", "b", "c"), merged.map { it.id }.sorted())
+        assertEquals("phone", merged.first { it.id == "b" }.title)
+    }
+}

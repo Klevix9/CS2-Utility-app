@@ -35,6 +35,9 @@ jobs:
           SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
           VERSION_CODE: ${{ github.run_number }}
+          # Optional: without these the release is guest-only (see docs/ACCOUNTS_SETUP.md).
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: |
           export VERSION_NAME="${GITHUB_REF_NAME#v}"
           ./gradlew :core:test :app:assembleRelease :app:bundleRelease

@@ -1,0 +1,36 @@
+package app.cs2lineups
+
+import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import app.cs2lineups.core.Grenade
+import app.cs2lineups.core.Side
+
+/** App-wide preferences (not per map), in the same "settings" file the repository uses. */
+class AppSettings(context: Context) {
+    private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+
+    var defaultGrenade by mutableStateOf(
+        runCatching { Grenade.valueOf(prefs.getString("defaultGrenade", null)!!) }.getOrDefault(Grenade.SMOKE)
+    )
+        private set
+
+    /** Null means both sides. */
+    var defaultSide by mutableStateOf(
+        prefs.getString("defaultSide", null)?.let { runCatching { Side.valueOf(it) }.getOrNull() }
+    )
+        private set
+
+    var keepScreenOn by mutableStateOf(prefs.getBoolean("keepScreenOn", true))
+        private set
+
+    /** The first-launch sign-in screen was dismissed (or used). */
+    var welcomeSeen by mutableStateOf(prefs.getBoolean("welcomeSeen", false))
+        private set
+
+    fun markWelcomeSeen() { welcomeSeen = true; prefs.edit().putBoolean("welcomeSeen", true).apply() }
+    fun changeDefaultGrenade(g: Grenade) { defaultGrenade = g; prefs.edit().putString("defaultGrenade", g.name).apply() }
+    fun changeDefaultSide(s: Side?) { defaultSide = s; prefs.edit().putString("defaultSide", s?.name).apply() }
+    fun changeKeepScreenOn(on: Boolean) { keepScreenOn = on; prefs.edit().putBoolean("keepScreenOn", on).apply() }
+}

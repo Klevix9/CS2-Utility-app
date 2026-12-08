@@ -24,14 +24,19 @@ import java.util.UUID
  * Bundled lineups (from /data, read-only) plus the player's own lineups and
  * radar image, saved in the app's private storage.
  */
-class LineupRepository(private val context: Context, mapId: String) {
+class LineupRepository(
+    private val context: Context,
+    mapId: String,
+    /** Told after the player's own lineups or favourites change, so they can sync. */
+    private val onChanged: (String) -> Unit = {},
+) {
     val map: MapData = MapParser.parse(
         context.assets.open("maps/$mapId.json").bufferedReader().use { it.readText() }
     )
 
     private val json = Json { prettyPrint = true; ignoreUnknownKeys = true }
     private val listSerializer = ListSerializer(Lineup.serializer())
-    private val userFile = File(context.filesDir, "lineups/${map.id}.json")
+    private val userFile = userFile(context, map.id)
     private val radarFile = File(context.filesDir, "radars/${map.id}.png")
 
     val userLineups = mutableStateListOf<Lineup>().apply {
@@ -67,6 +72,7 @@ class LineupRepository(private val context: Context, mapId: String) {
     fun toggleFavourite(id: String) {
         favourites = Favourites.toggle(favourites, id)
         prefs.edit().putString(favouritesKey, Favourites.encode(favourites)).apply()
+        onChanged(map.id)
     }
 
     val allLineups: List<Lineup>
@@ -148,7 +154,7 @@ class LineupRepository(private val context: Context, mapId: String) {
 
     private fun decode(f: File): ImageBitmap? = BitmapFactory.decodeFile(f.path)?.asImageBitmap()
 
-    private fun userImageFile(path: String) = File(context.filesDir, "images/${path.removePrefix(USER_PREFIX)}")
+    private fun userImageFile(path: String) = userImageFile(context, path.removePrefix(USER_PREFIX))
 
     private fun copy(uri: Uri, dest: File): Boolean = runCatching {
         dest.parentFile?.mkdirs()
@@ -161,9 +167,15 @@ class LineupRepository(private val context: Context, mapId: String) {
     private fun persist() {
         userFile.parentFile?.mkdirs()
         userFile.writeText(json.encodeToString(listSerializer, userLineups.toList()))
+        onChanged(map.id)
     }
 
     companion object {
         const val USER_PREFIX = "user:"
+
+        fun userFile(context: Context, mapId: String) = File(context.filesDir, "lineups/$mapId.json")
+
+        /** [name] is the image path without [USER_PREFIX]. */
+        fun userImageFile(context: Context, name: String) = File(context.filesDir, "images/$name")
     }
 }
