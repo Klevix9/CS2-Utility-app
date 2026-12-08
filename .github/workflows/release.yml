@@ -27,7 +27,8 @@ jobs:
             echo "::error::SIGNING_KEYSTORE_BASE64 secret is missing. See docs/RELEASING.md."
             exit 1
           fi
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          # Strip whitespace: a secret pasted or piped on Windows can carry \r\n, which base64 -d rejects.
+          printf %s "$KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/release.jks"
           echo "SIGNING_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
       - name: Build signed APK and bundle
         env:
