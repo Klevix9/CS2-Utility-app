@@ -9,6 +9,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -27,6 +28,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.rememberCoroutineScope
@@ -47,19 +50,30 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.unit.min
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.serializer
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.cs2lineups.LineupRepository
 import app.cs2lineups.core.Aim
 import app.cs2lineups.core.Grenade
+import app.cs2lineups.core.Level
 import app.cs2lineups.core.Lineup
+import app.cs2lineups.core.LineupFilter
+import app.cs2lineups.core.LineupSteps
+import app.cs2lineups.core.Radar
 import app.cs2lineups.core.Target
 import app.cs2lineups.core.Targets
 import app.cs2lineups.core.LineupMatch
@@ -69,26 +83,41 @@ import app.cs2lineups.ui.EnhancedChoiceChips
 import app.cs2lineups.ui.EnhancedDot
 import app.cs2lineups.ui.EnhancedButton
 import app.cs2lineups.ui.EnhancedTextField
-import app.cs2lineups.ui.EnhancedStepIndicator
 import app.cs2lineups.ui.EnhancedCard
 import app.cs2lineups.ui.EnhancedDivider
 import app.cs2lineups.ui.EnhancedRadarView
 
 private enum class Mode { BROWSE, PICK_FROM, PICK_TARGET }
 
+// Lineup/WorldPos are kotlinx @Serializable, not Bundle-able, so save them as JSON strings.
+private inline fun <reified T> jsonSaver() = Saver<T, String>(
+    save = { Json.encodeToString(serializer<T>(), it) },
+    restore = { Json.decodeFromString(serializer<T>(), it) },
+)
+
+private val grenadesSaver = Saver<Set<Grenade>, ArrayList<String>>(
+    save = { ArrayList(it.map { g -> g.name }) },
+    restore = { it.mapTo(mutableSetOf()) { n -> Grenade.valueOf(n) } },
+)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LineupApp(repo: LineupRepository) {
+fun LineupApp(repo: LineupRepository, maps: List<Pair<String, String>>, onSwitchMap: (String) -> Unit) {
     val map = repo.map
-    var grenade by remember { mutableStateOf(Grenade.SMOKE) }
-    var side by remember { mutableStateOf<Side?>(null) }
-    var me by remember { mutableStateOf<WorldPos?>(null) }
-    var targetId by remember { mutableStateOf<String?>(null) }
-    var selected by remember { mutableStateOf<Lineup?>(null) }
-    var mode by remember { mutableStateOf(Mode.BROWSE) }
-    var draft by remember { mutableStateOf(emptyList<WorldPos>()) }
-    var editing by remember { mutableStateOf<Lineup?>(null) }
+    var grenades by rememberSaveable(stateSaver = grenadesSaver) { mutableStateOf(setOf(Grenade.SMOKE)) }
+    var side by rememberSaveable { mutableStateOf<Side?>(null) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var favouritesOnly by rememberSaveable { mutableStateOf(false) }
+    var level by rememberSaveable { mutableStateOf(Level.UPPER) }
+    var me by rememberSaveable(stateSaver = jsonSaver<WorldPos?>()) { mutableStateOf(null) }
+    var targetId by rememberSaveable { mutableStateOf<String?>(null) }
+    var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
+    val selected = selectedId?.let { id -> repo.allLineups.firstOrNull { it.id == id } }
+    var mode by rememberSaveable { mutableStateOf(Mode.BROWSE) }
+    var draft by rememberSaveable(stateSaver = jsonSaver<List<WorldPos>>()) { mutableStateOf(emptyList()) }
+    var editing by rememberSaveable(stateSaver = jsonSaver<Lineup?>()) { mutableStateOf(null) }
     var menuOpen by remember { mutableStateOf(false) }
+    var mapMenuOpen by remember { mutableStateOf(false) }
 
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -104,13 +133,14 @@ fun LineupApp(repo: LineupRepository) {
     }
     val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) runCatching { repo.importFrom(uri) }
-            .onSuccess { toast(if (it == 0) "No Dust II lineups in that file" else "Imported $it lineup${if (it == 1) "" else "s"}") }
+            .onSuccess { toast(if (it == 0) "No ${map.displayName} lineups in that file" else "Imported $it lineup${if (it == 1) "" else "s"}") }
             .onFailure { toast("That file isn't a lineup export.") }
     }
 
-    val visible = repo.allLineups.filter {
-        it.grenade == grenade && (side == null || it.side == Side.BOTH || it.side == side)
-    }
+    // Grenade type for a new lineup: the only selected one, else smoke.
+    val grenade = grenades.singleOrNull() ?: Grenade.SMOKE
+    val filter = LineupFilter(query = query, grenades = grenades, side = side, favouritesOnly = favouritesOnly)
+    val visible = filter.apply(repo.allLineups, repo.favourites)
     val targets = Targets.group(visible)
     val target = targets.firstOrNull { it.id == targetId }
     val options = target?.let { Targets.throwOptions(it, me) } ?: emptyList()
@@ -131,7 +161,18 @@ fun LineupApp(repo: LineupRepository) {
             ) {
                 Column(Modifier.weight(1f)) {
                     Text("CS2 UTILITY", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.5.sp)
-                    Text(map.displayName, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+                    Box {
+                        Text(
+                            map.displayName + " ▾", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.clickable { mapMenuOpen = true },
+                        )
+                        DropdownMenu(expanded = mapMenuOpen, onDismissRequest = { mapMenuOpen = false }) {
+                            for ((id, name) in maps) DropdownMenuItem(
+                                text = { Text(name) },
+                                onClick = { mapMenuOpen = false; if (id != map.id) onSwitchMap(id) },
+                            )
+                        }
+                    }
                 }
                 if (mode == Mode.BROWSE) {
                     EnhancedButton(
@@ -152,7 +193,7 @@ fun LineupApp(repo: LineupRepository) {
                         DropdownMenuItem(
                             text = { Text("Export my lineups…") },
                             enabled = repo.userLineups.isNotEmpty(),
-                            onClick = { menuOpen = false; exporter.launch("dust2-lineups.json") },
+                            onClick = { menuOpen = false; exporter.launch("${map.id.removePrefix("de_")}-lineups.json") },
                         )
                         DropdownMenuItem(
                             text = { Text("Import lineups…") },
@@ -176,97 +217,166 @@ fun LineupApp(repo: LineupRepository) {
                 }
             }
 
-            EnhancedChoiceChips(
-                Grenade.entries, grenade, { it.label },
-                { grenade = it; targetId = null },
-                modifier = Modifier.padding(horizontal = 12.dp),
-                dotColor = { it.color },
-            )
-            if (mode == Mode.BROWSE) {
-                EnhancedChoiceChips(
-                    listOf<Side?>(null, Side.T, Side.CT), side, { it?.label ?: "Both sides" },
-                    { side = it; targetId = null },
-                    modifier = Modifier.padding(horizontal = 12.dp),
-                )
-            } else {
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 4.dp)
-                        .background(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.shapes.small)
-                        .padding(horizontal = 12.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        if (mode == Mode.PICK_FROM) "Step 1 of 2: tap where you throw from"
-                        else "Step 2 of 2: tap where the grenade lands",
-                        modifier = Modifier.weight(1f),
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+          BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+            val w = maxWidth
+            val h = maxHeight
+            val wide = w > h
+            val controls = @Composable {
+                if (mode == Mode.BROWSE) {
+                    OutlinedTextField(
+                        query, { query = it; targetId = null },
+                        placeholder = { Text("Search lineups") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
                     )
-                    TextButton(onClick = ::cancelAdd) { Text("Cancel") }
+                    MultiChoiceChips(
+                        Grenade.entries, grenades, { it.label },
+                        { grenades = it; targetId = null },
+                        modifier = Modifier.padding(horizontal = 12.dp),
+                        dotColor = { it.color },
+                    )
+                    EnhancedChoiceChips(
+                        listOf<Side?>(null, Side.T, Side.CT), side, { it?.label ?: "Both sides" },
+                        { side = it; targetId = null },
+                        modifier = Modifier.padding(horizontal = 12.dp),
+                    ) {
+                        FilterChip(
+                            selected = favouritesOnly,
+                            onClick = { favouritesOnly = !favouritesOnly; targetId = null },
+                            label = { Text("★ Favourites only") },
+                        )
+                    }
+                } else {
+                    EnhancedChoiceChips(
+                        Grenade.entries, grenade, { it.label },
+                        { grenades = setOf(it) },
+                        modifier = Modifier.padding(horizontal = 12.dp),
+                        dotColor = { it.color },
+                    )
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 4.dp)
+                            .background(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.shapes.small)
+                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            if (mode == Mode.PICK_FROM) "Step 1 of 2: tap where you throw from"
+                            else "Step 2 of 2: tap where the grenade lands",
+                            modifier = Modifier.weight(1f),
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        )
+                        TextButton(onClick = ::cancelAdd) { Text("Cancel") }
+                    }
                 }
             }
 
-            EnhancedRadarView(
-                map = map,
-                radarImage = repo.radarImage,
-                targets = if (mode == Mode.BROWSE) targets else emptyList(),
-                reachable = reachable,
-                selectedTarget = if (mode == Mode.BROWSE) target else null,
-                options = if (mode == Mode.BROWSE) options.map { it.lineup } else emptyList(),
-                me = if (mode == Mode.BROWSE) me else null,
-                picking = mode != Mode.BROWSE,
-                draft = draft,
-                onMapTap = { p ->
-                    when (mode) {
-                        Mode.BROWSE -> { me = p; targetId = null }
-                        Mode.PICK_FROM -> { draft = listOf(p); mode = Mode.PICK_TARGET }
-                        Mode.PICK_TARGET -> {
-                            editing = Lineup(
-                                id = repo.newId(),
-                                title = "",
-                                grenade = grenade,
-                                side = side ?: Side.T,
-                                from = draft[0],
-                                fromName = "",
-                                target = p,
-                                targetName = "",
-                                aim = Aim(""),
-                            )
-                            draft = draft + p
-                        }
+            val hasLower = map.radar.hasLowerLevel
+            val shownLevel = if (hasLower) level else Level.UPPER
+            val radarPane: @Composable (Modifier) -> Unit = { m ->
+                Box(m) {
+                    EnhancedRadarView(
+                        map = map,
+                        radarImage = if (shownLevel == Level.LOWER) repo.lowerRadarImage ?: repo.radarImage else repo.radarImage,
+                        targets = if (mode == Mode.BROWSE) targets else emptyList(),
+                        reachable = reachable,
+                        selectedTarget = if (mode == Mode.BROWSE) target else null,
+                        options = if (mode == Mode.BROWSE) options.map { it.lineup } else emptyList(),
+                        me = if (mode == Mode.BROWSE) me else null,
+                        picking = mode != Mode.BROWSE,
+                        draft = draft,
+                        onMapTap = { p ->
+                            when (mode) {
+                                Mode.BROWSE -> { me = p; targetId = null }
+                                Mode.PICK_FROM -> { draft = listOf(p); mode = Mode.PICK_TARGET }
+                                Mode.PICK_TARGET -> {
+                                    editing = Lineup(
+                                        id = repo.newId(),
+                                        title = "",
+                                        grenade = grenade,
+                                        side = side ?: Side.T,
+                                        from = draft[0],
+                                        fromName = "",
+                                        target = p,
+                                        targetName = "",
+                                        aim = Aim(""),
+                                    )
+                                    draft = draft + p
+                                }
+                            }
+                        },
+                        onTargetTap = { targetId = it.id },
+                        onOptionTap = { selectedId = it.id },
+                        level = if (hasLower && mode == Mode.BROWSE) shownLevel else null,
+                    )
+                    if (hasLower) {
+                        ChoiceChips(
+                            listOf(Level.UPPER, Level.LOWER), shownLevel,
+                            { if (it == Level.UPPER) "Upper" else "Lower" },
+                            { level = it },
+                            modifier = Modifier
+                                .align(Alignment.TopEnd)
+                                .padding(8.dp)
+                                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.85f), MaterialTheme.shapes.small)
+                                .padding(horizontal = 6.dp),
+                        )
                     }
-                },
-                onTargetTap = { targetId = it.id },
-                onOptionTap = { selected = it },
-                modifier = Modifier.padding(top = 4.dp),
-            )
-
-            if (target != null) {
-                ThrowOptions(target, options, me != null, onSelect = { selected = it }, onBack = { targetId = null }, modifier = Modifier.weight(1f))
-            } else {
-                TargetList(
-                    grenade = grenade,
-                    targets = targets,
-                    me = me,
-                    onSelect = { targetId = it.id },
-                    modifier = Modifier.weight(1f),
-                )
+                }
             }
+
+            val listPane: @Composable (Modifier) -> Unit = { m ->
+                if (target != null) {
+                    ThrowOptions(target, options, me != null, onSelect = { selectedId = it.id }, onBack = { targetId = null }, modifier = m)
+                } else {
+                    TargetList(
+                        g = grenades.singleOrNull()?.label?.lowercase() ?: "grenade",
+                        filtered = !filter.copy(grenades = emptySet()).isDefault,
+                        targets = targets,
+                        me = me,
+                        onSelect = { targetId = it.id },
+                        modifier = m,
+                    )
+                }
+            }
+
+            if (wide) {
+                Row(Modifier.fillMaxSize()) {
+                    radarPane(Modifier.align(Alignment.CenterVertically).size(min(h, w * 0.6f)))
+                    // Scrolls as one so a short landscape phone can't squeeze the list to nothing.
+                    Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                        controls()
+                        listPane(Modifier.height(h))
+                    }
+                }
+            } else {
+                Column(Modifier.fillMaxSize()) {
+                    controls()
+                    radarPane(
+                        Modifier.align(Alignment.CenterHorizontally).padding(top = 4.dp)
+                            .size(min(w, h * 0.55f)),
+                    )
+                    listPane(Modifier.weight(1f))
+                }
+            }
+          }
         }
       }
     }
 
     selected?.let { lineup ->
-        ModalBottomSheet(onDismissRequest = { selected = null }) {
+        ModalBottomSheet(onDismissRequest = { selectedId = null }) {
             LineupDetail(
                 l = lineup,
                 loadImage = repo::loadImage,
+                radar = map.radar,
+                favourite = lineup.id in repo.favourites,
+                onToggleFavourite = { repo.toggleFavourite(lineup.id) },
                 mine = repo.isUserLineup(lineup),
-                onEdit = { selected = null; editing = lineup },
-                onDelete = { repo.delete(lineup); selected = null },
+                onEdit = { selectedId = null; editing = lineup },
+                onDelete = { repo.delete(lineup); selectedId = null },
                 onRecord = {
-                    selected = null
+                    selectedId = null
                     editing = lineup.copy(
                         id = repo.newId(), aim = Aim(""), placeholder = false, replaces = lineup.id,
                     )
@@ -289,10 +399,10 @@ fun LineupApp(repo: LineupRepository) {
                     repo.save(saved)
                     editing = null
                     cancelAdd()
-                    grenade = saved.grenade
-                    targetId = Targets.group(repo.allLineups.filter { it.grenade == saved.grenade })
+                    if (grenades.isNotEmpty() && saved.grenade !in grenades) grenades = grenades + saved.grenade
+                    targetId = Targets.group(filter.copy(grenades = grenades).apply(repo.allLineups, repo.favourites))
                         .firstOrNull { t -> t.lineups.any { it.id == saved.id } }?.id
-                    selected = saved
+                    selectedId = saved.id
                 },
                 onCancel = { editing = null; cancelAdd() },
             )
@@ -303,15 +413,19 @@ fun LineupApp(repo: LineupRepository) {
 /** Landing spots for the current grenade; reachable ones first when your position is set. */
 @Composable
 private fun TargetList(
-    grenade: Grenade,
+    g: String,
+    filtered: Boolean,
     targets: List<Target>,
     me: WorldPos?,
     onSelect: (Target) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val g = grenade.label.lowercase()
     if (targets.isEmpty()) {
-        Hint("No $g lineups yet. Use + Add lineup to record one.", modifier)
+        Hint(
+            if (filtered) "No $g lineups match your search or filters."
+            else "No $g lineups yet. Use + Add lineup to record one.",
+            modifier,
+        )
         return
     }
     val rows = targets
@@ -423,6 +537,9 @@ private fun Hint(text: String, modifier: Modifier = Modifier) {
 private fun LineupDetail(
     l: Lineup,
     loadImage: (String) -> ImageBitmap?,
+    radar: Radar,
+    favourite: Boolean,
+    onToggleFavourite: () -> Unit,
     mine: Boolean,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
@@ -430,6 +547,8 @@ private fun LineupDetail(
 ) {
     val image = remember(l.image) { l.image?.let(loadImage) }
     var confirmDelete by remember { mutableStateOf(false) }
+    val clipboard = LocalClipboardManager.current
+    val setpos = LineupSteps.setposCommand(l)
     Column(
         Modifier
             .fillMaxWidth()
@@ -445,8 +564,11 @@ private fun LineupDetail(
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 letterSpacing = 1.sp,
-                modifier = Modifier.padding(start = 8.dp),
+                modifier = Modifier.padding(start = 8.dp).weight(1f),
             )
+            TextButton(onClick = onToggleFavourite) {
+                Text(if (favourite) "★" else "☆", fontSize = 22.sp, color = if (favourite) Palette.warn else MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
         Text(l.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
         Text(
@@ -470,12 +592,16 @@ private fun LineupDetail(
                 modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium),
             )
         }
-        Step(1, "Go to ${l.fromName}", l.fromZ?.let { z ->
-            if (l.aim.pitch != null && l.aim.yaw != null) "Practice server: setpos ${l.from.x} ${l.from.y} $z;setang ${l.aim.pitch} ${l.aim.yaw} 0" else null
-        })
-        Step(2, l.stance.label, "Aim: ${l.aim.description}")
-        Step(3, l.movement.label, l.click.label)
-        l.notes?.let { Field("Notes", it) }
+        LineupSteps.of(l, radar).forEachIndexed { i, step ->
+            val isSetpos = setpos != null && step.detail == setpos
+            Step(i + 1, step.title, if (isSetpos) "Practice server: $setpos" else step.detail)
+            if (isSetpos && setpos != null) {
+                TextButton(
+                    onClick = { clipboard.setText(AnnotatedString(setpos)) },
+                    modifier = Modifier.padding(start = 32.dp),
+                ) { Text("Copy command") }
+            }
+        }
         if (l.placeholder) {
             Button(onClick = onRecord) { Text("Record this lineup") }
         }
