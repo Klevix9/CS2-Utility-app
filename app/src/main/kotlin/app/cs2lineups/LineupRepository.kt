@@ -15,6 +15,8 @@ import app.cs2lineups.core.LineupExchange
 import app.cs2lineups.core.RadarProjection
 import app.cs2lineups.core.MapData
 import app.cs2lineups.core.MapParser
+import app.cs2lineups.core.Playlist
+import app.cs2lineups.core.Playlists
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import java.io.File
@@ -69,6 +71,38 @@ class LineupRepository(private val context: Context, mapId: String) {
         prefs.edit().putString(favouritesKey, Favourites.encode(favourites)).apply()
     }
 
+    /** Show a playlist's throws side by side instead of one after another. */
+    var playlistSideBySide by mutableStateOf(prefs.getBoolean("playlistSideBySide", false))
+        private set
+
+    fun changePlaylistSideBySide(on: Boolean) {
+        playlistSideBySide = on
+        prefs.edit().putBoolean("playlistSideBySide", on).apply()
+    }
+
+    private val playlistsKey = "playlists_${map.id}"
+
+    /** The player's named throw playlists on this map. */
+    var playlists by mutableStateOf(Playlists.decode(prefs.getString(playlistsKey, null)))
+        private set
+
+    fun savePlaylist(p: Playlist) {
+        val i = playlists.indexOfFirst { it.id == p.id }
+        storePlaylists(if (i >= 0) playlists.toMutableList().also { it[i] = p } else playlists + p)
+    }
+
+    fun deletePlaylist(p: Playlist) = storePlaylists(playlists.filter { it.id != p.id })
+
+    private fun storePlaylists(list: List<Playlist>) {
+        playlists = list
+        prefs.edit().putString(playlistsKey, Playlists.encode(list)).apply()
+    }
+
+    /** A playlist's throws, following recordings of unrecorded lineups and ignoring the unrecorded filter. */
+    fun resolve(p: Playlist): List<Lineup> = Playlists.resolve(p, map.lineups + userLineups)
+
+    fun newPlaylistId() = "pl-" + UUID.randomUUID().toString().take(8)
+
     val allLineups: List<Lineup>
         get() {
             val replaced = userLineups.mapNotNull { it.replaces }.toSet()
@@ -115,6 +149,7 @@ class LineupRepository(private val context: Context, mapId: String) {
     fun delete(lineup: Lineup) {
         userLineups.removeAll { it.id == lineup.id }
         if (lineup.id in favourites) toggleFavourite(lineup.id)
+        if (playlists.any { lineup.id in it.lineupIds }) storePlaylists(playlists.map { Playlists.remove(it, lineup.id) })
         lineup.image?.takeIf { it.startsWith(USER_PREFIX) }?.let { userImageFile(it).delete() }
         persist()
     }
