@@ -37,6 +37,13 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.ModalDrawerSheet
+import androidx.compose.material3.ModalNavigationDrawer
+import androidx.compose.material3.NavigationDrawerItem
+import androidx.compose.material3.rememberDrawerState
+import androidx.compose.runtime.key
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -116,8 +123,8 @@ fun LineupApp(repo: LineupRepository, maps: List<Pair<String, String>>, onSwitch
     var mode by rememberSaveable { mutableStateOf(Mode.BROWSE) }
     var draft by rememberSaveable(stateSaver = jsonSaver<List<WorldPos>>()) { mutableStateOf(emptyList()) }
     var editing by rememberSaveable(stateSaver = jsonSaver<Lineup?>()) { mutableStateOf(null) }
-    var menuOpen by remember { mutableStateOf(false) }
     var mapMenuOpen by remember { mutableStateOf(false) }
+    val drawer = rememberDrawerState(DrawerValue.Closed)
 
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -147,18 +154,65 @@ fun LineupApp(repo: LineupRepository, maps: List<Pair<String, String>>, onSwitch
     val reachable: (Target) -> Boolean = { t -> me?.let { Targets.reachable(t, it) } ?: true }
 
     fun cancelAdd() { mode = Mode.BROWSE; draft = emptyList() }
-    BackHandler(enabled = mode != Mode.BROWSE || target != null) {
-        if (mode != Mode.BROWSE) cancelAdd() else targetId = null
+    BackHandler(enabled = mode != Mode.BROWSE || target != null || selected != null) {
+        when {
+            mode != Mode.BROWSE -> cancelAdd()
+            selected != null -> selectedId = null
+            else -> targetId = null
+        }
     }
+    BackHandler(enabled = drawer.isOpen) { scope.launch { drawer.close() } }
+    fun fromMenu(action: () -> Unit) { scope.launch { drawer.close() }; action() }
 
+    // Swipe-to-open stays off so it can't fight panning the map; the ☰ button opens it.
+    ModalNavigationDrawer(
+        drawerState = drawer,
+        gesturesEnabled = drawer.isOpen,
+        drawerContent = {
+            ModalDrawerSheet(Modifier.width(300.dp)) {
+                Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 16.dp)) {
+                    Text(
+                        "CS2 UTILITY", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary,
+                        letterSpacing = 1.5.sp, modifier = Modifier.padding(start = 16.dp, bottom = 8.dp),
+                    )
+                    MenuHeader("Lineups")
+                    MenuItem("+ Add lineup") {
+                        fromMenu { mode = Mode.PICK_FROM; draft = emptyList(); targetId = null; selectedId = null }
+                    }
+                    MenuItem("Export my lineups…") {
+                        fromMenu {
+                            if (repo.userLineups.isEmpty()) toast("You haven't added any lineups yet")
+                            else exporter.launch("${map.id.removePrefix("de_")}-lineups.json")
+                        }
+                    }
+                    MenuItem("Import lineups…") {
+                        fromMenu { importer.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }
+                    }
+                    HorizontalDivider(Modifier.padding(vertical = 8.dp))
+                    MenuHeader("Settings")
+                    NavigationDrawerItem(
+                        label = { Text("Show unrecorded lineups") },
+                        badge = { Checkbox(checked = repo.showUnrecorded, onCheckedChange = null) },
+                        selected = false,
+                        onClick = { repo.changeShowUnrecorded(!repo.showUnrecorded); targetId = null; selectedId = null },
+                    )
+                    MenuItem("Use my own radar image…") {
+                        fromMenu { radarPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                    }
+                    if (repo.hasCustomRadar) MenuItem("Use drawn map again") { fromMenu { repo.clearRadar() } }
+                }
+            }
+        },
+    ) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
       Box(Modifier.fillMaxSize()) {
         SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).safeDrawingPadding())
         Column(Modifier.safeDrawingPadding()) {
             Row(
-                Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 4.dp),
+                Modifier.fillMaxWidth().padding(start = 4.dp, end = 16.dp, top = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                TextButton(onClick = { scope.launch { drawer.open() } }) { Text("☰", fontSize = 24.sp) }
                 Column(Modifier.weight(1f)) {
                     Text("CS2 UTILITY", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.5.sp)
                     Box {
@@ -170,47 +224,6 @@ fun LineupApp(repo: LineupRepository, maps: List<Pair<String, String>>, onSwitch
                             for ((id, name) in maps) DropdownMenuItem(
                                 text = { Text(name) },
                                 onClick = { mapMenuOpen = false; if (id != map.id) onSwitchMap(id) },
-                            )
-                        }
-                    }
-                }
-                if (mode == Mode.BROWSE) {
-                    EnhancedButton(
-                        onClick = { mode = Mode.PICK_FROM; draft = emptyList(); targetId = null },
-                        text = "+ Add lineup",
-                        variant = ButtonVariant.Secondary
-                    )
-                }
-                Box {
-                    TextButton(onClick = { menuOpen = true }) { Text("⋮") }
-                    DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                        DropdownMenuItem(
-                            text = { Text("Show unrecorded lineups") },
-                            trailingIcon = { Checkbox(checked = repo.showUnrecorded, onCheckedChange = null) },
-                            onClick = { repo.changeShowUnrecorded(!repo.showUnrecorded); targetId = null },
-                        )
-                        HorizontalDivider()
-                        DropdownMenuItem(
-                            text = { Text("Export my lineups…") },
-                            enabled = repo.userLineups.isNotEmpty(),
-                            onClick = { menuOpen = false; exporter.launch("${map.id.removePrefix("de_")}-lineups.json") },
-                        )
-                        DropdownMenuItem(
-                            text = { Text("Import lineups…") },
-                            onClick = { menuOpen = false; importer.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
-                        )
-                        HorizontalDivider()
-                        DropdownMenuItem(
-                            text = { Text("Use my own radar image…") },
-                            onClick = {
-                                menuOpen = false
-                                radarPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                            },
-                        )
-                        if (repo.hasCustomRadar) {
-                            DropdownMenuItem(
-                                text = { Text("Use drawn map again") },
-                                onClick = { menuOpen = false; repo.clearRadar() },
                             )
                         }
                     }
@@ -288,7 +301,7 @@ fun LineupApp(repo: LineupRepository, maps: List<Pair<String, String>>, onSwitch
                         draft = draft,
                         onMapTap = { p ->
                             when (mode) {
-                                Mode.BROWSE -> { me = p; targetId = null }
+                                Mode.BROWSE -> { me = p; targetId = null; selectedId = null }
                                 Mode.PICK_FROM -> { draft = listOf(p); mode = Mode.PICK_TARGET }
                                 Mode.PICK_TARGET -> {
                                     editing = Lineup(
@@ -306,9 +319,10 @@ fun LineupApp(repo: LineupRepository, maps: List<Pair<String, String>>, onSwitch
                                 }
                             }
                         },
-                        onTargetTap = { targetId = it.id },
+                        onTargetTap = { targetId = it.id; selectedId = null },
                         onOptionTap = { selectedId = it.id },
                         level = if (hasLower && mode == Mode.BROWSE) shownLevel else null,
+                        highlighted = selected,
                     )
                     if (hasLower) {
                         ChoiceChips(
@@ -326,7 +340,29 @@ fun LineupApp(repo: LineupRepository, maps: List<Pair<String, String>>, onSwitch
             }
 
             val listPane: @Composable (Modifier) -> Unit = { m ->
-                if (target != null) {
+                if (selected != null) {
+                    // key: a newly tapped lineup starts scrolled to the top with fresh state.
+                    key(selected.id) {
+                        LineupDetail(
+                            l = selected,
+                            loadImage = repo::loadImage,
+                            radar = map.radar,
+                            favourite = selected.id in repo.favourites,
+                            onToggleFavourite = { repo.toggleFavourite(selected.id) },
+                            mine = repo.isUserLineup(selected),
+                            onEdit = { selectedId = null; editing = selected },
+                            onDelete = { repo.delete(selected); selectedId = null },
+                            onRecord = {
+                                selectedId = null
+                                editing = selected.copy(
+                                    id = repo.newId(), aim = Aim(""), placeholder = false, replaces = selected.id,
+                                )
+                            },
+                            onClose = { selectedId = null },
+                            modifier = m,
+                        )
+                    }
+                } else if (target != null) {
                     ThrowOptions(target, options, me != null, onSelect = { selectedId = it.id }, onBack = { targetId = null }, modifier = m)
                 } else {
                     TargetList(
@@ -343,15 +379,19 @@ fun LineupApp(repo: LineupRepository, maps: List<Pair<String, String>>, onSwitch
             if (wide) {
                 Row(Modifier.fillMaxSize()) {
                     radarPane(Modifier.align(Alignment.CenterVertically).size(min(h, w * 0.6f)))
-                    // Scrolls as one so a short landscape phone can't squeeze the list to nothing.
-                    Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-                        controls()
-                        listPane(Modifier.height(h))
+                    if (selected != null) {
+                        listPane(Modifier.weight(1f).fillMaxHeight())
+                    } else {
+                        // Scrolls as one so a short landscape phone can't squeeze the list to nothing.
+                        Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                            controls()
+                            listPane(Modifier.height(h))
+                        }
                     }
                 }
             } else {
                 Column(Modifier.fillMaxSize()) {
-                    controls()
+                    if (selected == null) controls()
                     radarPane(
                         Modifier.align(Alignment.CenterHorizontally).padding(top = 4.dp)
                             .size(min(w, h * 0.55f)),
@@ -363,26 +403,6 @@ fun LineupApp(repo: LineupRepository, maps: List<Pair<String, String>>, onSwitch
         }
       }
     }
-
-    selected?.let { lineup ->
-        ModalBottomSheet(onDismissRequest = { selectedId = null }) {
-            LineupDetail(
-                l = lineup,
-                loadImage = repo::loadImage,
-                radar = map.radar,
-                favourite = lineup.id in repo.favourites,
-                onToggleFavourite = { repo.toggleFavourite(lineup.id) },
-                mine = repo.isUserLineup(lineup),
-                onEdit = { selectedId = null; editing = lineup },
-                onDelete = { repo.delete(lineup); selectedId = null },
-                onRecord = {
-                    selectedId = null
-                    editing = lineup.copy(
-                        id = repo.newId(), aim = Aim(""), placeholder = false, replaces = lineup.id,
-                    )
-                },
-            )
-        }
     }
 
     editing?.let { lineup ->
@@ -423,7 +443,7 @@ private fun TargetList(
     if (targets.isEmpty()) {
         Hint(
             if (filtered) "No $g lineups match your search or filters."
-            else "No $g lineups yet. Use + Add lineup to record one.",
+            else "No $g lineups yet. Use ☰ → Add lineup to record one.",
             modifier,
         )
         return
@@ -527,6 +547,19 @@ private fun ThrowOptions(
 }
 
 @Composable
+private fun MenuHeader(text: String) {
+    Text(
+        text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 4.dp),
+    )
+}
+
+@Composable
+private fun MenuItem(label: String, onClick: () -> Unit) {
+    NavigationDrawerItem(label = { Text(label) }, selected = false, onClick = onClick)
+}
+
+@Composable
 private fun Hint(text: String, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.TopCenter) {
         Text(text, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -544,17 +577,19 @@ private fun LineupDetail(
     onEdit: () -> Unit,
     onDelete: () -> Unit,
     onRecord: () -> Unit,
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val image = remember(l.image) { l.image?.let(loadImage) }
     var confirmDelete by remember { mutableStateOf(false) }
     val clipboard = LocalClipboardManager.current
     val setpos = LineupSteps.setposCommand(l)
     Column(
-        Modifier
+        modifier
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp)
-            .padding(bottom = 32.dp),
+            .padding(top = 8.dp, bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -569,6 +604,7 @@ private fun LineupDetail(
             TextButton(onClick = onToggleFavourite) {
                 Text(if (favourite) "★" else "☆", fontSize = 22.sp, color = if (favourite) Palette.warn else MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            TextButton(onClick = onClose) { Text("✕", fontSize = 20.sp) }
         }
         Text(l.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
         Text(

@@ -3,6 +3,14 @@ package app.cs2lineups.ui
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -65,6 +73,7 @@ fun EnhancedRadarView(
     onOptionTap: (Lineup) -> Unit,
     modifier: Modifier = Modifier,
     level: Level? = null,
+    highlighted: Lineup? = null,
 ) {
     val proj = RadarProjection(map.radar)
     val onLevel: (Lineup) -> Boolean = { l -> level == null || l.fromLevel(map.radar) == level }
@@ -74,6 +83,9 @@ fun EnhancedRadarView(
     val primary = MaterialTheme.colorScheme.primary
     val secondary = MaterialTheme.colorScheme.secondary
     val surfaceVariant = MaterialTheme.colorScheme.surfaceVariant
+    // Pinch to zoom, drag to pan; markers keep their size so close spots separate when zoomed.
+    var zoom by remember(map.id) { mutableFloatStateOf(1f) }
+    var pan by remember(map.id) { mutableStateOf(Offset.Zero) }
     val state by rememberUpdatedState(
         EnhancedTapState(shownTargets, selectedTarget, shownOptions, picking, onMapTap, onTargetTap, onOptionTap)
     )
@@ -82,19 +94,32 @@ fun EnhancedRadarView(
         modifier
             .fillMaxWidth()
             .aspectRatio(1f)
-            .background(MaterialTheme.colorScheme.surface),
+            .background(MaterialTheme.colorScheme.surface)
+            .clipToBounds(),
     ) {
         Canvas(
             Modifier
                 .fillMaxSize()
                 .pointerInput(map.id) {
+                    detectTransformGestures { centroid, panBy, zoomBy, _ ->
+                        val z = (zoom * zoomBy).coerceIn(1f, MAX_ZOOM)
+                        val p = (pan - centroid) * (z / zoom) + centroid + panBy
+                        zoom = z
+                        pan = Offset(
+                            p.x.coerceIn(size.width * (1 - z), 0f),
+                            p.y.coerceIn(size.height * (1 - z), 0f),
+                        )
+                    }
+                }
+                .pointerInput(map.id) {
                     detectTapGestures { o ->
                         val s = state
                         fun px(p: WorldPos): Offset {
                             val (u, v) = proj.toRadar(p)
-                            return Offset((u * size.width).toFloat(), (v * size.height).toFloat())
+                            return Offset((u * size.width).toFloat(), (v * size.height).toFloat()) * zoom + pan
                         }
-                        val world = proj.toWorld(o.x.toDouble() / size.width, o.y.toDouble() / size.height)
+                        val c = (o - pan) / zoom
+                        val world = proj.toWorld(c.x.toDouble() / size.width, c.y.toDouble() / size.height)
                         if (s.picking) {
                             s.onMapTap(world); return@detectTapGestures
                         }
@@ -113,13 +138,17 @@ fun EnhancedRadarView(
         ) {
             fun at(p: WorldPos): Offset {
                 val (u, v) = proj.toRadar(p)
-                return Offset((u * size.width).toFloat(), (v * size.height).toFloat())
+                return Offset((u * size.width).toFloat(), (v * size.height).toFloat()) * zoom + pan
             }
 
             val layout = map.layout
             when {
                 radarImage != null ->
-                    drawImage(radarImage, dstSize = IntSize(size.width.toInt(), size.height.toInt()))
+                    drawImage(
+                        radarImage,
+                        dstOffset = IntOffset(pan.x.toInt(), pan.y.toInt()),
+                        dstSize = IntSize((size.width * zoom).toInt(), (size.height * zoom).toInt()),
+                    )
                 layout != null -> drawLayout(layout, textMeasurer, primary, secondary, surfaceVariant, ::at)
                 else -> drawEnhancedGrid()
             }
@@ -143,7 +172,7 @@ fun EnhancedRadarView(
                         c.copy(alpha = 0.9f), at(l.from), at(t.pos), strokeWidth = 2.dp.toPx(),
                         pathEffect = PathEffect.dashPathEffect(floatArrayOf(12f, 8f)),
                     )
-                    drawCircle(Color.White, 13.dp.toPx(), at(l.from))
+                    drawCircle(if (l.id == highlighted?.id) c else Color.White, 13.dp.toPx(), at(l.from))
                     drawCircle(c, 13.dp.toPx(), at(l.from), style = Stroke(2.dp.toPx()))
                     drawCentredText(textMeasurer, "${i + 1}", at(l.from), Color.Black)
                 }
@@ -159,9 +188,16 @@ fun EnhancedRadarView(
                 else drawCircle(primary, 12.dp.toPx(), at(p), style = Stroke(2.dp.toPx()))
             }
         }
+        if (zoom > 1f) {
+            TextButton(
+                onClick = { zoom = 1f; pan = Offset.Zero },
+                modifier = Modifier.align(Alignment.BottomStart).padding(8.dp)
+                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.85f), MaterialTheme.shapes.small),
+            ) { Text("Reset zoom") }
+        }
         if (radarImage == null && map.layout == null) {
             Text(
-                "No radar image yet: ⋮ → Set radar image",
+                "No radar image yet: ☰ → Use my own radar image",
                 style = MaterialTheme.typography.labelSmall,
                 color = Color.White.copy(alpha = 0.6f),
                 modifier = Modifier.align(Alignment.BottomCenter).padding(8.dp),
@@ -169,6 +205,8 @@ fun EnhancedRadarView(
         }
     }
 }
+
+private const val MAX_ZOOM = 6f
 
 private class EnhancedTapState(
     val targets: List<Target>,
