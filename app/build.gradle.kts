@@ -1,10 +1,19 @@
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
     kotlin("android")
     kotlin("plugin.compose")
+    kotlin("plugin.serialization")
 }
+
+// Supabase project for accounts (see docs/ACCOUNTS_SETUP.md). From local.properties or CI env;
+// left empty, the app builds guest-only and hides every account screen.
+val localProps = Properties().apply {
+    rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}
+fun secret(name: String) = System.getenv(name) ?: localProps.getProperty(name) ?: ""
 
 android {
     namespace = "app.cs2lineups"
@@ -17,6 +26,8 @@ android {
         // CI passes the build number and tag; local builds use these defaults.
         versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
         versionName = System.getenv("VERSION_NAME") ?: "1.0.0"
+        buildConfigField("String", "SUPABASE_URL", "\"${secret("SUPABASE_URL")}\"")
+        buildConfigField("String", "SUPABASE_KEY", "\"${secret("SUPABASE_KEY")}\"")
     }
 
     // Release signing comes from environment variables (GitHub secrets in CI).
@@ -47,7 +58,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
 
     // Lineup JSON, radar images and screenshots live in /data so the
     // desktop app can share them. Package them as Android assets.
@@ -65,5 +76,11 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.activity:activity-compose:1.9.3")
+    // supabase-kt 3.1.x is the last line built with Kotlin 2.1; the Ktor engine must match its Ktor (3.1.2).
+    implementation(platform("io.github.jan-tennert.supabase:bom:3.1.4"))
+    implementation("io.github.jan-tennert.supabase:auth-kt")
+    implementation("io.github.jan-tennert.supabase:postgrest-kt")
+    implementation("io.github.jan-tennert.supabase:storage-kt")
+    implementation("io.ktor:ktor-client-okhttp:3.1.2")
     debugImplementation("androidx.compose.ui:ui-tooling")
 }

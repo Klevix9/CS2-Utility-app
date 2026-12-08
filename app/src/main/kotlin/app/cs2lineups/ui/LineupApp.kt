@@ -27,7 +27,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHost
@@ -73,6 +72,8 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import app.cs2lineups.Account
+import app.cs2lineups.AppSettings
 import app.cs2lineups.LineupRepository
 import app.cs2lineups.core.Aim
 import app.cs2lineups.core.Grenade
@@ -109,10 +110,12 @@ private val grenadesSaver = Saver<Set<Grenade>, ArrayList<String>>(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LineupApp(repo: LineupRepository, maps: List<Pair<String, String>>, onSwitchMap: (String) -> Unit) {
+fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, maps: List<Pair<String, String>>, onSwitchMap: (String) -> Unit) {
     val map = repo.map
-    var grenades by rememberSaveable(stateSaver = grenadesSaver) { mutableStateOf(setOf(Grenade.SMOKE)) }
-    var side by rememberSaveable { mutableStateOf<Side?>(null) }
+    var grenades by rememberSaveable(stateSaver = grenadesSaver) { mutableStateOf(setOf(settings.defaultGrenade)) }
+    var side by rememberSaveable { mutableStateOf(settings.defaultSide) }
+    var settingsOpen by rememberSaveable { mutableStateOf(false) }
+    var signInOpen by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
     var favouritesOnly by rememberSaveable { mutableStateOf(false) }
     var level by rememberSaveable { mutableStateOf(Level.UPPER) }
@@ -189,17 +192,7 @@ fun LineupApp(repo: LineupRepository, maps: List<Pair<String, String>>, onSwitch
                         fromMenu { importer.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }
                     }
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
-                    MenuHeader("Settings")
-                    NavigationDrawerItem(
-                        label = { Text("Show unrecorded lineups") },
-                        badge = { Checkbox(checked = repo.showUnrecorded, onCheckedChange = null) },
-                        selected = false,
-                        onClick = { repo.changeShowUnrecorded(!repo.showUnrecorded); targetId = null; selectedId = null },
-                    )
-                    MenuItem("Use my own radar image…") {
-                        fromMenu { radarPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
-                    }
-                    if (repo.hasCustomRadar) MenuItem("Use drawn map again") { fromMenu { repo.clearRadar() } }
+                    MenuItem("⚙ Settings") { fromMenu { settingsOpen = true } }
                 }
             }
         },
@@ -403,6 +396,38 @@ fun LineupApp(repo: LineupRepository, maps: List<Pair<String, String>>, onSwitch
         }
       }
     }
+    }
+
+    if (settingsOpen) {
+        BackHandler { settingsOpen = false }
+        Box(Modifier.fillMaxSize()) {
+            SettingsScreen(
+                settings = settings,
+                repo = repo,
+                account = account,
+                onSignIn = { signInOpen = true },
+                onShowUnrecordedChanged = { targetId = null; selectedId = null },
+                onPickRadar = { radarPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                onCopied = ::toast,
+                onClose = { settingsOpen = false },
+            )
+            SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).safeDrawingPadding())
+        }
+    }
+
+    val showWelcome = account.enabled && account.email == null && !settings.welcomeSeen
+    if (signInOpen || showWelcome) {
+        fun close() { signInOpen = false; settings.markWelcomeSeen() }
+        BackHandler { close() }
+        SignInScreen(
+            account,
+            guestLabel = if (showWelcome) "Continue as guest" else "Not now",
+            onGuest = ::close,
+            onSignedIn = { synced ->
+                close()
+                toast(if (synced) "Signed in. Your lineups are synced." else "Signed in. Sync didn't finish; it will retry next time.")
+            },
+        )
     }
 
     editing?.let { lineup ->

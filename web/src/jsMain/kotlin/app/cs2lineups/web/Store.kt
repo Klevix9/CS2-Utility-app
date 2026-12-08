@@ -1,0 +1,75 @@
+package app.cs2lineups.web
+
+import app.cs2lineups.core.Favourites
+import app.cs2lineups.core.Grenade
+import app.cs2lineups.core.Lineup
+import app.cs2lineups.core.Side
+import kotlinx.browser.localStorage
+import kotlinx.browser.window
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.Json
+import org.w3c.files.Blob
+import kotlin.js.Promise
+import kotlin.random.Random
+
+/**
+ * Browser storage, using the same keys and formats as the Android app's preferences
+ * and lineup files so data can move between them (and to account sync later).
+ */
+object Store {
+    private val json = Json { ignoreUnknownKeys = true }
+    private val list = ListSerializer(Lineup.serializer())
+
+    private fun get(key: String) = localStorage.getItem(key)
+    private fun set(key: String, value: String?) = if (value == null) localStorage.removeItem(key) else localStorage.setItem(key, value)
+
+    var mapId: String? get() = get("map"); set(v) = set("map", v)
+    var showUnrecorded: Boolean get() = get("showUnrecorded") != "false"; set(v) = set("showUnrecorded", v.toString())
+    var keepScreenOn: Boolean get() = get("keepScreenOn") != "false"; set(v) = set("keepScreenOn", v.toString())
+    var defaultGrenade: Grenade
+        get() = Grenade.entries.firstOrNull { it.name == get("defaultGrenade") } ?: Grenade.SMOKE
+        set(v) = set("defaultGrenade", v.name)
+    var defaultSide: Side?
+        get() = Side.entries.firstOrNull { it.name == get("defaultSide") }
+        set(v) = set("defaultSide", v?.name)
+    var installHintDismissed: Boolean get() = get("installHintDismissed") == "true"; set(v) = set("installHintDismissed", v.toString())
+
+    fun favourites(mapId: String) = Favourites.decode(get("fav_$mapId"))
+    fun saveFavourites(mapId: String, f: Set<String>) = set("fav_$mapId", Favourites.encode(f))
+
+    fun lineups(mapId: String): List<Lineup> =
+        get("lineups_$mapId")?.let { runCatching { json.decodeFromString(list, it) }.getOrNull() }.orEmpty()
+
+    fun saveLineups(mapId: String, l: List<Lineup>) = set("lineups_$mapId", json.encodeToString(list, l))
+
+    /** Same id shape as Android ("user-" + 8 chars). */
+    fun newId() = "user-" + (1..8).map { "0123456789abcdef"[Random.nextInt(16)] }.joinToString("")
+
+    // Screenshots live in IndexedDB: localStorage holds only ~5 MB. Keys are the lineup's image path ("user:…").
+    private const val PREFIX = "user:"
+
+    private fun db(): Promise<dynamic> = Promise { ok: (dynamic) -> Unit, fail: (Throwable) -> Unit ->
+        val req = window.asDynamic().indexedDB.open("cs2-utility", 1)
+        req.onupgradeneeded = { req.result.createObjectStore("images"); Unit }
+        req.onsuccess = { ok(req.result); Unit }
+        req.onerror = { fail(Error("IndexedDB unavailable")); Unit }
+    }
+
+    // then() flattens the inner promise at runtime; Kotlin's types don't know that, hence the cast.
+    private fun <T> tx(mode: String, op: (dynamic) -> dynamic): Promise<T> = db().then { d: dynamic ->
+        Promise { ok: (T) -> Unit, fail: (Throwable) -> Unit ->
+            val r = op(d.transaction("images", mode).objectStore("images"))
+            r.onsuccess = { ok(r.result.unsafeCast<T>()); Unit }
+            r.onerror = { fail(Error("Couldn't access saved images")); Unit }
+        }
+    }.unsafeCast<Promise<T>>()
+
+    fun saveImage(blob: Blob): Promise<String> {
+        val name = PREFIX + (1..12).map { "0123456789abcdef"[Random.nextInt(16)] }.joinToString("") + ".img"
+        return tx<Any?>("readwrite") { it.put(blob, name) }.then { name }
+    }
+
+    fun loadImage(name: String): Promise<Blob?> = tx("readonly") { it.get(name) }
+
+    fun deleteImage(name: String) { if (name.startsWith(PREFIX)) tx<Any?>("readwrite") { it.delete(name) } }
+}

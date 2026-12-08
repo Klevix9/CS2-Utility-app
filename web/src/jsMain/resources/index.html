@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CS2 Utility</title>
+  <meta name="description" content="CS2 grenade lineups: tap where you want a smoke, flash, molly or HE and see where to throw from.">
+  <meta name="theme-color" content="#11100E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <!-- iPhone home screen -->
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CS2 Utility">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <button id="menuBtn" class="icon menu" type="button" aria-label="Menu">☰</button>
+    <div class="grow">
+      <small class="kicker">CS2 UTILITY</small>
+      <label class="mapPick"><span class="sr">Map</span><select id="mapSelect"></select></label>
+    </div>
+  </header>
+  <main>
+    <section class="controls">
+      <input id="search" type="search" placeholder="Search lineups" autocomplete="off" enterkeyhint="search">
+      <div id="controls"></div>
+    </section>
+    <section class="radarPane">
+      <div class="radarBox">
+        <canvas id="radar" aria-label="Map. Tap to mark where you are or pick a landing spot."></canvas>
+        <div id="level" class="level" hidden></div>
+        <button id="resetZoom" class="btn small floating" type="button" hidden>Reset zoom</button>
+      </div>
+    </section>
+    <section id="panel" class="panel" aria-live="polite"></section>
+  </main>
+  <div id="toast" role="status"></div>
+  <noscript>CS2 Utility needs JavaScript.</noscript>
+  <script src="app.js"></script>
+</body>
+</html>

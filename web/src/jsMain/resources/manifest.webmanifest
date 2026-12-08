@@ -1,0 +1,16 @@
+{
+  "name": "CS2 Utility: Lineups",
+  "short_name": "CS2 Utility",
+  "description": "CS2 grenade lineups: tap where you want a smoke, flash, molly or HE and see where to throw from.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#11100E",
+  "theme_color": "#11100E",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
