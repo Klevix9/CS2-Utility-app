@@ -43,5 +43,11 @@ object LineupSteps {
     private fun angles(a: Aim): String? =
         if (a.pitch != null && a.yaw != null) "pitch ${fmt(a.pitch)}, yaw ${fmt(a.yaw)}" else null
 
-    private fun fmt(v: Double): String = if (v == Math.rint(v)) v.toLong().toString() else "%.2f".format(java.util.Locale.ROOT, v)
+    /** Whole numbers bare, others to 2 decimals (no String.format, so this also runs on the web). */
+    private fun fmt(v: Double): String {
+        if (v == kotlin.math.floor(v)) return v.toLong().toString()
+        // Half-up like the old String.format; the epsilon absorbs binary error (160.025 is stored as 160.02499…).
+        val cents = kotlin.math.floor(kotlin.math.abs(v) * 100 + 0.5 + 1e-7).toLong()
+        return (if (v < 0) "-" else "") + "${cents / 100}." + (cents % 100).toString().padStart(2, '0')
+    }
 }

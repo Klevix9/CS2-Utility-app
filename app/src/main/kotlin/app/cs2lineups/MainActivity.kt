@@ -39,10 +39,6 @@ class MainActivity : ComponentActivity() {
     }
 
     companion object {
-        /** Premier + FACEIT pools (id to display name); each needs data/maps/<id>.json. */
-        val MAPS = listOf(
-            "de_dust2" to "Dust II", "de_mirage" to "Mirage", "de_inferno" to "Inferno",
-            "de_nuke" to "Nuke", "de_ancient" to "Ancient", "de_anubis" to "Anubis", "de_cache" to "Cache",
-        )
+        val MAPS = app.cs2lineups.core.Maps.all
     }
 }

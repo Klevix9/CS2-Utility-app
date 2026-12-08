@@ -6,7 +6,9 @@ Maps: Dust II, Mirage, Inferno, Nuke, Ancient, Anubis and Cache (the CS2 Premier
 
 ## Install
 
-Tagged versions (`v1.0.0` …) are published on the Releases page with a signed APK; see [docs/RELEASING.md](docs/RELEASING.md). Every push also builds a debug APK. Open the latest run under **Actions → Build**, download the `cs2-utility-debug-apk` artifact, unzip it and install the `.apk` on your phone (allow installs from unknown sources).
+**iPhone, iPad or any browser:** open the web app at `https://klevix9.github.io/CS2-Utility-app/` and use **Share → Add to Home Screen**. It then opens full-screen like an app and works offline. Lineups you add are stored in that browser. It's published from `main` by the **Web app** workflow (one-time setup: repo **Settings → Pages → Source: GitHub Actions**). Run it locally with `./gradlew :web:jsBrowserDevelopmentRun`.
+
+**Android:** Tagged versions (`v1.0.0` …) are published on the Releases page with a signed APK; see [docs/RELEASING.md](docs/RELEASING.md). Every push also builds a debug APK. Open the latest run under **Actions → Build**, download the `cs2-utility-debug-apk` artifact, unzip it and install the `.apk` on your phone (allow installs from unknown sources).
 
 To build yourself, open the folder in Android Studio and run the `app` configuration.
 
@@ -37,7 +39,8 @@ It rebuilds the drawn map and placeholder list and drops every placeholder that 
 
 | Path | What it is |
 | --- | --- |
-| `core/` | Plain Kotlin: lineup model, JSON parsing and validation, world ↔ radar conversion, nearest-lineup search, `getpos` parser. No Android code, so a desktop app can use it. |
+| `core/` | Plain Kotlin (multiplatform: JVM + JS): lineup model, JSON parsing and validation, world ↔ radar conversion, nearest-lineup search, `getpos` parser. Shared by the Android app and the web app. |
+| `web/` | Installable web app (PWA) in Kotlin/JS: same features as the Android app except accounts and a custom radar image. Icons: `python tools/web_icons.py`. |
 | `app/` | Android app (Jetpack Compose). |
 | `data/maps/<map>.json` | Lineups for one map, plus its radar parameters. |
 | `data/radars/<id>.png` | Valve's CS2 radar images (© Valve, from the MurkyYT/cs2-map-icons mirror). |

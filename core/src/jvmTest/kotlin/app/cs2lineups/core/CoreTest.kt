@@ -244,3 +244,13 @@ class CloudMergeTest {
         assertEquals("phone", merged.first { it.id == "b" }.title)
     }
 }
+
+class SetposFormatTest {
+    @Test fun `setpos keeps whole numbers bare and rounds others to two decimals`() {
+        val l = Lineup(
+            id = "x", title = "", grenade = Grenade.SMOKE, from = WorldPos(-160.025, 887.0), fromName = "",
+            fromZ = -71.65, target = WorldPos(0.0, 0.0), targetName = "", aim = Aim("", pitch = -50.0, yaw = 5.5),
+        )
+        assertEquals("setpos -160.03 887 -71.65;setang -50 5.50 0", LineupSteps.setposCommand(l))
+    }
+}

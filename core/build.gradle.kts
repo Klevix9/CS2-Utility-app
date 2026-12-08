@@ -1,23 +1,27 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    kotlin("jvm")
+    kotlin("multiplatform")
     kotlin("plugin.serialization")
 }
 
-java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
-}
-kotlin { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
+// Shared lineup logic: JVM for the Android app, JS for the web app (:web).
+kotlin {
+    jvm {
+        compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
+        testRuns["test"].executionTask.configure {
+            useJUnitPlatform()
+            // Tests validate the real map files in /data.
+            systemProperty("dataDir", rootProject.file("data").absolutePath)
+        }
+    }
+    js(IR) { browser() }
 
-dependencies {
-    api("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
-    testImplementation(kotlin("test"))
+    sourceSets {
+        commonMain.dependencies { api("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3") }
+        jvmTest.dependencies { implementation(kotlin("test")) }
+    }
 }
 
-tasks.test {
-    useJUnitPlatform()
-    // Tests validate the real map files in /data.
-    systemProperty("dataDir", rootProject.file("data").absolutePath)
-}
+// CI and docs run `:core:test`; in a multiplatform module the JVM tests are `jvmTest`.
+tasks.register("test") { dependsOn("jvmTest") }

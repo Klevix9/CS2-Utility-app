@@ -9,4 +9,4 @@ Agents live in `.claude/agents/` (architect=fable, implementer=opus, tester=sonn
 - Run independent tasks in parallel.
 - Keep the main session lean: delegate token-heavy work, keep summaries.
 
-Test: `./gradlew :core:test -PcoreOnly` · Build: `./gradlew :app:assembleDebug`
+Test: `./gradlew :core:test -PcoreOnly` · Build: `./gradlew :app:assembleDebug` · Web: `./gradlew :web:jsBrowserDistribution`

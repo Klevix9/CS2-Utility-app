@@ -9,6 +9,12 @@ CS2 Utility works fully without an account. Accounts are optional and only exist
 - The app collects nothing, has no analytics, ads or tracking, and doesn't use the internet.
 - Lineups you create, screenshots you attach and a radar image you choose are stored only on your device, in the app's private storage. Uninstalling the app deletes them.
 
+## The web version
+
+- The web app is loaded from GitHub Pages, which, like any web host, sees standard request data such as your IP address. The app itself adds no analytics or tracking.
+- Lineups, favourites, settings and screenshots you add there are stored only in that browser on that device. Clearing the site's data deletes them.
+- The web version has no accounts yet.
+
 ## If you sign in
 
 - We store your **email address**, used only to send you sign-in codes.
