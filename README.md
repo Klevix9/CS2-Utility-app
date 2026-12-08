@@ -2,7 +2,7 @@
 
 An Android app for CS2 grenade lineups. Pick a grenade, tap where you're standing on the radar, and see the lineups you can throw from there: where to aim, stance, movement and which click, plus an optional aim screenshot.
 
-Maps: Dust II, Mirage, Inferno, Nuke, Ancient, Anubis and Cache (the CS2 Premier pool, which FACEIT's pool also contains). Switch maps by tapping the map name. Every map ships with Valve's CS2 radar image. Only Dust II has placeholder lineups so far; the others start empty, so record your own lineups. The lineup data and logic are kept apart from the Android UI so a desktop companion can reuse them later.
+Maps: Dust II, Mirage, Inferno, Nuke, Ancient, Anubis and Cache (the CS2 Premier pool, which FACEIT's pool also contains). Switch maps by tapping the map name. Every map ships with Valve's CS2 radar image. Every map ships with community lineups (566 in all, 36–114 per map) (smokes, flashes, molotovs and HEs for both sides) with the exact `setpos`/`setang`, where to aim and how to throw; see [docs/LINEUP_SOURCES.md](docs/LINEUP_SOURCES.md). Dust II also keeps its remaining *unrecorded* placeholder spots. The lineup data and logic are kept apart from the Android UI so a desktop companion can reuse them later.
 
 ## Install
 
@@ -19,7 +19,7 @@ To build yourself, open the folder in Android Studio and run the `app` configura
 
 **The map** is Valve's CS2 radar image from `data/radars/<id>.png` (© Valve, sourced from the [MurkyYT/cs2-map-icons](https://github.com/MurkyYT/cs2-map-icons) mirror) when present; otherwise the app falls back to an original, simplified drawing (Dust II only). To use a different radar, pick a square, north-up image with **⋮ → Use my own radar image…**; it overrides both.
 
-**Recording lineups:** bundled lineups start out as *unrecorded* placeholders: the spot is approximate and there's no aim point. On a practice server, stand at the spot, line up the throw, type `getpos` in the console, then open the lineup in the app and tap **Record this lineup**. Paste the `getpos` output, describe the aim point and attach a screenshot. You can also record a brand-new one with **+ Add lineup**. Hide the placeholders with **⋮ → Show unrecorded lineups**.
+**Recording lineups:** Dust II's remaining placeholder lineups are *unrecorded*: the spot is approximate and there's no aim point. On a practice server, stand at the spot, line up the throw, type `getpos` in the console, then open the lineup in the app and tap **Record this lineup**. Paste the `getpos` output, describe the aim point and attach a screenshot. You can also record a brand-new one with **+ Add lineup**. Hide the placeholders with **⋮ → Show unrecorded lineups**.
 
 **Sharing:** **⋮ → Export my lineups…** saves your lineups to a file. Teammates load it with **Import lineups…**.
 

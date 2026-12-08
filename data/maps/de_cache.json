@@ -8,5 +8,942 @@
     "scale": 5.5,
     "sizePx": 1024
   },
-  "lineups": []
+  "lineups": [
+    {
+      "id": "ca-t-smoke-b-main-from-b-halls",
+      "title": "B Main smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1289.78,
+        "y": -653.47
+      },
+      "fromName": "B Halls",
+      "fromZ": 1673.0,
+      "target": {
+        "x": 204.28,
+        "y": -644.23
+      },
+      "targetName": "B Main",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim above light at support beam",
+        "pitch": -20.96,
+        "yaw": -135.07
+      },
+      "notes": "Position: Stand by the box on floor.\nThrow: Run + Left click throw, release before corner.\nSource: csnades.gg/cache/smokes/b-main-from-b-halls (Dec 2026)."
+    },
+    {
+      "id": "ca-t-smoke-ct-from-sun-room",
+      "title": "CT smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 579.21,
+        "y": -1449.95
+      },
+      "fromName": "Sun Room",
+      "fromZ": 1676.27,
+      "target": {
+        "x": -610.22,
+        "y": -897.88
+      },
+      "targetName": "CT",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "both",
+      "aim": {
+        "description": "Aim at corner in bricks",
+        "pitch": -2.87,
+        "yaw": 151.28
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/cache/smokes/ct-from-sun-room (Dec 2026)."
+    },
+    {
+      "id": "ca-ct-smoke-a-main-from-quad",
+      "title": "A Main smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -423.95,
+        "y": 2257.97
+      },
+      "fromName": "Quad",
+      "fromZ": 1790.0,
+      "target": {
+        "x": 488.65,
+        "y": 1715.63
+      },
+      "targetName": "A Main",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim above \"H\", in middle of rhombus",
+        "pitch": -2.16,
+        "yaw": -30.75
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/cache/smokes/a-main-from-quad (Dec 2026)."
+    },
+    {
+      "id": "ca-ct-smoke-garage-from-connector",
+      "title": "Garage smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -484.94,
+        "y": 8.34
+      },
+      "fromName": "Connector",
+      "fromZ": 1728.0,
+      "target": {
+        "x": 804.22,
+        "y": 270.95
+      },
+      "targetName": "Garage",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top of railing, aligned with garage door",
+        "pitch": 5.91,
+        "yaw": 10.41
+      },
+      "notes": "Position: Stand in Connector.\nSource: csnades.gg/cache/smokes/garage-from-connector (Dec 2026)."
+    },
+    {
+      "id": "ca-ct-smoke-b-main-from-heaven",
+      "title": "B Main smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -354.76,
+        "y": -740.89
+      },
+      "fromName": "Heaven",
+      "fromZ": 1860.0,
+      "target": {
+        "x": 419.36,
+        "y": -863.88
+      },
+      "targetName": "B Main",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim at line to right of pole",
+        "pitch": 14.11,
+        "yaw": 38.13
+      },
+      "notes": "Position: Stand on heaven as shown.\nForgiving: small aim errors still work.\nSource: csnades.gg/cache/smokes/b-main-from-heaven (Dec 2026)."
+    },
+    {
+      "id": "ca-t-smoke-forklift-from-outside-squeaky",
+      "title": "Forklift smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1315.96,
+        "y": 1587.97
+      },
+      "fromName": "Outside Squeaky",
+      "fromZ": 1768.0,
+      "target": {
+        "x": 16.12,
+        "y": 1519.61
+      },
+      "targetName": "Forklift",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at corner of roof",
+        "pitch": -54.79,
+        "yaw": -178.07
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/cache/smokes/forklift-from-outside-squeaky (Dec 2026)."
+    },
+    {
+      "id": "ca-t-smoke-back-a-site-from-outside-squeaky",
+      "title": "Back A Site smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1315.97,
+        "y": 1587.96
+      },
+      "fromName": "Outside Squeaky",
+      "fromZ": 1768.0,
+      "target": {
+        "x": -374.78,
+        "y": 1563.17
+      },
+      "targetName": "Back A Site",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Align corner of wall with railing below",
+        "pitch": -48.43,
+        "yaw": -174.42
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/cache/smokes/back-a-site-from-outside-squeaky (Dec 2026)."
+    },
+    {
+      "id": "ca-t-smoke-left-mid-from-garage",
+      "title": "Left Mid smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1732.04,
+        "y": 295.97
+      },
+      "fromName": "Garage",
+      "fromZ": 1676.0,
+      "target": {
+        "x": 265.75,
+        "y": 159.35
+      },
+      "targetName": "Left Mid",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim above left square, to top-left beam",
+        "pitch": -11.3,
+        "yaw": -174.08
+      },
+      "notes": "Position: Stand at right doorframe.\nSource: csnades.gg/cache/smokes/left-mid-from-garage (Dec 2026)."
+    },
+    {
+      "id": "ca-t-smoke-forklift-from-a-main",
+      "title": "Forklift smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 648.61,
+        "y": 1429.87
+      },
+      "fromName": "A Main",
+      "fromZ": 1764.0,
+      "target": {
+        "x": 16.12,
+        "y": 1519.61
+      },
+      "targetName": "Forklift",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim between two blank squares on crate",
+        "pitch": -2.66,
+        "yaw": 126.08
+      },
+      "notes": "Position: Stand in A Main as shown.\nBounces before landing.\nSource: csnades.gg/cache/smokes/forklift-from-a-main (Dec 2026)."
+    },
+    {
+      "id": "ca-ct-smoke-a-main-from-truck",
+      "title": "A Main smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -916.03,
+        "y": 1082.85
+      },
+      "fromName": "Truck",
+      "fromZ": 1751.37,
+      "target": {
+        "x": 488.65,
+        "y": 1715.63
+      },
+      "targetName": "A Main",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim above vertical line on building, up to middle of gray area",
+        "pitch": -21.87,
+        "yaw": 22.54
+      },
+      "notes": "Position: Stand at yellow light on truck.\nSource: csnades.gg/cache/smokes/a-main-from-truck (Dec 2026)."
+    },
+    {
+      "id": "ca-t-smoke-right-mid-from-garage",
+      "title": "Right Mid smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1731.19,
+        "y": 208.03
+      },
+      "fromName": "Garage",
+      "fromZ": 1676.0,
+      "target": {
+        "x": 268.83,
+        "y": 382.38
+      },
+      "targetName": "Right Mid",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim above left square, to top-left beam",
+        "pitch": -11.61,
+        "yaw": 173.97
+      },
+      "notes": "Position: Stand at right doorframe.\nSource: csnades.gg/cache/smokes/right-mid-from-garage (Dec 2026)."
+    },
+    {
+      "id": "ca-t-smoke-connector-from-t-spawn",
+      "title": "Connector smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 2826.99,
+        "y": 16.28
+      },
+      "fromName": "T Spawn",
+      "fromZ": 1672.0,
+      "target": {
+        "x": -385.34,
+        "y": -6.54
+      },
+      "targetName": "Connector",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at \"\u0418\"",
+        "pitch": -8.66,
+        "yaw": -179.4
+      },
+      "notes": "Position: Stand behind 3rd hash mark.\nThrow: Run + Jump + Left click throw, release at end of hash mark.\nSource: csnades.gg/cache/smokes/connector-from-t-spawn (Dec 2026)."
+    },
+    {
+      "id": "ca-ct-smoke-a-main-from-ct-spawn",
+      "title": "A Main smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -1742.96,
+        "y": -245.94
+      },
+      "fromName": "CT Spawn",
+      "fromZ": 1678.0,
+      "target": {
+        "x": 488.65,
+        "y": 1715.63
+      },
+      "targetName": "A Main",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at corner of building, release at lower roof",
+        "pitch": -26.88,
+        "yaw": 42.53
+      },
+      "notes": "Position: Stand in corner.\nThrow: Walk + Jump + Left clickn throw, release after low roof.\nWalk forward, then jump-throw.\nSource: csnades.gg/cache/smokes/a-main-from-ct-spawn (Dec 2026)."
+    },
+    {
+      "id": "ca-t-smoke-ct-from-b-main",
+      "title": "CT smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 311.89,
+        "y": -775.75
+      },
+      "fromName": "B Main",
+      "fromZ": 1676.0,
+      "target": {
+        "x": -610.22,
+        "y": -897.88
+      },
+      "targetName": "CT",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim at left edge of pipe",
+        "pitch": -22.52,
+        "yaw": 136.73
+      },
+      "notes": "Position: Stand next to door as shown.\nBounces before landing.\nSource: csnades.gg/cache/smokes/ct-from-b-main (Dec 2026)."
+    },
+    {
+      "id": "ca-t-smoke-back-a-site-from-outside-garage",
+      "title": "Back A Site smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1704.03,
+        "y": 524.07
+      },
+      "fromName": "Outside Garage",
+      "fromZ": 1672.0,
+      "target": {
+        "x": -374.78,
+        "y": 1563.17
+      },
+      "targetName": "Back A Site",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at shadow on pole",
+        "pitch": -34.54,
+        "yaw": 154.42
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/cache/smokes/back-a-site-from-outside-garage (Dec 2026)."
+    },
+    {
+      "id": "ca-t-smoke-nbk-from-outside-a-main",
+      "title": "NBK smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1282.16,
+        "y": 522.03
+      },
+      "fromName": "Outside A Main",
+      "fromZ": 1674.97,
+      "target": {
+        "x": 28.01,
+        "y": 1974.07
+      },
+      "targetName": "NBK",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Align vertical gray line, up to edge",
+        "pitch": -56.18,
+        "yaw": 131.61
+      },
+      "notes": "Position: Stand in corner of barrel.\nSource: csnades.gg/cache/smokes/nbk-from-outside-a-main (Dec 2026)."
+    },
+    {
+      "id": "ca-t-smoke-heaven-from-b-main",
+      "title": "Heaven smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 286.93,
+        "y": -759.99
+      },
+      "fromName": "B Main",
+      "fromZ": 1676.0,
+      "target": {
+        "x": -484.38,
+        "y": -696.35
+      },
+      "targetName": "Heaven",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at wall above yellow rod",
+        "pitch": -33.83,
+        "yaw": 137.57
+      },
+      "notes": "Position: Stand next to doorway as shown.\nBounces before landing.\nSource: csnades.gg/cache/smokes/heaven-from-b-main (Dec 2026)."
+    },
+    {
+      "id": "ca-t-smoke-highway-from-truck",
+      "title": "Highway smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1807.34,
+        "y": 701.97
+      },
+      "fromName": "Truck",
+      "fromZ": 1672.0,
+      "target": {
+        "x": -191.74,
+        "y": 1049.05
+      },
+      "targetName": "Highway",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at bottom-left corner of platform",
+        "pitch": -35.41,
+        "yaw": 172.31
+      },
+      "notes": "Position: Stand in corner of truck.\nSource: csnades.gg/cache/smokes/highway-from-truck (Dec 2026)."
+    },
+    {
+      "id": "ca-t-smoke-heaven-from-garbage",
+      "title": "Heaven smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1399.95,
+        "y": -188.03
+      },
+      "fromName": "Garbage",
+      "fromZ": 1676.0,
+      "target": {
+        "x": -484.38,
+        "y": -696.35
+      },
+      "targetName": "Heaven",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at edge of pipe, down to dark line, and align -2y on crosshair to that position",
+        "pitch": -53.34,
+        "yaw": -166.37
+      },
+      "notes": "Position: Stand in corner, crouch.\nThrow: Still crouched, Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/cache/smokes/heaven-from-garbage (Dec 2026)."
+    },
+    {
+      "id": "ca-ct-smoke-garbage-from-connector",
+      "title": "Garbage smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -275.53,
+        "y": 18.59
+      },
+      "fromName": "Connector",
+      "fromZ": 1728.0,
+      "target": {
+        "x": 956.84,
+        "y": -419.81
+      },
+      "targetName": "Garbage",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at corner of brick wall",
+        "pitch": -8.45,
+        "yaw": -9.79
+      },
+      "notes": "Position: Stand at bar on railing.\nSource: csnades.gg/cache/smokes/garbage-from-connector (Dec 2026)."
+    },
+    {
+      "id": "ca-t-smoke-front-b-site-from-sun-room",
+      "title": "Front B Site smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 1165.94,
+        "y": -1435.97
+      },
+      "fromName": "Sun Room",
+      "fromZ": 1676.0,
+      "target": {
+        "x": -31.2,
+        "y": -1089.44
+      },
+      "targetName": "Front B Site",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at bottom of window sill and vertical line",
+        "pitch": -29.06,
+        "yaw": 167.17
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/cache/smokes/front-b-site-from-sun-room (Dec 2026)."
+    },
+    {
+      "id": "ca-t-smoke-forklift-from-squeaky",
+      "title": "Forklift smoke",
+      "grenade": "smoke",
+      "side": "t",
+      "from": {
+        "x": 162.03,
+        "y": 2126.19
+      },
+      "fromName": "Squeaky",
+      "fromZ": 1752.0,
+      "target": {
+        "x": 16.12,
+        "y": 1519.61
+      },
+      "targetName": "Forklift",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at bottom-right of gray square",
+        "pitch": -17.67,
+        "yaw": -56.55
+      },
+      "notes": "Position: Stand at 3rd bar in windows.\nThrow: Walk 1 step forward, Left click throw.\nBounces before landing.\nSource: csnades.gg/cache/smokes/forklift-from-squeaky (Dec 2026)."
+    },
+    {
+      "id": "ca-ct-smoke-garage-from-ct-spawn-2",
+      "title": "Garage smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -1400.28,
+        "y": 706.82
+      },
+      "fromName": "CT Spawn 2",
+      "fromZ": 1678.0,
+      "target": {
+        "x": 804.22,
+        "y": 270.95
+      },
+      "targetName": "Garage",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "both",
+      "aim": {
+        "description": "Align vertical line, down speck at middle of beam",
+        "pitch": -69.42,
+        "yaw": 1.87
+      },
+      "notes": "Position: Spawn #2.\nThrow: Hold \"D\" until aiming at sky, then Run + Jump + Left+Right click throw, release at the height of the corner of the building on left.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/cache/smokes/garage-from-ct-spawn-2 (Dec 2026)."
+    },
+    {
+      "id": "ca-ct-smoke-garage-from-ct-spawn-3",
+      "title": "Garage smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -1488.28,
+        "y": 874.82
+      },
+      "fromName": "CT Spawn 3",
+      "fromZ": 1678.0,
+      "target": {
+        "x": 804.22,
+        "y": 270.95
+      },
+      "targetName": "Garage",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "both",
+      "aim": {
+        "description": "Aim between 4 panels",
+        "pitch": -65.91,
+        "yaw": 0.62
+      },
+      "notes": "Position: Spawn #3.\nThrow: Hold \"D\" until aiming at sky, then Run + Jump + Left+Right click throw, release at the height of the corner of the building on left.\nSource: csnades.gg/cache/smokes/garage-from-ct-spawn-3 (Dec 2026)."
+    },
+    {
+      "id": "ca-ct-smoke-garage-from-ct-spawn-4",
+      "title": "Garage smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -1400.28,
+        "y": 874.82
+      },
+      "fromName": "CT Spawn 4",
+      "fromZ": 1678.03,
+      "target": {
+        "x": 804.22,
+        "y": 270.95
+      },
+      "targetName": "Garage",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "both",
+      "aim": {
+        "description": "Align vertical smudge on beam, up to line",
+        "pitch": -71.37,
+        "yaw": 2.29
+      },
+      "notes": "Position: Spawn #4.\nThrow: Hold \"D\" until aiming at sky, then Run + Jump + Left+Right click throw, release at the height of the corner of the building on left.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/cache/smokes/garage-from-ct-spawn-4 (Dec 2026)."
+    },
+    {
+      "id": "ca-ct-smoke-garage-from-ct-spawn-1",
+      "title": "Garage smoke",
+      "grenade": "smoke",
+      "side": "ct",
+      "from": {
+        "x": -1488.28,
+        "y": 706.82
+      },
+      "fromName": "CT Spawn 1",
+      "fromZ": 1678.0,
+      "target": {
+        "x": 804.22,
+        "y": 270.95
+      },
+      "targetName": "Garage",
+      "stance": "stand",
+      "movement": "run_jump",
+      "click": "both",
+      "aim": {
+        "description": "Aim at edge above the the dark square",
+        "pitch": -65.79,
+        "yaw": 0.64
+      },
+      "notes": "Position: Spawn #1.\nThrow: Hold \"D\" until aiming at sky, then Run + Jump + Left+Right click throw, release at the height of the corner of the building on left.\nSource: csnades.gg/cache/smokes/garage-from-ct-spawn-1 (Dec 2026)."
+    },
+    {
+      "id": "ca-t-flash-a-main-from-a-main",
+      "title": "A Main flash",
+      "grenade": "flash",
+      "side": "t",
+      "from": {
+        "x": 791.92,
+        "y": 1125.98
+      },
+      "fromName": "A Main",
+      "fromZ": 1764.0,
+      "target": {
+        "x": 488.65,
+        "y": 1715.63
+      },
+      "targetName": "A Main",
+      "stance": "stand",
+      "movement": "still",
+      "click": "both",
+      "aim": {
+        "description": "Aim at bottom-left corner of light",
+        "pitch": -31.2,
+        "yaw": 118.88
+      },
+      "notes": "Position: Stand in corner, crouch.\nThrow: Still crouched, Left+Right click throw.\nForgiving: small aim errors still work.\nSource: csnades.gg/cache/flashbangs/a-main-from-a-main (Dec 2026)."
+    },
+    {
+      "id": "ca-t-molotov-headshot-from-sun-room",
+      "title": "Headshot molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 1074.63,
+        "y": -1449.97
+      },
+      "fromName": "Sun Room",
+      "fromZ": 1712.0,
+      "target": {
+        "x": -428.92,
+        "y": -1134.24
+      },
+      "targetName": "Headshot",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at notch on the box",
+        "pitch": 5.45,
+        "yaw": 172.24
+      },
+      "notes": "Position: Stand up on railing, to the left of the track, aligned with the dark spot.\nSource: csnades.gg/cache/molotovs/headshot-from-sun-room (Dec 2026)."
+    },
+    {
+      "id": "ca-t-molotov-newbox-from-sun-room",
+      "title": "Newbox molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 579.21,
+        "y": -1449.95
+      },
+      "fromName": "Sun Room",
+      "fromZ": 1676.27,
+      "target": {
+        "x": 85.02,
+        "y": -1178.26
+      },
+      "targetName": "Newbox",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at corner in bricks",
+        "pitch": -11.54,
+        "yaw": 146.68
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/cache/molotovs/newbox-from-sun-room (Dec 2026)."
+    },
+    {
+      "id": "ca-t-molotov-backsite-from-sun-room",
+      "title": "Backsite molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 579.21,
+        "y": -1449.94
+      },
+      "fromName": "Sun Room",
+      "fromZ": 1676.27,
+      "target": {
+        "x": -47.22,
+        "y": -1438.68
+      },
+      "targetName": "Backsite",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Align window edge, down to roof",
+        "pitch": -39.3,
+        "yaw": 177.75
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/cache/molotovs/backsite-from-sun-room (Dec 2026)."
+    },
+    {
+      "id": "ca-t-molotov-forklift-from-a-main",
+      "title": "Forklift molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 556.88,
+        "y": 1427.99
+      },
+      "fromName": "A Main",
+      "fromZ": 1764.03,
+      "target": {
+        "x": 388.79,
+        "y": 1370.91
+      },
+      "targetName": "Forklift",
+      "stance": "stand",
+      "movement": "run",
+      "click": "left",
+      "aim": {
+        "description": "Aim at right of door hinge",
+        "pitch": -2.75,
+        "yaw": 100.88
+      },
+      "notes": "Position: Stand at corner of drawers.\nSource: csnades.gg/cache/molotovs/forklift-from-a-main (Dec 2026)."
+    },
+    {
+      "id": "ca-ct-molotov-boost-from-connector",
+      "title": "Boost molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": -275.56,
+        "y": 65.04
+      },
+      "fromName": "Connector",
+      "fromZ": 1728.0,
+      "target": {
+        "x": 908.73,
+        "y": 548.31
+      },
+      "targetName": "Boost",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim where red meets door",
+        "pitch": 4.83,
+        "yaw": 22.98
+      },
+      "notes": "Position: Stand at end of railing.\nSource: csnades.gg/cache/molotovs/boost-from-connector (Dec 2026)."
+    },
+    {
+      "id": "ca-t-molotov-sandbags-from-garage",
+      "title": "Sandbags molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 834.03,
+        "y": 307.96
+      },
+      "fromName": "Garage",
+      "fromZ": 1676.0,
+      "target": {
+        "x": -5.73,
+        "y": -58.47
+      },
+      "targetName": "Sandbags",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Aim at corner to top-left of pipes",
+        "pitch": -20.21,
+        "yaw": -148.91
+      },
+      "notes": "Position: Stand in corner of door.\nSource: csnades.gg/cache/molotovs/sandbags-from-garage (Dec 2026)."
+    },
+    {
+      "id": "ca-ct-molotov-boost-from-connector-b",
+      "title": "Boost molotov",
+      "grenade": "molotov",
+      "side": "ct",
+      "from": {
+        "x": -275.55,
+        "y": -93.59
+      },
+      "fromName": "Connector",
+      "fromZ": 1728.0,
+      "target": {
+        "x": 908.73,
+        "y": 548.31
+      },
+      "targetName": "Boost",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at top-right corner of door",
+        "pitch": 0.75,
+        "yaw": 29.69
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/cache/molotovs/boost-from-connector-b (Dec 2026)."
+    },
+    {
+      "id": "ca-t-molotov-headshot-from-sun-room-b",
+      "title": "Headshot molotov",
+      "grenade": "molotov",
+      "side": "t",
+      "from": {
+        "x": 961.03,
+        "y": -1449.94
+      },
+      "fromName": "Sun Room",
+      "fromZ": 1712.0,
+      "target": {
+        "x": -428.92,
+        "y": -1134.24
+      },
+      "targetName": "Headshot",
+      "stance": "stand",
+      "movement": "jump",
+      "click": "left",
+      "aim": {
+        "description": "Aim at middle of dark line",
+        "pitch": 5.69,
+        "yaw": 170.79
+      },
+      "notes": "Position: Jump into corner.\nSource: csnades.gg/cache/molotovs/headshot-from-sun-room-b (Dec 2026)."
+    },
+    {
+      "id": "ca-t-he-backsite-from-sun-room",
+      "title": "Backsite HE",
+      "grenade": "he",
+      "side": "t",
+      "from": {
+        "x": 579.21,
+        "y": -1449.97
+      },
+      "fromName": "Sun Room",
+      "fromZ": 1676.27,
+      "target": {
+        "x": 3.34,
+        "y": -1422.04
+      },
+      "targetName": "Backsite",
+      "stance": "stand",
+      "movement": "still",
+      "click": "left",
+      "aim": {
+        "description": "Align window sill, down to roof",
+        "pitch": -39.3,
+        "yaw": 177.77
+      },
+      "notes": "Position: Stand in corner.\nSource: csnades.gg/cache/hegrenades/backsite-from-sun-room (Dec 2026)."
+    }
+  ]
 }
