@@ -119,7 +119,7 @@ NAMES = {"smoke": "smoke", "flash": "flash", "he": "HE", "molotov": "molotov"}
 def slug(s):
     return "".join(c if c.isalnum() else "-" for c in s.lower()).strip("-").replace("--", "-")
 
-def build(existing):
+def build(existing, executes=()):
     lineups, seen = [], set()
     for g, side, frm, to, mv, click in LINEUPS:
         i = f"d2-{side}-{g}-{slug(to)}-from-{slug(frm)}"
@@ -147,10 +147,12 @@ def build(existing):
             "callouts": [{"name": n, "pos": w(*SPOT[n])} for n in CALLOUTS],
         },
         "lineups": lineups,
+        **({"executes": list(executes)} if executes else {}),
     }
 
 if __name__ == "__main__":
     path = os.path.join(os.path.dirname(__file__), "..", "data", "maps", "de_dust2.json")
-    existing = json.load(open(path))["lineups"] if os.path.exists(path) else []
-    json.dump(build(existing), open(path, "w"), indent=2)
+    old = json.load(open(path)) if os.path.exists(path) else {}
+    # Executes are hand-written; keep them.
+    json.dump(build(old.get("lineups", []), old.get("executes", [])), open(path, "w"), indent=2)
     print("wrote", path)

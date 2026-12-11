@@ -2973,5 +2973,57 @@
       },
       "notes": "Position: Stand at right of door frame.\nSource: csnades.gg/mirage/hegrenades/chair-from-b-short (Dec 2026)."
     }
+  ],
+  "executes": [
+    {
+      "id": "mi-t-b-window-short",
+      "name": "B: Window + Short",
+      "side": "t",
+      "site": "B",
+      "notes": "Placeholder team execute for testing groups; the real defaults come with the executes feature.",
+      "builtIn": true,
+      "roles": [
+        {
+          "id": "smoker-short",
+          "name": "Short smoker",
+          "startName": "Back alley",
+          "throws": [
+            {
+              "lineupId": "mi-t-smoke-b-short-from-back-alley"
+            }
+          ]
+        },
+        {
+          "id": "smoker-window",
+          "name": "Window smoker",
+          "startName": "T spawn",
+          "throws": [
+            {
+              "lineupId": "mi-t-smoke-window-from-t-spawn-c"
+            }
+          ]
+        },
+        {
+          "id": "flasher-apts",
+          "name": "Apartments flasher",
+          "startName": "Apartments",
+          "throws": [
+            {
+              "lineupId": "mi-t-flash-b-site-from-apts"
+            }
+          ]
+        },
+        {
+          "id": "molly-bench",
+          "name": "Bench molly",
+          "startName": "B apartments",
+          "throws": [
+            {
+              "lineupId": "mi-t-molotov-bench-from-b-apts"
+            }
+          ]
+        }
+      ]
+    }
   ]
 }
