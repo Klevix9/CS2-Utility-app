@@ -12,6 +12,8 @@ create table if not exists public.map_data (
 );
 
 alter table public.map_data enable row level security;
+-- Newer Supabase projects don't grant API access to new tables; the policy below still limits rows.
+grant select, insert, update, delete on public.map_data to authenticated;
 
 drop policy if exists "Players manage their own map data" on public.map_data;
 create policy "Players manage their own map data" on public.map_data
