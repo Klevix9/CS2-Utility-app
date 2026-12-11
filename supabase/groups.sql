@@ -31,6 +31,9 @@ create index if not exists group_members_user_idx on public.group_members (user_
 
 alter table public.groups enable row level security;
 alter table public.group_members enable row level security;
+-- Newer Supabase projects don't grant API access to new tables; the policies below still limit rows.
+-- Read only: every write goes through the functions.
+grant select on public.groups, public.group_members to authenticated;
 
 -- Security definer so the policies below don't recurse into group_members' own policy.
 create or replace function public.is_group_member(gid uuid) returns boolean
