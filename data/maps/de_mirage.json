@@ -2976,11 +2976,114 @@
   ],
   "executes": [
     {
+      "id": "mi-t-a-smoke-cover",
+      "name": "A: smoke cover (CT, Jungle, Stairs, Connector)",
+      "side": "t",
+      "site": "A",
+      "notes": "Four smokes that cut A site off from CT, Jungle, Stairs and Connector. Connector is thrown first because it flies longest from T Spawn; the other three follow 2 seconds later so all four bloom together. The CT smoke is the Ticket Booth smoke, which blocks the CT spawn entrance to A.",
+      "builtIn": true,
+      "roles": [
+        {
+          "id": "smoker-connector",
+          "name": "Connector smoker",
+          "startName": "T Spawn",
+          "throws": [
+            {
+              "lineupId": "mi-t-smoke-connector-from-t-spawn-b",
+              "at": 0.0
+            }
+          ]
+        },
+        {
+          "id": "smoker-ct",
+          "name": "CT smoker",
+          "startName": "Tetris",
+          "throws": [
+            {
+              "lineupId": "mi-t-smoke-ticket-booth-from-tetris",
+              "at": 2.0
+            }
+          ]
+        },
+        {
+          "id": "smoker-jungle",
+          "name": "Jungle smoker",
+          "startName": "A Ramp",
+          "throws": [
+            {
+              "lineupId": "mi-t-smoke-jungle-from-a-ramp",
+              "at": 2.0
+            }
+          ]
+        },
+        {
+          "id": "smoker-stairs",
+          "name": "Stairs smoker",
+          "startName": "A Ramp",
+          "throws": [
+            {
+              "lineupId": "mi-t-smoke-stairs-from-a-ramp",
+              "at": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mi-t-a-ramp-triple",
+      "name": "A: CT, Jungle and Stairs from one spot",
+      "side": "t",
+      "site": "A",
+      "notes": "Solo setup on A Ramp: three jump-throw smokes from the same spot. One player carries one smoke, so two teammates drop theirs at the spot first.",
+      "builtIn": true,
+      "roles": [
+        {
+          "id": "solo",
+          "name": "Ramp smoker",
+          "startName": "A Ramp",
+          "throws": [
+            {
+              "lineupId": "mi-t-smoke-ticket-booth-from-a-ramp-b"
+            },
+            {
+              "lineupId": "mi-t-smoke-jungle-from-a-ramp"
+            },
+            {
+              "lineupId": "mi-t-smoke-stairs-from-a-ramp-b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mi-t-tetris-smoke-molly",
+      "name": "A: CT smoke and Triple Box molly from Tetris",
+      "side": "t",
+      "site": "A",
+      "notes": "Solo setup: both are standing throws from the same Tetris corner, no drops needed.",
+      "builtIn": true,
+      "roles": [
+        {
+          "id": "solo",
+          "name": "Tetris player",
+          "startName": "Tetris",
+          "throws": [
+            {
+              "lineupId": "mi-t-smoke-ticket-booth-from-tetris"
+            },
+            {
+              "lineupId": "mi-t-molotov-triple-box-from-tetris"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "mi-t-b-window-short",
-      "name": "B: Window + Short",
+      "name": "B: Short, Window, Bench molly and site flash",
       "side": "t",
       "site": "B",
-      "notes": "Placeholder team execute for testing groups; the real defaults come with the executes feature.",
+      "notes": "Four-player B take: Short and Window smokes land first, then the Bench molly and a pop flash over Apartments as the team goes in.",
       "builtIn": true,
       "roles": [
         {
@@ -2990,7 +3093,7 @@
           "throws": [
             {
               "lineupId": "mi-t-smoke-b-short-from-back-alley",
-              "at": 0
+              "at": 0.0
             }
           ]
         },
@@ -3001,7 +3104,7 @@
           "throws": [
             {
               "lineupId": "mi-t-smoke-window-from-t-spawn-c",
-              "at": 0
+              "at": 0.0
             }
           ]
         },
@@ -3012,7 +3115,7 @@
           "throws": [
             {
               "lineupId": "mi-t-flash-b-site-from-apts",
-              "at": 3
+              "at": 3.0
             }
           ]
         },
@@ -3023,7 +3126,73 @@
           "throws": [
             {
               "lineupId": "mi-t-molotov-bench-from-b-apts",
-              "at": 4
+              "at": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mi-t-b-window-short-solo",
+      "name": "B: Window and Short from Back Alley",
+      "side": "t",
+      "site": "B",
+      "notes": "Solo setup: Short is a standing throw, Window a jump throw, both from the same Back Alley spot. A teammate drops the second smoke there.",
+      "builtIn": true,
+      "roles": [
+        {
+          "id": "solo",
+          "name": "Back Alley smoker",
+          "startName": "Back Alley",
+          "throws": [
+            {
+              "lineupId": "mi-t-smoke-b-short-from-back-alley"
+            },
+            {
+              "lineupId": "mi-t-smoke-window-from-back-alley-b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mi-t-mid-take",
+      "name": "Mid: Top Mid, Window and Connector",
+      "side": "t",
+      "site": "Mid",
+      "notes": "Three T Spawn smokes that take mid control: Window and Connector from the same spot, Top Mid from just beside it.",
+      "builtIn": true,
+      "roles": [
+        {
+          "id": "smoker-window",
+          "name": "Window smoker",
+          "startName": "T Spawn",
+          "throws": [
+            {
+              "lineupId": "mi-t-smoke-window-from-t-spawn-e",
+              "at": 0.0
+            }
+          ]
+        },
+        {
+          "id": "smoker-connector",
+          "name": "Connector smoker",
+          "startName": "T Spawn",
+          "throws": [
+            {
+              "lineupId": "mi-t-smoke-connector-from-t-spawn-b",
+              "at": 0.0
+            }
+          ]
+        },
+        {
+          "id": "smoker-top-mid",
+          "name": "Top Mid smoker",
+          "startName": "T Spawn",
+          "throws": [
+            {
+              "lineupId": "mi-t-smoke-top-mid-from-t-spawn",
+              "at": 0.0
             }
           ]
         }
