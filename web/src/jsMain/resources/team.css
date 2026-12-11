@@ -1,0 +1,20 @@
+/* Team groups: team screen and the call prompt. */
+.team .field { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--outline); background: var(--surface); margin: 4px 0; }
+.team .code-input { text-transform: uppercase; letter-spacing: .2em; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.codebox { background: var(--chip-on); color: var(--chip-on-fg); border-radius: 14px; padding: 14px 16px; margin-top: 12px; }
+.codebox .kicker { color: var(--chip-on-fg); }
+.codebox .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 36px; font-weight: 700; letter-spacing: .2em; }
+.member { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.assign { padding: 0 0 8px 16px; }
+.assign .pick { background: var(--surface); border: 1px solid var(--outline); border-radius: 8px; padding: 6px 8px; max-width: 50%; }
+.prompt h2 { margin: 6px 0; font-size: 22px; }
+.prompt .big { font-size: 19px; font-weight: 600; margin: 8px 0; }
+.prompt .small { font-size: 14px; }
+.prompt .row { display: flex; width: 100%; text-align: left; gap: 10px; align-items: flex-start; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 10px 0; }
+.prompt .row .muted { display: block; font-size: 14px; }
+.prompt .row .dot { margin-top: 8px; }
+.timer { background: var(--surface2); border-radius: 14px; padding: 12px 14px; margin: 12px 0; }
+.timer .go { font-size: 30px; font-weight: 700; }
+.trow { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.trow .when { color: var(--muted); }
+.trow.now .when { color: var(--primary); font-weight: 700; font-size: 20px; }

@@ -157,6 +157,11 @@ object Views {
                 button("Import lineups…", "item") { input.click() }
                 button("Executes…", "item") { closeTop(); ExecuteViews.list() }
                 add("hr")
+                if (WebTeam.enabled) {
+                    add("h4", text = "Team")
+                    button(WebTeam.group?.let { "Team group (${it.code})" } ?: "Create or join a team…", "item") { closeTop(); TeamViews.open() }
+                }
+                add("hr")
                 button("⚙ Settings", "item") { closeTop(); settings() }
             }
         }

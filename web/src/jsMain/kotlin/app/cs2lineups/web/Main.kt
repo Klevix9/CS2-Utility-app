@@ -85,6 +85,7 @@ private object App {
             mode = Mode.BROWSE; draft = emptyList()
             (byId("mapSelect") as HTMLSelectElement).value = map.id
             render()
+            TeamViews.mapLoaded()
         }.catch { toast("Couldn't load that map. Check your connection and try again.") }
     }
 
@@ -284,6 +285,7 @@ object Actions {
     fun startAdd() = App.startAdd()
     fun export() = App.export()
     fun import(f: File) = App.import(f)
+    fun switchMap(id: String) { if (Maps.all.any { it.first == id }) App.loadMap(id) }
     fun settingsChanged() { App.targetId = null; App.selectedId = null; App.render(); applyWakeLock() }
 }
 
@@ -297,6 +299,7 @@ fun main() {
     byId("resetZoom").addEventListener("click", { App.radar.resetZoom() })
     window.addEventListener("keydown", { e -> if (e.asDynamic().key == "Escape" && !Views.closeTop()) App.cancelAdd() })
 
+    TeamViews.install()
     App.loadMap(Store.mapId?.takeIf { id -> Maps.all.any { it.first == id } } ?: Maps.all[0].first)
     applyWakeLock()
     document.addEventListener("visibilitychange", { applyWakeLock() })

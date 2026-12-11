@@ -1,0 +1,182 @@
+package app.cs2lineups.web
+
+import app.cs2lineups.core.TeamGroup
+import app.cs2lineups.core.TeamMember
+import app.cs2lineups.core.TeamPlan
+import kotlinx.browser.document
+import kotlinx.browser.localStorage
+import kotlinx.browser.window
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.launch
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.put
+import kotlin.js.Date
+import kotlin.js.console
+
+/**
+ * The player's team group on the web: same server and rules as the Android app (supabase/groups.sql).
+ * While the page is visible it re-reads the group every few seconds, which is how calls arrive.
+ */
+object WebTeam {
+    val enabled get() = Supa.enabled
+    private val scope = MainScope()
+    private val json = Json { ignoreUnknownKeys = true }
+
+    var group: TeamGroup? = null; private set
+    var members: List<TeamMember> = emptyList(); private set
+    val myId get() = Supa.userId
+    var busy = false; private set
+    private var clockOffsetMs = 0.0
+
+    var nickname: String
+        get() = localStorage.getItem("team_nickname") ?: ""
+        set(v) = localStorage.setItem("team_nickname", v)
+    private var groupId: String?
+        get() = localStorage.getItem("team_group")
+        set(v) = if (v == null) localStorage.removeItem("team_group") else localStorage.setItem("team_group", v)
+    var seenSeq: Int
+        get() = group?.let { localStorage.getItem("team_seen_${it.id}")?.toIntOrNull() } ?: -1
+        private set(v) { group?.let { localStorage.setItem("team_seen_${it.id}", v.toString()) } }
+
+    val isLeader get() = group != null && group?.leaderId == myId
+    val hasNewCall get() = TeamPlan.isNewCall(group, seenSeq)
+    val goAtMs: Double? get() = group?.goAt?.let { Supa.parseTime(it) }
+    fun serverNowMs() = Date.now() + clockOffsetMs
+
+    /** Called after every refresh that changed something. */
+    var onChange: () -> Unit = {}
+    /** Called once per new call. */
+    var onNewCall: () -> Unit = {}
+
+    private var timer: Int? = null
+
+    fun start() {
+        if (!enabled || groupId == null) return
+        scope.launch { runCatching { syncClock(); refresh() } }
+        poll()
+        document.addEventListener("visibilitychange", { poll() })
+    }
+
+    private fun poll() {
+        timer?.let { window.clearInterval(it) }; timer = null
+        if (groupId == null || document.asDynamic().visibilityState != "visible") return
+        timer = window.setInterval({ scope.launch { runCatching { refresh() } } }, POLL_MS)
+    }
+
+    fun create(onError: (String) -> Unit) = act(onError) {
+        Supa.ensureSignedIn()
+        follow(Supa.rpc("create_group", buildJsonObject { put("p_name", TeamPlan.cleanName(nickname)) }).trim('"'))
+    }
+
+    fun join(code: String, onError: (String) -> Unit) = act(onError) {
+        Supa.ensureSignedIn()
+        follow(Supa.rpc("join_group", buildJsonObject { put("p_code", code); put("p_name", TeamPlan.cleanName(nickname)) }).trim('"'))
+    }
+
+    fun leave(onError: (String) -> Unit) = act(onError) {
+        group?.let { Supa.rpc("leave_group", buildJsonObject { put("p_group", it.id) }) }
+        clear()
+    }
+
+    fun kick(userId: String, onError: (String) -> Unit) = act(onError) {
+        group?.let { Supa.rpc("kick_member", buildJsonObject { put("p_group", it.id); put("p_user", userId) }); refresh() }
+    }
+
+    fun call(mapId: String, executeId: String?, assignments: Map<String, String>, onError: (String) -> Unit, done: () -> Unit = {}) = act(onError) {
+        group?.let { g ->
+            Supa.rpc("call_execute", buildJsonObject {
+                put("p_group", g.id)
+                put("p_map", JsonPrimitive(mapId))
+                put("p_execute", executeId?.let(::JsonPrimitive) ?: JsonNull)
+                put("p_assignments", JsonObject(assignments.mapValues { JsonPrimitive(it.value) }))
+            })
+            refresh()
+            done()
+        }
+    }
+
+    fun startTimer(onError: (String) -> Unit) = act(onError) {
+        group?.let { Supa.rpc("start_timer", buildJsonObject { put("p_group", it.id) }); refresh() }
+    }
+
+    fun markSeen() { group?.let { seenSeq = it.callSeq } }
+
+    private suspend fun follow(id: String) {
+        val switching = groupId != id
+        groupId = id
+        syncClock()
+        refresh(quiet = switching)
+        // A call already running when you join still shows once.
+        if (switching) group?.let { g -> seenSeq = if (g.executeId != null) g.callSeq - 1 else g.callSeq }
+        poll()
+        onChange()
+        if (hasNewCall) onNewCall()
+    }
+
+    private suspend fun syncClock() {
+        val before = Date.now()
+        val server = Supa.parseTime(Supa.decode(Supa.rpc("server_time")).jsonPrimitive.content)
+        clockOffsetMs = server - (before + Date.now()) / 2
+    }
+
+    private suspend fun refresh(quiet: Boolean = false) {
+        val id = groupId ?: return
+        val me = Supa.userId ?: run { clear(); return }
+        val g = json.decodeFromString(ListSerializer(TeamGroup.serializer()), Supa.select("groups?id=eq.$id&select=*")).firstOrNull()
+        val m = if (g == null) emptyList() else json.decodeFromString(
+            ListSerializer(TeamMember.serializer()),
+            Supa.select("group_members?group_id=eq.$id&select=user_id,name,joined_at&order=joined_at.asc"),
+        )
+        if (g == null || m.none { it.userId == me }) { clear(); return }
+        val wasNew = hasNewCall
+        val changed = g != group || m != members
+        group = g; members = m
+        if (changed) onChange()
+        if (!quiet && !wasNew && hasNewCall) {
+            buzz(arrayOf(250, 120, 250))
+            onNewCall()
+        }
+    }
+
+    private fun clear() {
+        val had = group != null || groupId != null
+        groupId = null; group = null; members = emptyList()
+        poll()
+        if (had) onChange()
+    }
+
+    private fun act(onError: (String) -> Unit, block: suspend () -> Unit) {
+        if (busy) return
+        busy = true; onChange()
+        scope.launch {
+            try { block() } catch (e: Throwable) { console.warn("Team:", e.toString()); onError(friendly(e)) } finally { busy = false; onChange() }
+        }
+    }
+
+    /** Vibrates where the browser can (Android; iPhone Safari can't). */
+    fun buzz(pattern: Any) {
+        val nav = window.navigator.asDynamic()
+        if (nav.vibrate != undefined) nav.vibrate(pattern)
+    }
+
+    fun friendly(e: Throwable): String {
+        val m = e.message.orEmpty()
+        return when {
+            "No group with that code" in m -> "No group with that code. Check it with your leader."
+            "full" in m -> "That group is full (5 players)."
+            "Only the leader" in m -> "Only the leader can do that."
+            "Enter a name" in m -> "Enter a name first."
+            "nonymous" in m -> "Team sign-in is switched off on the server (anonymous sign-ins)."
+            e is ServerError -> "Server error: $m"
+            else -> "Couldn't reach the server. Check your connection and try again."
+        }
+    }
+
+    private const val POLL_MS = 3000
+}
