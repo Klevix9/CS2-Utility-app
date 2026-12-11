@@ -111,6 +111,7 @@ object Views {
             if (l.placeholder) add("p", "warnbox", "Not recorded yet. The spot is approximate and there's no aim point. On a practice server, stand here, aim, and tap Record this lineup.")
             CardViews.switch(this) { Actions.rerender() }
             CardViews.instructions(this, l)
+            PlaylistViews.button(this, l)
             if (l.placeholder) button("Record this lineup", "btn primary") { Actions.record(l) }
             if (Actions.isMine(l)) add("div", "actions") {
                 button("Edit", "btn primary") { Actions.edit(l) }
@@ -161,6 +162,7 @@ object Views {
                 } as HTMLInputElement
                 input.addEventListener("change", { input.files?.get(0)?.let { f: File -> closeTop(); Actions.import(f) } })
                 button("Import lineups…", "item") { input.click() }
+                button("Playlists…", "item") { closeTop(); PlaylistViews.list() }
                 button("Executes…", "item") { closeTop(); ExecuteViews.list() }
                 add("hr")
                 if (WebAccount.enabled) {

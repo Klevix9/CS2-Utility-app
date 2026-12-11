@@ -32,6 +32,8 @@ object Store {
     var defaultSide: Side?
         get() = Side.entries.firstOrNull { it.name == get("defaultSide") }
         set(v) = set("defaultSide", v?.name)
+    /** Same key as Android: show a playlist's throws side by side. */
+    var playlistSideBySide: Boolean get() = get("playlistSideBySide") == "true"; set(v) = set("playlistSideBySide", v.toString())
     /** Optional cards layout for throw instructions; same key as Android. Off by default. */
     var cardLayout: Boolean get() = get("cardLayout") == "true"; set(v) = set("cardLayout", v.toString())
     var installHintDismissed: Boolean get() = get("installHintDismissed") == "true"; set(v) = set("installHintDismissed", v.toString())
@@ -49,6 +51,11 @@ object Store {
 
     fun saveLineups(mapId: String, l: List<Lineup>) { putLineups(mapId, l); onChanged(mapId) }
     fun putLineups(mapId: String, l: List<Lineup>) = set("lineups_$mapId", json.encodeToString(list, l))
+
+    /** Same key and format as Android ("playlists_<map>"). */
+    fun playlists(mapId: String) = app.cs2lineups.core.Playlists.decode(get("playlists_$mapId"))
+    fun savePlaylists(mapId: String, p: List<app.cs2lineups.core.Playlist>) = set("playlists_$mapId", app.cs2lineups.core.Playlists.encode(p))
+    fun newPlaylistId() = "pl-" + (1..8).map { "0123456789abcdef"[Random.nextInt(16)] }.joinToString("")
 
     /** Same id shape as Android ("user-" + 8 chars). */
     fun newId() = "user-" + (1..8).map { "0123456789abcdef"[Random.nextInt(16)] }.joinToString("")
