@@ -6,7 +6,7 @@ CS2 Utility works fully without an account. Accounts are optional and only exist
 
 ## If you use the app as a guest
 
-- The app collects nothing, has no analytics, ads or tracking, and doesn't use the internet.
+- The app collects nothing, has no analytics, ads or tracking, and doesn't use the internet unless you open Team (see below).
 - Lineups you create, screenshots you attach and a radar image you choose are stored only on your device, in the app's private storage. Uninstalling the app deletes them.
 
 ## The web version
@@ -24,6 +24,12 @@ CS2 Utility works fully without an account. Accounts are optional and only exist
 - Your app settings and a radar image you choose are not uploaded.
 - **Deleting your data:** Settings → Account → Delete account removes your account, your backed-up lineups and your screenshots from the server. Lineups already on your device stay there.
 - Signing out stops syncing. Your lineups stay on the device.
+
+## If you join a team group
+
+- Using **Team** connects to our server, even as a guest. If you aren't signed in, the app creates an anonymous account for you, with no email.
+- We store the **name you type for the group**, which group you're in and the leader's current call. Only members of that group can see them.
+- Leaving the group removes you from it. Groups nobody has used for two days are deleted.
 
 ## Files and images
 

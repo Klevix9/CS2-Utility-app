@@ -13,6 +13,14 @@ Supabase's built-in email **only sends to members of your Supabase project's tea
 1. Create a project at supabase.com (the free plan is enough to start). Note that free projects are paused after about a week without activity.
 2. **SQL Editor → New query**: paste all of [`supabase/schema.sql`](../supabase/schema.sql) and run it. It creates the `map_data` table, the private `screenshots` bucket, the security rules (each player can only reach their own data) and the `delete_account` function.
 
+## 1b. Team groups
+
+1. **SQL Editor → New query**: paste all of [`supabase/groups.sql`](../supabase/groups.sql) and run it (after `schema.sql`; safe to run again). It creates `groups` and `group_members`, their security rules, the join/leave/call functions, and adds `groups` to Realtime.
+2. **Authentication → Sign In / Providers → "Allow anonymous sign-ins": turn it on.** Players who aren't signed in get an anonymous account when they open Team, so friends can join with just the code, no email. Without it, only email-signed-in players can use groups.
+3. Optional, recommended before a public release: turn on CAPTCHA (Authentication → Attack Protection), since anonymous sign-in makes accounts cheap to create.
+
+How it works: a group has a 6-character code and up to 5 players. The leader picks an execute (from the map file's `executes`) and assigns roles; the server bumps `call_seq`, Realtime tells every member's app, and each phone buzzes and shows that player's role and throws. Apps also re-check every 20 seconds while open, in case the live connection drops. Nothing runs while the app is in the background (no push notifications yet).
+
 ## 2. Make sign-in send a code, not a link
 
 Authentication → Emails → Templates. In **both** "Magic Link" and "Confirm signup", replace the link with the code, for example:

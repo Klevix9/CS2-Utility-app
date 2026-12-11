@@ -1,0 +1,189 @@
+package app.cs2lineups
+
+import android.content.Context
+import android.os.VibrationEffect
+import android.os.Vibrator
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import app.cs2lineups.core.TeamGroup
+import app.cs2lineups.core.TeamMember
+import app.cs2lineups.core.TeamPlan
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+
+/**
+ * The player's team group, kept live while the app is open: Realtime pushes changes,
+ * and a slow poll covers a dropped connection. One per process, like [Account].
+ */
+class Team private constructor(private val context: Context, account: Account) {
+    private val sync = account.client?.let(::TeamSync)
+    val enabled get() = sync != null
+
+    private val scope = MainScope()
+    private val lock = Mutex()
+    private val prefs = context.getSharedPreferences("team", Context.MODE_PRIVATE)
+
+    var group by mutableStateOf<TeamGroup?>(null)
+        private set
+    var members by mutableStateOf<List<TeamMember>>(emptyList())
+        private set
+    var myId by mutableStateOf<String?>(null)
+        private set
+    var busy by mutableStateOf(false)
+        private set
+    /** Last call this device has shown, per group, so each call prompts once. */
+    var seenSeq by mutableIntStateOf(0)
+        private set
+
+    /** Name shown to teammates; remembered between groups. */
+    var nickname by mutableStateOf(prefs.getString("nickname", "") ?: "")
+        private set
+
+    val isLeader get() = group != null && group?.leaderId == myId
+    val hasNewCall get() = TeamPlan.isNewCall(group, seenSeq)
+
+    private var liveJob: Job? = null
+    private var foreground = false
+
+    init {
+        // Pick up last time's group, only if a session already exists (never sign in on launch).
+        sync?.let { s ->
+            scope.launch {
+                runCatching {
+                    val gid = prefs.getString("groupId", null) ?: return@runCatching
+                    if (s.awaitUser() != null) follow(gid)
+                }
+            }
+        }
+    }
+
+    fun changeNickname(name: String) {
+        nickname = name
+        prefs.edit().putString("nickname", name).apply()
+    }
+
+    suspend fun create(): Unit = action {
+        val s = sync!!
+        s.ensureSignedIn()
+        follow(s.create(TeamPlan.cleanName(nickname)))
+    }
+
+    suspend fun join(code: String): Unit = action {
+        val s = sync!!
+        s.ensureSignedIn()
+        follow(s.join(code, TeamPlan.cleanName(nickname)))
+    }
+
+    suspend fun leave(): Unit = action {
+        group?.let { sync!!.leave(it.id) }
+        clear()
+    }
+
+    suspend fun kick(userId: String): Unit = action { group?.let { sync!!.kick(it.id, userId); refresh() } }
+
+    /** Leader: send an execute (or null to clear) with role assignments to everyone. */
+    suspend fun call(mapId: String, executeId: String?, assignments: Map<String, String>): Unit = action {
+        group?.let { sync!!.call(it.id, mapId, executeId, assignments); refresh() }
+    }
+
+    fun markSeen() {
+        val g = group ?: return
+        seenSeq = g.callSeq
+        prefs.edit().putInt("seen_${g.id}", g.callSeq).apply()
+    }
+
+    /** MainActivity tells us when it's visible: live updates only run in the foreground. */
+    fun setForeground(on: Boolean) {
+        foreground = on
+        if (on) startLive() else { liveJob?.cancel(); liveJob = null }
+    }
+
+    private suspend fun follow(groupId: String) {
+        val switching = group?.id != groupId
+        prefs.edit().putString("groupId", groupId).apply()
+        if (switching) seenSeq = Int.MAX_VALUE // no buzz on the first load
+        refresh()
+        if (switching) group?.let { g ->
+            val stored = prefs.getInt("seen_${g.id}", -1)
+            // A call already running when you join still shows once.
+            seenSeq = if (stored >= 0) stored else if (g.executeId != null) g.callSeq - 1 else g.callSeq
+        }
+        startLive()
+    }
+
+    private fun startLive() {
+        val s = sync ?: return
+        val gid = prefs.getString("groupId", null) ?: return
+        if (!foreground) return
+        liveJob?.cancel()
+        liveJob = scope.launch {
+            launch { s.changes(gid).catch { }.collect { runCatching { refresh() } } }
+            while (isActive) {
+                runCatching { refresh() }
+                delay(POLL_MS)
+            }
+        }
+    }
+
+    private suspend fun refresh(): Unit = lock.withLock {
+        val s = sync ?: return@withLock
+        val gid = prefs.getString("groupId", null) ?: return@withLock
+        val me = s.userId()
+        if (me == null) { clear(); return@withLock }
+        myId = me
+        val (g, m) = s.load(gid)
+        if (g == null || m.none { it.userId == me }) { clear(); return@withLock }
+        val wasNew = hasNewCall
+        group = g
+        members = m
+        if (!wasNew && hasNewCall) buzz()
+    }
+
+    private fun clear() {
+        liveJob?.cancel(); liveJob = null
+        prefs.edit().remove("groupId").apply()
+        group = null
+        members = emptyList()
+    }
+
+    private suspend fun action(block: suspend () -> Unit) {
+        busy = true
+        try { block() } finally { busy = false }
+    }
+
+    private fun buzz() {
+        val v = context.getSystemService(Vibrator::class.java) ?: return
+        runCatching { v.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 250, 120, 250), -1)) }
+    }
+
+    companion object {
+        private const val POLL_MS = 20_000L
+
+        @Volatile private var instance: Team? = null
+
+        fun get(context: Context): Team = instance ?: synchronized(this) {
+            instance ?: Team(context.applicationContext, Account.get(context)).also { instance = it }
+        }
+
+        /** Server error text to something a player can act on. */
+        fun friendly(e: Throwable): String {
+            val m = e.message.orEmpty()
+            return when {
+                "No group with that code" in m -> "No group with that code. Check it with your leader."
+                "full" in m -> "That group is full (5 players)."
+                "Only the leader" in m -> "Only the leader can do that."
+                "Enter a name" in m -> "Enter a name first."
+                "nonymous" in m -> "Group sign-in is switched off on the server. Sign in with email in Settings, or ask the app owner to allow anonymous sign-ins."
+                else -> "Couldn't reach the server. Check your connection and try again."
+            }
+        }
+    }
+}

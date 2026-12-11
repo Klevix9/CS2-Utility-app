@@ -216,7 +216,7 @@ internal fun PlaylistSheets(
 
 /** Shows a playlist's throws one after another, or side by side, per the player's setting. */
 @Composable
-private fun PlaylistPlayer(p: Playlist, throws: List<Lineup>, repo: LineupRepository) {
+internal fun PlaylistPlayer(p: Playlist, throws: List<Lineup>, repo: LineupRepository) {
     var index by rememberSaveable(p.id) { mutableStateOf(0) }
     val i = index.coerceIn(0, (throws.size - 1).coerceAtLeast(0))
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
