@@ -2989,7 +2989,8 @@
           "startName": "Back alley",
           "throws": [
             {
-              "lineupId": "mi-t-smoke-b-short-from-back-alley"
+              "lineupId": "mi-t-smoke-b-short-from-back-alley",
+              "at": 0
             }
           ]
         },
@@ -2999,7 +3000,8 @@
           "startName": "T spawn",
           "throws": [
             {
-              "lineupId": "mi-t-smoke-window-from-t-spawn-c"
+              "lineupId": "mi-t-smoke-window-from-t-spawn-c",
+              "at": 0
             }
           ]
         },
@@ -3009,7 +3011,8 @@
           "startName": "Apartments",
           "throws": [
             {
-              "lineupId": "mi-t-flash-b-site-from-apts"
+              "lineupId": "mi-t-flash-b-site-from-apts",
+              "at": 3
             }
           ]
         },
@@ -3019,7 +3022,8 @@
           "startName": "B apartments",
           "throws": [
             {
-              "lineupId": "mi-t-molotov-bench-from-b-apts"
+              "lineupId": "mi-t-molotov-bench-from-b-apts",
+              "at": 4
             }
           ]
         }

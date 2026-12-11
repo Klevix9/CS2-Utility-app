@@ -27,8 +27,20 @@ data class TeamMember(
     @SerialName("joined_at") val joinedAt: String = "",
 )
 
-/** What one member is told to do for the leader's current call. */
-data class TeamTask(val execute: Execute, val roles: List<Role>, val throws: List<Lineup>)
+/** What one member is told to do for the leader's current call. [timed] is in throw order. */
+data class TeamTask(val execute: Execute, val roles: List<Role>, val timed: List<TimedThrow>) {
+    val throws: List<Lineup> get() = timed.map { it.lineup }
+}
+
+/** Where one throw stands against the team timer. */
+sealed interface ThrowTiming {
+    /** No time set: throw when ready. */
+    data object Untimed : ThrowTiming
+    data class Wait(val secondsLeft: Int) : ThrowTiming
+    /** From its time until [TeamPlan.THROW_WINDOW] seconds later. */
+    data object Now : ThrowTiming
+    data object Past : ThrowTiming
+}
 
 object TeamPlan {
     const val MAX_MEMBERS = 5
@@ -66,7 +78,26 @@ object TeamPlan {
         val e = executes.firstOrNull { it.id == group.executeId } ?: return null
         val roles = e.roles.filter { group.assignments[it.id] == userId }
         if (roles.isEmpty()) return TeamTask(e, emptyList(), emptyList())
-        return TeamTask(e, roles, roles.flatMap { Executes.throwsOf(it, all) }.distinctBy { it.id })
+        // Several roles: merge by time; untimed throws keep their place at the front (stable sort).
+        val timed = roles.flatMap { Executes.timedThrowsOf(it, all) }.distinctBy { it.lineup.id }.sortedBy { it.at ?: 0.0 }
+        return TeamTask(e, roles, timed)
+    }
+
+    /** Seconds the "throw now" cue stays up. */
+    const val THROW_WINDOW = 2.0
+    /** Countdown before GO when the leader starts the timer. Must match start_timer in groups.sql. */
+    const val GO_DELAY_SECONDS = 5
+
+    /** [t] against a timer that says GO at [goAtMs], at time [nowMs] (both server clock). */
+    fun timing(t: TimedThrow, goAtMs: Long?, nowMs: Long): ThrowTiming {
+        val at = t.at ?: return ThrowTiming.Untimed
+        if (goAtMs == null) return ThrowTiming.Untimed
+        val due = goAtMs + (at * 1000).toLong()
+        return when {
+            nowMs < due -> ThrowTiming.Wait(((due - nowMs + 999) / 1000).toInt())
+            nowMs < due + (THROW_WINDOW * 1000).toLong() -> ThrowTiming.Now
+            else -> ThrowTiming.Past
+        }
     }
 
     /** True when the group has a call this device hasn't shown yet. */

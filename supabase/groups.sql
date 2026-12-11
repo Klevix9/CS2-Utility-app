@@ -166,6 +166,26 @@ begin
     where id = p_group;
 end $$;
 
+-- Leader only: start the team timer. GO is 5 seconds from now (server clock); bumping
+-- call_seq pops the prompt up again on every phone, with each player's countdown.
+create or replace function public.start_timer(p_group uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not exists (select 1 from public.groups where id = p_group and leader_id = auth.uid() and execute_id is not null) then
+    raise exception 'Only the leader can do that';
+  end if;
+  update public.groups set go_at = now() + interval '5 seconds', call_seq = call_seq + 1 where id = p_group;
+end $$;
+
+-- The server's clock, so phones can line their countdowns up with go_at.
+create or replace function public.server_time() returns timestamptz
+language sql stable set search_path = '' as $$ select now() $$;
+
+revoke execute on function public.start_timer(uuid) from public, anon;
+grant execute on function public.start_timer(uuid) to authenticated;
+revoke execute on function public.server_time() from public, anon;
+grant execute on function public.server_time() to authenticated;
+
 revoke execute on function public.create_group(text) from public, anon;
 revoke execute on function public.join_group(text, text) from public, anon;
 revoke execute on function public.leave_group(uuid) from public, anon;

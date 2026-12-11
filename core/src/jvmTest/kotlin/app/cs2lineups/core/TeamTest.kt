@@ -99,4 +99,36 @@ class TeamTest {
         assertEquals("u1", g.leaderId)
         assertNull(g.executeId)
     }
+
+    @Test
+    fun `throws without a time go with the one before`() {
+        val r = Role("r", "R", throws = listOf(
+            ExecThrow("d2-t-smoke-ct-cross-from-long-doors"),
+            ExecThrow("d2-t-flash-a-site-from-long-a", at = 3.0),
+            ExecThrow("d2-t-molotov-car-from-long-doors"),
+        ))
+        assertEquals(listOf(null, 3.0, 3.0), Executes.timedThrowsOf(r, dust2.lineups).map { it.at })
+    }
+
+    @Test
+    fun `two roles merge by throw time`() {
+        val a = aLong.roles.associate { it.id to "u1" }
+        val t = TeamPlan.taskFor(TeamGroup("g", "ABC234", "u1", executeId = aLong.id, assignments = a), dust2.executes, dust2.lineups, "u1")!!
+        assertEquals(t.timed.map { it.at }, t.timed.map { it.at }.sortedBy { it ?: 0.0 })
+        assertEquals(6, t.timed.size)
+    }
+
+    @Test
+    fun `timer counts down, says now for a moment, then past`() {
+        val l = dust2.lineups.first()
+        val t = TimedThrow(l, 3.0, null, aLong.roles[0])
+        val go = 10_000L
+        assertEquals(ThrowTiming.Untimed, TeamPlan.timing(t, null, 0))
+        assertEquals(ThrowTiming.Untimed, TeamPlan.timing(t.copy(at = null), go, 0))
+        assertEquals(ThrowTiming.Wait(8), TeamPlan.timing(t, go, 5_000))
+        assertEquals(ThrowTiming.Wait(1), TeamPlan.timing(t, go, 12_500))
+        assertEquals(ThrowTiming.Now, TeamPlan.timing(t, go, 13_000))
+        assertEquals(ThrowTiming.Now, TeamPlan.timing(t, go, 14_900))
+        assertEquals(ThrowTiming.Past, TeamPlan.timing(t, go, 15_000))
+    }
 }

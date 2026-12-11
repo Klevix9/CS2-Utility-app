@@ -47,6 +47,15 @@ class Team private constructor(private val context: Context, account: Account) {
     var nickname by mutableStateOf(prefs.getString("nickname", "") ?: "")
         private set
 
+    /** Server clock minus phone clock. */
+    private var clockOffsetMs = 0L
+
+    /** Current time on the server's clock. */
+    fun serverNowMs() = System.currentTimeMillis() + clockOffsetMs
+
+    /** When the team timer says GO, on the server's clock; null when it isn't running. */
+    val goAtMs: Long? get() = group?.goAt?.let { runCatching { TeamSync.parseTime(it) }.getOrNull() }
+
     val isLeader get() = group != null && group?.leaderId == myId
     val hasNewCall get() = TeamPlan.isNewCall(group, seenSeq)
 
@@ -94,6 +103,9 @@ class Team private constructor(private val context: Context, account: Account) {
         group?.let { sync!!.call(it.id, mapId, executeId, assignments); refresh() }
     }
 
+    /** Leader: start the team timer for the current call. */
+    suspend fun startTimer(): Unit = action { group?.let { sync!!.startTimer(it.id); refresh() } }
+
     fun markSeen() {
         val g = group ?: return
         seenSeq = g.callSeq
@@ -110,6 +122,7 @@ class Team private constructor(private val context: Context, account: Account) {
         val switching = group?.id != groupId
         prefs.edit().putString("groupId", groupId).apply()
         if (switching) seenSeq = Int.MAX_VALUE // no buzz on the first load
+        sync?.let { s -> runCatching { clockOffsetMs = s.clockOffsetMs() } }
         refresh()
         if (switching) group?.let { g ->
             val stored = prefs.getInt("seen_${g.id}", -1)
@@ -157,6 +170,12 @@ class Team private constructor(private val context: Context, account: Account) {
     private suspend fun action(block: suspend () -> Unit) {
         busy = true
         try { block() } finally { busy = false }
+    }
+
+    /** Short buzz: a timed throw is due now. */
+    fun buzzThrow() {
+        val v = context.getSystemService(Vibrator::class.java) ?: return
+        runCatching { v.vibrate(VibrationEffect.createOneShot(400, VibrationEffect.DEFAULT_AMPLITUDE)) }
     }
 
     private fun buzz() {

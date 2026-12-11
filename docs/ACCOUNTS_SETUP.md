@@ -21,6 +21,8 @@ Supabase's built-in email **only sends to members of your Supabase project's tea
 
 How it works: a group has a 6-character code and up to 5 players. The leader picks an execute (from the map file's `executes`) and assigns roles; the server bumps `call_seq`, Realtime tells every member's app, and each phone buzzes and shows that player's role and throws. Apps also re-check every 20 seconds while open, in case the live connection drops. Nothing runs while the app is in the background (no push notifications yet).
 
+Team timer: once a call is out, the leader can tap **Start timer**. GO is 5 seconds later on the server clock (`start_timer`), and each phone counts down to its own throws using the `at` seconds in the execute, then buzzes and shows THROW NOW. Phones line their clocks up with `server_time()`.
+
 ## 2. Make sign-in send a code, not a link
 
 Authentication → Emails → Templates. In **both** "Magic Link" and "Confirm signup", replace the link with the code, for example:

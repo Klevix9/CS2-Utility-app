@@ -69,6 +69,19 @@ class TeamSync(private val client: SupabaseClient) {
         })
     }
 
+    /** Leader: GO in 5 seconds; every phone counts down to its own throws. */
+    suspend fun startTimer(groupId: String) {
+        client.postgrest.rpc("start_timer", buildJsonObject { put("p_group", groupId) })
+    }
+
+    /** Server clock minus this phone's clock, in ms, so countdowns line up across phones. */
+    suspend fun clockOffsetMs(): Long {
+        val before = System.currentTimeMillis()
+        val server = parseTime(client.postgrest.rpc("server_time").decodeAs<String>())
+        val after = System.currentTimeMillis()
+        return server - (before + after) / 2
+    }
+
     /** The group this player is in (a player is in at most one), if any. */
     suspend fun myGroupId(userId: String): String? =
         client.postgrest.from("group_members").select(Columns.list("group_id")) {
@@ -99,6 +112,11 @@ class TeamSync(private val client: SupabaseClient) {
         } finally {
             withContext(NonCancellable) { client.realtime.removeChannel(channel) }
         }
+    }
+
+    companion object {
+        /** A Postgres timestamptz as PostgREST sends it, to epoch ms. */
+        fun parseTime(s: String): Long = java.time.OffsetDateTime.parse(s.replace(' ', 'T')).toInstant().toEpochMilli()
     }
 
     @Serializable
