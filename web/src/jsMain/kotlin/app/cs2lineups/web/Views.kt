@@ -123,6 +123,7 @@ object Views {
                     }
                 }
             }
+            PlaylistViews.button(this, l)
             if (l.placeholder) button("Record this lineup", "btn primary") { Actions.record(l) }
             if (Actions.isMine(l)) add("div", "actions") {
                 button("Edit", "btn primary") { Actions.edit(l) }
@@ -155,6 +156,7 @@ object Views {
                 } as HTMLInputElement
                 input.addEventListener("change", { input.files?.get(0)?.let { f: File -> closeTop(); Actions.import(f) } })
                 button("Import lineups…", "item") { input.click() }
+                button("Playlists…", "item") { closeTop(); PlaylistViews.list() }
                 button("Executes…", "item") { closeTop(); ExecuteViews.list() }
                 add("hr")
                 if (WebTeam.enabled) {

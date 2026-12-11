@@ -1,5 +1,6 @@
 package app.cs2lineups.web
 
+import app.cs2lineups.core.Playlists
 import app.cs2lineups.core.Aim
 import app.cs2lineups.core.Grenade
 import app.cs2lineups.core.Level
@@ -126,6 +127,7 @@ private object App {
         userLineups.removeAll { it.id == l.id }
         Store.saveLineups(map.id, userLineups)
         if (l.id in favourites) toggleFavourite(l.id)
+        Store.playlists(map.id).let { ps -> if (ps.any { l.id in it.lineupIds }) Store.savePlaylists(map.id, ps.map { Playlists.remove(it, l.id) }) }
         l.image?.let(Store::deleteImage)
         selectedId = null
         render()
@@ -286,6 +288,9 @@ object Actions {
     fun export() = App.export()
     fun import(f: File) = App.import(f)
     fun switchMap(id: String) { if (Maps.all.any { it.first == id }) App.loadMap(id) }
+    /** Every lineup, unrecorded ones included, for resolving playlists and executes. */
+    val everyLineup: List<Lineup> get() = App.map.lineups + App.userLineups
+    fun refresh() = App.render()
     fun settingsChanged() { App.targetId = null; App.selectedId = null; App.render(); applyWakeLock() }
 }
 
