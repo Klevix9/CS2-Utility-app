@@ -84,6 +84,12 @@ object WebTeam {
         clear()
     }
 
+    /** Leaves without the busy flag; used before the player's session changes. */
+    suspend fun leaveNow() {
+        group?.let { Supa.rpc("leave_group", buildJsonObject { put("p_group", it.id) }) }
+        clear()
+    }
+
     fun kick(userId: String, onError: (String) -> Unit) = act(onError) {
         group?.let { Supa.rpc("kick_member", buildJsonObject { put("p_group", it.id); put("p_user", userId) }); refresh() }
     }
