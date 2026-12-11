@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -38,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.cs2lineups.LineupRepository
+import app.cs2lineups.core.ExecutePlan
 import app.cs2lineups.core.Lineup
 import app.cs2lineups.core.Playlist
 import app.cs2lineups.core.Playlists
@@ -218,6 +220,18 @@ internal fun PlaylistSheets(
 @Composable
 internal fun PlaylistPlayer(p: Playlist, throws: List<Lineup>, repo: LineupRepository) {
     var index by rememberSaveable(p.id) { mutableStateOf(0) }
+    var stepping by rememberSaveable(p.id) { mutableStateOf(false) }
+    if (stepping && throws.isNotEmpty()) {
+        StepPlayer(
+            key = p.id,
+            title = p.name,
+            buy = null,
+            steps = remember(throws) { ExecutePlan.steps(throws, repo.map.radar) },
+            repo = repo,
+            onDone = { stepping = false },
+        )
+        return
+    }
     val i = index.coerceIn(0, (throws.size - 1).coerceAtLeast(0))
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -231,6 +245,9 @@ internal fun PlaylistPlayer(p: Playlist, throws: List<Lineup>, repo: LineupRepos
         if (throws.isEmpty()) {
             Text("This playlist has no throws left.", modifier = Modifier.padding(20.dp))
             return@Column
+        }
+        Button(onClick = { stepping = true }, modifier = Modifier.padding(horizontal = 20.dp).padding(top = 8.dp)) {
+            Text("▶ Play step by step")
         }
         if (repo.playlistSideBySide) {
             BoxWithConstraints(Modifier.fillMaxWidth()) {

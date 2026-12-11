@@ -138,6 +138,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
     val drawer = rememberDrawerState(DrawerValue.Closed)
     var playlistsOpen by rememberSaveable { mutableStateOf(false) }
     var playingId by rememberSaveable { mutableStateOf<String?>(null) }
+    var executesOpen by rememberSaveable { mutableStateOf(false) }
     var walkthroughId by rememberSaveable { mutableStateOf<String?>(null) }
     var creatingFrom by rememberSaveable { mutableStateOf<String?>(null) }
     var teamOpen by rememberSaveable { mutableStateOf(false) }
@@ -206,6 +207,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                         fromMenu { importer.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }
                     }
                     MenuItem("Playlists…") { fromMenu { playlistsOpen = true } }
+                    MenuItem("Executes…") { fromMenu { executesOpen = true } }
                     if (team.enabled) {
                         MenuHeader("Team")
                         MenuItem(team.group?.let { "Team group (${it.code})" } ?: "Create or join a team…") { fromMenu { teamOpen = true } }
@@ -531,6 +533,8 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
         onCreated = { p -> creatingFrom = null; toast("Saved playlist \"${p.name}\"") },
         onCancelCreate = { creatingFrom = null },
     )
+
+    ExecuteSheets(repo, executesOpen, side, onClose = { executesOpen = false })
 }
 
 /** Landing spots for the current grenade; reachable ones first when your position is set. */
