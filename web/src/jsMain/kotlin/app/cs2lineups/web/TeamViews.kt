@@ -1,6 +1,7 @@
 package app.cs2lineups.web
 
 import app.cs2lineups.core.Execute
+import app.cs2lineups.core.ExecutePlan
 import app.cs2lineups.core.TeamPlan
 import app.cs2lineups.core.ThrowTiming
 import kotlinx.browser.window
@@ -215,6 +216,15 @@ object TeamViews {
             }
             if (WebTeam.isLeader) s.add("div", "actions") {
                 button(if (WebTeam.goAtMs == null) "Start team timer (GO in ${TeamPlan.GO_DELAY_SECONDS} s)" else "Restart team timer", "btn") { WebTeam.startTimer(::toast) }
+            }
+            if (task.roles.isNotEmpty()) s.add("div", "actions") {
+                val all = Actions.map.lineups + Actions.userLineups
+                for (r in task.roles) {
+                    val label = if (task.roles.size > 1) "▶ Play ${r.name} step by step" else "▶ Play step by step"
+                    button(label, "btn") {
+                        ExecuteViews.player("${task.execute.name} · ${r.name}", ExecutePlan.buyPlan(task.execute, r, all), ExecutePlan.steps(r, all, Actions.map.radar))
+                    }
+                }
             }
             s.add("div", "actions") { button("Got it", "btn primary") { donePrompt() } }
             if (task.throws.isNotEmpty()) {
