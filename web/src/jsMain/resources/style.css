@@ -164,3 +164,16 @@ canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: none; borde
 .xnav { display: flex; gap: 12px; margin-top: 24px; }
 .xnav .btn { min-height: 64px; font-size: 20px; }
 .xnav .grow { flex: 1; }
+
+/* Optional cards layout for throw instructions (Settings → Card view). */
+.cardswitch { min-height: 44px; padding: 4px 0; }
+.cards { display: flex; flex-direction: column; gap: 18px; margin: 8px 0 16px; }
+.cardtitle { text-align: center; font-size: 16px; font-weight: 600; margin: 0 0 6px; }
+.cardbox { background: var(--surface2); border-radius: 8px; padding: 12px; min-height: 120px; display: flex; flex-direction: column; gap: 6px; }
+.cardbox .shot { margin: 0 0 4px; }
+.cardhead { font-size: 20px; line-height: 1.25; }
+.cardline { margin: 0; color: var(--muted); font-size: 16px; word-break: break-word; }
+.cmdline { font-size: 12px; color: var(--muted); word-break: break-all; }
+.cardbox .link { align-self: flex-start; padding-left: 0; }
+.spotmap { width: 100%; max-width: 360px; aspect-ratio: 1; border-radius: 8px; align-self: center; margin-bottom: 4px; }
+.exec .card { margin-top: 4px; }

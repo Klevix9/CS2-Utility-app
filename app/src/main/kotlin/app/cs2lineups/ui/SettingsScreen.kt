@@ -87,6 +87,11 @@ fun SettingsScreen(
                     "Lineups with an approximate spot and no aim screenshot yet.",
                     repo.showUnrecorded,
                 ) { repo.changeShowUnrecorded(it); onShowUnrecordedChanged() }
+                Toggle(
+                    "Card view for instructions",
+                    "Shows each lineup as three panels: where to stand, where to aim, how to throw.",
+                    repo.cardLayout,
+                ) { repo.changeCardLayout(it) }
                 Toggle("Animated walkthrough", "Off shows each walkthrough step as a still.", repo.animateWalkthrough) {
                     repo.changeAnimateWalkthrough(it)
                 }

@@ -48,6 +48,7 @@ import app.cs2lineups.core.Executes
 import app.cs2lineups.core.Grenade
 import app.cs2lineups.core.Level
 import app.cs2lineups.core.Lineup
+import app.cs2lineups.core.LineupCards
 import app.cs2lineups.core.Side
 import app.cs2lineups.core.Targets
 
@@ -226,28 +227,43 @@ private fun StepCard(s: ExecStep, repo: LineupRepository) {
                 modifier = Modifier.padding(start = 8.dp),
             )
         }
+        if (repo.cardLayout) {
+            CardPanel(LineupCards.kindOf(s.kind).title) {
+                StepPicture(s, repo)
+                CardText(s.title, s.detail?.split("\n").orEmpty())
+                if (s.kind == ExecStep.Kind.THROW) s.at?.let { Faint("at +${seconds(it)} s in team mode") }
+            }
+            return@Column
+        }
         Text(s.title, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold)
         s.detail?.let { Big(it, MaterialTheme.colorScheme.onSurfaceVariant) }
         if (s.kind == ExecStep.Kind.THROW) s.at?.let { Faint("at +${seconds(it)} s in team mode") }
-        when (s.kind) {
-            ExecStep.Kind.POSITION -> SpotRadar(l, repo)
-            ExecStep.Kind.AIM -> {
-                val image = remember(l.image) { l.image?.let(repo::loadImage) }
-                image?.let {
-                    Image(
-                        it, contentDescription = "Aim point", contentScale = ContentScale.FillWidth,
-                        modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium),
-                    )
-                }
+        StepPicture(s, repo)
+    }
+}
+
+/** The radar spot for a position step, the aim screenshot for an aim step. */
+@Composable
+private fun StepPicture(s: ExecStep, repo: LineupRepository) {
+    val l = s.lineup
+    when (s.kind) {
+        ExecStep.Kind.POSITION -> SpotRadar(l, repo)
+        ExecStep.Kind.AIM -> {
+            val image = remember(l.image) { l.image?.let(repo::loadImage) }
+            image?.let {
+                Image(
+                    it, contentDescription = "Aim point", contentScale = ContentScale.FillWidth,
+                    modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium),
+                )
             }
-            ExecStep.Kind.THROW -> {}
         }
+        ExecStep.Kind.THROW -> {}
     }
 }
 
 /** The radar with just this throw's spot and where it lands. */
 @Composable
-private fun SpotRadar(l: Lineup, repo: LineupRepository) {
+internal fun SpotRadar(l: Lineup, repo: LineupRepository) {
     val map = repo.map
     val target = remember(l) { Targets.group(listOf(l)).firstOrNull() }
     val level = if (map.radar.hasLowerLevel) l.fromLevel(map.radar) else null

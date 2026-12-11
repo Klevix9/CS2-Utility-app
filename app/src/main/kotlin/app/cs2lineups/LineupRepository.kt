@@ -74,6 +74,15 @@ class LineupRepository(
         prefs.edit().putBoolean("animateWalkthrough", on).apply()
     }
 
+    /** Optional "cards" layout for throw instructions (location, aim, throw panels). Off by default. */
+    var cardLayout by mutableStateOf(prefs.getBoolean("cardLayout", false))
+        private set
+
+    fun changeCardLayout(on: Boolean) {
+        cardLayout = on
+        prefs.edit().putBoolean("cardLayout", on).apply()
+    }
+
     private val favouritesKey = "fav_${map.id}"
 
     /** Ids of the player's starred lineups on this map. */

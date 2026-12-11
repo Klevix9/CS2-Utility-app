@@ -32,6 +32,8 @@ object Store {
     var defaultSide: Side?
         get() = Side.entries.firstOrNull { it.name == get("defaultSide") }
         set(v) = set("defaultSide", v?.name)
+    /** Optional cards layout for throw instructions; same key as Android. Off by default. */
+    var cardLayout: Boolean get() = get("cardLayout") == "true"; set(v) = set("cardLayout", v.toString())
     var installHintDismissed: Boolean get() = get("installHintDismissed") == "true"; set(v) = set("installHintDismissed", v.toString())
 
     fun favourites(mapId: String) = Favourites.decode(get("fav_$mapId"))

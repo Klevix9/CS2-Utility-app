@@ -294,6 +294,10 @@ object Actions {
         App.render()
     }
     fun switchMap(id: String) { if (Maps.all.any { it.first == id }) App.loadMap(id) }
+    /** Radar picture for the upper or lower level, once loaded. */
+    fun radarImage(lower: Boolean) = if (lower) App.lowerImage ?: App.image else App.image
+    /** Re-draw the side panel without changing the selection. */
+    fun rerender() = App.render()
     fun settingsChanged() { App.targetId = null; App.selectedId = null; App.render(); applyWakeLock() }
 }
 

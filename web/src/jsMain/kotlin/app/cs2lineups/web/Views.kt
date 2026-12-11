@@ -109,20 +109,8 @@ object Views {
             add("h2", text = l.title)
             add("p", "muted", "From ${l.fromName} to ${l.targetName}")
             if (l.placeholder) add("p", "warnbox", "Not recorded yet. The spot is approximate and there's no aim point. On a practice server, stand here, aim, and tap Record this lineup.")
-            l.image?.let { path -> screenshot(this, path) }
-            val setpos = LineupSteps.setposCommand(l)
-            LineupSteps.of(l, Actions.map.radar).forEachIndexed { i, step ->
-                val isSetpos = setpos != null && step.detail == setpos
-                add("div", "step") {
-                    add("span", "n", "${i + 1}")
-                    add("div", "grow") {
-                        add("b", text = step.title)
-                        val d = if (isSetpos) "Practice server: $setpos" else step.detail
-                        if (d != null) add("p", "muted", d)
-                        if (isSetpos && setpos != null) button("Copy command", "link") { copy(setpos, "Command copied") }
-                    }
-                }
-            }
+            CardViews.switch(this) { Actions.rerender() }
+            CardViews.instructions(this, l)
             if (l.placeholder) button("Record this lineup", "btn primary") { Actions.record(l) }
             if (Actions.isMine(l)) add("div", "actions") {
                 button("Edit", "btn primary") { Actions.edit(l) }
@@ -130,6 +118,24 @@ object Views {
                 del = button("Delete", "link") {
                     if (del.dataset["armed"] == "1") Actions.delete(l)
                     else { del.dataset["armed"] = "1"; del.textContent = "Really delete?"; del.className = "btn" }
+                }
+            }
+        }
+    }
+
+    /** The default layout: aim screenshot, then numbered steps. */
+    fun steps(p: HTMLElement, l: Lineup) {
+        l.image?.let { path -> screenshot(p, path) }
+        val setpos = LineupSteps.setposCommand(l)
+        LineupSteps.of(l, Actions.map.radar).forEachIndexed { i, step ->
+            val isSetpos = setpos != null && step.detail == setpos
+            p.add("div", "step") {
+                add("span", "n", "${i + 1}")
+                add("div", "grow") {
+                    add("b", text = step.title)
+                    val d = if (isSetpos) "Practice server: $setpos" else step.detail
+                    if (d != null) add("p", "muted", d)
+                    if (isSetpos && setpos != null) button("Copy command", "link") { copy(setpos, "Command copied") }
                 }
             }
         }
@@ -191,6 +197,9 @@ object Views {
                 section("Display")
                 toggle(this, "Keep screen on", "Stops the phone sleeping while it sits next to your PC.", Store.keepScreenOn) {
                     Store.keepScreenOn = it; Actions.settingsChanged()
+                }
+                toggle(this, "Card view for instructions", "Shows each lineup as three panels: where to stand, where to aim, how to throw.", Store.cardLayout) {
+                    Store.cardLayout = it; Actions.rerender()
                 }
                 toggle(this, "Show unrecorded lineups", "Lineups with an approximate spot and no aim screenshot yet.", Store.showUnrecorded) {
                     Store.showUnrecorded = it; Actions.settingsChanged()
