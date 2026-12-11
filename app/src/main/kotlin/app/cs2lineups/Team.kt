@@ -201,6 +201,8 @@ class Team private constructor(private val context: Context, account: Account) {
                 "Only the leader" in m -> "Only the leader can do that."
                 "Enter a name" in m -> "Enter a name first."
                 "nonymous" in m -> "Group sign-in is switched off on the server. Sign in with email in Settings, or ask the app owner to allow anonymous sign-ins."
+                // The server answered but with something unexpected (e.g. setup missing): say what.
+                e is io.github.jan.supabase.exceptions.RestException -> "Server error: ${e.error}"
                 else -> "Couldn't reach the server. Check your connection and try again."
             }
         }
