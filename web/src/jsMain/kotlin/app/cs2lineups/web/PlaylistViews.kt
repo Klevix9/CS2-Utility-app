@@ -197,15 +197,6 @@ object PlaylistViews {
         }
         parent.add("h2", text = t.title)
         parent.add("p", "muted", "From ${t.fromName} to ${t.targetName}")
-        t.image?.let { Views.screenshot(parent, it) }
-        app.cs2lineups.core.LineupSteps.of(t, Actions.map.radar).forEachIndexed { k, step ->
-            parent.add("div", "step") {
-                add("span", "n", "${k + 1}")
-                add("div", "grow") {
-                    add("b", text = step.title)
-                    step.detail?.let { add("p", "muted", if (it.startsWith("setpos ")) "Practice server: $it" else it) }
-                }
-            }
-        }
+        CardViews.instructions(parent, t)
     }
 }

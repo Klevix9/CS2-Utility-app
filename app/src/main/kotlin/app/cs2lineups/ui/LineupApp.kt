@@ -364,6 +364,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                     key(selected.id) {
                         LineupDetail(
                             l = selected,
+                            repo = repo,
                             loadImage = repo::loadImage,
                             radar = map.radar,
                             favourite = selected.id in repo.favourites,
@@ -676,6 +677,7 @@ private fun Hint(text: String, modifier: Modifier = Modifier) {
 @Composable
 private fun LineupDetail(
     l: Lineup,
+    repo: LineupRepository,
     loadImage: (String) -> ImageBitmap?,
     radar: Radar,
     favourite: Boolean,
@@ -721,7 +723,7 @@ private fun LineupDetail(
             "From ${l.fromName} to ${l.targetName}",
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        l.positionHint?.let { Text("Position: $it") }
+        if (!repo.cardLayout) l.positionHint?.let { Text("Position: $it") }
         Button(onClick = onWalkthrough) { Text("Show walkthrough") }
         if (l.placeholder) {
             Text(
@@ -734,7 +736,8 @@ private fun LineupDetail(
                     .padding(10.dp),
             )
         }
-        ThrowInstructions(l, loadImage, radar)
+        CardLayoutSwitch(repo)
+        ThrowInstructions(l, repo)
         PlaylistButton(l, playlists, onToggleIn, onNewPlaylist)
         if (sameSpot.isNotEmpty()) {
             Text("Also from this spot", style = MaterialTheme.typography.titleSmall)
@@ -766,7 +769,10 @@ private fun LineupDetail(
 
 /** Aim screenshot, numbered steps and the practice-server command for one throw. */
 @Composable
-internal fun ThrowInstructions(l: Lineup, loadImage: (String) -> ImageBitmap?, radar: Radar) {
+internal fun ThrowInstructions(l: Lineup, repo: LineupRepository) {
+    if (repo.cardLayout) { InstructionCards(l, repo); return }
+    val loadImage: (String) -> ImageBitmap? = repo::loadImage
+    val radar = repo.map.radar
     val image = remember(l.image) { l.image?.let(loadImage) }
     val clipboard = LocalClipboardManager.current
     val setpos = LineupSteps.setposCommand(l)

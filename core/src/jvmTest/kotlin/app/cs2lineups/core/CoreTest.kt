@@ -278,3 +278,30 @@ class SetposFormatTest {
         assertEquals("setpos -160.03 887 -71.65;setang -50 5.50 0", LineupSteps.setposCommand(l))
     }
 }
+
+class LineupCardsTest {
+    private val l = Lineup(
+        id = "x", title = "Xbox", grenade = Grenade.SMOKE, from = WorldPos(1.0, 2.0), fromName = "T spawn",
+        fromZ = 10.0, target = WorldPos(0.0, 0.0), targetName = "Xbox", stance = Stance.CROUCH,
+        movement = Movement.JUMP, click = Click.LEFT, aim = Aim("Top of the antenna", pitch = -10.0, yaw = 90.0),
+        positionHint = "Back into the corner", notes = "Jump bind",
+    )
+
+    @Test fun `three cards in order location, aim, throw`() {
+        val c = LineupCards.of(l)
+        assertEquals(listOf(InstructionCard.Kind.LOCATION, InstructionCard.Kind.AIM, InstructionCard.Kind.THROW), c.map { it.kind })
+        assertEquals("Go to T spawn", c[0].headline)
+        assertEquals(listOf("Back into the corner"), c[0].lines)
+        assertEquals("setpos 1 2 10;setang -10 90 0", c[0].command)
+        assertEquals("Crouch, then aim", c[1].headline)
+        assertEquals(listOf("Top of the antenna", "pitch -10, yaw 90"), c[1].lines)
+        assertEquals("Jump throw · left click", c[2].headline)
+        assertEquals(listOf("Full throw, lands at Xbox", "Tip: Jump bind"), c[2].lines)
+    }
+
+    @Test fun `unrecorded aim says so and has no command`() {
+        val c = LineupCards.of(l.copy(aim = Aim(""), fromZ = null))
+        assertEquals(null, c[0].command)
+        assertEquals(listOf("No aim point recorded yet"), c[1].lines)
+    }
+}

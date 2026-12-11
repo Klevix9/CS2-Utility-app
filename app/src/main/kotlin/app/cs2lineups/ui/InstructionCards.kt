@@ -1,0 +1,108 @@
+package app.cs2lineups.ui
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import app.cs2lineups.LineupRepository
+import app.cs2lineups.core.InstructionCard
+import app.cs2lineups.core.Lineup
+import app.cs2lineups.core.LineupCards
+
+/** The optional cards layout: "Location instruction", "Where to aim", "Throw instructions", stacked. */
+@Composable
+internal fun InstructionCards(l: Lineup, repo: LineupRepository) {
+    val clipboard = LocalClipboardManager.current
+    val image = remember(l.image) { l.image?.let(repo::loadImage) }
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        for (card in LineupCards.of(l, repo.map.radar)) {
+            CardPanel(card.kind.title) {
+                when (card.kind) {
+                    InstructionCard.Kind.LOCATION -> Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { SpotRadar(l, repo) }
+                    InstructionCard.Kind.AIM -> image?.let {
+                        Image(
+                            it, contentDescription = "Aim point", contentScale = ContentScale.FillWidth,
+                            modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium),
+                        )
+                    }
+                    InstructionCard.Kind.THROW -> {}
+                }
+                CardText(card.headline, card.lines)
+                card.command?.let { cmd ->
+                    Text(
+                        cmd, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    TextButton(onClick = { clipboard.setText(AnnotatedString(cmd)) }) { Text("Copy practice command") }
+                }
+            }
+        }
+    }
+}
+
+/** One titled panel of the cards layout: the title centred above a rounded box. */
+@Composable
+internal fun CardPanel(title: String, content: @Composable ColumnScope.() -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(
+            title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
+        )
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = 120.dp)
+                .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(8.dp))
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            content = content,
+        )
+    }
+}
+
+@Composable
+internal fun CardText(headline: String, lines: List<String>) {
+    Text(headline, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+    for (line in lines) {
+        Text(line, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** Small inline switch so players can flip layouts right where they read the instructions. */
+@Composable
+internal fun CardLayoutSwitch(repo: LineupRepository) {
+    Row(
+        Modifier.fillMaxWidth().clickable { repo.changeCardLayout(!repo.cardLayout) }.padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            "Card view", style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f),
+        )
+        Switch(checked = repo.cardLayout, onCheckedChange = null)
+    }
+}

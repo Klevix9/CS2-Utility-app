@@ -140,6 +140,7 @@ object ExecuteViews {
             add("span", "dot") { style.background = l.grenade.color }
             add("small", "kicker", "THROW ${s.throwIndex + 1}/${s.throwCount} · ${s.kind.name}")
         }
+        if (Store.cardLayout) { CardViews.step(p, s); return }
         p.add("h2", "xtitle", s.title)
         s.detail?.let { d ->
             d.split("\n").forEach { if (it.startsWith("setpos ")) p.add("small", text = "Practice server: $it") else p.add("p", "xline", it) }

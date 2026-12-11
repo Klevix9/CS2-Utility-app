@@ -290,6 +290,6 @@ private fun ThrowCard(i: Int, n: Int, t: Lineup, repo: LineupRepository) {
         }
         Text(t.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
         Text("From ${t.fromName} to ${t.targetName}", color = MaterialTheme.colorScheme.onSurfaceVariant)
-        ThrowInstructions(t, repo::loadImage, repo.map.radar)
+        ThrowInstructions(t, repo)
     }
 }

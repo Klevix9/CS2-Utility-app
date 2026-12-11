@@ -34,15 +34,23 @@ object Store {
         set(v) = set("defaultSide", v?.name)
     /** Same key as Android: show a playlist's throws side by side. */
     var playlistSideBySide: Boolean get() = get("playlistSideBySide") == "true"; set(v) = set("playlistSideBySide", v.toString())
+    /** Optional cards layout for throw instructions; same key as Android. Off by default. */
+    var cardLayout: Boolean get() = get("cardLayout") == "true"; set(v) = set("cardLayout", v.toString())
     var installHintDismissed: Boolean get() = get("installHintDismissed") == "true"; set(v) = set("installHintDismissed", v.toString())
 
     fun favourites(mapId: String) = Favourites.decode(get("fav_$mapId"))
-    fun saveFavourites(mapId: String, f: Set<String>) = set("fav_$mapId", Favourites.encode(f))
+    fun saveFavourites(mapId: String, f: Set<String>) { putFavourites(mapId, f); onChanged(mapId) }
+    /** Without telling the account (used by sync itself). */
+    fun putFavourites(mapId: String, f: Set<String>) = set("fav_$mapId", Favourites.encode(f))
+
+    /** Called after the player changes a map's own lineups or favourites. */
+    var onChanged: (String) -> Unit = {}
 
     fun lineups(mapId: String): List<Lineup> =
         get("lineups_$mapId")?.let { runCatching { json.decodeFromString(list, it) }.getOrNull() }.orEmpty()
 
-    fun saveLineups(mapId: String, l: List<Lineup>) = set("lineups_$mapId", json.encodeToString(list, l))
+    fun saveLineups(mapId: String, l: List<Lineup>) { putLineups(mapId, l); onChanged(mapId) }
+    fun putLineups(mapId: String, l: List<Lineup>) = set("lineups_$mapId", json.encodeToString(list, l))
 
     /** Same key and format as Android ("playlists_<map>"). */
     fun playlists(mapId: String) = app.cs2lineups.core.Playlists.decode(get("playlists_$mapId"))
@@ -53,7 +61,7 @@ object Store {
     fun newId() = "user-" + (1..8).map { "0123456789abcdef"[Random.nextInt(16)] }.joinToString("")
 
     // Screenshots live in IndexedDB: localStorage holds only ~5 MB. Keys are the lineup's image path ("user:…").
-    private const val PREFIX = "user:"
+    const val PREFIX = "user:"
 
     private fun db(): Promise<dynamic> = Promise { ok: (dynamic) -> Unit, fail: (Throwable) -> Unit ->
         val req = window.asDynamic().indexedDB.open("cs2-utility", 1)
@@ -75,6 +83,8 @@ object Store {
         val name = PREFIX + (1..12).map { "0123456789abcdef"[Random.nextInt(16)] }.joinToString("") + ".img"
         return tx<Any?>("readwrite") { it.put(blob, name) }.then { name }
     }
+
+    fun putImage(name: String, blob: Blob): Promise<Any?> = tx("readwrite") { it.put(blob, name) }
 
     fun loadImage(name: String): Promise<Blob?> = tx("readonly") { it.get(name) }
 

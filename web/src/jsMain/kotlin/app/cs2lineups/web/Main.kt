@@ -35,6 +35,7 @@ private fun byId(id: String) = document.getElementById(id) as HTMLElement
 /** The whole web app: one state, re-rendered on change (the map canvas just redraws). */
 private object App {
     lateinit var map: MapData
+    val loaded get() = ::map.isInitialized
     var image: HTMLImageElement? = null
     var lowerImage: HTMLImageElement? = null
     var userLineups = mutableListOf<Lineup>()
@@ -287,10 +288,21 @@ object Actions {
     fun startAdd() = App.startAdd()
     fun export() = App.export()
     fun import(f: File) = App.import(f)
+    /** After a sync rewrote saved data: reload this map's own lineups and favourites. */
+    fun reloadUserData() {
+        if (!App.loaded) return
+        App.userLineups = Store.lineups(App.map.id).toMutableList()
+        App.favourites = Store.favourites(App.map.id)
+        App.render()
+    }
     fun switchMap(id: String) { if (Maps.all.any { it.first == id }) App.loadMap(id) }
     /** Every lineup, unrecorded ones included, for resolving playlists and executes. */
     val everyLineup: List<Lineup> get() = App.map.lineups + App.userLineups
     fun refresh() = App.render()
+    /** Radar picture for the upper or lower level, once loaded. */
+    fun radarImage(lower: Boolean) = if (lower) App.lowerImage ?: App.image else App.image
+    /** Re-draw the side panel without changing the selection. */
+    fun rerender() = App.render()
     fun settingsChanged() { App.targetId = null; App.selectedId = null; App.render(); applyWakeLock() }
 }
 
@@ -305,6 +317,7 @@ fun main() {
     window.addEventListener("keydown", { e -> if (e.asDynamic().key == "Escape" && !Views.closeTop()) App.cancelAdd() })
 
     TeamViews.install()
+    AccountViews.install()
     App.loadMap(Store.mapId?.takeIf { id -> Maps.all.any { it.first == id } } ?: Maps.all[0].first)
     applyWakeLock()
     document.addEventListener("visibilitychange", { applyWakeLock() })
