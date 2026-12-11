@@ -35,7 +35,7 @@ object Views {
         return true
     }
 
-    private fun sheet(cls: String, block: HTMLElement.() -> Unit): HTMLElement {
+    internal fun sheet(cls: String, block: HTMLElement.() -> Unit): HTMLElement {
         val s = el("div", "sheet $cls", block = block)
         document.body!!.appendChild(s)
         sheets += s
@@ -155,6 +155,11 @@ object Views {
                 } as HTMLInputElement
                 input.addEventListener("change", { input.files?.get(0)?.let { f: File -> closeTop(); Actions.import(f) } })
                 button("Import lineups…", "item") { input.click() }
+                add("hr")
+                if (WebTeam.enabled) {
+                    add("h4", text = "Team")
+                    button(WebTeam.group?.let { "Team group (${it.code})" } ?: "Create or join a team…", "item") { closeTop(); TeamViews.open() }
+                }
                 add("hr")
                 button("⚙ Settings", "item") { closeTop(); settings() }
             }

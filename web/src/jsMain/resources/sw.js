@@ -1,7 +1,7 @@
 // Offline support. App shell: network first, so a home-screen install picks up updates
 // whenever it's online. Maps and radars: served from cache, refreshed in the background.
-const CACHE = 'cs2-utility-v1';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png'];
+const CACHE = 'cs2-utility-v2';
+const SHELL = ['./', 'index.html', 'style.css', 'team.css', 'app.js', 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png'];
 
 // Every map, so all of them open offline from the first install. Must match Maps.all (core) and data/radars.
 const MAPS = ['de_dust2', 'de_mirage', 'de_inferno', 'de_nuke', 'de_ancient', 'de_anubis', 'de_cache'];
