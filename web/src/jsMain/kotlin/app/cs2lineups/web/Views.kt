@@ -35,7 +35,7 @@ object Views {
         return true
     }
 
-    private fun sheet(cls: String, block: HTMLElement.() -> Unit): HTMLElement {
+    internal fun sheet(cls: String, block: HTMLElement.() -> Unit): HTMLElement {
         val s = el("div", "sheet $cls", block = block)
         document.body!!.appendChild(s)
         sheets += s
@@ -135,7 +135,7 @@ object Views {
         }
     }
 
-    private fun screenshot(parent: HTMLElement, path: String) {
+    internal fun screenshot(parent: HTMLElement, path: String) {
         val img = parent.add("img", "shot") { setAttribute("alt", "Aim point") }
         Store.loadImage(path).then { blob -> if (blob != null) img.setAttribute("src", URL.createObjectURL(blob)) else img.remove() }
     }
@@ -155,6 +155,7 @@ object Views {
                 } as HTMLInputElement
                 input.addEventListener("change", { input.files?.get(0)?.let { f: File -> closeTop(); Actions.import(f) } })
                 button("Import lineups…", "item") { input.click() }
+                button("Executes…", "item") { closeTop(); ExecuteViews.list() }
                 add("hr")
                 button("⚙ Settings", "item") { closeTop(); settings() }
             }
