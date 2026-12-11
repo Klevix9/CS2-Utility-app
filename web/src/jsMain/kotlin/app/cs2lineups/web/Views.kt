@@ -157,6 +157,11 @@ object Views {
                 button("Import lineups…", "item") { input.click() }
                 button("Executes…", "item") { closeTop(); ExecuteViews.list() }
                 add("hr")
+                if (WebAccount.enabled) {
+                    add("h4", text = "Account")
+                    button(WebAccount.email?.let { "Signed in: $it" } ?: "Sign in or sign up…", "item") { closeTop(); AccountViews.open() }
+                    add("hr")
+                }
                 if (WebTeam.enabled) {
                     add("h4", text = "Team")
                     button(WebTeam.group?.let { "Team group (${it.code})" } ?: "Create or join a team…", "item") { closeTop(); TeamViews.open() }
@@ -197,7 +202,8 @@ object Views {
                 button("Copy all commands", "btn") { copy(PracticeConfig.script(), "Practice commands copied") }
 
                 section("About")
-                add("p", "muted", "CS2 Utility for the web. Everything you add is stored only in this browser. " +
+                add("p", "muted", if (WebAccount.email != null) "CS2 Utility for the web. Your lineups sync with your account." else
+                    "CS2 Utility for the web. Everything you add is stored only in this browser until you sign in (menu → Account). " +
                     "Add it to your Home Screen so the browser keeps it.")
             }
         }

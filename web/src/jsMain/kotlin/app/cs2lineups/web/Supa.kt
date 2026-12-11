@@ -37,12 +37,14 @@ internal object Supa {
     )
 
     @Serializable
-    private data class User(val id: String)
+    private data class User(val id: String, val email: String? = null)
 
     private var session: Session? =
         localStorage.getItem(KEY)?.let { runCatching { json.decodeFromString(Session.serializer(), it) }.getOrNull() }
 
     val userId: String? get() = session?.user?.id
+    /** The signed-in email; null for guests and anonymous (team-only) players. */
+    val email: String? get() = session?.user?.email?.takeIf { it.isNotBlank() }
 
     private fun save(s: Session) {
         // Some responses give expires_in only; store an absolute time either way.
@@ -51,29 +53,70 @@ internal object Supa {
         localStorage.setItem(KEY, json.encodeToString(Session.serializer(), fixed))
     }
 
+    private fun clearSession() { session = null; localStorage.removeItem(KEY) }
+
     /** The saved player, refreshed if needed, or a new anonymous one. */
     suspend fun ensureSignedIn(): String {
         val s = session
         if (s != null && s.user != null) {
             if (s.expiresAt - Date.now() / 1000 > 60) return s.user.id
-            val refreshed = runCatching {
-                call("POST", "/auth/v1/token?grant_type=refresh_token", """{"refresh_token":${q(s.refreshToken)}}""", auth = false)
-            }.getOrNull()
-            if (refreshed != null) { save(json.decodeFromString(Session.serializer(), refreshed)); return session!!.user!!.id }
+            val r = refresh(s)
+            if (r.isSuccess) return session!!.user!!.id
+            // Never swap an email account for an anonymous one behind the player's back.
+            if (!s.user.email.isNullOrBlank()) {
+                if (r.exceptionOrNull() is ServerError) clearSession()
+                throw r.exceptionOrNull()!!
+            }
         }
         save(json.decodeFromString(Session.serializer(), call("POST", "/auth/v1/signup", "{}", auth = false)))
         return session!!.user!!.id
     }
+
+    private suspend fun refresh(s: Session) = runCatching {
+        val t = call("POST", "/auth/v1/token?grant_type=refresh_token", """{"refresh_token":${q(s.refreshToken)}}""", auth = false)
+        save(json.decodeFromString(Session.serializer(), t))
+    }
+
+    /** Emails a 6-digit code; creates the account if it's new. */
+    suspend fun sendCode(address: String) {
+        call("POST", "/auth/v1/otp", """{"email":${q(address)},"create_user":true}""", auth = false)
+    }
+
+    /** Checks the code and replaces any anonymous session with the email account. */
+    suspend fun verify(address: String, code: String) {
+        val t = call("POST", "/auth/v1/verify", """{"type":"email","email":${q(address)},"token":${q(code)}}""", auth = false)
+        save(json.decodeFromString(Session.serializer(), t))
+    }
+
+    suspend fun signOut() {
+        runCatching { call("POST", "/auth/v1/logout", "{}") }
+        clearSession()
+    }
+
+    /** Raw request for storage (screenshots). [body] may be a Blob. */
+    suspend fun storage(method: String, path: String, body: dynamic = undefined, headers: Map<String, String> = emptyMap()): org.w3c.fetch.Response {
+        ensureFresh()
+        val h = json("apikey" to WebConfig.SUPABASE_KEY)
+        session?.let { h["Authorization"] = "Bearer ${it.accessToken}" }
+        for ((k, v) in headers) h[k] = v
+        val r = window.fetch("$base/storage/v1/$path", RequestInit(method = method, headers = h, body = body)).await()
+        if (!r.ok) throw ServerError(errorText(r.text().await()) ?: "HTTP ${r.status}")
+        return r
+    }
+
+    suspend fun upsert(table: String, conflict: String, body: String): String =
+        call("POST", "/rest/v1/$table?on_conflict=$conflict", body, extra = mapOf("Prefer" to "resolution=merge-duplicates,return=representation"))
 
     suspend fun rpc(name: String, body: JsonObject = JsonObject(emptyMap())): String =
         call("POST", "/rest/v1/rpc/$name", body.toString())
 
     suspend fun select(pathAndQuery: String): String = call("GET", "/rest/v1/$pathAndQuery", null)
 
-    private suspend fun call(method: String, path: String, body: String?, auth: Boolean = true): String {
+    private suspend fun call(method: String, path: String, body: String?, auth: Boolean = true, extra: Map<String, String> = emptyMap()): String {
         if (auth) ensureFresh()
         val headers = json("apikey" to WebConfig.SUPABASE_KEY, "Content-Type" to "application/json")
         if (auth) session?.let { headers["Authorization"] = "Bearer ${it.accessToken}" }
+        for ((k, v) in extra) headers[k] = v
         val init = RequestInit(method = method, headers = headers, body = body ?: undefined)
         val r = window.fetch(base + path, init).await()
         val text = r.text().await()
