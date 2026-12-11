@@ -92,10 +92,9 @@ object ExecutePlan {
 
     /** Step-through screens for one role: for each throw, its spot (when it moves), the aim, then the throw. */
     fun steps(role: Role, all: List<Lineup>, radar: Radar? = null): List<ExecStep> {
-        val byLineup = role.throws.associateBy { it.lineupId }
-        val replacement = all.filter { it.replaces != null }.associateBy { it.replaces!! }
-        val ats = role.throws.associate { (replacement[it.lineupId]?.id ?: it.lineupId) to it.at }
-        return steps(Executes.throwsOf(role, all), radar) { l -> ats[l.id] ?: byLineup[l.id]?.at }
+        val timed = Executes.timedThrowsOf(role, all)
+        val at = timed.associate { it.lineup.id to it.at }
+        return steps(timed.map { it.lineup }, radar) { at[it.id] }
     }
 
     /** Step-through screens for a plain list of throws (a playlist played as a bundle). */
