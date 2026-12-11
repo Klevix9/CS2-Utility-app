@@ -3409,5 +3409,130 @@
       },
       "notes": "Position: Stand in corner.\nSource: csnades.gg/dust2/hegrenades/under-b-window-from-outside-b (Dec 2026)."
     }
+  ],
+  "executes": [
+    {
+      "id": "d2-t-a-long-take",
+      "name": "A Long take",
+      "side": "t",
+      "site": "A",
+      "notes": "Placeholder team execute for testing groups; the real defaults come with the executes feature.",
+      "builtIn": true,
+      "roles": [
+        {
+          "id": "smoker-long",
+          "name": "Long smoker",
+          "startName": "Long doors",
+          "throws": [
+            {
+              "lineupId": "d2-t-smoke-ct-cross-from-long-doors",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "smoker-car",
+          "name": "Car smoker",
+          "startName": "Outside long",
+          "throws": [
+            {
+              "lineupId": "d2-t-smoke-car-from-outside-a-long",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "flasher-long",
+          "name": "Long flasher",
+          "startName": "Long A",
+          "throws": [
+            {
+              "lineupId": "d2-t-flash-a-site-from-long-a",
+              "at": 3
+            }
+          ]
+        },
+        {
+          "id": "molly-car",
+          "name": "Car molly",
+          "startName": "Long doors",
+          "throws": [
+            {
+              "lineupId": "d2-t-molotov-car-from-long-doors",
+              "at": 4
+            }
+          ]
+        },
+        {
+          "id": "short-support",
+          "name": "Short support",
+          "startName": "Short",
+          "throws": [
+            {
+              "lineupId": "d2-t-flash-a-site-from-short",
+              "at": 3
+            },
+            {
+              "lineupId": "d2-t-molotov-a-default-from-short",
+              "at": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2-t-b-take",
+      "name": "B take from tunnels",
+      "side": "t",
+      "site": "B",
+      "notes": "Placeholder team execute for testing groups; the real defaults come with the executes feature.",
+      "builtIn": true,
+      "roles": [
+        {
+          "id": "smoker-doors",
+          "name": "Doors smoker",
+          "startName": "Upper tunnels",
+          "throws": [
+            {
+              "lineupId": "d2-t-smoke-b-doors-from-upper-tunnels-a",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "smoker-window",
+          "name": "Window smoker",
+          "startName": "Upper tunnels",
+          "throws": [
+            {
+              "lineupId": "d2-t-smoke-b-window-from-upper-tunnels",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "flasher",
+          "name": "Flasher",
+          "startName": "Upper tunnels",
+          "throws": [
+            {
+              "lineupId": "d2-t-flash-b-site-from-upper-tunnels",
+              "at": 3
+            }
+          ]
+        },
+        {
+          "id": "molly-plat",
+          "name": "Back plat molly",
+          "startName": "Upper tunnels",
+          "throws": [
+            {
+              "lineupId": "d2-t-molotov-back-plat-from-upper-tunnels",
+              "at": 4
+            }
+          ]
+        }
+      ]
+    }
   ]
 }

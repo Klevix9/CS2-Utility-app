@@ -144,4 +144,6 @@ data class MapData(
     val radar: Radar,
     val layout: Layout? = null,
     val lineups: List<Lineup>,
+    /** Ready-made solo setups and team executes built from [lineups]. */
+    val executes: List<Execute> = emptyList(),
 )

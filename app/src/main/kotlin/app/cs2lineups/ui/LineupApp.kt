@@ -80,6 +80,7 @@ import androidx.compose.ui.unit.dp
 import app.cs2lineups.Account
 import app.cs2lineups.AppSettings
 import app.cs2lineups.LineupRepository
+import app.cs2lineups.Team
 import app.cs2lineups.core.Aim
 import app.cs2lineups.core.Grenade
 import app.cs2lineups.core.Level
@@ -117,7 +118,7 @@ private val grenadesSaver = Saver<Set<Grenade>, ArrayList<String>>(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, maps: List<Pair<String, String>>, onSwitchMap: (String) -> Unit) {
+fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, team: Team, maps: List<Pair<String, String>>, onSwitchMap: (String) -> Unit) {
     val map = repo.map
     var grenades by rememberSaveable(stateSaver = grenadesSaver) { mutableStateOf(setOf(settings.defaultGrenade)) }
     var side by rememberSaveable { mutableStateOf(settings.defaultSide) }
@@ -139,6 +140,8 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, m
     var playingId by rememberSaveable { mutableStateOf<String?>(null) }
     var walkthroughId by rememberSaveable { mutableStateOf<String?>(null) }
     var creatingFrom by rememberSaveable { mutableStateOf<String?>(null) }
+    var teamOpen by rememberSaveable { mutableStateOf(false) }
+    var jobOpen by rememberSaveable { mutableStateOf(false) }
 
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -203,6 +206,10 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, m
                         fromMenu { importer.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }
                     }
                     MenuItem("Playlists…") { fromMenu { playlistsOpen = true } }
+                    if (team.enabled) {
+                        MenuHeader("Team")
+                        MenuItem(team.group?.let { "Team group (${it.code})" } ?: "Create or join a team…") { fromMenu { teamOpen = true } }
+                    }
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
                     MenuItem("⚙ Settings") { fromMenu { settingsOpen = true } }
                 }
@@ -232,6 +239,11 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, m
                             )
                         }
                     }
+                }
+                team.group?.let { g ->
+                    // In a group: one tap to your current job, or to the group.
+                    if (g.executeId != null && g.mapId == map.id) TextButton(onClick = { jobOpen = true }) { Text("My job") }
+                    else TextButton(onClick = { teamOpen = true }) { Text("Team ${g.code}") }
                 }
             }
 
@@ -437,6 +449,19 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, m
             )
             SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).safeDrawingPadding())
         }
+    }
+
+    if (teamOpen) {
+        BackHandler { teamOpen = false }
+        Box(Modifier.fillMaxSize()) {
+            TeamScreen(team, repo, onShowJob = { teamOpen = false; jobOpen = true }, onMessage = ::toast, onClose = { teamOpen = false })
+            SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).safeDrawingPadding())
+        }
+    }
+
+    // A new call pops up by itself once MainActivity has switched to the call's map.
+    if (jobOpen || (team.hasNewCall && team.group?.mapId == map.id)) {
+        TeamPrompt(team, repo, onClose = { jobOpen = false; teamOpen = false })
     }
 
     val showWelcome = account.enabled && account.email == null && !settings.welcomeSeen

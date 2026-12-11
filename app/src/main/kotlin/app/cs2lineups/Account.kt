@@ -15,6 +15,7 @@ import io.github.jan.supabase.auth.providers.builtin.OTP
 import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.postgrest.postgrest
+import io.github.jan.supabase.realtime.Realtime
 import io.github.jan.supabase.storage.Storage
 import io.github.jan.supabase.storage.storage
 import kotlinx.coroutines.Dispatchers
@@ -38,10 +39,12 @@ import java.io.File
 class Account private constructor(private val context: Context) {
     val enabled = BuildConfig.SUPABASE_URL.isNotBlank() && BuildConfig.SUPABASE_KEY.isNotBlank()
 
-    private val client = if (!enabled) null else createSupabaseClient(BuildConfig.SUPABASE_URL, BuildConfig.SUPABASE_KEY) {
+    /** Shared with [Team], so both use the same session. */
+    internal val client = if (!enabled) null else createSupabaseClient(BuildConfig.SUPABASE_URL, BuildConfig.SUPABASE_KEY) {
         install(Auth)
         install(Postgrest)
         install(Storage)
+        install(Realtime)
     }
     private val scope = MainScope()
     private val lock = Mutex()
@@ -49,7 +52,7 @@ class Account private constructor(private val context: Context) {
     private val json = Json { ignoreUnknownKeys = true; prettyPrint = true }
     private val lineupList = ListSerializer(Lineup.serializer())
 
-    /** Signed-in email, or null for a guest. */
+    /** Signed-in email, or null for a guest (also when [Team] signed in anonymously for a group). */
     var email by mutableStateOf<String?>(null)
         private set
     var syncing by mutableStateOf(false)
@@ -63,7 +66,8 @@ class Account private constructor(private val context: Context) {
         client?.let { c ->
             scope.launch {
                 c.auth.awaitInitialization()
-                email = c.auth.currentUserOrNull()?.email
+                // Anonymous (group-only) sessions have no email and count as guests.
+                email = c.auth.currentUserOrNull()?.email?.takeIf { it.isNotBlank() }
                 if (email != null) runCatching { syncNow() }
             }
         }
