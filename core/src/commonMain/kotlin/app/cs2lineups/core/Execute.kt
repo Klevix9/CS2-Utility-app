@@ -53,6 +53,19 @@ object Executes {
     fun throwsOf(role: Role, all: List<Lineup>): List<Lineup> =
         Playlists.resolve(Playlist(role.id, role.name, role.throws.map { it.lineupId }), all)
 
+    /**
+     * A role's throws with their time after GO. A throw without [ExecThrow.at] goes with the one
+     * before it (null for leading throws: right at GO, or whenever the player is ready).
+     */
+    fun timedThrowsOf(role: Role, all: List<Lineup>): List<TimedThrow> {
+        var last: Double? = null
+        return role.throws.mapNotNull { t ->
+            last = t.at ?: last
+            Playlists.resolve(Playlist(role.id, role.name, listOf(t.lineupId)), all).firstOrNull()
+                ?.let { TimedThrow(it, last, t.waitFor, role) }
+        }
+    }
+
     /** Problems with a map's executes, empty when fine. */
     fun problems(map: MapData): List<String> {
         val ids = map.lineups.map { it.id }.toSet()
@@ -69,3 +82,6 @@ object Executes {
         return out
     }
 }
+
+/** One throw for a player, resolved to its lineup, with when to throw it. */
+data class TimedThrow(val lineup: Lineup, val at: Double?, val waitFor: String?, val role: Role)

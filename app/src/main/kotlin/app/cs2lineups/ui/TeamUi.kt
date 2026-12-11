@@ -28,7 +28,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -50,6 +53,9 @@ import app.cs2lineups.core.Execute
 import app.cs2lineups.core.Playlist
 import app.cs2lineups.core.TeamMember
 import app.cs2lineups.core.TeamPlan
+import app.cs2lineups.core.ThrowTiming
+import app.cs2lineups.core.TimedThrow
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** Create or join a group; in a group: share the code, see members, and (leader) call an execute. */
@@ -85,10 +91,13 @@ fun TeamScreen(team: Team, repo: LineupRepository, onShowJob: () -> Unit, onMess
                             )
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Button(onClick = onShowJob) { Text("Show my job") }
-                                if (team.isLeader) OutlinedButton(
-                                    enabled = !team.busy,
-                                    onClick = { act { team.call(repo.map.id, null, emptyMap()) } },
-                                ) { Text("Clear call") }
+                                if (team.isLeader) {
+                                    OutlinedButton(enabled = !team.busy, onClick = { act { team.startTimer() } }) { Text("Start timer") }
+                                    OutlinedButton(
+                                        enabled = !team.busy,
+                                        onClick = { act { team.call(repo.map.id, null, emptyMap()) } },
+                                    ) { Text("Clear call") }
+                                }
                             }
                         }
                         if (team.isLeader) {
@@ -245,12 +254,59 @@ fun TeamPrompt(team: Team, repo: LineupRepository, onClose: () -> Unit) {
                         Muted("${r.name}: $who")
                     }
                 }
+                if (task != null && task.timed.isNotEmpty()) TimerPanel(team, task.timed)
+                if (team.isLeader && task != null) {
+                    val scope = rememberCoroutineScope()
+                    OutlinedButton(
+                        enabled = !team.busy,
+                        onClick = { scope.launch { runCatching { team.startTimer() } } },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text(if (team.goAtMs == null) "Start team timer (GO in ${TeamPlan.GO_DELAY_SECONDS} s)" else "Restart team timer") }
+                }
                 Button(onClick = ::done, modifier = Modifier.fillMaxWidth()) { Text("Got it") }
             }
             if (task != null && task.throws.isNotEmpty()) {
                 HorizontalDivider(Modifier.padding(vertical = 12.dp))
                 PlaylistPlayer(Playlist("team-${group.callSeq}", "Your throws", task.throws.map { it.id }), task.throws, repo)
             }
+        }
+    }
+}
+
+/** Team timer: "GO in 3", then each of this player's throws counts down and buzzes when due. */
+@Composable
+private fun TimerPanel(team: Team, timed: List<TimedThrow>) {
+    val goAt = team.goAtMs ?: return
+    var now by remember { mutableLongStateOf(team.serverNowMs()) }
+    LaunchedEffect(goAt) {
+        while (true) { now = team.serverNowMs(); delay(200) }
+    }
+    val goIn = ((goAt - now + 999) / 1000).toInt()
+    Column(
+        Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.shapes.medium).padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text(if (goIn > 0) "GO in $goIn" else "GO!", fontSize = 28.sp, fontWeight = FontWeight.Bold)
+        for (t in timed) key(t.lineup.id) {
+            val timing = TeamPlan.timing(t, goAt, now)
+            val due = timing == ThrowTiming.Now
+            LaunchedEffect(due) { if (due) team.buzzThrow() }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Dot(t.lineup.grenade.color)
+                Text(t.lineup.title, modifier = Modifier.padding(start = 8.dp).weight(1f))
+                Text(
+                    when (timing) {
+                        is ThrowTiming.Wait -> "in ${timing.secondsLeft} s"
+                        ThrowTiming.Now -> "THROW NOW"
+                        ThrowTiming.Past -> "done"
+                        ThrowTiming.Untimed -> "when ready"
+                    },
+                    fontWeight = if (due) FontWeight.Bold else FontWeight.Normal,
+                    color = if (due) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = if (due) 20.sp else 14.sp,
+                )
+            }
+            t.waitFor?.let { Muted("Wait for $it first") }
         }
     }
 }

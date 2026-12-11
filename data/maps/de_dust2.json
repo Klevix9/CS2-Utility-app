@@ -3425,7 +3425,8 @@
           "startName": "Long doors",
           "throws": [
             {
-              "lineupId": "d2-t-smoke-ct-cross-from-long-doors"
+              "lineupId": "d2-t-smoke-ct-cross-from-long-doors",
+              "at": 0
             }
           ]
         },
@@ -3435,7 +3436,8 @@
           "startName": "Outside long",
           "throws": [
             {
-              "lineupId": "d2-t-smoke-car-from-outside-a-long"
+              "lineupId": "d2-t-smoke-car-from-outside-a-long",
+              "at": 0
             }
           ]
         },
@@ -3445,7 +3447,8 @@
           "startName": "Long A",
           "throws": [
             {
-              "lineupId": "d2-t-flash-a-site-from-long-a"
+              "lineupId": "d2-t-flash-a-site-from-long-a",
+              "at": 3
             }
           ]
         },
@@ -3455,7 +3458,8 @@
           "startName": "Long doors",
           "throws": [
             {
-              "lineupId": "d2-t-molotov-car-from-long-doors"
+              "lineupId": "d2-t-molotov-car-from-long-doors",
+              "at": 4
             }
           ]
         },
@@ -3465,10 +3469,12 @@
           "startName": "Short",
           "throws": [
             {
-              "lineupId": "d2-t-flash-a-site-from-short"
+              "lineupId": "d2-t-flash-a-site-from-short",
+              "at": 3
             },
             {
-              "lineupId": "d2-t-molotov-a-default-from-short"
+              "lineupId": "d2-t-molotov-a-default-from-short",
+              "at": 5
             }
           ]
         }
@@ -3488,7 +3494,8 @@
           "startName": "Upper tunnels",
           "throws": [
             {
-              "lineupId": "d2-t-smoke-b-doors-from-upper-tunnels-a"
+              "lineupId": "d2-t-smoke-b-doors-from-upper-tunnels-a",
+              "at": 0
             }
           ]
         },
@@ -3498,7 +3505,8 @@
           "startName": "Upper tunnels",
           "throws": [
             {
-              "lineupId": "d2-t-smoke-b-window-from-upper-tunnels"
+              "lineupId": "d2-t-smoke-b-window-from-upper-tunnels",
+              "at": 0
             }
           ]
         },
@@ -3508,7 +3516,8 @@
           "startName": "Upper tunnels",
           "throws": [
             {
-              "lineupId": "d2-t-flash-b-site-from-upper-tunnels"
+              "lineupId": "d2-t-flash-b-site-from-upper-tunnels",
+              "at": 3
             }
           ]
         },
@@ -3518,7 +3527,8 @@
           "startName": "Upper tunnels",
           "throws": [
             {
-              "lineupId": "d2-t-molotov-back-plat-from-upper-tunnels"
+              "lineupId": "d2-t-molotov-back-plat-from-upper-tunnels",
+              "at": 4
             }
           ]
         }
