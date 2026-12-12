@@ -37,7 +37,7 @@ object Store {
     var playlistSideBySide: Boolean get() = get("playlistSideBySide") == "true"; set(v) = set("playlistSideBySide", v.toString())
     /** Optional cards layout for throw instructions; same key as Android. Off by default. */
     var cardLayout: Boolean get() = get("cardLayout") == "true"; set(v) = set("cardLayout", v.toString())
-    /** Beginner or Pro main screen; same key and values as Android ("beginner" / "pro"). */
+    /** Simple or Advanced main screen; same key and values as Android ("simple" / "advanced", old "beginner" / "pro" still read). */
     var uiMode: UiMode get() = UiMode.parse(get("uiMode")); set(v) = set("uiMode", v.key)
     var installHintDismissed: Boolean get() = get("installHintDismissed") == "true"; set(v) = set("installHintDismissed", v.toString())
 

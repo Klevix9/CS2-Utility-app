@@ -155,7 +155,7 @@ object Views {
 
     private fun HTMLElement.item(icon: String, text: String, onClick: () -> Unit) = button(text, "item", icon, onClick)
 
-    /** Beginner / Pro choice as two segments. */
+    /** Simple / Advanced choice as two segments. */
     private fun HTMLElement.modeSwitch(onChange: () -> Unit) = add("div", "seg") {
         setAttribute("role", "group"); setAttribute("aria-label", "Interface mode")
         for (m in UiMode.entries) button(m.label, if (Actions.uiMode == m) "on" else "") {
@@ -211,8 +211,8 @@ object Views {
                 section("Interface mode")
                 add("div", "modecard") {
                     modeSwitch { rerender() }
-                    add("p", "muted", "Beginner: pick a throw near you and follow it one cue at a time.")
-                    add("p", "muted", "Pro: every throw near you on the map at once, with compact cue cards.")
+                    add("p", "muted", "Simple: the common, forgiving lineups across the map, followed one cue at a time.")
+                    add("p", "muted", "Advanced: every lineup, with throw lines on the map and compact cue cards.")
                 }
 
                 section("When the app opens")
@@ -228,7 +228,7 @@ object Views {
                 toggle(this, "Card view for instructions", "Shows each lineup as three panels: where to stand, where to aim, how to throw.", Store.cardLayout) {
                     Store.cardLayout = it; Actions.refresh()
                 }
-                toggle(this, "Show unrecorded lineups", "Pro mode only: lineups with an approximate spot and no aim screenshot yet. Hidden in Beginner mode.", Store.showUnrecorded) {
+                toggle(this, "Show unrecorded lineups", "Advanced mode only: lineups with an approximate spot and no aim screenshot yet. Hidden in Simple mode.", Store.showUnrecorded) {
                     Store.showUnrecorded = it; Actions.settingsChanged()
                 }
 

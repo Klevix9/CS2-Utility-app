@@ -95,7 +95,7 @@ fun SettingsScreen(
                 }
                 Toggle(
                     "Show unrecorded lineups",
-                    "Pro mode only: lineups with an approximate spot and no aim screenshot yet. Hidden in Beginner mode.",
+                    "Advanced mode only: lineups with an approximate spot and no aim screenshot yet. Hidden in Simple mode.",
                     repo.showUnrecorded,
                 ) { repo.changeShowUnrecorded(it); onShowUnrecordedChanged() }
                 Toggle(
@@ -162,7 +162,7 @@ fun SettingsScreen(
     }
 }
 
-/** Beginner / Pro choice, near the top so it's easy to find. */
+/** Simple / Advanced choice, near the top so it's easy to find. */
 @Composable
 private fun InterfaceModeCard(settings: AppSettings) {
     Column(
@@ -176,11 +176,11 @@ private fun InterfaceModeCard(settings: AppSettings) {
         Text("Interface mode", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
         ChoiceChips(UiMode.entries, settings.uiMode, { it.label }, settings::changeUiMode)
         Text(
-            "Beginner: one lineup at a time, with step-by-step cues.",
+            "Simple: the common, forgiving lineups across the map, with step-by-step cues.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(
-            "Pro: throw lines on the map and a grid of quick cue cards.",
+            "Advanced: every lineup, with throw lines on the map and a grid of quick cue cards.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }

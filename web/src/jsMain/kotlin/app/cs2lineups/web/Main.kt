@@ -54,7 +54,7 @@ private object App {
     var mode = Mode.BROWSE
     var draft = emptyList<WorldPos>()
     var searchOpen = false
-    /** Beginner: the situation card picked (default: the first) and which cue of it is showing. */
+    /** Simple: the situation card picked (default: the first) and which cue of it is showing. */
     var pickId: String? = null
     var cueIndex = 0
 
@@ -62,7 +62,11 @@ private object App {
         byId("radar") as HTMLCanvasElement,
         onMapTap = ::mapTap,
         onTargetTap = { targetId = it.id; selectedId = null; pickId = null; cueIndex = 0; render() },
-        onOptionTap = { selectedId = it.id; render() },
+        // Simple: a numbered throw becomes the picked one (cue HUD); Advanced opens it.
+        onOptionTap = {
+            if (Store.uiMode == UiMode.ADVANCED) selectedId = it.id else { pickId = it.id; cueIndex = 0 }
+            render()
+        },
         onZoomChanged = { byId("resetZoom").hidden = !it },
     )
 
@@ -77,9 +81,26 @@ private object App {
         grenades = grenades,
         side = side,
         favouritesOnly = favouritesOnly,
-        includeUnrecorded = Store.uiMode != UiMode.BEGINNER,
+        includeUnrecorded = Store.uiMode == UiMode.ADVANCED,
     )
-    val visible get() = filter.apply(allLineups, favourites)
+    /** Simple's curated set (common landing spots, forgiving throws) plus your own lineups and favourites. */
+    private var simpleKey: Pair<List<Lineup>, Set<String>>? = null
+    private var simpleCache = emptySet<String>()
+    private fun simpleIds(all: List<Lineup>): Set<String> {
+        val key = all to favourites
+        if (key != simpleKey) {
+            simpleCache = QuickPicks.simpleSet(all) { isMine(it) || it.id in favourites }
+            simpleKey = key
+        }
+        return simpleCache
+    }
+    val visible: List<Lineup> get() {
+        val all = allLineups
+        val shown = filter.apply(all, favourites)
+        if (Store.uiMode == UiMode.ADVANCED) return shown
+        val ids = simpleIds(all)
+        return shown.filter { it.id in ids }
+    }
     val targets get() = Targets.group(visible)
     val target get() = targets.firstOrNull { it.id == targetId }
     val selected get() = selectedId?.let { id -> allLineups.firstOrNull { it.id == id } }
@@ -164,10 +185,10 @@ private object App {
         val hasLower = map.radar.hasLowerLevel
         val shownLevel = if (hasLower) level else Level.UPPER
         val browsing = mode == Mode.BROWSE
-        val beginner = Store.uiMode == UiMode.BEGINNER
-        val cards = if (browsing) QuickPicks.cards(visible, me, target, if (beginner) 5 else QuickPicks.LIMIT) else emptyList()
-        val pick = if (beginner) cards.firstOrNull { it.lineup.id == pickId } ?: cards.firstOrNull() else null
-        renderTop(browsing, beginner)
+        val simple = Store.uiMode == UiMode.SIMPLE
+        val cards = if (browsing) QuickPicks.cards(visible, me, target, if (simple) 5 else QuickPicks.LIMIT) else emptyList()
+        val pick = if (simple) cards.firstOrNull { it.lineup.id == pickId } ?: cards.firstOrNull() else null
+        renderTop(browsing, simple)
         renderControls()
         renderLevel(hasLower, shownLevel)
         val options = target?.let { Targets.throwOptions(it, me) }.orEmpty()
@@ -182,24 +203,24 @@ private object App {
             picking = !browsing,
             draft = draft,
             level = if (hasLower && browsing) shownLevel else null,
-            highlighted = selected,
-            // Pro: numbered trajectories for throws near you (a picked landing spot keeps its numbered throw spots).
-            cards = if (browsing && !beginner && me != null && target == null) cards else emptyList(),
-            guide = if (browsing && beginner) pick?.lineup else null,
+            highlighted = selected ?: pick?.lineup,
+            // Numbered trajectories for throws near you (a picked landing spot keeps its numbered throw spots).
+            cards = if (browsing && me != null && target == null) cards else emptyList(),
+            guide = if (browsing && simple) pick?.lineup else null,
         )
         val panel = byId("panel")
         panel.clear()
         when {
             selected != null -> Views.detail(panel, selected)
             !browsing -> Views.targetList(panel)
-            beginner -> QuickViews.beginner(panel, cards, pick, target, cueIndex, me != null)
-            cards.isNotEmpty() -> QuickViews.pro(panel, cards, target, me != null)
+            simple -> QuickViews.simple(panel, cards, pick, target, cueIndex, me != null)
+            cards.isNotEmpty() -> QuickViews.advanced(panel, cards, target, me != null)
             else -> Views.targetList(panel)
         }
     }
 
     /** One-row top bar: map picker or the expanded search field, the mode pill, the search toggle. */
-    private fun renderTop(browsing: Boolean, beginner: Boolean) {
+    private fun renderTop(browsing: Boolean, simple: Boolean) {
         val searching = browsing && searchOpen
         byId("mapPick").hidden = searching
         byId("searchBox").hidden = !searching
@@ -209,9 +230,9 @@ private object App {
             setAttribute("aria-expanded", searching.toString())
         }
         byId("modePill").apply {
-            textContent = if (beginner) "BEGINNER" else "PRO"
-            className = if (beginner) "pill beginner" else "pill pro"
-            setAttribute("aria-label", "Interface: ${if (beginner) "Beginner" else "Pro"}. Tap to switch.")
+            textContent = Store.uiMode.label.uppercase()
+            className = if (simple) "pill simple" else "pill advanced"
+            setAttribute("aria-label", "Interface: ${Store.uiMode.label}. Tap to switch.")
         }
         byId("clearPos").hidden = !(browsing && me != null)
         byId("resetZoom").hidden = !radar.zoomed
@@ -368,9 +389,9 @@ object Actions {
     fun toggleFavourite(id: String) = App.toggleFavourite(id)
     val uiMode get() = Store.uiMode
     fun setUiMode(m: UiMode) = App.setUiMode(m)
-    /** Beginner: pick a situation card (starts its cues from the top). */
+    /** Simple: pick a situation card (starts its cues from the top). */
     fun pickCard(l: Lineup) { App.pickId = l.id; App.cueIndex = 0; App.render() }
-    /** Beginner: next cue, wrapping to the first after the last. */
+    /** Simple: next cue, wrapping to the first after the last. */
     fun nextCue(count: Int) { App.cueIndex = if (count == 0) 0 else (App.cueIndex + 1) % count; App.render() }
     fun isMine(l: Lineup) = App.isMine(l)
     fun edit(l: Lineup) { App.selectedId = null; App.openForm(l); App.render() }
@@ -404,7 +425,7 @@ fun main() {
     byId("menuBtn").apply { setIcon(Icons.MENU); addEventListener("click", { Views.drawer() }) }
     byId("searchBtn").apply { setIcon(Icons.SEARCH); addEventListener("click", { App.toggleSearch() }) }
     byId("searchClear").apply { setIcon(Icons.CLOSE, 20); addEventListener("click", { App.clearSearch() }) }
-    byId("modePill").addEventListener("click", { App.setUiMode(if (Store.uiMode == UiMode.PRO) UiMode.BEGINNER else UiMode.PRO) })
+    byId("modePill").addEventListener("click", { App.setUiMode(if (Store.uiMode == UiMode.ADVANCED) UiMode.SIMPLE else UiMode.ADVANCED) })
     byId("clearPos").apply { insertBefore(Icons.svg(Icons.CLOSE, 16), firstChild); addEventListener("click", { App.clearPos() }) }
     byId("resetZoom").apply { insertBefore(Icons.svg(Icons.REFRESH, 16), firstChild); addEventListener("click", { App.radar.resetZoom() }) }
     window.addEventListener("keydown", { e -> if (e.asDynamic().key == "Escape" && !Views.closeTop()) App.cancelAdd() })
