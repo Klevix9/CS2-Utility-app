@@ -20,3 +20,18 @@
 .trow .when { color: var(--muted); }
 .trow.now .when { color: var(--primary); font-weight: 700; font-size: 20px; }
 .btn.danger { background: #b3261e; border-color: #b3261e; color: #fff; font-weight: 600; }
+/* Layout picker and panel. */
+.stepper { display: flex; align-items: center; gap: 10px; padding: 0 0 8px 18px; }
+.stepper .btn { min-width: 44px; }
+.stepper span { color: var(--muted); font-size: 14px; }
+.layout .big { font-size: 19px; font-weight: 600; margin: 8px 0; }
+.layout .claim { align-items: center; color: var(--fg); }
+.layout .claim.mine { background: var(--chip-on); color: var(--chip-on-fg); border-radius: 10px; padding-left: 8px; padding-right: 8px; }
+.layout .who { color: var(--muted); }
+.layout .who.you { color: var(--chip-on-fg); font-weight: 700; }
+.layout .btn.start { width: 100%; min-height: 64px; font-size: 22px; margin: 16px 0; }
+.ltimer { position: sticky; top: 0; z-index: 1; background: var(--surface2); border-radius: 14px; padding: 12px 16px; margin: 8px 0 12px; text-align: center; }
+.ltimer .lnum { font-size: 64px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ltimer .lname { color: var(--muted); font-size: 16px; }
+.ltimer.now .lnum { color: var(--primary); }
+.trow .when { font-variant-numeric: tabular-nums; }

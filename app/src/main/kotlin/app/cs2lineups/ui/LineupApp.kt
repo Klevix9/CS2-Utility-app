@@ -243,8 +243,8 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                     }
                 }
                 team.group?.let { g ->
-                    // In a group: one tap to your current job, or to the group.
-                    if (g.executeId != null && g.mapId == map.id) TextButton(onClick = { jobOpen = true }) { Text("My job") }
+                    // In a group: one tap to the called layout, or to the group.
+                    if (g.plan != null && g.mapId == map.id) TextButton(onClick = { jobOpen = true }) { Text("My job") }
                     else TextButton(onClick = { teamOpen = true }) { Text("Team ${g.code}") }
                 }
             }
@@ -462,9 +462,14 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
         }
     }
 
-    // A new call pops up by itself once MainActivity has switched to the call's map.
+    // A new call (and each new phase of a layout) pops up by itself once MainActivity has switched to the call's map.
     if (jobOpen || (team.hasNewCall && team.group?.mapId == map.id)) {
-        TeamPrompt(team, repo, onClose = { jobOpen = false; teamOpen = false })
+        TeamPrompt(
+            team, repo,
+            onClose = { jobOpen = false },
+            // Layout done: back to the main map screen, still in the group.
+            onOver = { jobOpen = false; teamOpen = false },
+        )
     }
 
     val showWelcome = account.enabled && account.email == null && !settings.welcomeSeen

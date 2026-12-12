@@ -1,5 +1,6 @@
 package app.cs2lineups
 
+import app.cs2lineups.core.TeamCall
 import app.cs2lineups.core.TeamGroup
 import app.cs2lineups.core.TeamMember
 import io.github.jan.supabase.SupabaseClient
@@ -20,6 +21,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -74,6 +76,38 @@ class TeamSync(private val client: SupabaseClient) {
         client.postgrest.rpc("start_timer", buildJsonObject { put("p_group", groupId) })
     }
 
+    /** Leader: call a layout; everyone gets a few seconds to claim a position. */
+    suspend fun callLayout(groupId: String, mapId: String, call: TeamCall) {
+        client.postgrest.rpc("call_layout", buildJsonObject {
+            put("p_group", groupId)
+            put("p_map", mapId)
+            put("p_plan", json.encodeToJsonElement(TeamCall.serializer(), call))
+        })
+    }
+
+    /** Claim a position while picking is open; [roleId] null lets mine go. */
+    suspend fun claimRole(groupId: String, roleId: String?) {
+        client.postgrest.rpc("claim_role", buildJsonObject {
+            put("p_group", groupId)
+            put("p_role", roleId?.let(::JsonPrimitive) ?: JsonNull)
+        })
+    }
+
+    /** Picking is over: the server hands out free positions. Safe to call more than once. */
+    suspend fun finishClaims(groupId: String) {
+        client.postgrest.rpc("finish_claims", buildJsonObject { put("p_group", groupId) })
+    }
+
+    /** Leader: start the synced countdown for the called layout. */
+    suspend fun startLayout(groupId: String) {
+        client.postgrest.rpc("start_layout", buildJsonObject { put("p_group", groupId) })
+    }
+
+    /** The layout is over: back to idle (the server ignores it until the last util is done). */
+    suspend fun endLayout(groupId: String) {
+        client.postgrest.rpc("end_layout", buildJsonObject { put("p_group", groupId) })
+    }
+
     /** Server clock minus this phone's clock, in ms, so countdowns line up across phones. */
     suspend fun clockOffsetMs(): Long {
         val before = System.currentTimeMillis()
@@ -115,6 +149,9 @@ class TeamSync(private val client: SupabaseClient) {
     }
 
     companion object {
+        /** Defaults included, so the server always sees `countdown` and `offset`. */
+        private val json = Json { encodeDefaults = true }
+
         /** A Postgres timestamptz as PostgREST sends it, to epoch ms. */
         fun parseTime(s: String): Long = java.time.OffsetDateTime.parse(s.replace(' ', 'T')).toInstant().toEpochMilli()
     }

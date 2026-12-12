@@ -1,6 +1,9 @@
 package app.cs2lineups.web
 
+import app.cs2lineups.core.LayoutPhase
+import app.cs2lineups.core.TeamCall
 import app.cs2lineups.core.TeamGroup
+import app.cs2lineups.core.TeamLayouts
 import app.cs2lineups.core.TeamMember
 import app.cs2lineups.core.TeamPlan
 import kotlinx.browser.document
@@ -21,7 +24,8 @@ import kotlin.js.console
 
 /**
  * The player's team group on the web: same server and rules as the Android app (supabase/groups.sql).
- * While the page is visible it re-reads the group every few seconds, which is how calls arrive.
+ * While the page is visible it re-reads the group every few seconds (every second during a layout),
+ * which is how calls, claims and phase changes arrive.
  */
 object WebTeam {
     val enabled get() = Supa.enabled
@@ -46,8 +50,9 @@ object WebTeam {
 
     val isLeader get() = group != null && group?.leaderId == myId
     val hasNewCall get() = TeamPlan.isNewCall(group, seenSeq)
-    val goAtMs: Double? get() = group?.goAt?.let { Supa.parseTime(it) }
     fun serverNowMs() = Date.now() + clockOffsetMs
+    /** Where the called layout stands right now, on the server's clock. */
+    fun phase(): LayoutPhase = TeamLayouts.phase(group, serverNowMs().toLong()) { Supa.parseTime(it).toLong() }
 
     /** Called after every refresh that changed something. */
     var onChange: () -> Unit = {}
@@ -55,6 +60,8 @@ object WebTeam {
     var onNewCall: () -> Unit = {}
 
     private var timer: Int? = null
+    private var timerMs = 0
+    private var refreshing = false
 
     fun start() {
         if (!enabled || groupId == null) return
@@ -64,10 +71,19 @@ object WebTeam {
     }
 
     private fun poll() {
-        timer?.let { window.clearInterval(it) }; timer = null
+        timer?.let { window.clearInterval(it) }; timer = null; timerMs = 0
         if (groupId == null || document.asDynamic().visibilityState != "visible") return
-        timer = window.setInterval({ scope.launch { runCatching { refresh() } } }, POLL_MS)
+        timerMs = pollMs()
+        timer = window.setInterval({
+            if (!refreshing) scope.launch {
+                refreshing = true
+                try { runCatching { refresh() } } finally { refreshing = false }
+            }
+        }, timerMs)
     }
+
+    /** Faster while a layout is claiming, ready or running, so claims and the Start show up promptly. */
+    private fun pollMs() = if (group?.phase != null) FAST_POLL_MS else POLL_MS
 
     fun create(onError: (String) -> Unit) = act(onError) {
         Supa.ensureSignedIn()
@@ -107,8 +123,43 @@ object WebTeam {
         }
     }
 
-    fun startTimer(onError: (String) -> Unit) = act(onError) {
-        group?.let { Supa.rpc("start_timer", buildJsonObject { put("p_group", it.id) }); refresh() }
+    /** Leader: sends [plan] to everyone; claiming starts on the server. */
+    fun callLayout(mapId: String, plan: TeamCall, onError: (String) -> Unit, done: () -> Unit = {}) = act(onError) {
+        group?.let { g ->
+            Supa.rpc("call_layout", buildJsonObject {
+                put("p_group", g.id)
+                put("p_map", mapId)
+                put("p_plan", json.encodeToJsonElement(TeamCall.serializer(), plan))
+            })
+            refresh()
+            done()
+        }
+    }
+
+    /** Claims [roleId] for me, or gives up my claim when null. */
+    fun claim(roleId: String?, onError: (String) -> Unit) = act(onError) {
+        group?.let { g ->
+            Supa.rpc("claim_role", buildJsonObject { put("p_group", g.id); put("p_role", roleId?.let(::JsonPrimitive) ?: JsonNull) })
+            refresh()
+        }
+    }
+
+    /** Leader: starts the countdown once everyone has a position. */
+    fun startLayout(onError: (String) -> Unit) = act(onError) {
+        group?.let { Supa.rpc("start_layout", buildJsonObject { put("p_group", it.id) }); refresh() }
+    }
+
+    /** Any member, once the claim window is over: shares out free positions. Safe to repeat. */
+    fun finishClaims() = quiet("finish_claims")
+
+    /** Any member, after the last util: clears the layout for everyone. */
+    fun endLayout() = quiet("end_layout")
+
+    private fun quiet(fn: String) {
+        val g = group ?: return
+        scope.launch {
+            try { Supa.rpc(fn, buildJsonObject { put("p_group", g.id) }); refresh() } catch (e: Throwable) { console.warn("Team $fn:", e.toString()) }
+        }
     }
 
     fun markSeen() { group?.let { seenSeq = it.callSeq } }
@@ -119,7 +170,7 @@ object WebTeam {
         syncClock()
         refresh(quiet = switching)
         // A call already running when you join still shows once.
-        if (switching) group?.let { g -> seenSeq = if (g.executeId != null) g.callSeq - 1 else g.callSeq }
+        if (switching) group?.let { g -> seenSeq = if (g.executeId != null || g.plan != null) g.callSeq - 1 else g.callSeq }
         poll()
         onChange()
         if (hasNewCall) onNewCall()
@@ -143,6 +194,7 @@ object WebTeam {
         val wasNew = hasNewCall
         val changed = g != group || m != members
         group = g; members = m
+        if (timer != null && timerMs != pollMs()) poll()
         if (changed) onChange()
         if (!quiet && !wasNew && hasNewCall) {
             buzz(arrayOf(250, 120, 250))
@@ -166,10 +218,7 @@ object WebTeam {
     }
 
     /** Vibrates where the browser can (Android; iPhone Safari can't). */
-    fun buzz(pattern: Any) {
-        val nav = window.navigator.asDynamic()
-        if (nav.vibrate != undefined) nav.vibrate(pattern)
-    }
+    fun buzz(pattern: Any) = Sound.vibrate(pattern)
 
     fun friendly(e: Throwable): String {
         val m = e.message.orEmpty()
@@ -178,6 +227,8 @@ object WebTeam {
             "full" in m -> "That group is full (5 players)."
             "Only the leader" in m -> "Only the leader can do that."
             "Enter a name" in m -> "Enter a name first."
+            "Someone took that one" in m -> "Someone took that one."
+            "Picking is over" in m -> "Picking is over."
             "nonymous" in m -> "Team sign-in is switched off on the server (anonymous sign-ins)."
             e is ServerError -> "Server error: $m"
             else -> "Couldn't reach the server. Check your connection and try again."
@@ -185,4 +236,5 @@ object WebTeam {
     }
 
     private const val POLL_MS = 3000
+    private const val FAST_POLL_MS = 1000
 }
