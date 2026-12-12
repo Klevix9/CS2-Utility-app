@@ -15,10 +15,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -118,7 +122,10 @@ private fun RolePicker(e: Execute, all: List<Lineup>, onPick: (String) -> Unit, 
         Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        TextButton(onClick = onBack) { Text("‹ Executes") }
+        TextButton(onClick = onBack) {
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = null)
+            Text("Executes")
+        }
         Text(e.name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
         Faint("Pick your role")
         for (r in e.roles) {
@@ -187,13 +194,15 @@ internal fun StepPlayer(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             OutlinedButton(enabled = i > 0, onClick = { autoplay = false; index = i - 1 }, modifier = Modifier.height(64.dp)) {
-                Text("‹ Back", style = MaterialTheme.typography.titleMedium)
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = null)
+                Text("Back", style = MaterialTheme.typography.titleMedium)
             }
             Button(
                 onClick = { autoplay = false; if (last) onDone() else index = i + 1 },
                 modifier = Modifier.weight(1f).height(64.dp),
             ) {
-                Text(if (last) "Done" else "Next ›", style = MaterialTheme.typography.titleLarge)
+                Text(if (last) "Done" else "Next", style = MaterialTheme.typography.titleLarge)
+                if (!last) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
             }
         }
     }
@@ -267,7 +276,7 @@ internal fun SpotRadar(l: Lineup, repo: LineupRepository) {
     val map = repo.map
     val target = remember(l) { Targets.group(listOf(l)).firstOrNull() }
     val level = if (map.radar.hasLowerLevel) l.fromLevel(map.radar) else null
-    RadarView(
+    EnhancedRadarView(
         map = map,
         radarImage = if (level == Level.LOWER) repo.lowerRadarImage ?: repo.radarImage else repo.radarImage,
         targets = listOfNotNull(target),
@@ -282,6 +291,8 @@ internal fun SpotRadar(l: Lineup, repo: LineupRepository) {
         onOptionTap = {},
         modifier = Modifier.widthIn(max = 360.dp).clip(MaterialTheme.shapes.medium),
         level = level,
+        // Sits in scrolling screens: a drag must scroll the page, not pan the map.
+        zoomable = false,
     )
 }
 

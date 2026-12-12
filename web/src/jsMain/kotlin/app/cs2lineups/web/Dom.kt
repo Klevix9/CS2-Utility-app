@@ -20,8 +20,13 @@ fun el(tag: String, cls: String? = null, text: String? = null, block: HTMLElemen
 fun HTMLElement.add(tag: String, cls: String? = null, text: String? = null, block: HTMLElement.() -> Unit = {}): HTMLElement =
     el(tag, cls, text, block).also { appendChild(it) }
 
-fun HTMLElement.button(text: String, cls: String = "btn", onClick: () -> Unit): HTMLElement =
-    add("button", cls, text) { setAttribute("type", "button"); addEventListener("click", { onClick() }) }
+/** A text button, optionally with a leading SVG icon ([Icons] path). */
+fun HTMLElement.button(text: String, cls: String = "btn", icon: String? = null, onClick: () -> Unit): HTMLElement =
+    add("button", cls, text) {
+        setAttribute("type", "button")
+        if (icon != null) insertBefore(Icons.svg(icon, 18), firstChild)
+        addEventListener("click", { onClick() })
+    }
 
 fun HTMLElement.clear() { while (firstChild != null) removeChild(firstChild!!) }
 
@@ -39,7 +44,7 @@ fun <T> HTMLElement.chips(options: List<T>, isOn: (T) -> Boolean, label: (T) -> 
 
 val Grenade.label get() = when (this) { Grenade.SMOKE -> "Smoke"; Grenade.FLASH -> "Flash"; Grenade.HE -> "HE"; Grenade.MOLOTOV -> "Molotov" }
 val Grenade.letter get() = when (this) { Grenade.SMOKE -> "S"; Grenade.FLASH -> "F"; Grenade.HE -> "H"; Grenade.MOLOTOV -> "M" }
-val Grenade.color get() = when (this) { Grenade.SMOKE -> "#B0BEC5"; Grenade.FLASH -> "#FFEB3B"; Grenade.HE -> "#EF5350"; Grenade.MOLOTOV -> "#FF9800" }
+val Grenade.color get() = when (this) { Grenade.SMOKE -> "#B0BEC5"; Grenade.FLASH -> "#FFF176"; Grenade.HE -> "#EF5350"; Grenade.MOLOTOV -> "#FF8A65" }
 val Side.label get() = when (this) { Side.T -> "T"; Side.CT -> "CT"; Side.BOTH -> "T / CT" }
 val Stance.label get() = when (this) { Stance.STAND -> "Standing"; Stance.CROUCH -> "Crouching" }
 val Movement.label get() = when (this) {

@@ -27,9 +27,9 @@ val Grenade.letter: String
 val Grenade.color: Color
     get() = when (this) {
         Grenade.SMOKE -> Color(0xFFB0BEC5)
-        Grenade.FLASH -> Color(0xFFFFEB3B)
+        Grenade.FLASH -> Color(0xFFFFF176)
         Grenade.HE -> Color(0xFFEF5350)
-        Grenade.MOLOTOV -> Color(0xFFFF9800)
+        Grenade.MOLOTOV -> Color(0xFFFF8A65)
     }
 
 val Side.label: String

@@ -35,7 +35,7 @@ import app.cs2lineups.core.LineupCards
 
 /** The optional cards layout: "Location instruction", "Where to aim", "Throw instructions", stacked. */
 @Composable
-internal fun InstructionCards(l: Lineup, repo: LineupRepository) {
+internal fun InstructionCards(l: Lineup, repo: LineupRepository, onCopied: (String) -> Unit) {
     val clipboard = LocalClipboardManager.current
     val image = remember(l.image) { l.image?.let(repo::loadImage) }
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -57,7 +57,7 @@ internal fun InstructionCards(l: Lineup, repo: LineupRepository) {
                         cmd, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    TextButton(onClick = { clipboard.setText(AnnotatedString(cmd)) }) { Text("Copy practice command") }
+                    TextButton(onClick = { clipboard.setText(AnnotatedString(cmd)); onCopied("Command copied") }) { Text("Copy practice command") }
                 }
             }
         }

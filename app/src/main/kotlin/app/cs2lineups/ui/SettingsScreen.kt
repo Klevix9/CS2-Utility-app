@@ -1,5 +1,6 @@
 package app.cs2lineups.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,9 +10,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -23,6 +31,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
@@ -33,13 +42,13 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.cs2lineups.Account
 import app.cs2lineups.AppSettings
 import app.cs2lineups.LineupRepository
 import app.cs2lineups.core.Grenade
 import app.cs2lineups.core.PracticeConfig
 import app.cs2lineups.core.Side
+import app.cs2lineups.core.UiMode
 
 /** Full-screen settings, opened from the menu. */
 @Composable
@@ -55,16 +64,18 @@ fun SettingsScreen(
 ) {
     val clipboard = LocalClipboardManager.current
     val context = LocalContext.current
+    var commandsOpen by rememberSaveable { mutableStateOf(false) }
     val version = remember {
         runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "?"
     }
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(Modifier.safeDrawingPadding()) {
             Row(Modifier.fillMaxWidth().padding(start = 4.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onClose) { Text("←", fontSize = 24.sp) }
+                IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
                 Text("Settings", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
             }
             Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
+                InterfaceModeCard(settings)
                 if (account.enabled) AccountSection(account, onSignIn, onCopied)
                 Section("When the app opens")
                 Label("Show this grenade")
@@ -110,26 +121,68 @@ fun SettingsScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp),
                 )
-                for ((cmd, what) in PracticeConfig.commands) {
-                    Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
-                        Text(cmd, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodyMedium)
-                        Text(what, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Row(
+                    Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    OutlinedButton(
+                        onClick = { clipboard.setText(AnnotatedString(PracticeConfig.script())); onCopied("Practice commands copied") },
+                    ) { Text("Copy all commands") }
+                    TextButton(onClick = { commandsOpen = !commandsOpen }) {
+                        Text(if (commandsOpen) "Hide list" else "Show list")
+                        Icon(
+                            if (commandsOpen) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
+                            contentDescription = null,
+                        )
                     }
                 }
-                OutlinedButton(
-                    onClick = { clipboard.setText(AnnotatedString(PracticeConfig.script())); onCopied("Practice commands copied") },
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                ) { Text("Copy all commands") }
+                if (commandsOpen) {
+                    for ((cmd, what) in PracticeConfig.commands) {
+                        Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+                            Text(cmd, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodyMedium)
+                            Text(what, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
 
                 Section("About")
+                val email = account.email
                 Text(
-                    "CS2 Utility $version\nEverything you add is stored only on this device.",
+                    "CS2 Utility $version\n" + (
+                        if (account.enabled && email != null) "Your lineups are saved on this device and synced to your account ($email)."
+                        else "Everything you add is stored only on this device."
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp),
                 )
             }
         }
+    }
+}
+
+/** Beginner / Pro choice, near the top so it's easy to find. */
+@Composable
+private fun InterfaceModeCard(settings: AppSettings) {
+    Column(
+        Modifier
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(12.dp))
+            .padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text("Interface mode", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+        ChoiceChips(UiMode.entries, settings.uiMode, { it.label }, settings::changeUiMode)
+        Text(
+            "Beginner: one lineup at a time, with step-by-step cues.",
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            "Pro: throw lines on the map and a grid of quick cue cards.",
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 

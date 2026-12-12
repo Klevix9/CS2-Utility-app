@@ -119,7 +119,7 @@ fun LineupWalkthrough(
                 Text(l.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                 TextButton(onClick = onClose) { Text("Close") }
             }
-            EnhancedChoiceChips(listOf(0, 1, 2), step, { listOf("1 Walk", "2 Aim", "3 Throw")[it] }, { step = it })
+            ChoiceChips(listOf(0, 1, 2), step, { listOf("1 Walk", "2 Aim", "3 Throw")[it] }, { step = it })
 
             // Takes the height the controls leave, so landscape keeps captions and buttons on screen.
             Box(

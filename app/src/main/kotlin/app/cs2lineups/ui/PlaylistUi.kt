@@ -8,11 +8,18 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -21,6 +28,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -56,7 +64,13 @@ internal fun PlaylistButton(
     val count = playlists.count { Playlists.contains(it, l) }
     Box {
         OutlinedButton(onClick = { if (playlists.isEmpty()) onNew() else open = true }) {
-            Text(if (count == 0) "+ Add to playlist" else "In $count playlist${if (count == 1) "" else "s"} ▾")
+            if (count == 0) {
+                Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                Text("Add to playlist", modifier = Modifier.padding(start = 6.dp))
+            } else {
+                Text("In $count playlist${if (count == 1) "" else "s"}")
+                Icon(Icons.Filled.ArrowDropDown, contentDescription = null)
+            }
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             for (p in playlists) DropdownMenuItem(
@@ -155,7 +169,7 @@ internal fun PlaylistSheets(
                 Text("Playlists", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
                 if (repo.playlists.isEmpty()) {
                     Text(
-                        "No playlists yet. Open a lineup and tap + Add to playlist. Throws from the same spot are suggested for you.",
+                        "No playlists yet. Open a lineup and tap Add to playlist. Throws from the same spot are suggested for you.",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -173,7 +187,10 @@ internal fun PlaylistSheets(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        TextButton(enabled = throws.isNotEmpty(), onClick = { onCloseList(); onPlay(p.id) }) { Text("▶ Play") }
+                        TextButton(enabled = throws.isNotEmpty(), onClick = { onCloseList(); onPlay(p.id) }) {
+                            Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Text("Play", modifier = Modifier.padding(start = 4.dp))
+                        }
                     }
                     if (expandedId == p.id) {
                         for (t in throws) Row(verticalAlignment = Alignment.CenterVertically) {
@@ -247,7 +264,8 @@ internal fun PlaylistPlayer(p: Playlist, throws: List<Lineup>, repo: LineupRepos
             return@Column
         }
         Button(onClick = { stepping = true }, modifier = Modifier.padding(horizontal = 20.dp).padding(top = 8.dp)) {
-            Text("▶ Play step by step")
+            Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
+            Text("Play step by step", modifier = Modifier.padding(start = 6.dp))
         }
         if (repo.playlistSideBySide) {
             BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -268,8 +286,14 @@ internal fun PlaylistPlayer(p: Playlist, throws: List<Lineup>, repo: LineupRepos
             Column(Modifier.padding(horizontal = 20.dp)) {
                 ThrowCard(i, throws.size, throws[i], repo)
                 Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-                    OutlinedButton(enabled = i > 0, onClick = { index = i - 1 }) { Text("‹ Previous") }
-                    OutlinedButton(enabled = i < throws.size - 1, onClick = { index = i + 1 }) { Text("Next ›") }
+                    OutlinedButton(enabled = i > 0, onClick = { index = i - 1 }) {
+                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = null)
+                        Text("Previous")
+                    }
+                    OutlinedButton(enabled = i < throws.size - 1, onClick = { index = i + 1 }) {
+                        Text("Next")
+                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+                    }
                 }
             }
         }

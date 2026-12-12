@@ -16,6 +16,8 @@ object Palette {
     val draft = Color(0xFF6FD3C7)
     val warn = Color(0xFFFFB74D)
     val mine = Color(0xFF6FD3C7)
+    /** Plain background of a Pro cue card without a screenshot. */
+    val cueCard = Color(0xFF171512)
 }
 
 private val scheme = darkColorScheme(

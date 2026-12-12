@@ -25,14 +25,14 @@ object PlaylistViews {
     private fun delete(p: Playlist) = Store.savePlaylists(mapId, playlists.filter { it.id != p.id })
 
     private fun HTMLElement.bar(title: String) = add("div", "bar") {
-        button("←", "icon") { Views.closeTop() }.setAttribute("aria-label", "Back")
+        iconButton(Icons.BACK, "Back") { Views.closeTop() }
         add("h2", "grow", title)
     }
 
     /** "+ Add to playlist" in a lineup's detail. */
     fun button(parent: HTMLElement, l: Lineup) {
         val n = playlists.count { Playlists.contains(it, l) }
-        parent.button(if (n == 0) "+ Add to playlist" else "In $n playlist${if (n == 1) "" else "s"} ▾", "btn pl") {
+        parent.button(if (n == 0) "Add to playlist" else "In $n playlist${if (n == 1) "" else "s"}", "btn pl", if (n == 0) Icons.ADD else Icons.PLAYLIST) {
             if (playlists.isEmpty()) create(l) else addTo(l)
         }
     }
@@ -106,7 +106,7 @@ object PlaylistViews {
         fun render() {
             body.clear()
             val all = playlists
-            if (all.isEmpty()) body.add("p", "hint", "No playlists yet. Open a lineup and tap + Add to playlist. Throws from the same spot are suggested for you.")
+            if (all.isEmpty()) body.add("p", "hint", "No playlists yet. Open a lineup and tap Add to playlist. Throws from the same spot are suggested for you.")
             for (p in all) {
                 val throws = resolve(p)
                 body.add("div", "head plrow") {
@@ -116,7 +116,7 @@ object PlaylistViews {
                         add("small", text = "${throws.size} throw${if (throws.size == 1) "" else "s"}")
                         addEventListener("click", { expanded = if (expanded == p.id) null else p.id; render() })
                     }
-                    button("▶ Play", "link") { play(p) }.apply { if (throws.isEmpty()) setAttribute("disabled", "") }
+                    button("Play", "link", Icons.PLAY) { play(p) }.apply { if (throws.isEmpty()) setAttribute("disabled", "") }
                 }
                 if (expanded == p.id) body.add("div", "plmore") {
                     for (t in throws) add("div", "head") {
@@ -167,7 +167,7 @@ object PlaylistViews {
         lateinit var body: HTMLElement
         fun render() {
             body.clear()
-            body.button("▶ Play step by step", "btn primary") {
+            body.button("Play step by step", "btn primary", Icons.PLAY) {
                 ExecuteViews.player(p.name, null, ExecutePlan.steps(throws, Actions.map.radar))
             }
             body.chips(listOf(false, true), { it == Store.playlistSideBySide }, { if (it) "Side by side" else "One at a time" }) {

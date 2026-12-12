@@ -4,6 +4,7 @@ import app.cs2lineups.core.Favourites
 import app.cs2lineups.core.Grenade
 import app.cs2lineups.core.Lineup
 import app.cs2lineups.core.Side
+import app.cs2lineups.core.UiMode
 import kotlinx.browser.localStorage
 import kotlinx.browser.window
 import kotlinx.serialization.builtins.ListSerializer
@@ -36,6 +37,8 @@ object Store {
     var playlistSideBySide: Boolean get() = get("playlistSideBySide") == "true"; set(v) = set("playlistSideBySide", v.toString())
     /** Optional cards layout for throw instructions; same key as Android. Off by default. */
     var cardLayout: Boolean get() = get("cardLayout") == "true"; set(v) = set("cardLayout", v.toString())
+    /** Beginner or Pro main screen; same key and values as Android ("beginner" / "pro"). */
+    var uiMode: UiMode get() = UiMode.parse(get("uiMode")); set(v) = set("uiMode", v.key)
     var installHintDismissed: Boolean get() = get("installHintDismissed") == "true"; set(v) = set("installHintDismissed", v.toString())
 
     fun favourites(mapId: String) = Favourites.decode(get("fav_$mapId"))

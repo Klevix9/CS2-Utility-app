@@ -1,5 +1,6 @@
 package app.cs2lineups.web
 
+import app.cs2lineups.core.CueCard
 import app.cs2lineups.core.Grenade
 import app.cs2lineups.core.Level
 import app.cs2lineups.core.Lineup
@@ -10,6 +11,7 @@ import app.cs2lineups.core.WorldPos
 import kotlinx.browser.window
 import org.w3c.dom.CanvasRenderingContext2D
 import org.w3c.dom.CENTER
+import org.w3c.dom.LEFT
 import org.w3c.dom.CanvasTextAlign
 import org.w3c.dom.CanvasTextBaseline
 import org.w3c.dom.HTMLCanvasElement
@@ -33,6 +35,10 @@ class RadarScene(
     val draft: List<WorldPos>,
     val level: Level?,
     val highlighted: Lineup?,
+    /** Pro mode: lineups drawn as numbered trajectories (from → landing spot), tap a number to open it. */
+    val cards: List<CueCard> = emptyList(),
+    /** Beginner mode: the one lineup to walk through, drawn as a "Stand here" → "Lands: …" path. */
+    val guide: Lineup? = null,
 )
 
 /** The map canvas: draws a [RadarScene], pans with one finger, pinch- or wheel-zooms, and reports taps. */
@@ -98,6 +104,9 @@ class Radar(
         window.addEventListener("resize", { draw() })
     }
 
+    /** True while zoomed in (panning is only possible then). */
+    val zoomed get() = zoom > 1.0
+
     fun resetZoom() { zoom = 1.0; panX = 0.0; panY = 0.0; onZoomChanged(false); draw() }
 
     private fun pos(e: PointerEvent): Pair<Double, Double> {
@@ -130,8 +139,14 @@ class Radar(
     private fun tap(o: Pair<Double, Double>) {
         val s = scene ?: return
         val world = RadarProjection(s.map.radar).toWorld((o.first - panX) / zoom / size, (o.second - panY) / zoom / size)
-        if (s.picking) { onMapTap(world); return }
+        if (s.picking || s.guide != null) { onMapTap(world); return }
         fun dist(p: WorldPos) = at(s, p).let { hypot(it.first - o.first, it.second - o.second) }
+        if (s.cards.isNotEmpty()) {
+            fun d(m: Marker) = hypot(m.x - o.first, m.y - o.second)
+            val hit = markers.minByOrNull(::d)?.takeIf { d(it) <= HIT }
+            if (hit != null) onOptionTap(hit.card.lineup) else onMapTap(world)
+            return
+        }
         val option = s.options.filter { onLevel(s, it) }.minByOrNull { dist(it.from) }?.takeIf { dist(it.from) <= HIT }
         val target = s.targets.filter { t -> t.lineups.any { onLevel(s, it) } }.minByOrNull { dist(it.pos) }?.takeIf { dist(it.pos) <= HIT }
         when {
@@ -153,7 +168,10 @@ class Radar(
         if (s.image != null && s.image.complete) ctx.drawImage(s.image, panX, panY, size * zoom, size * zoom)
         else grid()
 
-        s.me?.let { m -> at(s, m).let { (x, y) -> circle(x, y, 8.0, fill = "#FFFFFF"); circle(x, y, 6.0, stroke = PRIMARY, width = 2.0) } }
+        val drawMe = { s.me?.let { m -> at(s, m).let { (x, y) -> circle(x, y, 8.0, fill = "#FFFFFF"); circle(x, y, 6.0, stroke = PRIMARY, width = 2.0) } } }
+        s.guide?.let { guide(s, it); drawMe(); return }
+        if (s.cards.isNotEmpty()) { trajectories(s); drawMe(); return }
+        drawMe()
 
         for (t in s.targets) {
             if (t.id == s.selectedTarget?.id || t.lineups.none { onLevel(s, it) }) continue
@@ -190,6 +208,81 @@ class Radar(
         }
     }
 
+    /** Pro: one line per card from its throw spot to where it lands, numbered at the landing end. */
+    private fun trajectories(s: RadarScene) {
+        val shown = s.cards.filter { onLevel(s, it.lineup) }
+        for (c in shown) {
+            val l = c.lineup
+            val (fx, fy) = at(s, l.from)
+            val (tx, ty) = at(s, l.target)
+            ctx.save()
+            if (l.grenade != Grenade.SMOKE) ctx.setLineDash(arrayOf(8.0, 5.0))
+            ctx.strokeStyle = l.grenade.color; ctx.lineWidth = 2.5; ctx.globalAlpha = 0.9
+            ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(tx, ty); ctx.stroke()
+            ctx.restore()
+            circle(fx, fy, 4.0, fill = l.grenade.color)
+        }
+        // Several throws often land on the same spot: slide later markers back along their own line until they're apart.
+        val placed = mutableListOf<Marker>()
+        for (c in shown) {
+            val (fx, fy) = at(s, c.lineup.from)
+            var (x, y) = at(s, c.lineup.target)
+            val len = hypot(x - fx, y - fy)
+            var back = 0.0
+            while (placed.any { hypot(it.x - x, it.y - y) < 2 * MARKER - 2 } && back + 2 * MARKER < len) {
+                back += 2 * MARKER - 2
+                val (tx, ty) = at(s, c.lineup.target)
+                x = tx + (fx - tx) * back / len; y = ty + (fy - ty) * back / len
+            }
+            placed += Marker(c, x, y)
+        }
+        markers = placed
+        // Markers on top of every line; the open one last so it's never hidden.
+        for (m in placed.sortedBy { it.card.lineup.id == s.highlighted?.id }) {
+            val on = m.card.lineup.id == s.highlighted?.id
+            circle(m.x, m.y, MARKER, fill = m.card.lineup.grenade.color)
+            circle(m.x, m.y, MARKER, stroke = if (on) PRIMARY else "#11100E", width = if (on) 3.0 else 1.5)
+            text("${m.card.number}", m.x, m.y, "#11100E")
+        }
+    }
+
+    private class Marker(val card: CueCard, val x: Double, val y: Double)
+    /** Where the Pro markers were last drawn, for hit-testing taps. */
+    private var markers = emptyList<Marker>()
+
+    /** Beginner: a dashed teal path from "Stand here" to "Lands: …". */
+    private fun guide(s: RadarScene, l: Lineup) {
+        if (!onLevel(s, l)) return
+        val (fx, fy) = at(s, l.from)
+        val (tx, ty) = at(s, l.target)
+        ctx.save()
+        ctx.setLineDash(arrayOf(8.0, 6.0)); ctx.strokeStyle = TEAL; ctx.lineWidth = 3.0
+        ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(tx, ty); ctx.stroke()
+        ctx.restore()
+        circle(fx, fy, 9.0, fill = TEAL); circle(fx, fy, 9.0, stroke = "#11100E", width = 2.0)
+        circle(tx, ty, 11.0, fill = l.grenade.color); circle(tx, ty, 11.0, stroke = "#ECE6DD", width = 2.0)
+        label("Stand here", fx, fy, 14.0, "#B8EFE7")
+        label("Lands: ${l.targetName}", tx, ty, 16.0, "#ECE6DD")
+    }
+
+    /** A text label beside a point, on a dark backing, flipped to the left side near the right edge. */
+    private fun label(t: String, x: Double, y: Double, gap: Double, color: String) {
+        ctx.save()
+        ctx.font = "600 13px system-ui, -apple-system, sans-serif"
+        ctx.textAlign = CanvasTextAlign.LEFT
+        ctx.textBaseline = CanvasTextBaseline.MIDDLE
+        val w = ctx.measureText(t).width
+        var lx = x + gap
+        if (lx + w + 6 > size) lx = x - gap - w
+        lx = lx.coerceIn(6.0, (size - w - 6).coerceAtLeast(6.0))
+        val ly = y.coerceIn(12.0, size - 12)
+        ctx.fillStyle = "rgba(17,16,14,0.85)"
+        ctx.fillRect(lx - 5, ly - 10, w + 10, 20.0)
+        ctx.fillStyle = color
+        ctx.fillText(t, lx, ly + 0.5)
+        ctx.restore()
+    }
+
     private fun icon(g: Grenade, x: Double, y: Double, alpha: Double) {
         ctx.save(); ctx.globalAlpha = alpha
         circle(x, y, 13.0, fill = g.color)
@@ -224,6 +317,8 @@ class Radar(
 
     companion object {
         const val PRIMARY = "#F0B54A"
+        const val TEAL = "#6FD3C7"
+        private const val MARKER = 12.0
         private const val MAX_ZOOM = 6.0
         private const val HIT = 22.0
     }

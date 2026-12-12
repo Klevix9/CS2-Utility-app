@@ -1,6 +1,8 @@
 package app.cs2lineups.web
 
 import app.cs2lineups.core.Playlists
+import app.cs2lineups.core.QuickPicks
+import app.cs2lineups.core.UiMode
 import app.cs2lineups.core.Aim
 import app.cs2lineups.core.Grenade
 import app.cs2lineups.core.Level
@@ -51,11 +53,15 @@ private object App {
     var selectedId: String? = null
     var mode = Mode.BROWSE
     var draft = emptyList<WorldPos>()
+    var searchOpen = false
+    /** Beginner: the situation card picked (default: the first) and which cue of it is showing. */
+    var pickId: String? = null
+    var cueIndex = 0
 
     val radar = Radar(
         byId("radar") as HTMLCanvasElement,
         onMapTap = ::mapTap,
-        onTargetTap = { targetId = it.id; selectedId = null; render() },
+        onTargetTap = { targetId = it.id; selectedId = null; pickId = null; cueIndex = 0; render() },
         onOptionTap = { selectedId = it.id; render() },
         onZoomChanged = { byId("resetZoom").hidden = !it },
     )
@@ -67,7 +73,8 @@ private object App {
         }
 
     val filter get() = LineupFilter(query = query, grenades = grenades, side = side, favouritesOnly = favouritesOnly)
-    val targets get() = Targets.group(filter.apply(allLineups, favourites))
+    val visible get() = filter.apply(allLineups, favourites)
+    val targets get() = Targets.group(visible)
     val target get() = targets.firstOrNull { it.id == targetId }
     val selected get() = selectedId?.let { id -> allLineups.firstOrNull { it.id == id } }
     /** Grenade for a new lineup: the only selected one, else smoke. */
@@ -82,9 +89,9 @@ private object App {
             image = loadImage(map.radar.image)
             lowerImage = map.radar.lowerImage?.let(::loadImage)
             grenades = setOf(Store.defaultGrenade); side = Store.defaultSide
-            query = ""; (byId("search") as HTMLInputElement).value = ""
+            query = ""; (byId("search") as HTMLInputElement).value = ""; searchOpen = false
             favouritesOnly = false; level = Level.UPPER; me = null; targetId = null; selectedId = null
-            mode = Mode.BROWSE; draft = emptyList()
+            mode = Mode.BROWSE; draft = emptyList(); pickId = null; cueIndex = 0
             (byId("mapSelect") as HTMLSelectElement).value = map.id
             render()
             TeamViews.mapLoaded()
@@ -98,7 +105,7 @@ private object App {
 
     fun mapTap(p: WorldPos) {
         when (mode) {
-            Mode.BROWSE -> { me = p; targetId = null; selectedId = null }
+            Mode.BROWSE -> { me = p; targetId = null; selectedId = null; pickId = null; cueIndex = 0 }
             Mode.PICK_FROM -> { draft = listOf(p); mode = Mode.PICK_TARGET }
             Mode.PICK_TARGET -> {
                 draft = draft + p
@@ -110,6 +117,8 @@ private object App {
         }
         render()
     }
+
+    fun clearPos() { me = null; targetId = null; selectedId = null; pickId = null; cueIndex = 0; render() }
 
     fun cancelAdd() { mode = Mode.BROWSE; draft = emptyList(); render() }
 
@@ -148,11 +157,13 @@ private object App {
         val target = target
         val hasLower = map.radar.hasLowerLevel
         val shownLevel = if (hasLower) level else Level.UPPER
-        document.body!!.classList.toggle("has-selection", selected != null)
-        byId("search").hidden = mode != Mode.BROWSE
+        val browsing = mode == Mode.BROWSE
+        val beginner = Store.uiMode == UiMode.BEGINNER
+        val cards = if (browsing) QuickPicks.cards(visible, me, target, if (beginner) 5 else QuickPicks.LIMIT) else emptyList()
+        val pick = if (beginner) cards.firstOrNull { it.lineup.id == pickId } ?: cards.firstOrNull() else null
+        renderTop(browsing, beginner)
         renderControls()
         renderLevel(hasLower, shownLevel)
-        val browsing = mode == Mode.BROWSE
         val options = target?.let { Targets.throwOptions(it, me) }.orEmpty()
         radar.scene = RadarScene(
             map = map,
@@ -166,34 +177,88 @@ private object App {
             draft = draft,
             level = if (hasLower && browsing) shownLevel else null,
             highlighted = selected,
+            // Pro: numbered trajectories for throws near you (a picked landing spot keeps its numbered throw spots).
+            cards = if (browsing && !beginner && target == null) cards else emptyList(),
+            guide = if (browsing && beginner) pick?.lineup else null,
         )
         val panel = byId("panel")
         panel.clear()
         when {
             selected != null -> Views.detail(panel, selected)
-            target != null -> Views.throwOptions(panel, target, options, me != null)
+            !browsing -> Views.targetList(panel)
+            beginner -> QuickViews.beginner(panel, cards, pick, target, cueIndex)
+            cards.isNotEmpty() -> QuickViews.pro(panel, cards, target)
             else -> Views.targetList(panel)
         }
     }
 
+    /** One-row top bar: map picker or the expanded search field, the mode pill, the search toggle. */
+    private fun renderTop(browsing: Boolean, beginner: Boolean) {
+        val searching = browsing && searchOpen
+        byId("mapPick").hidden = searching
+        byId("searchBox").hidden = !searching
+        byId("searchBtn").apply {
+            hidden = !browsing
+            className = if (query.isNotEmpty()) "icon on" else "icon"
+            setAttribute("aria-expanded", searching.toString())
+        }
+        byId("modePill").apply {
+            textContent = if (beginner) "BEGINNER" else "PRO"
+            className = if (beginner) "pill beginner" else "pill pro"
+            setAttribute("aria-label", "Interface: ${if (beginner) "Beginner" else "Pro"}. Tap to switch.")
+        }
+        byId("clearPos").hidden = !(browsing && me != null)
+        byId("resetZoom").hidden = !radar.zoomed
+    }
+
+    fun toggleSearch() {
+        searchOpen = !searchOpen
+        render()
+        if (searchOpen) (byId("search") as HTMLInputElement).focus()
+    }
+
+    fun clearSearch() {
+        query = ""; (byId("search") as HTMLInputElement).value = ""; searchOpen = false; targetId = null
+        render()
+    }
+
+    fun setUiMode(m: UiMode) { Store.uiMode = m; selectedId = null; pickId = null; cueIndex = 0; render() }
+
+    /** One horizontally scrolling row: grenades, side (cycles Both → T → CT), favourites. */
     private fun renderControls() {
         val c = byId("controls")
         c.clear()
         if (mode == Mode.BROWSE) {
-            c.chips(Grenade.entries, { it in grenades }, { it.label }, { it.color }) { g ->
-                grenades = if (g in grenades) grenades - g else grenades + g; targetId = null; render()
+            c.add("div", "chips scrollrow") {
+                for (g in Grenade.entries) chip(g.label, g in grenades, dot = g.color) {
+                    grenades = if (g in grenades) grenades - g else grenades + g; targetId = null; render()
+                }
+                chip(side?.label ?: "Both", side != null) {
+                    side = when (side) { null -> Side.T; Side.T -> Side.CT; else -> null }; targetId = null; render()
+                }.setAttribute("aria-label", "Side: ${side?.label ?: "both"}. Tap to change.")
+                add("button", if (favouritesOnly) "chip fav on" else "chip fav") {
+                    setAttribute("type", "button"); setAttribute("aria-pressed", favouritesOnly.toString())
+                    setAttribute("aria-label", "Favourites only"); setAttribute("title", "Favourites only")
+                    appendChild(Icons.svg(if (favouritesOnly) Icons.STAR else Icons.STAR_BORDER, 20))
+                    addEventListener("click", { favouritesOnly = !favouritesOnly; targetId = null; render() })
+                }
             }
-            c.chips(listOf<Side?>(null, Side.T, Side.CT), { it == side }, { it?.label ?: "Both sides" }) { side = it; targetId = null; render() }
-            c.lastElementChild!!.let { it as HTMLElement }
-                .button("★ Favourites only", if (favouritesOnly) "chip on" else "chip") { favouritesOnly = !favouritesOnly; targetId = null; render() }
         } else {
-            c.chips(Grenade.entries, { it == grenade }, { it.label }, { it.color }) { grenades = setOf(it); render() }
+            c.add("div", "chips scrollrow") {
+                for (g in Grenade.entries) chip(g.label, g == grenade, dot = g.color) { grenades = setOf(g); render() }
+            }
             c.add("div", "banner") {
                 add("span", text = if (mode == Mode.PICK_FROM) "Step 1 of 2: tap where you throw from" else "Step 2 of 2: tap where the grenade lands")
                 button("Cancel", "link") { cancelAdd() }
             }
         }
     }
+
+    private fun HTMLElement.chip(text: String, on: Boolean, dot: String? = null, onTap: () -> Unit) =
+        button(text, if (on) "chip on" else "chip") { onTap() }.apply {
+            setAttribute("aria-pressed", on.toString())
+            if (dot != null) insertBefore(el("span", "dot") { style.background = dot }, firstChild)
+        }
 
     private fun renderLevel(hasLower: Boolean, shown: Level) {
         val box = byId("level")
@@ -204,7 +269,7 @@ private object App {
 
     fun openForm(l: Lineup) = Views.form(l, onSave = ::saveLineup, onCancel = ::cancelAdd)
 
-    fun startAdd() { mode = Mode.PICK_FROM; draft = emptyList(); targetId = null; selectedId = null; render() }
+    fun startAdd() { mode = Mode.PICK_FROM; draft = emptyList(); targetId = null; selectedId = null; searchOpen = false; render() }
 
     fun export() {
         if (userLineups.isEmpty()) { toast("You haven't added any lineups yet"); return }
@@ -254,8 +319,22 @@ fun toast(msg: String) {
     window.setTimeout({ t.classList.remove("show") }, 2800)
 }
 
+/** Copies [text] and always confirms with a toast (falls back to a hidden textarea where the Clipboard API is missing). */
 fun copy(text: String, done: String) {
-    window.navigator.asDynamic().clipboard?.writeText(text)?.then { toast(done) }?.catch { toast("Couldn't copy") }
+    val clip = window.navigator.asDynamic().clipboard
+    if (clip?.writeText != null) {
+        clip.writeText(text).then { toast(done) }.catch { if (legacyCopy(text)) toast(done) else toast("Couldn't copy") }
+    } else toast(if (legacyCopy(text)) done else "Couldn't copy")
+}
+
+private fun legacyCopy(text: String): Boolean {
+    val t = el("textarea") { setAttribute("readonly", ""); style.position = "fixed"; style.opacity = "0" } as org.w3c.dom.HTMLTextAreaElement
+    t.value = text
+    document.body!!.appendChild(t)
+    t.select()
+    val ok = runCatching { document.asDynamic().execCommand("copy") == true }.getOrDefault(false)
+    t.remove()
+    return ok
 }
 
 /** Keeps the screen awake while the app is visible, if the setting is on (needs iOS 16.4+). */
@@ -278,9 +357,15 @@ object Actions {
     val grenades get() = App.grenades
     val filterIsDefault get() = App.filter.copy(grenades = emptySet()).isDefault
     val targets get() = App.targets
-    fun selectTarget(t: Target?) { App.targetId = t?.id; App.selectedId = null; App.render() }
+    fun selectTarget(t: Target?) { App.targetId = t?.id; App.selectedId = null; App.pickId = null; App.cueIndex = 0; App.render() }
     fun selectLineup(l: Lineup?) { App.selectedId = l?.id; App.render() }
     fun toggleFavourite(id: String) = App.toggleFavourite(id)
+    val uiMode get() = Store.uiMode
+    fun setUiMode(m: UiMode) = App.setUiMode(m)
+    /** Beginner: pick a situation card (starts its cues from the top). */
+    fun pickCard(l: Lineup) { App.pickId = l.id; App.cueIndex = 0; App.render() }
+    /** Beginner: next cue, wrapping to the first after the last. */
+    fun nextCue(count: Int) { App.cueIndex = if (count == 0) 0 else (App.cueIndex + 1) % count; App.render() }
     fun isMine(l: Lineup) = App.isMine(l)
     fun edit(l: Lineup) { App.selectedId = null; App.openForm(l); App.render() }
     fun record(l: Lineup) { App.selectedId = null; App.openForm(l.copy(id = Store.newId(), aim = Aim(""), placeholder = false, replaces = l.id)) }
@@ -301,8 +386,6 @@ object Actions {
     fun refresh() = App.render()
     /** Radar picture for the upper or lower level, once loaded. */
     fun radarImage(lower: Boolean) = if (lower) App.lowerImage ?: App.image else App.image
-    /** Re-draw the side panel without changing the selection. */
-    fun rerender() = App.render()
     fun settingsChanged() { App.targetId = null; App.selectedId = null; App.render(); applyWakeLock() }
 }
 
@@ -312,8 +395,12 @@ fun main() {
     select.addEventListener("change", { App.loadMap(select.value) })
     val search = byId("search") as HTMLInputElement
     search.addEventListener("input", { App.query = search.value; App.targetId = null; App.render() })
-    byId("menuBtn").addEventListener("click", { Views.drawer() })
-    byId("resetZoom").addEventListener("click", { App.radar.resetZoom() })
+    byId("menuBtn").apply { setIcon(Icons.MENU); addEventListener("click", { Views.drawer() }) }
+    byId("searchBtn").apply { setIcon(Icons.SEARCH); addEventListener("click", { App.toggleSearch() }) }
+    byId("searchClear").apply { setIcon(Icons.CLOSE, 20); addEventListener("click", { App.clearSearch() }) }
+    byId("modePill").addEventListener("click", { App.setUiMode(if (Store.uiMode == UiMode.PRO) UiMode.BEGINNER else UiMode.PRO) })
+    byId("clearPos").apply { insertBefore(Icons.svg(Icons.CLOSE, 16), firstChild); addEventListener("click", { App.clearPos() }) }
+    byId("resetZoom").apply { insertBefore(Icons.svg(Icons.REFRESH, 16), firstChild); addEventListener("click", { App.radar.resetZoom() }) }
     window.addEventListener("keydown", { e -> if (e.asDynamic().key == "Escape" && !Views.closeTop()) App.cancelAdd() })
 
     TeamViews.install()

@@ -21,7 +21,7 @@ object AccountViews {
         confirmDelete = false
         page = Views.sheet("page") {
             add("div", "bar") {
-                button("←", "icon") { Views.closeTop(); page = null }.setAttribute("aria-label", "Back")
+                iconButton(Icons.BACK, "Back") { Views.closeTop(); page = null }
                 add("h2", text = "Account")
             }
             add("div", "scroll team account")

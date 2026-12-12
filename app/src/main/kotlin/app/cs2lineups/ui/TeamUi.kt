@@ -19,14 +19,23 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -90,7 +99,7 @@ fun TeamScreen(team: Team, repo: LineupRepository, onShowJob: () -> Unit, onMess
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(Modifier.safeDrawingPadding()) {
             Row(Modifier.fillMaxWidth().padding(start = 4.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onClose) { Text("←", fontSize = 24.sp) }
+                IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
                 Text("Team", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
             }
             Column(
@@ -268,7 +277,7 @@ private fun PickRow(title: String, detail: String, open: Boolean, onClick: () ->
             Text(title, fontWeight = FontWeight.SemiBold)
             Muted(detail)
         }
-        Text(if (open) "▴" else "▾")
+        Icon(if (open) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, contentDescription = if (open) "Collapse" else "Expand")
     }
 }
 
@@ -695,9 +704,15 @@ private fun ThrowDetails(
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 8.dp).weight(1f),
             )
             if (throws.size > 1) {
-                Text("‹", fontSize = 24.sp, modifier = Modifier.clickable { onIndex((index - 1).mod(throws.size)) }.padding(horizontal = 10.dp))
+                Icon(
+                    Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "Previous throw",
+                    modifier = Modifier.clickable { onIndex((index - 1).mod(throws.size)) }.padding(horizontal = 8.dp).size(28.dp),
+                )
                 Text("${index + 1}/${throws.size}", style = MaterialTheme.typography.labelLarge)
-                Text("›", fontSize = 24.sp, modifier = Modifier.clickable { onIndex((index + 1) % throws.size) }.padding(horizontal = 10.dp))
+                Icon(
+                    Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Next throw",
+                    modifier = Modifier.clickable { onIndex((index + 1) % throws.size) }.padding(horizontal = 8.dp).size(28.dp),
+                )
             }
         }
         Text(

@@ -40,9 +40,6 @@ import app.cs2lineups.core.Lineup
 import app.cs2lineups.core.Movement
 import app.cs2lineups.core.Side
 import app.cs2lineups.core.Stance
-import app.cs2lineups.ui.EnhancedChoiceChips
-import app.cs2lineups.ui.EnhancedDot
-import app.cs2lineups.ui.EnhancedTextField
 
 /** Form for adding or editing one of the player's own lineups. */
 @Composable
@@ -91,73 +88,88 @@ fun LineupForm(
             if (initial.aim.description.isBlank()) "Record lineup" else "Edit lineup",
             style = MaterialTheme.typography.headlineSmall,
         )
-        EnhancedTextField(
-            value = title,
-            onValueChange = { title = it },
-            label = "Name (e.g. Xbox smoke)",
-            modifier = Modifier.fillMaxWidth()
-        )
-        EnhancedChoiceChips(Grenade.entries, grenade, { it.label }, { grenade = it }, dotColor = { it.color })
-        EnhancedChoiceChips(listOf(Side.T, Side.CT, Side.BOTH), side, { it.label }, { side = it })
-        EnhancedTextField(
-            value = fromName,
-            onValueChange = { fromName = it },
-            label = "Throw from (e.g. T spawn)",
-            modifier = Modifier.fillMaxWidth()
-        )
-        EnhancedTextField(
-            value = positionHint,
-            onValueChange = { positionHint = it },
-            label = "How to stand (e.g. back into the corner, wall on your left)",
-            modifier = Modifier.fillMaxWidth()
-        )
-        EnhancedTextField(
-            value = targetName,
-            onValueChange = { targetName = it },
-            label = "Lands at (e.g. Xbox)",
-            modifier = Modifier.fillMaxWidth()
-        )
-        Text("Stance", style = MaterialTheme.typography.labelMedium)
-        EnhancedChoiceChips(Stance.entries, stance, { it.label }, { stance = it })
-        Text("Movement", style = MaterialTheme.typography.labelMedium)
-        EnhancedChoiceChips(Movement.entries, movement, { it.label }, { movement = it })
-        Text("Throw", style = MaterialTheme.typography.labelMedium)
-        EnhancedChoiceChips(Click.entries, click, { it.label.substringBefore(" (") }, { click = it })
-        OutlinedTextField(
-            aim, { aim = it },
-            label = { Text("Where to aim") },
-            placeholder = { Text("e.g. crosshair on the left tip of the antenna") },
-            modifier = Modifier.fillMaxWidth().heightIn(min = 80.dp),
-        )
-        OutlinedTextField(
-            getpos, { getpos = it },
-            label = { Text("Optional: paste getpos output") },
-            supportingText = {
-                Text(
-                    when {
-                        getpos.isBlank() -> "Type getpos in the CS2 console at the throw spot for an exact position and angle."
-                        parsed != null -> "Using exact position and angle from getpos."
-                        else -> "Couldn't read that. It should look like: setpos x y z;setang pitch yaw 0"
-                    }
-                )
-            },
-            modifier = Modifier.fillMaxWidth(),
-        )
-        OutlinedTextField(notes, { notes = it }, label = { Text("Notes (optional)") }, modifier = Modifier.fillMaxWidth())
-        preview?.let {
-            Image(it, contentDescription = "Aim screenshot", contentScale = ContentScale.FillWidth, modifier = Modifier.fillMaxWidth())
+        FormSection("Basics") {
+            OutlinedTextField(
+                title, { title = it },
+                label = { Text("Name") },
+                placeholder = { Text("e.g. Xbox smoke") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            FieldLabel("Grenade")
+            ChoiceChips(Grenade.entries, grenade, { it.label }, { grenade = it }, dotColor = { it.color })
+            FieldLabel("Side")
+            ChoiceChips(listOf(Side.T, Side.CT, Side.BOTH), side, { it.label }, { side = it })
+            OutlinedTextField(
+                fromName, { fromName = it },
+                label = { Text("Throw from") },
+                placeholder = { Text("e.g. T spawn") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            OutlinedTextField(
+                targetName, { targetName = it },
+                label = { Text("Lands at") },
+                placeholder = { Text("e.g. Xbox") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = {
-                picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-            }) { Text(if (image == null) "Add aim screenshot" else "Change screenshot") }
-            if (image != null) TextButton(onClick = { image = null }) { Text("Remove") }
+        FormSection("Throw mechanics") {
+            OutlinedTextField(
+                positionHint, { positionHint = it },
+                label = { Text("How to stand") },
+                placeholder = { Text("e.g. back into the corner, wall on your left") },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            FieldLabel("Stance")
+            ChoiceChips(Stance.entries, stance, { it.label }, { stance = it })
+            FieldLabel("Movement")
+            ChoiceChips(Movement.entries, movement, { it.label }, { movement = it })
+            FieldLabel("Throw")
+            ChoiceChips(Click.entries, click, { it.label.substringBefore(" (") }, { click = it })
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = {
-                videoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
-            }) { Text(if (video == null) "Add throw video" else "Change video") }
-            if (video != null) TextButton(onClick = { video = null }) { Text("Remove") }
+        FormSection("Aim & Media") {
+            OutlinedTextField(
+                aim, { aim = it },
+                label = { Text("Where to aim") },
+                placeholder = { Text("e.g. crosshair on the left tip of the antenna") },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 80.dp),
+            )
+            OutlinedTextField(
+                getpos, { getpos = it },
+                label = { Text("Optional: paste getpos output") },
+                supportingText = {
+                    Text(
+                        when {
+                            getpos.isBlank() -> "Type getpos in the CS2 console at the throw spot for an exact position and angle."
+                            parsed != null -> "Using exact position and angle from getpos."
+                            else -> "Couldn't read that. It should look like: setpos x y z;setang pitch yaw 0"
+                        }
+                    )
+                },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            OutlinedTextField(
+                notes, { notes = it },
+                label = { Text("Notes (optional)") },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            preview?.let {
+                Image(it, contentDescription = "Aim screenshot", contentScale = ContentScale.FillWidth, modifier = Modifier.fillMaxWidth())
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = {
+                    picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                }) { Text(if (image == null) "Add aim screenshot" else "Change screenshot") }
+                if (image != null) TextButton(onClick = { image = null }) { Text("Remove") }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = {
+                    videoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
+                }) { Text(if (video == null) "Add throw video" else "Change video") }
+                if (video != null) TextButton(onClick = { video = null }) { Text("Remove") }
+            }
         }
         Spacer(Modifier.height(4.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

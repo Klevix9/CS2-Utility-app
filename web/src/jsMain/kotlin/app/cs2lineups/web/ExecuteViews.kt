@@ -20,7 +20,7 @@ object ExecuteViews {
     fun list() {
         Views.sheet("page") {
             add("div", "bar") {
-                button("←", "icon") { Views.closeTop() }.setAttribute("aria-label", "Back")
+                iconButton(Icons.BACK, "Back") { Views.closeTop() }
                 add("h2", text = "Executes")
             }
             add("div", "scroll") {
@@ -48,7 +48,7 @@ object ExecuteViews {
     private fun roles(e: Execute) {
         Views.sheet("page") {
             add("div", "bar") {
-                button("←", "icon") { Views.closeTop() }.setAttribute("aria-label", "Back")
+                iconButton(Icons.BACK, "Back") { Views.closeTop() }
                 add("h2", text = e.name)
             }
             add("div", "scroll") {
@@ -115,7 +115,7 @@ object ExecuteViews {
 
         Views.sheet("page exec") {
             add("div", "bar") {
-                button("←", "icon") { stop(); Views.closeTop() }.setAttribute("aria-label", "Back")
+                iconButton(Icons.BACK, "Back") { stop(); Views.closeTop() }
                 add("h2", "grow", title)
                 auto = button("Autoplay", "chip") { autoplay = !autoplay; render() }
             }

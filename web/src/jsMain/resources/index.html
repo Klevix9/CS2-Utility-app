@@ -19,22 +19,23 @@
 </head>
 <body>
   <header class="top">
-    <button id="menuBtn" class="icon menu" type="button" aria-label="Menu">☰</button>
-    <div class="grow">
-      <small class="kicker">CS2 UTILITY</small>
-      <label class="mapPick"><span class="sr">Map</span><select id="mapSelect"></select></label>
+    <button id="menuBtn" class="icon" type="button" aria-label="Menu" title="Menu"></button>
+    <label id="mapPick" class="mapPick grow"><span class="sr">Map</span><select id="mapSelect"></select></label>
+    <div id="searchBox" class="searchBox grow" hidden>
+      <input id="search" type="search" placeholder="Search lineups" autocomplete="off" enterkeyhint="search" aria-label="Search lineups">
+      <button id="searchClear" class="icon" type="button" aria-label="Clear search" title="Clear search"></button>
     </div>
+    <button id="modePill" class="pill" type="button"></button>
+    <button id="searchBtn" class="icon" type="button" aria-label="Search" title="Search"></button>
   </header>
   <main>
-    <section class="controls">
-      <input id="search" type="search" placeholder="Search lineups" autocomplete="off" enterkeyhint="search">
-      <div id="controls"></div>
-    </section>
+    <section id="controls" class="controls"></section>
     <section class="radarPane">
       <div class="radarBox">
         <canvas id="radar" aria-label="Map. Tap to mark where you are or pick a landing spot."></canvas>
+        <button id="clearPos" class="mapchip tl" type="button" hidden>Clear pos</button>
+        <button id="resetZoom" class="mapchip tr" type="button" aria-label="Reset zoom" title="Reset zoom" hidden>1×</button>
         <div id="level" class="level" hidden></div>
-        <button id="resetZoom" class="btn small floating" type="button" hidden>Reset zoom</button>
       </div>
     </section>
     <section id="panel" class="panel" aria-live="polite"></section>

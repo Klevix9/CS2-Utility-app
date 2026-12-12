@@ -118,8 +118,15 @@ object QuickPicks {
                 else -> Cue.Kind.TIP
             }
             // The position step's detail is the setpos command: not useful mid-match, so show the hint instead.
-            val detail = if (kind == Cue.Kind.POSITION) l.positionHint?.takeIf { it.isNotBlank() } else s.detail
-            Cue(kind, s.title, detail)
+            when (kind) {
+                Cue.Kind.POSITION -> Cue(kind, s.title, l.positionHint?.takeIf { it.isNotBlank() })
+                Cue.Kind.AIM -> Cue(
+                    kind,
+                    (if (l.stance == Stance.CROUCH) "Crouch" else "Stand") + " and aim",
+                    l.aim.description.ifBlank { "No aim point recorded yet" },
+                )
+                else -> Cue(kind, s.title, s.detail)
+            }
         }
 
     /** HUD header, e.g. "CUE 2 OF 3 · AIM". */

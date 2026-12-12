@@ -111,7 +111,7 @@ object TeamViews {
     fun open() {
         page = Views.sheet("page") {
             add("div", "bar") {
-                button("←", "icon") { close() }
+                iconButton(Icons.BACK, "Back") { close() }
                 add("h2", text = "Team")
             }
             body = add("div", "scroll team")
@@ -294,7 +294,7 @@ object TeamViews {
         shownPhase = ""
         panel = Views.sheet("page lpanel") {
             add("div", "lphead") {
-                button("✕", "icon") { hidePanel() }.setAttribute("aria-label", "Close")
+                iconButton(Icons.CLOSE, "Close") { hidePanel() }
                 panelTitle = add("h2", "grow ell", "Layout")
                 panelPhase = add("span", "lphase")
                 panelCancel = add("span", "lpcancel")

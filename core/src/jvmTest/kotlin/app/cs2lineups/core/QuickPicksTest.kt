@@ -52,6 +52,8 @@ class QuickPicksTest {
         val cues = QuickPicks.cues(l("a", 0.0, movement = Movement.JUMP).copy(positionHint = "corner"))
         assertEquals(listOf(Cue.Kind.POSITION, Cue.Kind.AIM, Cue.Kind.THROW), cues.map { it.kind })
         assertEquals("corner", cues[0].detail)
+        assertEquals("Stand and aim", cues[1].title)
+        assertEquals("antenna", cues[1].detail)
         assertEquals("CUE 2 OF 3 · AIM", QuickPicks.cueHeader(1, cues))
         assertEquals("Stand · Jump", QuickPicks.tag(l("a", 0.0, movement = Movement.JUMP)))
     }
