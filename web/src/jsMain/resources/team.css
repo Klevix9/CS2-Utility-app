@@ -20,3 +20,81 @@
 .trow .when { color: var(--muted); }
 .trow.now .when { color: var(--primary); font-weight: 700; font-size: 20px; }
 .btn.danger { background: #b3261e; border-color: #b3261e; color: #fff; font-weight: 600; }
+/* Layout picker and panel. */
+.stepper { display: flex; align-items: center; gap: 10px; padding: 0 0 8px 18px; }
+.stepper .btn { min-width: 44px; }
+.stepper span { color: var(--muted); font-size: 14px; }
+/* Layout panel: full screen, never scrolls. Header, timer, then content that shrinks to fit. */
+.lpanel { bottom: auto; height: 100vh; height: 100dvh; overflow: hidden; }
+.ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.clamp2, .clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.clamp2 { -webkit-line-clamp: 2; }
+.clamp3 { -webkit-line-clamp: 3; }
+.lphead { display: flex; align-items: center; gap: 6px; padding: 2px 8px 2px 2px; border-bottom: 1px solid var(--line); flex: none; }
+.lphead h2 { margin: 0; font-size: 19px; }
+.lphase { flex: none; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--chip-on-fg); background: var(--chip-on); border-radius: 10px; padding: 3px 8px; }
+.lpcancel .link { padding: 4px 8px; }
+.lpbody { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 10px; overflow: hidden; }
+.lpcol { display: flex; flex-direction: column; gap: 8px; min-height: 0; min-width: 0; overflow: hidden; }
+.lpleft { flex: 1 1 auto; }
+.lpbody.split .lpleft { flex: 0 1 auto; max-height: 58%; }
+.lpright { flex: 1 1 0; }
+.lpbody p { margin: 0; }
+.lhint { color: var(--muted); font-size: 14px; flex: none; }
+.lmine { font-size: 18px; font-weight: 600; flex: none; }
+/* Timer: a fixed band; with details hidden (or none) it takes the space. Digits sized in code. */
+.ltimer { flex: none; height: clamp(76px, 22dvh, 230px); background: var(--surface2); border-radius: 14px; padding: 6px 12px; text-align: center;
+  display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.lpbody.nodet .lpleft { flex: 1 1 auto; max-height: none; }
+.lpbody.nodet .ltimer { flex: 1 1 auto; height: auto; min-height: 76px; }
+/* No aim image: the text needs little room, so the timer takes the rest. */
+.lpbody.noimg .lpright, .lpbody.noimg .ldet { flex: none; }
+.lpbody.noimg .lpleft { flex: 1 1 auto; max-height: none; }
+.lpbody.noimg .ltimer { flex: 1 1 auto; height: auto; min-height: 76px; }
+.ltimer .lnum { font-size: 64px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; align-self: center; }
+.ltimer .lname { color: var(--muted); font-size: 16px; margin-top: 4px; }
+.ltimer.now .lnum { color: var(--primary); }
+.trow { flex: none; min-height: 30px; }
+.trow .when { font-variant-numeric: tabular-nums; }
+.ldtoggle { flex: none; align-self: flex-start; min-height: 36px; padding: 4px 0; }
+/* Positions: rows shrink (and their text, see fit()) instead of scrolling. */
+.lrows { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; font-size: var(--rf, 16px); overflow: hidden; }
+.lrow { flex: 0 1 48px; min-height: 0; display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; overflow: hidden;
+  background: none; border: 0; border-bottom: 1px solid var(--line); padding: 0 8px; color: var(--fg); font-size: inherit; }
+.lrow .who { color: var(--muted); flex: 0 1 auto; max-width: 45%; }
+.lrow .who.you { color: var(--chip-on-fg); font-weight: 700; flex: none; }
+.lrow.mine { background: var(--chip-on); color: var(--chip-on-fg); border-radius: 10px; }
+.lrow .take { flex: none; color: var(--primary); border: 1px solid var(--outline); border-radius: 14px; padding: 1px 10px; font-size: .85em; }
+.lstag { flex: none; min-height: 0; padding: 2px 0; gap: 10px; }
+.lstag .grow { display: flex; flex-direction: column; min-width: 0; }
+.lstag small { font-size: 13px; }
+.lpanel .btn.start { flex: none; width: 100%; min-height: 56px; font-size: 22px; margin: 0; }
+/* My throw: text on top, the aim image takes (and shrinks to) whatever is left. */
+.ldet { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; overflow: hidden; }
+.ldtop { display: flex; align-items: center; gap: 6px; flex: none; }
+.ldtop .btn.small { min-height: 32px; min-width: 36px; padding: 0 8px; }
+.ldtop .link.small { min-height: 32px; padding: 0 4px; font-size: 14px; flex: none; }
+.ldn { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ldspot { flex: none; font-size: 17px; }
+.ldhint, .ldaim { flex: none; font-size: 15px; }
+.ldhint { color: var(--muted); }
+.ldchips { display: flex; flex-wrap: wrap; gap: 6px; flex: none; }
+.lchip { font-size: 13px; padding: 2px 8px; border-radius: 8px; background: var(--surface2); color: var(--fg); white-space: nowrap; }
+.ldimg { flex: 1 1 0; min-height: 0; display: flex; }
+.ldimg .shot { width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: top; margin: 0; border-radius: 8px; }
+/* Wide or landscape: two columns, controls left, my throw right. */
+@media (min-width: 600px), (orientation: landscape) {
+  .lpbody.split { flex-direction: row; }
+  .lpbody.split .lpleft { flex: 0 0 42%; max-height: none; }
+  .lpbody.split .lpright, .lpbody.split .ldet { flex: 1 1 0; }
+  .ltimer, .lpbody.noimg .ltimer { flex: 1 1 auto; height: auto; min-height: clamp(56px, 24dvh, 220px); max-height: none; }
+}
+/* Short screens (phone landscape): tighter header and rows. */
+@media (max-height: 480px) {
+  .lphead .icon { min-height: 36px; }
+  .lpbody { padding: 6px 10px 6px; gap: 6px; }
+  .lpcol { gap: 6px; }
+  .ldspot { font-size: 15px; }
+  .ldhint, .ldaim { font-size: 13px; }
+  .lpanel .btn.start { min-height: 44px; font-size: 18px; }
+}

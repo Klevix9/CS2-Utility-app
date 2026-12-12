@@ -35,6 +35,9 @@ object Views {
         return true
     }
 
+    /** Closes [s] wherever it sits in the stack. */
+    internal fun close(s: HTMLElement) { sheets.remove(s); s.remove() }
+
     internal fun sheet(cls: String, block: HTMLElement.() -> Unit): HTMLElement {
         val s = el("div", "sheet $cls", block = block)
         document.body!!.appendChild(s)

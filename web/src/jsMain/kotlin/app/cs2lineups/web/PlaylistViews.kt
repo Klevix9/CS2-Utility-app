@@ -15,7 +15,8 @@ object PlaylistViews {
     private val playlists get() = Store.playlists(mapId)
     private fun resolve(p: Playlist) = Playlists.resolve(p, Actions.everyLineup)
 
-    private fun save(p: Playlist) {
+    /** Saves [p] (new or changed) into this map's playlists. */
+    internal fun save(p: Playlist) {
         val list = playlists
         val i = list.indexOfFirst { it.id == p.id }
         Store.savePlaylists(mapId, if (i >= 0) list.toMutableList().also { it[i] = p } else list + p)
