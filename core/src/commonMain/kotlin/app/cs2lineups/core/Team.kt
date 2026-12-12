@@ -15,8 +15,14 @@ data class TeamGroup(
     val assignments: Map<String, String> = emptyMap(),
     /** Goes up with every call, so each new call prompts everyone once. */
     @SerialName("call_seq") val callSeq: Int = 0,
-    /** Shared "GO" time for timed executes; not used yet. */
+    /** When the last util of the running layout is due (server clock). Earlier throws are due before it. */
     @SerialName("go_at") val goAt: String? = null,
+    /** The called layout with its roles, offsets and lineups; null when nothing is called. See [TeamLayouts]. */
+    val plan: TeamCall? = null,
+    /** "claiming", "ready" or "running" while a layout is called; null otherwise. */
+    val phase: String? = null,
+    /** End of the role-claim window (server clock). */
+    @SerialName("claim_until") val claimUntil: String? = null,
 )
 
 /** One member of a group (table `group_members`). */
@@ -102,5 +108,5 @@ object TeamPlan {
 
     /** True when the group has a call this device hasn't shown yet. */
     fun isNewCall(group: TeamGroup?, seenSeq: Int): Boolean =
-        group != null && group.executeId != null && group.callSeq > seenSeq
+        group != null && (group.executeId != null || group.plan != null) && group.callSeq > seenSeq
 }

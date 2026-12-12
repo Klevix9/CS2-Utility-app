@@ -6,7 +6,13 @@ import kotlinx.serialization.json.Json
 
 /** A named, ordered set of throws the player wants to do together, e.g. window + short from one spot. */
 @Serializable
-data class Playlist(val id: String, val name: String, val lineupIds: List<String>)
+data class Playlist(
+    val id: String,
+    val name: String,
+    val lineupIds: List<String>,
+    /** Team timing per lineup id, in seconds: -1 means thrown 1 s before the others. Missing = 0. */
+    val offsets: Map<String, Double> = emptyMap(),
+)
 
 object Playlists {
     /** Throws closer than this (world units) count as "from the same spot". */

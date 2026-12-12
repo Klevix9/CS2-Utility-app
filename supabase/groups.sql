@@ -27,6 +27,12 @@ create table if not exists public.group_members (
   joined_at timestamptz not null default now(),
   primary key (group_id, user_id)
 );
+-- Layout calls (role claiming + synced timer). Added after the first release, so add the
+-- columns on older setups too.
+alter table public.groups add column if not exists plan jsonb;
+alter table public.groups add column if not exists phase text;
+alter table public.groups add column if not exists claim_until timestamptz;
+
 create index if not exists group_members_user_idx on public.group_members (user_id);
 
 alter table public.groups enable row level security;
@@ -165,7 +171,8 @@ begin
   update public.groups
     set map_id = p_map, execute_id = p_execute,
         assignments = case when p_execute is null then '{}'::jsonb else coalesce(p_assignments, '{}'::jsonb) end,
-        go_at = null, call_seq = call_seq + 1
+        go_at = null, call_seq = call_seq + 1,
+        plan = null, phase = null, claim_until = null
     where id = p_group;
 end $$;
 
@@ -199,6 +206,130 @@ grant execute on function public.join_group(text, text) to authenticated;
 grant execute on function public.leave_group(uuid) to authenticated;
 grant execute on function public.kick_member(uuid, uuid) to authenticated;
 grant execute on function public.call_execute(uuid, text, text, jsonb) to authenticated;
+
+-- ---------------------------------------------------------------------------------------
+-- Layout calls: the captain sends a layout (p_plan: name, source, roles[{id, name, lineups,
+-- offset}], countdown). Everyone gets 5 seconds to claim a position; then any member's app
+-- calls finish_claims, which hands the rest out at random. The captain starts the timer:
+-- go_at is when the last util is due; earlier throws count down to go_at + their offset.
+-- When it's over, any member's app calls end_layout and the group is back to idle.
+
+-- Captain only: call a layout. Clears earlier claims and opens the claim window.
+create or replace function public.call_layout(p_group uuid, p_map text, p_plan jsonb) returns void
+language plpgsql security definer set search_path = '' as $$
+declare n int;
+begin
+  if not exists (select 1 from public.groups where id = p_group and leader_id = auth.uid()) then
+    raise exception 'Only the leader can do that';
+  end if;
+  if jsonb_typeof(p_plan) <> 'object' or jsonb_typeof(p_plan -> 'roles') <> 'array' then
+    raise exception 'Bad layout';
+  end if;
+  n := jsonb_array_length(p_plan -> 'roles');
+  if n < 1 or n > 10 then raise exception 'A layout needs 1 to 10 positions'; end if;
+  if octet_length(p_plan::text) > 200000 then raise exception 'Layout too big'; end if;
+  update public.groups
+    set map_id = p_map, execute_id = p_plan ->> 'source', plan = p_plan,
+        assignments = '{}'::jsonb, phase = 'claiming',
+        claim_until = now() + interval '5 seconds', go_at = null, call_seq = call_seq + 1
+    where id = p_group;
+end $$;
+
+-- Member: claim a position while the window is open (first come, first served).
+-- A player holds one claimed position; claiming another drops the first. p_role null = unclaim.
+create or replace function public.claim_role(p_group uuid, p_role text) returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  uid uuid := auth.uid();
+  g public.groups;
+  a jsonb;
+  k text;
+begin
+  if not public.is_group_member(p_group) then raise exception 'Not in that group'; end if;
+  select * into g from public.groups where id = p_group for update;
+  if g.phase is distinct from 'claiming' or now() >= g.claim_until then
+    raise exception 'Picking is over';
+  end if;
+  if p_role is not null and not exists (select 1 from jsonb_array_elements(g.plan -> 'roles') r where r ->> 'id' = p_role) then
+    raise exception 'No such position';
+  end if;
+  a := g.assignments;
+  if p_role is not null and a ? p_role and a ->> p_role <> uid::text
+     and exists (select 1 from public.group_members m where m.group_id = p_group and m.user_id::text = a ->> p_role) then
+    raise exception 'Someone took that one';
+  end if;
+  for k in select key from jsonb_each_text(a) where value = uid::text loop
+    a := a - k;
+  end loop;
+  if p_role is not null then a := a || jsonb_build_object(p_role, uid::text); end if;
+  update public.groups set assignments = a where id = p_group;
+end $$;
+
+-- Member: once the window has closed, give every free position to a player without one
+-- (random), and any still left to the players with the fewest (random). Safe to call twice.
+create or replace function public.finish_claims(p_group uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  g public.groups;
+  a jsonb := '{}'::jsonb;
+  r record;
+  pick uuid;
+begin
+  if not public.is_group_member(p_group) then raise exception 'Not in that group'; end if;
+  select * into g from public.groups where id = p_group for update;
+  if g.phase is distinct from 'claiming' or now() < g.claim_until then return; end if;
+  -- Keep claims by players who are still here.
+  select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb) into a
+    from jsonb_each_text(g.assignments) e
+    where exists (select 1 from public.group_members m where m.group_id = p_group and m.user_id::text = e.value);
+  for r in select x ->> 'id' as id from jsonb_array_elements(g.plan -> 'roles') with ordinality t(x, i)
+           where not (a ? (x ->> 'id')) order by random() loop
+    select m.user_id into pick from public.group_members m
+      where m.group_id = p_group
+      order by (select count(*) from jsonb_each_text(a) e where e.value = m.user_id::text), random()
+      limit 1;
+    exit when pick is null;
+    a := a || jsonb_build_object(r.id, pick::text);
+  end loop;
+  update public.groups set assignments = a, phase = 'ready', call_seq = call_seq + 1 where id = p_group;
+end $$;
+
+-- Captain only: start the synced timer. go_at = when the last util is due.
+create or replace function public.start_layout(p_group uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  g public.groups;
+  secs int;
+begin
+  select * into g from public.groups where id = p_group and leader_id = auth.uid() for update;
+  if g.id is null then raise exception 'Only the leader can do that'; end if;
+  if g.phase is distinct from 'ready' then raise exception 'Positions are not set yet'; end if;
+  secs := least(greatest(coalesce((g.plan ->> 'countdown')::int, 10), 3), 60);
+  update public.groups
+    set phase = 'running', go_at = now() + make_interval(secs => secs), call_seq = call_seq + 1
+    where id = p_group;
+end $$;
+
+-- Member: the layout is over (a moment after the last util); back to idle, still a team.
+create or replace function public.end_layout(p_group uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.is_group_member(p_group) then raise exception 'Not in that group'; end if;
+  update public.groups
+    set plan = null, phase = null, claim_until = null, go_at = null, execute_id = null, assignments = '{}'::jsonb
+    where id = p_group and phase = 'running' and go_at + interval '2 seconds' <= now();
+end $$;
+
+revoke execute on function public.call_layout(uuid, text, jsonb) from public, anon;
+revoke execute on function public.claim_role(uuid, text) from public, anon;
+revoke execute on function public.finish_claims(uuid) from public, anon;
+revoke execute on function public.start_layout(uuid) from public, anon;
+revoke execute on function public.end_layout(uuid) from public, anon;
+grant execute on function public.call_layout(uuid, text, jsonb) to authenticated;
+grant execute on function public.claim_role(uuid, text) to authenticated;
+grant execute on function public.finish_claims(uuid) to authenticated;
+grant execute on function public.start_layout(uuid) to authenticated;
+grant execute on function public.end_layout(uuid) to authenticated;
 
 -- Live updates: apps subscribe to their group's row; any change makes them re-read it.
 do $$

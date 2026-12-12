@@ -131,4 +131,50 @@ class TeamTest {
         assertEquals(ThrowTiming.Now, TeamPlan.timing(t, go, 14_900))
         assertEquals(ThrowTiming.Past, TeamPlan.timing(t, go, 15_000))
     }
+
+    @Test
+    fun `a playlist becomes one position per throw and the earliest throw counts down less`() {
+        val ids = dust2.lineups.take(3).map { it.id }
+        val p = Playlist("p1", "Set 1", ids, offsets = mapOf(ids[0] to -1.0))
+        val call = TeamLayouts.fromPlaylist(p, dust2.lineups)
+        assertEquals(ids, call.roles.map { it.id })
+        assertEquals("playlist:p1", call.source)
+        val go = 100_000L
+        // Start at 90 s: player 1 sees 9, the rest 10.
+        assertEquals(9, TeamLayouts.secondsLeft(TeamLayouts.dueMs(call, call.roles[0], go), 90_000))
+        assertEquals(10, TeamLayouts.secondsLeft(TeamLayouts.dueMs(call, call.roles[1], go), 90_000))
+        assertEquals(0, TeamLayouts.secondsLeft(TeamLayouts.dueMs(call, call.roles[1], go), 100_500))
+    }
+
+    @Test
+    fun `an execute becomes one position per role and the call survives a JSON round trip`() {
+        val call = TeamLayouts.fromExecute(aLong, dust2.lineups)
+        assertEquals(aLong.roles.map { it.id }, call.roles.map { it.id })
+        val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+        val g = TeamGroup("g", "ABC234", "u1", plan = call, phase = "claiming", assignments = mapOf(call.roles[1].id to "u2"), callSeq = 1)
+        val back = json.decodeFromString(TeamGroup.serializer(), json.encodeToString(TeamGroup.serializer(), g))
+        assertEquals(call, back.plan)
+        assertEquals(listOf(call.roles[1]), TeamLayouts.rolesOf(back, "u2"))
+        assertTrue(TeamPlan.isNewCall(back, 0))
+    }
+
+    @Test
+    fun `phase follows the server clock`() {
+        val call = TeamLayouts.fromExecute(aLong, dust2.lineups)
+        val g = TeamGroup("g", "ABC234", "u1", plan = call, phase = "claiming", claimUntil = "5000")
+        val t: (String) -> Long = { it.toLong() }
+        assertEquals(LayoutPhase.Claiming(2, false), TeamLayouts.phase(g, 3500, t))
+        assertEquals(LayoutPhase.Claiming(0, true), TeamLayouts.phase(g, 5000, t))
+        assertEquals(LayoutPhase.Ready, TeamLayouts.phase(g.copy(phase = "ready"), 0, t))
+        assertEquals(LayoutPhase.Running(9000, false), TeamLayouts.phase(g.copy(phase = "running", goAt = "9000"), 9000, t))
+        assertEquals(LayoutPhase.Running(9000, true), TeamLayouts.phase(g.copy(phase = "running", goAt = "9000"), 12_000, t))
+        assertEquals(LayoutPhase.None, TeamLayouts.phase(g.copy(plan = null), 0, t))
+    }
+
+    @Test
+    fun `countdown leaves room for the earliest throw`() {
+        val call = TeamCall("x", "x", listOf(CallRole("a", "A", emptyList(), -6.0), CallRole("b", "B", emptyList())), countdown = 5)
+        assertEquals(8, TeamLayouts.safeCountdown(call))
+        assertEquals(10, TeamLayouts.safeCountdown(call.copy(countdown = 10)))
+    }
 }
