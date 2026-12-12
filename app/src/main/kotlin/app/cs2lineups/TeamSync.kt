@@ -1,5 +1,6 @@
 package app.cs2lineups
 
+import app.cs2lineups.core.ClockSync
 import app.cs2lineups.core.TeamCall
 import app.cs2lineups.core.TeamGroup
 import app.cs2lineups.core.TeamMember
@@ -93,14 +94,23 @@ class TeamSync(private val client: SupabaseClient) {
         })
     }
 
-    /** Picking is over: the server hands out free positions. Safe to call more than once. */
-    suspend fun finishClaims(groupId: String) {
-        client.postgrest.rpc("finish_claims", buildJsonObject { put("p_group", groupId) })
+    /**
+     * Picking is over: the server hands out free positions. Safe to call more than once.
+     * [assignments] is our proposed handout (role id -> user id); the server checks it and falls back to random.
+     */
+    suspend fun finishClaims(groupId: String, assignments: Map<String, String>? = null) {
+        client.postgrest.rpc("finish_claims", buildJsonObject {
+            put("p_group", groupId)
+            put("p_assignments", assignments?.let { a -> JsonObject(a.mapValues { JsonPrimitive(it.value) }) } ?: JsonNull)
+        })
     }
 
-    /** Leader: start the synced countdown for the called layout. */
-    suspend fun startLayout(groupId: String) {
-        client.postgrest.rpc("start_layout", buildJsonObject { put("p_group", groupId) })
+    /** Leader: start the synced countdown; [staggered] false = one shared timer for everyone. */
+    suspend fun startLayout(groupId: String, staggered: Boolean = true) {
+        client.postgrest.rpc("start_layout", buildJsonObject {
+            put("p_group", groupId)
+            put("p_staggered", staggered)
+        })
     }
 
     /** The layout is over: back to idle (the server ignores it until the last util is done). */
@@ -108,12 +118,22 @@ class TeamSync(private val client: SupabaseClient) {
         client.postgrest.rpc("end_layout", buildJsonObject { put("p_group", groupId) })
     }
 
-    /** Server clock minus this phone's clock, in ms, so countdowns line up across phones. */
+    /**
+     * Server clock minus this phone's clock, in ms, so countdowns line up across phones.
+     * Several round trips; the first is dropped (it pays for connection setup) and the quickest wins.
+     */
     suspend fun clockOffsetMs(): Long {
+        val samples = (0 until CLOCK_SAMPLES).mapNotNull { i ->
+            runCatching { clockSample() }.getOrNull()?.takeIf { i > 0 }
+        }
+        return ClockSync.offset(samples)?.toLong() ?: error("No clock samples")
+    }
+
+    private suspend fun clockSample(): ClockSync.Sample {
         val before = System.currentTimeMillis()
         val server = parseTime(client.postgrest.rpc("server_time").decodeAs<String>())
         val after = System.currentTimeMillis()
-        return server - (before + after) / 2
+        return ClockSync.Sample(before.toDouble(), server.toDouble(), after.toDouble())
     }
 
     /** The group this player is in (a player is in at most one), if any. */
@@ -151,6 +171,7 @@ class TeamSync(private val client: SupabaseClient) {
     companion object {
         /** Defaults included, so the server always sees `countdown` and `offset`. */
         private val json = Json { encodeDefaults = true }
+        private const val CLOCK_SAMPLES = 5
 
         /** A Postgres timestamptz as PostgREST sends it, to epoch ms. */
         fun parseTime(s: String): Long = java.time.OffsetDateTime.parse(s.replace(' ', 'T')).toInstant().toEpochMilli()

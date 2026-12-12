@@ -1,17 +1,22 @@
 package app.cs2lineups.web
 
 import app.cs2lineups.core.CallRole
+import app.cs2lineups.core.Click
 import app.cs2lineups.core.ExecutePlan
 import app.cs2lineups.core.LayoutPhase
+import app.cs2lineups.core.Level
+import app.cs2lineups.core.Lineup
 import app.cs2lineups.core.Playlist
 import app.cs2lineups.core.Playlists
 import app.cs2lineups.core.TeamCall
 import app.cs2lineups.core.TeamGroup
 import app.cs2lineups.core.TeamLayouts
+import app.cs2lineups.core.TeamMember
 import app.cs2lineups.core.TeamPlan
 import kotlinx.browser.window
 import org.w3c.dom.HTMLElement
 import org.w3c.dom.HTMLInputElement
+import kotlin.js.Date
 
 /**
  * Team screen (create/join, members, leader's layout picker) and the layout panel every player gets:
@@ -23,6 +28,8 @@ object TeamViews {
     private var panel: HTMLElement? = null
     private var panelTitle: HTMLElement? = null
     private var panelBody: HTMLElement? = null
+    private var panelPhase: HTMLElement? = null
+    private var panelCancel: HTMLElement? = null
     private var tick: Int? = null
     private var codeDraft = ""
 
@@ -33,6 +40,12 @@ object TeamViews {
 
     // Panel state.
     private var showDetails = true
+    /** Leader's choice for the next Start: each player on their own countdown, or one shared timer. */
+    private var staggered = true
+    /** Throw the player flipped to in the details (null = follow the next one due), per call. */
+    private var detPick: Int? = null
+    private var detSeq = -1
+    private var shownDet = 0
     private var shownPhase = ""
     private val attempts = mutableMapOf<String, Double>()
     private val armed = mutableSetOf<String>()
@@ -47,10 +60,45 @@ object TeamViews {
         }
         WebTeam.onNewCall = ::showCallIfHere
         WebTeam.start()
+        window.addEventListener("resize", { if (panel != null) fit() })
     }
 
     /** After a map loads: show a call that's waiting for this map. */
-    fun mapLoaded() = showCallIfHere()
+    fun mapLoaded() {
+        if (window.location.hash.startsWith("#team-demo")) demo(window.location.hash.substringAfter("=", "running"))
+        else showCallIfHere()
+    }
+
+    /**
+     * Debug only (#team-demo=claiming|ready|running, optionally with -member, -together, -ten, -solo, -throw):
+     * the panel with a made-up group from this map's lineups. Nothing is sent anywhere useful.
+     */
+    private fun demo(kind: String) {
+        val all = Actions.everyLineup.filter { !it.placeholder }.ifEmpty { Actions.everyLineup }
+        val ex = Actions.map.executes.filter { it.roles.size > 1 }.maxByOrNull { it.roles.size }
+        val base = if ("ten" in kind || ex == null) TeamCall("Demo layout with a long name for the header", "demo",
+            all.take(10).map { CallRole(it.id, it.title, listOf(it)) })
+        else TeamLayouts.fromExecute(ex, all)
+        val roles = base.roles.mapIndexed { i, r ->
+            r.copy(offset = -0.5 * (i % 3), lineups = r.lineups.mapIndexed { j, l -> if (i == 0 && j == 0) l.copy(image = "user:demo.img") else l })
+        }
+        val plan = base.copy(roles = roles, staggered = "together" !in kind)
+        val me = "demo-me"
+        val members = listOf(TeamMember(me, "You"), TeamMember("demo-2", "Alexander the Great"), TeamMember("demo-3", "Bo"))
+        val assignments = if ("solo" in kind) mapOf(roles[0].id to me)
+            else roles.mapIndexed { i, r -> r.id to when { i < 2 -> me; i % 2 == 0 -> "demo-2"; else -> "demo-3" } }.toMap()
+        val now = WebTeam.serverNowMs()
+        fun iso(ms: Double) = Date(ms).toISOString()
+        val phase = kind.substringBefore("-")
+        val g = TeamGroup(
+            id = "demo", code = "DEMO42", leaderId = if ("member" in kind) "demo-2" else me, mapId = Actions.map.id,
+            assignments = if (phase == "claiming") assignments.filterKeys { it == roles[0].id || it == roles.getOrNull(3)?.id } else assignments,
+            callSeq = 1, plan = plan, phase = phase,
+            claimUntil = iso(now + TeamLayouts.CLAIM_SECONDS * 1000), goAt = if (phase == "running") iso(now + if ("throw" in kind) 200.0 else 12_000.0) else null,
+        )
+        WebTeam.demo(g, members, me)
+        openPanel()
+    }
 
     private fun showCallIfHere() {
         val g = WebTeam.group ?: return
@@ -238,16 +286,20 @@ object TeamViews {
     }
 
     // ---- layout panel ----
+    // Full-screen and never scrolls: header, timer, then content that shrinks to fit (rows get
+    // shorter, the aim image scales down). Two columns on wide or landscape screens.
 
     private fun openPanel() {
         if (panel?.isConnected == true) { renderPanel(); return }
         shownPhase = ""
-        panel = Views.sheet("page") {
-            add("div", "bar") {
+        panel = Views.sheet("page lpanel") {
+            add("div", "lphead") {
                 button("✕", "icon") { hidePanel() }.setAttribute("aria-label", "Close")
-                panelTitle = add("h2", "grow", "Layout")
+                panelTitle = add("h2", "grow ell", "Layout")
+                panelPhase = add("span", "lphase")
+                panelCancel = add("span", "lpcancel")
             }
-            panelBody = add("div", "scroll team layout")
+            panelBody = add("div", "lpbody")
             unlocksSound()
         }
         renderPanel()
@@ -263,13 +315,13 @@ object TeamViews {
 
     private fun closePanel() {
         panel?.let { Views.close(it) }
-        panel = null; panelBody = null; panelTitle = null
+        panel = null; panelBody = null; panelTitle = null; panelPhase = null; panelCancel = null
     }
 
-    /** The 200 ms clock: runs while a layout exists, panel open or not, so finish/end still happen. */
+    /** The 100 ms clock: runs while a layout exists, panel open or not, so finish/end still happen. */
     private fun syncTick() {
         val want = WebTeam.group?.plan != null
-        if (want && tick == null) tick = window.setInterval({ onTick() }, 200)
+        if (want && tick == null) tick = window.setInterval({ onTick() }, TICK_MS)
         if (!want) { tick?.let { window.clearInterval(it) }; tick = null }
     }
 
@@ -310,7 +362,7 @@ object TeamViews {
         if (!first) return
         WebTeam.markSeen()
         while (Views.closeTop()) { }
-        panel = null; panelBody = null; panelTitle = null
+        panel = null; panelBody = null; panelTitle = null; panelPhase = null; panelCancel = null
         page = null; body = null
     }
 
@@ -322,132 +374,232 @@ object TeamViews {
         val plan = g?.plan
         val ph = WebTeam.phase()
         if (g == null || plan == null || ph == LayoutPhase.None) { closePanel(); return }
+        if (detSeq != g.callSeq) { detSeq = g.callSeq; detPick = null }
         shownPhase = phaseKey(ph)
         panelTitle?.textContent = plan.name
+        panelPhase?.textContent = when (ph) { is LayoutPhase.Claiming -> "Picking"; LayoutPhase.Ready -> "Ready"; else -> "Live" }
+        panelCancel?.let { c ->
+            c.clear()
+            if (WebTeam.isLeader) c.button("Cancel", "link") { cancel() }
+        }
         s.clear()
+        val left = s.add("div", "lpcol lpleft")
+        val right = s.add("div", "lpcol lpright")
         val me = WebTeam.myId
+        val mine = TeamLayouts.rolesOf(g, me)
+        var nodet = false
         when (ph) {
             is LayoutPhase.Claiming -> {
-                s.add("p", "big cd", if (ph.over) "Sharing out the rest…" else "Pick your position — ${ph.secondsLeft} s")
-                s.add("p", "muted", "Tap one to claim it. Tap yours again to give it back.")
+                timerBox(left, if (ph.over) "…" else "${ph.secondsLeft}", if (ph.over) "Sharing out the rest…" else "Pick your position")
+                left.add("p", "lhint ell", "Tap one to claim it. Tap yours again to give it back.")
+                val rows = right.add("div", "lrows")
                 plan.roles.forEachIndexed { i, r ->
                     val holder = TeamLayouts.holder(g, r, WebTeam.members)
-                    val mine = holder != null && holder.userId == me
-                    s.button("", if (mine) "row claim mine" else "row claim") {
+                    val held = holder != null && holder.userId == me
+                    rows.button("", if (held) "lrow claim mine" else "lrow claim") {
                         when {
                             ph.over -> {}
-                            mine -> WebTeam.claim(null, ::toast)
+                            held -> WebTeam.claim(null, ::toast)
                             holder == null -> WebTeam.claim(r.id, ::toast)
                             else -> toast("${holder.name} has that one")
                         }
                     }.apply {
                         roleLabel(this, i, r)
                         when {
-                            mine -> add("span", "who you", "you")
-                            holder != null -> add("span", "who", holder.name)
-                            else -> add("span", "btn small", "Claim")
+                            held -> add("span", "who you", "you")
+                            holder != null -> add("span", "who ell", holder.name)
+                            else -> add("span", "take", "Claim")
                         }
                     }
                 }
             }
             LayoutPhase.Ready -> {
-                val mine = TeamLayouts.rolesOf(g, me)
-                s.add("p", "big", if (mine.isEmpty()) "No util for you this time" else "Your position: " + mine.joinToString(" + ") { it.name })
-                holders(s, g, plan)
-                if (WebTeam.isLeader) s.button("Start", "btn primary start") { WebTeam.startLayout(::toast) }
-                else s.add("p", "muted", "Waiting for ${leaderName(g, "the leader")} to start")
+                left.add("p", "lmine", if (mine.isEmpty()) "No util for you this time" else "Your position: " + mine.joinToString(" + ") { it.name })
+                holders(left, g, plan)
+                if (WebTeam.isLeader) {
+                    left.add("label", "toggle lstag") {
+                        add("span", "grow") {
+                            add("span", "ell", "Staggered timers")
+                            add("small", "ell", if (staggered) "Each player counts down to their own throw." else "One timer, everyone throws together.")
+                        }
+                        val box = add("input") { setAttribute("type", "checkbox"); setAttribute("role", "switch") } as HTMLInputElement
+                        box.checked = staggered
+                        box.addEventListener("change", { staggered = box.checked; renderPanel() })
+                    }
+                    left.button("Start", "btn primary start") { WebTeam.startLayout(staggered, ::toast) }
+                } else left.add("p", "lhint ell", "Waiting for ${leaderName(g, "the leader")} to start")
+                if (mine.isNotEmpty()) details(right, g, null)
             }
             is LayoutPhase.Running -> {
-                s.add("div", "ltimer") {
-                    add("div", "lnum")
-                    add("div", "lname")
-                }
-                val mine = TeamLayouts.rolesOf(g, me)
-                if (mine.size > 1) for (r in mine) s.add("div", "trow") {
+                timerBox(left, "", "")
+                if (mine.size > 1 && plan.staggered) for (r in mine) left.add("div", "trow") {
                     setAttribute("data-id", r.id)
                     r.lineups.firstOrNull()?.let { l -> add("span", "dot") { style.background = l.grenade.color } }
-                    add("span", "grow", r.name)
+                    add("span", "grow ell", r.name)
                     add("span", "when")
                 }
-                if (mine.isEmpty()) s.add("p", "muted", "No util for you this time. Go with the team.")
+                if (mine.isEmpty()) left.add("p", "lhint", "No util for you this time. Go with the team.")
                 else {
-                    s.button(if (showDetails) "Hide details" else "Show details", "link") { showDetails = !showDetails; renderPanel() }
-                    if (showDetails) details(s, mine)
+                    left.button(if (showDetails) "Hide details" else "Show details", "link ldtoggle") { showDetails = !showDetails; renderPanel() }
+                    if (showDetails) details(right, g, ph) else nodet = true
                 }
-                updatePanel(g, ph)
             }
             LayoutPhase.None -> {}
         }
-        if (WebTeam.isLeader) s.add("div", "actions") { button("Cancel", "link") { cancel() } }
+        s.classList.toggle("split", right.firstChild != null)
+        if (right.firstChild == null) right.remove()
+        s.classList.toggle("nodet", nodet || (ph is LayoutPhase.Running && mine.isEmpty()))
+        s.classList.toggle("noimg", s.querySelector(".ldet") != null && s.querySelector(".ldimg") == null)
+        updatePanel(g, ph)
+        fit()
+    }
+
+    private fun timerBox(p: HTMLElement, num: String, name: String) {
+        p.add("div", "ltimer") {
+            add("div", "lnum", num)
+            add("div", "lname ell", name)
+        }
     }
 
     private fun roleLabel(row: HTMLElement, i: Int, r: CallRole) {
         r.lineups.firstOrNull()?.let { l -> row.add("span", "dot") { style.background = l.grenade.color } }
-        row.add("span", "grow", "${i + 1}. ${r.name}")
+        row.add("span", "grow ell", "${i + 1}. ${r.name}")
     }
 
-    private fun holders(s: HTMLElement, g: TeamGroup, plan: TeamCall) {
+    private fun holders(p: HTMLElement, g: TeamGroup, plan: TeamCall) {
+        val rows = p.add("div", "lrows")
         plan.roles.forEachIndexed { i, r ->
-            s.add("div", "member") {
+            rows.add("div", "lrow") {
                 roleLabel(this, i, r)
                 val h = TeamLayouts.holder(g, r, WebTeam.members)
-                add("span", "who", when { h == null -> "nobody"; h.userId == WebTeam.myId -> "you"; else -> h.name })
+                add("span", if (h?.userId == WebTeam.myId) "who you" else "who ell", when { h == null -> "nobody"; h.userId == WebTeam.myId -> "you"; else -> h.name })
             }
         }
     }
 
-    /** My positions' throws with the usual instructions, plus the step-by-step player. */
-    private fun details(s: HTMLElement, roles: List<CallRole>) {
-        for (r in roles) {
-            s.add("h4", "section", r.name)
-            if (r.lineups.size > 1 || r.lineups.any { it.image != null }) s.button("▶ Play step by step", "btn") {
-                ExecuteViews.player(r.name, null, ExecutePlan.steps(r.lineups, Actions.map.radar))
-            }
-            for (l in r.lineups) {
-                s.add("div", "head xhead") {
-                    add("span", "dot") { style.background = l.grenade.color }
-                    add("small", "kicker", l.grenade.label.uppercase())
+    /** Every throw I hold, in layout order, with its position. */
+    private fun myThrows(g: TeamGroup): List<Pair<CallRole, Lineup>> =
+        TeamLayouts.rolesOf(g, WebTeam.myId).flatMap { r -> r.lineups.map { r to it } }
+
+    /** Which throw to show when the player hasn't picked one: the first of the position due next. */
+    private fun autoThrow(g: TeamGroup, ph: LayoutPhase.Running?): Int {
+        val plan = g.plan ?: return 0
+        val throws = myThrows(g)
+        if (ph == null || !plan.staggered) return 0
+        val now = WebTeam.serverNowMs().toLong()
+        val next = throws.map { it.first }.distinct().map { it to TeamLayouts.dueMs(plan, it, ph.goAtMs) }
+            .sortedBy { it.second }.firstOrNull { now < it.second + THROW_SHOW_MS }?.first ?: return 0
+        return throws.indexOfFirst { it.first.id == next.id }.coerceAtLeast(0)
+    }
+
+    /**
+     * One of my throws, compact and without scrolling: spot, aim, technique chips, and the aim
+     * image, which is what shrinks to fit. Several throws: one at a time with 1/2 ‹ › controls.
+     */
+    private fun details(p: HTMLElement, g: TeamGroup, ph: LayoutPhase.Running?) {
+        val throws = myThrows(g)
+        if (throws.isEmpty()) return
+        val i = (detPick ?: autoThrow(g, ph)).coerceIn(0, throws.size - 1)
+        shownDet = i
+        val (role, l) = throws[i]
+        p.add("div", "ldet") {
+            add("div", "ldtop") {
+                add("span", "dot") { style.background = l.grenade.color }
+                add("span", "grow ell kicker", "${l.grenade.label.uppercase()} · ${role.name}")
+                if (throws.size > 1) {
+                    button("‹", "btn small") { detPick = (i - 1 + throws.size) % throws.size; renderPanel() }.setAttribute("aria-label", "Previous throw")
+                    add("span", "ldn", "${i + 1}/${throws.size}")
+                    button("›", "btn small") { detPick = (i + 1) % throws.size; renderPanel() }.setAttribute("aria-label", "Next throw")
                 }
-                s.add("h2", text = l.title)
-                s.add("p", "muted", "From ${l.fromName} to ${l.targetName}")
-                CardViews.instructions(s, l)
+                button("Step by step", "link small") {
+                    ExecuteViews.player(role.name, null, ExecutePlan.steps(listOf(l), Actions.map.radar))
+                }
             }
+            val radar = Actions.map.radar
+            val lower = radar.hasLowerLevel && l.fromLevel(radar) == Level.LOWER
+            add("b", "ldspot ell", "Go to ${l.fromName}" + if (lower) " (lower level)" else "")
+            l.positionHint?.takeIf { it.isNotBlank() }?.let { add("p", "ldhint clamp2", it) }
+            add("p", "ldaim clamp3", "Aim: ${l.aim.description}")
+            add("div", "ldchips") {
+                for (c in listOf(l.stance.label, l.movement.label, l.click.short)) add("span", "lchip", c)
+            }
+            l.image?.let { path -> add("div", "ldimg") { Views.screenshot(this, path) } }
         }
+    }
+
+    private val Click.short get() = when (this) { Click.LEFT -> "Left click"; Click.RIGHT -> "Right click"; Click.BOTH -> "Left + right" }
+
+    /** Shrinks the rows to the space they have, so ten positions fit without scrolling. */
+    private fun fit() {
+        val s = panelBody ?: return
+        val lists = s.querySelectorAll(".lrows")
+        for (k in 0 until lists.length) {
+            val list = lists.item(k) as HTMLElement
+            val n = list.childElementCount.coerceAtLeast(1)
+            val rowH = minOf(ROW_MAX_PX, list.clientHeight.toDouble() / n)
+            list.style.setProperty("--rf", "${(rowH * 0.42).coerceIn(11.0, 17.0)}px")
+        }
+        (s.querySelector(".ltimer") as? HTMLElement)?.let(::fitTimer)
+    }
+
+    /** Timer digits as big as the box allows, by height and by width. */
+    private fun fitTimer(box: HTMLElement) {
+        val num = box.querySelector(".lnum") as? HTMLElement ?: return
+        val name = box.querySelector(".lname") as? HTMLElement
+        num.style.fontSize = "100px"
+        val textW = num.offsetWidth.coerceAtLeast(1)
+        val h = box.clientHeight - (name?.offsetHeight ?: 0) - 16
+        val w = box.clientWidth - 28
+        val size = minOf(h * 0.95, w * 100.0 / textW, 260.0).coerceAtLeast(20.0)
+        num.style.fontSize = "${size.toInt()}px"
     }
 
     /** Ticks the claim countdown and the running timer without rebuilding the panel. */
     private fun updatePanel(g: TeamGroup, ph: LayoutPhase) {
         val s = panelBody ?: return
         val plan = g.plan ?: return
+        val box = s.querySelector(".ltimer") as? HTMLElement
+        val num = box?.querySelector(".lnum") as? HTMLElement
+        val name = box?.querySelector(".lname") as? HTMLElement
+        fun show(n: String, label: String, now: Boolean) {
+            if (box == null || num == null || name == null) return
+            val resize = num.textContent?.length != n.length
+            num.textContent = n
+            name.textContent = label
+            box.classList.toggle("now", now)
+            if (resize) fitTimer(box)
+        }
         when (ph) {
-            is LayoutPhase.Claiming -> if (!ph.over) (s.querySelector(".cd") as? HTMLElement)?.textContent = "Pick your position — ${ph.secondsLeft} s"
+            is LayoutPhase.Claiming -> if (!ph.over) show("${ph.secondsLeft}", "Pick your position", false)
             is LayoutPhase.Running -> {
-                val box = s.querySelector(".ltimer") as? HTMLElement ?: return
-                val num = box.querySelector(".lnum") as HTMLElement
-                val name = box.querySelector(".lname") as HTMLElement
                 val now = WebTeam.serverNowMs().toLong()
                 val mine = TeamLayouts.rolesOf(g, WebTeam.myId)
                 if (mine.isEmpty()) {
                     val left = TeamLayouts.secondsLeft(ph.goAtMs, now)
-                    num.textContent = if (left > 0) "$left" else "GO!"
-                    name.textContent = "Team timer"
-                    box.classList.toggle("now", left == 0)
+                    show(if (left > 0) "$left" else "GO!", if (plan.staggered) "Team timer" else "Everyone throws together", left == 0)
                     return
                 }
                 val dues = mine.map { it to TeamLayouts.dueMs(plan, it, ph.goAtMs) }.sortedBy { it.second }
+                var fire = false
                 for ((r, due) in dues) {
                     val left = TeamLayouts.secondsLeft(due, now)
                     val key = "${g.callSeq}:${r.id}"
                     if (left > 0) armed += key
-                    else if (key in armed && beeped.add(key)) { Sound.beep(); Sound.vibrate(400) }
+                    else if (key in armed && beeped.add(key)) fire = true
                     (s.querySelector("[data-id=\"${r.id}\"] .when") as? HTMLElement)?.textContent = if (left > 0) "in $left s" else "THROW!"
+                }
+                if (fire) { Sound.beep(); Sound.vibrate(400) }
+                if (!plan.staggered) {
+                    val left = TeamLayouts.secondsLeft(ph.goAtMs, now)
+                    show(if (left > 0) "$left" else "THROW!", "Everyone throws together", left == 0)
+                    return
                 }
                 // "THROW!" stays up a moment before the next position's countdown takes over.
                 val (cur, due) = dues.firstOrNull { now < it.second + THROW_SHOW_MS } ?: dues.last()
                 val left = TeamLayouts.secondsLeft(due, now)
-                num.textContent = if (left > 0) "$left" else "THROW!"
-                name.textContent = cur.name
-                box.classList.toggle("now", left == 0)
+                show(if (left > 0) "$left" else "THROW!", cur.name, left == 0)
+                // The details follow the next throw unless the player picked one.
+                if (detPick == null && showDetails && s.querySelector(".ldet") != null && autoThrow(g, ph) != shownDet) renderPanel()
             }
             else -> {}
         }
@@ -465,4 +617,6 @@ object TeamViews {
 
     private const val RETRY_MS = 3000.0
     private const val THROW_SHOW_MS = 1500L
+    private const val TICK_MS = 100
+    private const val ROW_MAX_PX = 48.0
 }

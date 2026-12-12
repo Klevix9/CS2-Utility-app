@@ -3,6 +3,7 @@ package app.cs2lineups
 import android.content.Context
 import android.media.AudioManager
 import android.media.ToneGenerator
+import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.Vibrator
 import androidx.compose.runtime.getValue
@@ -54,6 +55,11 @@ class Team private constructor(private val context: Context, account: Account) {
 
     /** Server clock minus phone clock. */
     private var clockOffsetMs = 0L
+
+    private var clockJob: Job? = null
+    /** When the clock was last lined up (elapsedRealtime), and for which call. */
+    private var clockSyncedAt = Long.MIN_VALUE / 2
+    private var clockSyncedSeq = -1
 
     /** Current time on the server's clock. */
     fun serverNowMs() = System.currentTimeMillis() + clockOffsetMs
@@ -133,8 +139,10 @@ class Team private constructor(private val context: Context, account: Account) {
         }
     }
 
-    /** Leader: start the synced countdown once everyone has a position. */
-    suspend fun startLayout(): Unit = action { group?.let { sync!!.startLayout(it.id); refresh() } }
+    /** Leader: start the synced countdown once everyone has a position; [staggered] false = one shared timer. */
+    suspend fun startLayout(staggered: Boolean = true): Unit = action {
+        group?.let { sync!!.startLayout(it.id, staggered); refresh() }
+    }
 
     private var finishingSeq = -1
     private var endingGoAt: String? = null
@@ -147,7 +155,14 @@ class Team private constructor(private val context: Context, account: Account) {
         scope.launch {
             // This phone's clock may run a little ahead of the server's: retry until it agrees.
             repeat(5) {
-                runCatching { sync!!.finishClaims(g.id) }
+                // Latest claims and members, so nearby throws go to the same player.
+                runCatching { refresh() }
+                val cur = group
+                if (cur == null || cur.id != g.id || cur.callSeq != g.callSeq || cur.phase != "claiming") return@launch
+                val handout = cur.plan?.let { plan ->
+                    runCatching { TeamLayouts.distribute(plan, cur.assignments, members.map { it.userId }) }.getOrNull()
+                }
+                runCatching { sync!!.finishClaims(g.id, handout) }
                 runCatching { refresh() }
                 val now = group
                 if (now == null || now.id != g.id || now.callSeq != g.callSeq || now.phase != "claiming") return@launch
@@ -216,7 +231,7 @@ class Team private constructor(private val context: Context, account: Account) {
         val switching = group?.id != groupId
         prefs.edit().putString("groupId", groupId).apply()
         if (switching) seenSeq = Int.MAX_VALUE // no buzz on the first load
-        sync?.let { s -> runCatching { clockOffsetMs = s.clockOffsetMs() } }
+        resyncClock()
         refresh()
         if (switching) group?.let { g ->
             val stored = prefs.getInt("seen_${g.id}", -1)
@@ -235,6 +250,7 @@ class Team private constructor(private val context: Context, account: Account) {
             launch { s.changes(gid).catch { }.collect { runCatching { refresh() } } }
             while (isActive) {
                 runCatching { refresh() }
+                if (SystemClock.elapsedRealtime() - clockSyncedAt >= CLOCK_RESYNC_MS) resyncClock()
                 checkLayout()
                 // Every second while a layout is called, so claims and phase changes show up promptly.
                 var waited = 0L
@@ -258,6 +274,19 @@ class Team private constructor(private val context: Context, account: Account) {
         group = g
         members = m
         if (!wasNew && hasNewCall) buzz()
+        // A new layout was called: line the clock up again before everyone counts down.
+        if (g.phase == "claiming" && g.callSeq != clockSyncedSeq) {
+            clockSyncedSeq = g.callSeq
+            resyncClock()
+        }
+    }
+
+    /** Measure the server clock again in the background (one measurement at a time). */
+    private fun resyncClock() {
+        val s = sync ?: return
+        if (clockJob?.isActive == true) return
+        clockSyncedAt = SystemClock.elapsedRealtime()
+        clockJob = scope.launch { runCatching { clockOffsetMs = s.clockOffsetMs() } }
     }
 
     private fun clear() {
@@ -286,6 +315,7 @@ class Team private constructor(private val context: Context, account: Account) {
     companion object {
         private const val POLL_MS = 20_000L
         private const val FAST_POLL_MS = 1_000L
+        private const val CLOCK_RESYNC_MS = 60_000L
 
         @Volatile private var instance: Team? = null
 

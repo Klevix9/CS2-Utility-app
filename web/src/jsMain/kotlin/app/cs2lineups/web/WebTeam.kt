@@ -1,5 +1,6 @@
 package app.cs2lineups.web
 
+import app.cs2lineups.core.ClockSync
 import app.cs2lineups.core.LayoutPhase
 import app.cs2lineups.core.TeamCall
 import app.cs2lineups.core.TeamGroup
@@ -24,7 +25,7 @@ import kotlin.js.console
 
 /**
  * The player's team group on the web: same server and rules as the Android app (supabase/groups.sql).
- * While the page is visible it re-reads the group every few seconds (every second during a layout),
+ * While the page is visible it re-reads the group every few seconds (twice a second during a layout),
  * which is how calls, claims and phase changes arrive.
  */
 object WebTeam {
@@ -34,7 +35,8 @@ object WebTeam {
 
     var group: TeamGroup? = null; private set
     var members: List<TeamMember> = emptyList(); private set
-    val myId get() = Supa.userId
+    val myId get() = demoId ?: Supa.userId
+    private var demoId: String? = null
     var busy = false; private set
     private var clockOffsetMs = 0.0
 
@@ -62,12 +64,20 @@ object WebTeam {
     private var timer: Int? = null
     private var timerMs = 0
     private var refreshing = false
+    private var lastSyncMs = 0.0
+    private var syncedSeq = -1
 
     fun start() {
         if (!enabled || groupId == null) return
         scope.launch { runCatching { syncClock(); refresh() } }
         poll()
         document.addEventListener("visibilitychange", { poll() })
+    }
+
+    /** Debug only: shows [g] as my group without a server (no polling, no clock sync). */
+    internal fun demo(g: TeamGroup, m: List<TeamMember>, me: String) {
+        demoId = me; group = g; members = m
+        onChange()
     }
 
     private fun poll() {
@@ -144,13 +154,32 @@ object WebTeam {
         }
     }
 
-    /** Leader: starts the countdown once everyone has a position. */
-    fun startLayout(onError: (String) -> Unit) = act(onError) {
-        group?.let { Supa.rpc("start_layout", buildJsonObject { put("p_group", it.id) }); refresh() }
+    /** Leader: starts the countdown once everyone has a position; [staggered] false = one shared timer. */
+    fun startLayout(staggered: Boolean, onError: (String) -> Unit) = act(onError) {
+        group?.let { Supa.rpc("start_layout", buildJsonObject { put("p_group", it.id); put("p_staggered", staggered) }); refresh() }
     }
 
-    /** Any member, once the claim window is over: shares out free positions. Safe to repeat. */
-    fun finishClaims() = quiet("finish_claims")
+    /**
+     * Any member, once the claim window is over: shares out free positions. Safe to repeat.
+     * Sends our proximity-aware handout (built from the freshest claims); the server checks it.
+     */
+    fun finishClaims() {
+        if (group == null) return
+        scope.launch {
+            try {
+                runCatching { refresh() }
+                val g = group ?: return@launch
+                val plan = g.plan ?: return@launch
+                if (g.phase != "claiming") return@launch
+                val handout = TeamLayouts.distribute(plan, g.assignments, members.map { it.userId })
+                Supa.rpc("finish_claims", buildJsonObject {
+                    put("p_group", g.id)
+                    put("p_assignments", JsonObject(handout.mapValues { JsonPrimitive(it.value) }))
+                })
+                refresh()
+            } catch (e: Throwable) { console.warn("Team finish_claims:", e.toString()) }
+        }
+    }
 
     /** Any member, after the last util: clears the layout for everyone. */
     fun endLayout() = quiet("end_layout")
@@ -176,10 +205,28 @@ object WebTeam {
         if (hasNewCall) onNewCall()
     }
 
+    /**
+     * Lines our clock up with the server's: 5 round trips, the first dropped (it pays for the
+     * connection setup), offset from the quickest of the rest.
+     */
     private suspend fun syncClock() {
-        val before = Date.now()
-        val server = Supa.parseTime(Supa.decode(Supa.rpc("server_time")).jsonPrimitive.content)
-        clockOffsetMs = server - (before + Date.now()) / 2
+        lastSyncMs = Date.now()
+        val samples = (0 until CLOCK_SAMPLES).map {
+            val before = Date.now()
+            val server = Supa.parseTime(Supa.decode(Supa.rpc("server_time")).jsonPrimitive.content)
+            ClockSync.Sample(before, server, Date.now())
+        }.drop(1)
+        ClockSync.offset(samples)?.let { clockOffsetMs = it }
+        lastSyncMs = Date.now()
+    }
+
+    /** Resyncs on each new call and every minute while in a group with the page visible. */
+    private fun resyncIfDue(g: TeamGroup) {
+        val newCall = g.phase == "claiming" && g.callSeq != syncedSeq
+        if (!newCall && Date.now() - lastSyncMs < RESYNC_MS) return
+        syncedSeq = g.callSeq
+        lastSyncMs = Date.now()
+        scope.launch { runCatching { syncClock() }.onFailure { console.warn("Team clock:", it.toString()) } }
     }
 
     private suspend fun refresh(quiet: Boolean = false) {
@@ -194,6 +241,7 @@ object WebTeam {
         val wasNew = hasNewCall
         val changed = g != group || m != members
         group = g; members = m
+        resyncIfDue(g)
         if (timer != null && timerMs != pollMs()) poll()
         if (changed) onChange()
         if (!quiet && !wasNew && hasNewCall) {
@@ -236,5 +284,7 @@ object WebTeam {
     }
 
     private const val POLL_MS = 3000
-    private const val FAST_POLL_MS = 1000
+    private const val FAST_POLL_MS = 500
+    private const val CLOCK_SAMPLES = 5
+    private const val RESYNC_MS = 60_000.0
 }
