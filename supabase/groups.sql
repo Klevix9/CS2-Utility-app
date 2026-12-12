@@ -209,7 +209,7 @@ grant execute on function public.call_execute(uuid, text, text, jsonb) to authen
 
 -- ---------------------------------------------------------------------------------------
 -- Layout calls: the captain sends a layout (p_plan: name, source, roles[{id, name, lineups,
--- offset}], countdown). Everyone gets 5 seconds to claim a position; then any member's app
+-- offset}], countdown, staggered). Everyone gets 7 seconds to claim a position; then any member's app
 -- calls finish_claims, which hands the rest out at random. The captain starts the timer:
 -- go_at is when the last util is due; earlier throws count down to go_at + their offset.
 -- When it's over, any member's app calls end_layout and the group is back to idle.
@@ -231,7 +231,7 @@ begin
   update public.groups
     set map_id = p_map, execute_id = p_plan ->> 'source', plan = p_plan,
         assignments = '{}'::jsonb, phase = 'claiming',
-        claim_until = now() + interval '5 seconds', go_at = null, call_seq = call_seq + 1
+        claim_until = now() + interval '7 seconds', go_at = null, call_seq = call_seq + 1
     where id = p_group;
 end $$;
 
@@ -265,15 +265,20 @@ begin
   update public.groups set assignments = a where id = p_group;
 end $$;
 
--- Member: once the window has closed, give every free position to a player without one
--- (random), and any still left to the players with the fewest (random). Safe to call twice.
-create or replace function public.finish_claims(p_group uuid) returns void
+-- Member: once the window has closed, hand out the free positions. The app sends its pick in
+-- p_assignments (core TeamLayouts.distribute: nearby throws go to the same player). It's used
+-- only if it covers every position with players still here and keeps every claim; otherwise
+-- free positions go at random to players without one, then to those with the fewest.
+-- Safe to call twice: the first call wins.
+drop function if exists public.finish_claims(uuid);
+create or replace function public.finish_claims(p_group uuid, p_assignments jsonb default null) returns void
 language plpgsql security definer set search_path = '' as $$
 declare
   g public.groups;
   a jsonb := '{}'::jsonb;
   r record;
   pick uuid;
+  ok boolean;
 begin
   if not public.is_group_member(p_group) then raise exception 'Not in that group'; end if;
   select * into g from public.groups where id = p_group for update;
@@ -282,20 +287,32 @@ begin
   select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb) into a
     from jsonb_each_text(g.assignments) e
     where exists (select 1 from public.group_members m where m.group_id = p_group and m.user_id::text = e.value);
-  for r in select x ->> 'id' as id from jsonb_array_elements(g.plan -> 'roles') with ordinality t(x, i)
-           where not (a ? (x ->> 'id')) order by random() loop
-    select m.user_id into pick from public.group_members m
-      where m.group_id = p_group
-      order by (select count(*) from jsonb_each_text(a) e where e.value = m.user_id::text), random()
-      limit 1;
-    exit when pick is null;
-    a := a || jsonb_build_object(r.id, pick::text);
-  end loop;
+  ok := p_assignments is not null and jsonb_typeof(p_assignments) = 'object'
+    and not exists (select 1 from jsonb_array_elements(g.plan -> 'roles') x
+                    where not exists (select 1 from public.group_members m
+                                      where m.group_id = p_group and m.user_id::text = p_assignments ->> (x ->> 'id')))
+    and not exists (select 1 from jsonb_each_text(a) e where p_assignments ->> e.key is distinct from e.value);
+  if ok then
+    select jsonb_object_agg(x ->> 'id', p_assignments ->> (x ->> 'id')) into a
+      from jsonb_array_elements(g.plan -> 'roles') x;
+  else
+    for r in select x ->> 'id' as id from jsonb_array_elements(g.plan -> 'roles') x
+             where not (a ? (x ->> 'id')) order by random() loop
+      select m.user_id into pick from public.group_members m
+        where m.group_id = p_group
+        order by (select count(*) from jsonb_each_text(a) e where e.value = m.user_id::text), random()
+        limit 1;
+      exit when pick is null;
+      a := a || jsonb_build_object(r.id, pick::text);
+    end loop;
+  end if;
   update public.groups set assignments = a, phase = 'ready', call_seq = call_seq + 1 where id = p_group;
 end $$;
 
--- Captain only: start the synced timer. go_at = when the last util is due.
-create or replace function public.start_layout(p_group uuid) returns void
+-- Captain only: start the synced timer. go_at = when the last util is due. p_staggered false =
+-- one shared timer for everyone (saved in plan.staggered so every app counts the same way).
+drop function if exists public.start_layout(uuid);
+create or replace function public.start_layout(p_group uuid, p_staggered boolean default true) returns void
 language plpgsql security definer set search_path = '' as $$
 declare
   g public.groups;
@@ -306,7 +323,8 @@ begin
   if g.phase is distinct from 'ready' then raise exception 'Positions are not set yet'; end if;
   secs := least(greatest(coalesce((g.plan ->> 'countdown')::int, 10), 3), 60);
   update public.groups
-    set phase = 'running', go_at = now() + make_interval(secs => secs), call_seq = call_seq + 1
+    set phase = 'running', go_at = now() + make_interval(secs => secs), call_seq = call_seq + 1,
+        plan = jsonb_set(plan, '{staggered}', to_jsonb(coalesce(p_staggered, true)))
     where id = p_group;
 end $$;
 
@@ -322,13 +340,13 @@ end $$;
 
 revoke execute on function public.call_layout(uuid, text, jsonb) from public, anon;
 revoke execute on function public.claim_role(uuid, text) from public, anon;
-revoke execute on function public.finish_claims(uuid) from public, anon;
-revoke execute on function public.start_layout(uuid) from public, anon;
+revoke execute on function public.finish_claims(uuid, jsonb) from public, anon;
+revoke execute on function public.start_layout(uuid, boolean) from public, anon;
 revoke execute on function public.end_layout(uuid) from public, anon;
 grant execute on function public.call_layout(uuid, text, jsonb) to authenticated;
 grant execute on function public.claim_role(uuid, text) to authenticated;
-grant execute on function public.finish_claims(uuid) to authenticated;
-grant execute on function public.start_layout(uuid) to authenticated;
+grant execute on function public.finish_claims(uuid, jsonb) to authenticated;
+grant execute on function public.start_layout(uuid, boolean) to authenticated;
 grant execute on function public.end_layout(uuid) to authenticated;
 
 -- Live updates: apps subscribe to their group's row; any change makes them re-read it.

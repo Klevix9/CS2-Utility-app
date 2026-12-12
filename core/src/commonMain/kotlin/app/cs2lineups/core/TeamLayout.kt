@@ -15,6 +15,8 @@ data class TeamCall(
     val roles: List<CallRole>,
     /** Seconds from Start until the last util is due. */
     val countdown: Int = TeamLayouts.DEFAULT_COUNTDOWN,
+    /** Captain's choice at Start: each position on its own offset (true) or one shared timer (false). */
+    val staggered: Boolean = true,
 )
 
 /** One position in a called layout, e.g. "Ticket booth smoke". Members claim these. */
@@ -40,7 +42,7 @@ sealed interface LayoutPhase {
 
 object TeamLayouts {
     /** Must match claim window in call_layout (groups.sql). */
-    const val CLAIM_SECONDS = 5
+    const val CLAIM_SECONDS = 7
     const val DEFAULT_COUNTDOWN = 10
     const val MIN_COUNTDOWN = 3
     const val MAX_COUNTDOWN = 60
@@ -88,6 +90,7 @@ object TeamLayouts {
 
     /** When [role] must be thrown: the latest role is due at [goAtMs], the others earlier by their offset. */
     fun dueMs(call: TeamCall, role: CallRole, goAtMs: Long): Long {
+        if (!call.staggered) return goAtMs
         val latest = call.roles.maxOfOrNull { it.offset } ?: 0.0
         return goAtMs - ((latest - role.offset) * 1000).toLong()
     }
@@ -126,4 +129,84 @@ object TeamLayouts {
         val s = if (n % 1.0 == 0.0) n.toInt().toString() else n.toString()
         return if (offset < 0) "$s s earlier" else "$s s later"
     }
+
+    /** Throw spots closer than this (world units, about 1.5 s of running) count as "nearby". */
+    const val NEAR = 400.0
+    /** Height difference that still counts as the same floor. */
+    private const val NEAR_Z = 150.0
+
+    /**
+     * Groups positions whose throw spots are near each other (chained: A near B near C is one group).
+     * Returns a group number per role id.
+     */
+    fun clusters(call: TeamCall): Map<String, Int> {
+        val roles = call.roles
+        val parent = IntArray(roles.size) { it }
+        fun find(i: Int): Int { var x = i; while (parent[x] != x) x = parent[x]; return x }
+        for (i in roles.indices) for (j in i + 1 until roles.size) {
+            val a = roles[i].lineups.firstOrNull() ?: continue
+            val b = roles[j].lineups.firstOrNull() ?: continue
+            val sameFloor = a.fromZ == null || b.fromZ == null || kotlin.math.abs(a.fromZ - b.fromZ) <= NEAR_Z
+            if (sameFloor && a.from.distanceTo(b.from) <= NEAR) parent[find(i)] = find(j)
+        }
+        return roles.withIndex().associate { (i, r) -> r.id to find(i) }
+    }
+
+    /**
+     * Hands out the positions nobody claimed. Claims by players still in the group are kept.
+     * When there are more throws than free players, a throw goes to the player who already has a
+     * throw from a nearby spot (if they can carry it), so one player does a whole spot's utility.
+     * Otherwise free players get one each, at random; the rest go to whoever has the fewest.
+     * [members] are user ids. [random] picks between equals.
+     */
+    fun distribute(
+        call: TeamCall,
+        claims: Map<String, String>,
+        members: List<String>,
+        random: kotlin.random.Random = kotlin.random.Random.Default,
+    ): Map<String, String> {
+        if (members.isEmpty()) return emptyMap()
+        val roleIds = call.roles.map { it.id }.toSet()
+        val out = claims.filter { (r, u) -> r in roleIds && u in members }.toMutableMap()
+        val cluster = clusters(call)
+        val byId = call.roles.associateBy { it.id }
+        fun held(u: String) = out.filterValues { it == u }.keys.mapNotNull { byId[it] }
+        fun canCarry(u: String, role: CallRole): Boolean {
+            val nades = held(u).flatMap { r -> r.lineups.map { it.grenade } } + role.lineups.map { it.grenade }
+            return nades.size <= CarryLimit.TOTAL && nades.groupingBy { it }.eachCount().all { (g, n) -> n <= CarryLimit.of(g) }
+        }
+        // Spots with a claim first, so their neighbours follow the claimer; then whole spots together.
+        val free = call.roles.filter { it.id !in out }
+            .groupBy { cluster.getValue(it.id) }.values.shuffled(random)
+            .sortedByDescending { group -> call.roles.any { cluster[it.id] == cluster[group[0].id] && it.id in out } }
+            .flatten()
+        for ((i, role) in free.withIndex()) {
+            val left = free.size - i
+            val idle = members.filter { held(it).isEmpty() }
+            val shortage = left > idle.size
+            val near = members.filter { u -> held(u).any { cluster[it.id] == cluster[role.id] } && canCarry(u, role) }
+            val pick = when {
+                (shortage || idle.isEmpty()) && near.isNotEmpty() -> near.shuffled(random).minBy { held(it).size }
+                idle.isNotEmpty() -> idle.random(random)
+                else -> {
+                    val ok = members.filter { canCarry(it, role) }.ifEmpty { members }
+                    ok.shuffled(random).minBy { held(it).size }
+                }
+            }
+            out[role.id] = pick
+        }
+        return out
+    }
+}
+
+/** Lines the phone's clock up with the server's from a few round trips. */
+object ClockSync {
+    /** One sample: phone time before the request, server time it answered, phone time after. */
+    data class Sample(val beforeMs: Double, val serverMs: Double, val afterMs: Double) {
+        val roundTrip get() = afterMs - beforeMs
+        val offset get() = serverMs - (beforeMs + afterMs) / 2
+    }
+
+    /** Server minus phone clock from the quickest round trip (the least skewed by network delay). */
+    fun offset(samples: List<Sample>): Double? = samples.minByOrNull { it.roundTrip }?.offset
 }

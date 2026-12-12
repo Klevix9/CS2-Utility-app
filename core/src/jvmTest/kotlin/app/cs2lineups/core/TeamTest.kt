@@ -177,4 +177,63 @@ class TeamTest {
         assertEquals(8, TeamLayouts.safeCountdown(call))
         assertEquals(10, TeamLayouts.safeCountdown(call.copy(countdown = 10)))
     }
+
+    private fun lineupAt(id: String, g: Grenade, x: Double, y: Double) =
+        dust2.lineups[0].copy(id = id, title = id, grenade = g, from = WorldPos(x, y), fromZ = null)
+
+    private val bSite = TeamCall("B", "x", listOf(
+        CallRole("short", "Short smoke", listOf(lineupAt("short", Grenade.SMOKE, 0.0, 0.0))),
+        CallRole("bench", "Bench molly", listOf(lineupAt("bench", Grenade.MOLOTOV, 150.0, 0.0))),
+        CallRole("window", "Window smoke", listOf(lineupAt("window", Grenade.SMOKE, 3000.0, 0.0))),
+        CallRole("apps", "Apps flash", listOf(lineupAt("apps", Grenade.FLASH, 3100.0, 100.0))),
+    ))
+
+    @Test
+    fun `with more throws than players, nearby throws go to the same player`() {
+        repeat(30) { seed ->
+            val a = TeamLayouts.distribute(bSite, emptyMap(), listOf("u1", "u2"), kotlin.random.Random(seed))
+            assertEquals(4, a.size)
+            assertEquals(a["short"], a["bench"], "seed $seed")
+            assertEquals(a["window"], a["apps"], "seed $seed")
+            assertTrue(a["short"] != a["window"], "seed $seed")
+        }
+    }
+
+    @Test
+    fun `claims are kept and a claimer gets the throws next to theirs`() {
+        val a = TeamLayouts.distribute(bSite, mapOf("apps" to "u2", "x" to "u1"), listOf("u1", "u2"), kotlin.random.Random(1))
+        assertEquals("u2", a["apps"]); assertEquals("u2", a["window"])
+        assertEquals("u1", a["short"]); assertEquals("u1", a["bench"])
+    }
+
+    @Test
+    fun `enough players means one throw each even when spots are close`() {
+        val a = TeamLayouts.distribute(bSite, emptyMap(), listOf("u1", "u2", "u3", "u4", "u5"), kotlin.random.Random(3))
+        assertEquals(4, a.values.toSet().size)
+    }
+
+    @Test
+    fun `carry limits stop one player getting two smokes from one spot`() {
+        val two = bSite.copy(roles = listOf(
+            CallRole("s1", "S1", listOf(lineupAt("s1", Grenade.SMOKE, 0.0, 0.0))),
+            CallRole("s2", "S2", listOf(lineupAt("s2", Grenade.SMOKE, 50.0, 0.0))),
+            CallRole("f1", "F1", listOf(lineupAt("f1", Grenade.FLASH, 60.0, 0.0))),
+        ))
+        repeat(20) { seed ->
+            val a = TeamLayouts.distribute(two, emptyMap(), listOf("u1", "u2"), kotlin.random.Random(seed))
+            assertTrue(a["s1"] != a["s2"], "seed $seed")
+        }
+    }
+
+    @Test
+    fun `one shared timer puts every position at go`() {
+        val call = bSite.copy(roles = bSite.roles.mapIndexed { i, r -> r.copy(offset = -i.toDouble()) }, staggered = false)
+        assertTrue(call.roles.all { TeamLayouts.dueMs(call, it, 5000) == 5000L })
+    }
+
+    @Test
+    fun `clock sync trusts the quickest round trip`() {
+        val s = listOf(ClockSync.Sample(0.0, 900.0, 1000.0), ClockSync.Sample(2000.0, 2550.0, 2100.0))
+        assertEquals(500.0, ClockSync.offset(s))
+    }
 }
