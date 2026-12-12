@@ -10,7 +10,7 @@ enum class UiMode {
     val label: String get() = if (this == PRO) "Pro" else "Beginner"
 
     companion object {
-        val DEFAULT = PRO
+        val DEFAULT = BEGINNER
         fun parse(s: String?): UiMode = entries.firstOrNull { it.key == s } ?: DEFAULT
     }
 }
@@ -44,7 +44,7 @@ object QuickPicks {
      * - a landing spot is picked: its throw spots, nearest to you first;
      * - else your position is set: lineups thrown from within [Targets.REACH] of you, nearest first
      *   (or the few nearest ones when none are that close);
-     * - else nothing (the screen shows landing spots instead).
+     * - else starter picks: one representative throw per landing cluster (recorded and easiest first).
      */
     fun cards(visible: List<Lineup>, me: WorldPos?, target: Target?, limit: Int = LIMIT): List<CueCard> {
         val picked: List<Pair<Lineup, Double?>> = when {
@@ -53,9 +53,31 @@ object QuickPicks {
                 val byDistance = visible.map { it to it.from.distanceTo(me) }.sortedBy { it.second }
                 byDistance.filter { it.second <= Targets.REACH }.ifEmpty { byDistance.take(3) }
             }
-            else -> emptyList()
+            visible.isEmpty() -> emptyList()
+            else -> Targets.group(visible)
+                .sortedWith(
+                    compareByDescending<Target> { g -> g.lineups.any { !it.placeholder } }
+                        .thenByDescending { it.lineups.size }
+                        .thenBy { it.name },
+                )
+                .mapNotNull { g -> g.lineups.minWithOrNull(starterOrder)?.let { it to null } }
         }
         return picked.take(limit).mapIndexed { i, (l, d) -> card(i + 1, l, d) }
+    }
+
+    private val starterOrder: Comparator<Lineup> = compareBy<Lineup>(
+        { it.placeholder },
+        { movementRank(it.movement) },
+        { if (it.stance == Stance.STAND) 0 else 1 },
+        { it.id },
+    )
+
+    private fun movementRank(m: Movement) = when (m) {
+        Movement.STILL -> 0
+        Movement.WALK -> 1
+        Movement.JUMP -> 2
+        Movement.RUN -> 3
+        Movement.RUN_JUMP -> 4
     }
 
     fun card(number: Int, l: Lineup, distance: Double? = null) = CueCard(

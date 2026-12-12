@@ -4,6 +4,8 @@ import app.cs2lineups.core.Cue
 import app.cs2lineups.core.CueCard
 import app.cs2lineups.core.QuickPicks
 import app.cs2lineups.core.Target
+import kotlinx.browser.document
+import org.w3c.dom.Element
 import org.w3c.dom.HTMLElement
 import org.w3c.dom.url.URL
 
@@ -12,12 +14,26 @@ object QuickViews {
     private const val AMBER = "#F0B54A"
     private const val TEAL = "#6FD3C7"
 
-    /** Header over the cards: the picked landing spot (with a way back), or "Near you". */
-    private fun header(p: HTMLElement, target: Target?, n: Int) {
+    /** Header over the cards: the picked landing spot (with a way back), "Near you", or "Quick picks". */
+    private fun header(p: HTMLElement, target: Target?, hasMe: Boolean, n: Int) {
         p.add("div", "head") {
             add("div", "grow") {
-                add("h3", text = target?.let { "${it.grenade.label} ${it.name}" } ?: "Near you")
-                add("small", text = if (target != null) "Pick where to throw from" else "$n throw${if (n == 1) "" else "s"} from around your spot")
+                add(
+                    "h3",
+                    text = when {
+                        target != null -> "${target.grenade.label} ${target.name}"
+                        hasMe -> "Near you"
+                        else -> "Quick picks"
+                    },
+                )
+                add(
+                    "small",
+                    text = when {
+                        target != null -> "Pick where to throw from"
+                        hasMe -> "$n throw${if (n == 1) "" else "s"} from around your spot"
+                        else -> "Tap the map where you are, or tap a landing spot"
+                    },
+                )
             }
             if (target != null) button("All spots", "link") { Actions.selectTarget(null) }
         }
@@ -25,24 +41,27 @@ object QuickViews {
 
     // ---- Pro ----
 
-    fun pro(p: HTMLElement, cards: List<CueCard>, target: Target?) {
-        header(p, target, cards.size)
+    fun pro(p: HTMLElement, cards: List<CueCard>, target: Target?, hasMe: Boolean) {
+        header(p, target, hasMe, cards.size)
+        val numbered = target != null || hasMe
         p.add("div", "cuegrid") {
-            cards.forEachIndexed { i, c -> cueCard(this, c, first = i == 0) }
+            cards.forEachIndexed { i, c -> cueCard(this, c, first = i == 0, numbered = numbered) }
         }
     }
 
-    private fun cueCard(parent: HTMLElement, c: CueCard, first: Boolean) {
+    private fun cueCard(parent: HTMLElement, c: CueCard, first: Boolean, numbered: Boolean) {
         val l = c.lineup
         parent.add("button", if (first) "cue first" else "cue") {
             setAttribute("type", "button")
             val bg = add("span", "cuebg")
-            l.image?.let { path ->
-                Store.loadImage(path).then { blob -> if (blob != null) bg.style.backgroundImage = "url(\"${URL.createObjectURL(blob)}\")" }
+            if (l.image != null) {
+                Store.loadImage(l.image!!).then { blob -> if (blob != null) bg.style.backgroundImage = "url(\"${URL.createObjectURL(blob)}\")" }
+            } else {
+                bg.appendChild(fallbackVisualCue(l.grenade.color))
             }
             add("span", "cuebody") {
                 add("span", "cuetop") {
-                    add("b", "cuetitle", "${c.number}. ${l.title}") { style.color = l.grenade.color }
+                    add("b", "cuetitle", if (numbered) "${c.number}. ${l.title}" else l.title) { style.color = l.grenade.color }
                     add("span", if (first) "tpill amber" else "tpill", c.pill)
                 }
                 if (l.placeholder) add("span", "untag", "Unrecorded")
@@ -53,9 +72,23 @@ object QuickViews {
         }
     }
 
+    /** Subtle tactical crosshair & trajectory motif when a lineup has no aim screenshot yet. */
+    private fun fallbackVisualCue(nadeColor: String): Element {
+        val ns = "http://www.w3.org/2000/svg"
+        fun svgEl(tag: String, vararg attrs: Pair<String, String>) = document.createElementNS(ns, tag).apply {
+            for ((k, v) in attrs) setAttribute(k, v)
+        }
+        return svgEl("svg", "viewBox" to "0 0 160 120", "preserveAspectRatio" to "xMidYMid slice", "class" to "cuefallback", "aria-hidden" to "true").apply {
+            appendChild(svgEl("circle", "cx" to "124", "cy" to "40", "r" to "32", "fill" to nadeColor, "fill-opacity" to "0.18"))
+            appendChild(svgEl("path", "d" to "M18,106 Q68,34 124,40", "fill" to "none", "stroke" to nadeColor, "stroke-opacity" to "0.35", "stroke-width" to "2", "stroke-dasharray" to "5 4"))
+            appendChild(svgEl("circle", "cx" to "124", "cy" to "40", "r" to "13", "fill" to "none", "stroke" to "#5DFF8A", "stroke-opacity" to "0.42", "stroke-width" to "1.5", "stroke-dasharray" to "3 2"))
+            appendChild(svgEl("path", "d" to "M106,40 H142 M124,22 V58", "stroke" to "#5DFF8A", "stroke-opacity" to "0.42", "stroke-width" to "1.5"))
+        }
+    }
+
     // ---- Beginner ----
 
-    fun beginner(p: HTMLElement, cards: List<CueCard>, pick: CueCard?, target: Target?, cueIndex: Int) {
+    fun beginner(p: HTMLElement, cards: List<CueCard>, pick: CueCard?, target: Target?, cueIndex: Int, hasMe: Boolean) {
         if (pick == null) {
             p.add("div", "guidecard") {
                 add("b", text = "Tap the map where you're standing")
@@ -65,7 +98,8 @@ object QuickViews {
             Views.targetList(p, hint = false)
             return
         }
-        if (target != null) header(p, target, cards.size)
+        if (target != null) header(p, target, hasMe, cards.size)
+        else if (!hasMe) p.add("p", "hint", "Starter throws · tap the map where you're standing for nearby ones")
         p.add("div", "situations") {
             for (c in cards) button("${c.number}. ${c.lineup.title}", if (c.lineup.id == pick.lineup.id) "sit on" else "sit") {
                 Actions.pickCard(c.lineup)

@@ -31,10 +31,24 @@ class QuickPicksTest {
     }
 
     @Test
-    fun `falls back to nearest few when nothing is in reach, and empty without position`() {
+    fun `falls back to nearest few when nothing is in reach, and returns starter picks without position`() {
         val all = listOf(l("x", 5000.0), l("y", 6000.0), l("z", 7000.0), l("w", 8000.0))
         assertEquals(listOf("x", "y", "z"), QuickPicks.cards(all, WorldPos(0.0, 0.0), null).map { it.lineup.id })
-        assertTrue(QuickPicks.cards(all, null, null).isEmpty())
+        val starters = QuickPicks.cards(all, null, null)
+        assertEquals(1, starters.size)
+        assertEquals(null, starters[0].distance)
+        assertTrue(QuickPicks.cards(emptyList(), null, null).isEmpty())
+    }
+
+    @Test
+    fun `starter picks prefer recorded and easier movement within a target group`() {
+        val all = listOf(
+            l("ph", 0.0, movement = Movement.STILL).copy(placeholder = true),
+            l("jmp", 0.0, movement = Movement.JUMP),
+            l("stl", 0.0, movement = Movement.STILL),
+        )
+        val starters = QuickPicks.cards(all, null, null)
+        assertEquals(listOf("stl"), starters.map { it.lineup.id })
     }
 
     @Test
@@ -59,9 +73,10 @@ class QuickPicksTest {
     }
 
     @Test
-    fun `ui mode parses with pro default`() {
+    fun `ui mode parses with beginner default`() {
         assertEquals(UiMode.BEGINNER, UiMode.parse("beginner"))
-        assertEquals(UiMode.PRO, UiMode.parse(null))
-        assertEquals(UiMode.PRO, UiMode.parse("junk"))
+        assertEquals(UiMode.PRO, UiMode.parse("pro"))
+        assertEquals(UiMode.BEGINNER, UiMode.parse(null))
+        assertEquals(UiMode.BEGINNER, UiMode.parse("junk"))
     }
 }

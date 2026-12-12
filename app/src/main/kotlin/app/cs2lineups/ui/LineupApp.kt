@@ -5,6 +5,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -97,10 +98,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalClipboardManager
@@ -211,7 +216,13 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
 
     // Grenade type for a new lineup: the only selected one, else smoke.
     val grenade = grenades.singleOrNull() ?: Grenade.SMOKE
-    val filter = LineupFilter(query = query, grenades = grenades, side = side, favouritesOnly = favouritesOnly)
+    val filter = LineupFilter(
+        query = query,
+        grenades = grenades,
+        side = side,
+        favouritesOnly = favouritesOnly,
+        includeUnrecorded = pro,
+    )
     val visible = filter.apply(repo.allLineups, repo.favourites)
     val targets = Targets.group(visible)
     val target = targets.firstOrNull { it.id == targetId }
@@ -405,7 +416,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
             // Beginner shows just one lineup's path once there is something to throw.
             val beginnerPath = if (!pro && browsing && cards.isNotEmpty()) selected ?: pick?.lineup else null
             // Pro from your position: trajectories to numbered markers. A picked landing spot keeps its numbered throw spots.
-            val proCards = if (pro && browsing && target == null) cards else emptyList()
+            val proCards = if (pro && browsing && me != null && target == null) cards else emptyList()
             val radarPane: @Composable (Modifier) -> Unit = { m ->
                 Box(m) {
                     EnhancedRadarView(
@@ -513,8 +524,17 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                 } else if (browsing && pro && cards.isNotEmpty()) {
                     CueGrid(
                         cards = cards,
-                        title = target?.let { "${it.grenade.label} ${it.name}" } ?: "Near you",
-                        subtitle = if (target != null) "Pick where to throw from" else "Throws from close to where you are",
+                        numbered = me != null || target != null,
+                        title = when {
+                            target != null -> "${target.grenade.label} ${target.name}"
+                            me != null -> "Near you"
+                            else -> "Quick picks"
+                        },
+                        subtitle = when {
+                            target != null -> "Pick where to throw from"
+                            me != null -> "Throws from close to where you are"
+                            else -> "Tap the map where you are, or tap a landing spot"
+                        },
                         onBack = if (target != null) ({ targetId = null }) else null,
                         loadImage = repo::loadImage,
                         onOpen = { selectedId = it.id },
@@ -525,6 +545,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                         cards = cards,
                         current = pick,
                         target = target,
+                        hasMe = me != null,
                         radar = map.radar,
                         loadImage = repo::loadImage,
                         onPick = { pickId = it.lineup.id },
@@ -733,6 +754,7 @@ private fun SearchField(value: String, onChange: (String) -> Unit, onClear: () -
 @Composable
 private fun CueGrid(
     cards: List<CueCard>,
+    numbered: Boolean,
     title: String,
     subtitle: String?,
     onBack: (() -> Unit)?,
@@ -760,18 +782,25 @@ private fun CueGrid(
         }
         items(cards.size, key = { cards[it].lineup.id }) { i ->
             val c = cards[i]
-            CueCardView(c, emphasised = i == 0, loadImage = loadImage, onClick = { onOpen(c.lineup) })
+            CueCardView(c, numbered = numbered, emphasised = i == 0, loadImage = loadImage, onClick = { onOpen(c.lineup) })
         }
     }
 }
 
 @Composable
-private fun CueCardView(c: CueCard, emphasised: Boolean, loadImage: (String) -> ImageBitmap?, onClick: () -> Unit) {
+private fun CueCardView(
+    c: CueCard,
+    numbered: Boolean,
+    emphasised: Boolean,
+    loadImage: (String) -> ImageBitmap?,
+    onClick: () -> Unit,
+) {
     val l = c.lineup
     val image = remember(l.image) { l.image?.let(loadImage) }
     val shape = RoundedCornerShape(12.dp)
     val amber = MaterialTheme.colorScheme.primary
     val teal = MaterialTheme.colorScheme.secondary
+    val nadeColor = l.grenade.color
     Box(
         Modifier
             .fillMaxWidth()
@@ -786,19 +815,45 @@ private fun CueCardView(c: CueCard, emphasised: Boolean, loadImage: (String) -> 
                 image, contentDescription = null, contentScale = ContentScale.Crop, alpha = 0.65f,
                 modifier = Modifier.matchParentSize(),
             )
-            Box(
-                Modifier.matchParentSize().background(
-                    Brush.verticalGradient(listOf(Color(0xB80E0D0B), Color(0xDB0E0D0B), Color(0xF20E0D0B))),
-                ),
-            )
+        } else {
+            // Subtle tactical crosshair & trajectory motif when no aim screenshot is bundled.
+            Canvas(Modifier.matchParentSize()) {
+                val reticle = Offset(size.width * 0.78f, size.height * 0.34f)
+                val radius = size.minDimension * 0.16f
+                drawCircle(nadeColor.copy(alpha = 0.16f), radius = radius * 2.2f, center = reticle)
+                val arc = Path().apply {
+                    moveTo(size.width * 0.12f, size.height * 0.88f)
+                    quadraticTo(size.width * 0.42f, size.height * 0.28f, reticle.x, reticle.y)
+                }
+                drawPath(
+                    arc,
+                    color = nadeColor.copy(alpha = 0.25f),
+                    style = Stroke(width = 1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f))),
+                )
+                val crossColor = Color(0xFF5DFF8A).copy(alpha = 0.32f)
+                val stroke = 1.5.dp.toPx()
+                drawCircle(
+                    crossColor,
+                    radius = radius,
+                    center = reticle,
+                    style = Stroke(width = stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 4f))),
+                )
+                drawLine(crossColor, Offset(reticle.x - radius * 1.4f, reticle.y), Offset(reticle.x + radius * 1.4f, reticle.y), strokeWidth = stroke)
+                drawLine(crossColor, Offset(reticle.x, reticle.y - radius * 1.4f), Offset(reticle.x, reticle.y + radius * 1.4f), strokeWidth = stroke)
+            }
         }
+        Box(
+            Modifier.matchParentSize().background(
+                Brush.verticalGradient(listOf(Color(0xB80E0D0B), Color(0xDB0E0D0B), Color(0xF20E0D0B))),
+            ),
+        )
         Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(verticalAlignment = Alignment.Top) {
                 Text(
-                    "${c.number}. ${l.title}",
+                    if (numbered) "${c.number}. ${l.title}" else l.title,
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
-                    color = l.grenade.color,
+                    color = nadeColor,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f).padding(end = 4.dp),
@@ -844,6 +899,7 @@ private fun BeginnerPane(
     cards: List<CueCard>,
     current: CueCard,
     target: Target?,
+    hasMe: Boolean,
     radar: Radar,
     loadImage: (String) -> ImageBitmap?,
     onPick: (CueCard) -> Unit,
@@ -861,6 +917,13 @@ private fun BeginnerPane(
                 Text("${target.grenade.label} ${target.name}", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                 TextButton(onClick = onBack) { Text("All spots") }
             }
+        } else if (!hasMe) {
+            Text(
+                "Starter throws · tap the map where you're standing for nearby ones",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 16.dp).padding(top = 4.dp),
+            )
         }
         Row(
             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp).padding(top = 6.dp),

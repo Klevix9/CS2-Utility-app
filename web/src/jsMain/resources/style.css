@@ -144,6 +144,7 @@ canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: none; borde
 .cue.first { border-color: var(--primary); }
 .cue:active { border-color: var(--primary); }
 .cuebg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .65; }
+.cuefallback { width: 100%; height: 100%; display: block; }
 .cuebody {
   position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 10px;
   background: linear-gradient(180deg, rgba(14,13,11,.72) 0%, rgba(14,13,11,.86) 55%, rgba(14,13,11,.95) 100%);

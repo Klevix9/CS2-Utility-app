@@ -216,7 +216,7 @@ object Views {
                 toggle(this, "Card view for instructions", "Shows each lineup as three panels: where to stand, where to aim, how to throw.", Store.cardLayout) {
                     Store.cardLayout = it; Actions.refresh()
                 }
-                toggle(this, "Show unrecorded lineups", "Lineups with an approximate spot and no aim screenshot yet.", Store.showUnrecorded) {
+                toggle(this, "Show unrecorded lineups", "Pro mode only: lineups with an approximate spot and no aim screenshot yet. Hidden in Beginner mode.", Store.showUnrecorded) {
                     Store.showUnrecorded = it; Actions.settingsChanged()
                 }
 

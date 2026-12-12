@@ -95,7 +95,7 @@ fun SettingsScreen(
                 }
                 Toggle(
                     "Show unrecorded lineups",
-                    "Lineups with an approximate spot and no aim screenshot yet.",
+                    "Pro mode only: lineups with an approximate spot and no aim screenshot yet. Hidden in Beginner mode.",
                     repo.showUnrecorded,
                 ) { repo.changeShowUnrecorded(it); onShowUnrecordedChanged() }
                 Toggle(

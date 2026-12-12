@@ -72,7 +72,13 @@ private object App {
             return map.lineups.filter { it.id !in replaced && (Store.showUnrecorded || !it.placeholder) } + userLineups
         }
 
-    val filter get() = LineupFilter(query = query, grenades = grenades, side = side, favouritesOnly = favouritesOnly)
+    val filter get() = LineupFilter(
+        query = query,
+        grenades = grenades,
+        side = side,
+        favouritesOnly = favouritesOnly,
+        includeUnrecorded = Store.uiMode != UiMode.BEGINNER,
+    )
     val visible get() = filter.apply(allLineups, favourites)
     val targets get() = Targets.group(visible)
     val target get() = targets.firstOrNull { it.id == targetId }
@@ -178,7 +184,7 @@ private object App {
             level = if (hasLower && browsing) shownLevel else null,
             highlighted = selected,
             // Pro: numbered trajectories for throws near you (a picked landing spot keeps its numbered throw spots).
-            cards = if (browsing && !beginner && target == null) cards else emptyList(),
+            cards = if (browsing && !beginner && me != null && target == null) cards else emptyList(),
             guide = if (browsing && beginner) pick?.lineup else null,
         )
         val panel = byId("panel")
@@ -186,8 +192,8 @@ private object App {
         when {
             selected != null -> Views.detail(panel, selected)
             !browsing -> Views.targetList(panel)
-            beginner -> QuickViews.beginner(panel, cards, pick, target, cueIndex)
-            cards.isNotEmpty() -> QuickViews.pro(panel, cards, target)
+            beginner -> QuickViews.beginner(panel, cards, pick, target, cueIndex, me != null)
+            cards.isNotEmpty() -> QuickViews.pro(panel, cards, target, me != null)
             else -> Views.targetList(panel)
         }
     }
