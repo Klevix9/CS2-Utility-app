@@ -51,8 +51,8 @@ small { display: block; font-size: 13px; color: var(--muted); }
   flex: none; min-height: 32px; padding: 4px 11px; border-radius: 16px; font-size: 12px; font-weight: 700; letter-spacing: .06em;
   border: 1px solid; margin: 0 2px;
 }
-.pill.pro { background: #4A3712; color: #FFDEA6; border-color: #F0B54A; }
-.pill.beginner { background: #1F3A36; color: #6FD3C7; border-color: rgba(111,211,199,.5); }
+.pill.advanced { background: #4A3712; color: #FFDEA6; border-color: #F0B54A; }
+.pill.simple { background: #1F3A36; color: #6FD3C7; border-color: rgba(111,211,199,.5); }
 
 /* Phone portrait: controls, map, list stacked. Wide (tablet/landscape): map left, the rest right. */
 main {
@@ -135,7 +135,7 @@ canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: none; borde
 .manage { margin-top: 20px; }
 .manage .section { margin-top: 0; }
 
-/* Pro: two-column cue cards, numbered like the radar markers. */
+/* Advanced: two-column cue cards, numbered like the radar markers. */
 .cuegrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 12px 12px; }
 .cue {
   position: relative; overflow: hidden; display: flex; min-height: 112px; padding: 0; text-align: left;
@@ -164,7 +164,7 @@ canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: none; borde
 .cueline .stand { color: #6FD3C7; }
 .cueline .aim { color: #FFDEA6; }
 
-/* Beginner: situation chips, then the cue HUD. */
+/* Simple: situation chips, then the cue HUD. */
 .situations { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; scrollbar-width: none; }
 .situations::-webkit-scrollbar { display: none; }
 .sit {

@@ -1,21 +1,26 @@
 package app.cs2lineups.core
 
-/** Which main screen to show: guided Beginner (one lineup, one cue at a time) or dense Pro (radar + cue grid). */
-enum class UiMode {
-    BEGINNER, PRO;
-
+/** Which main screen to show: Simple (curated easy lineups, one cue at a time) or Advanced (every lineup, radar + cue grid). */
+enum class UiMode(
     /** Stored pref value (`uiMode`). */
-    val key: String get() = name.lowercase()
-
-    val label: String get() = if (this == PRO) "Pro" else "Beginner"
+    val key: String,
+    val label: String,
+) {
+    SIMPLE("simple", "Simple"),
+    ADVANCED("advanced", "Advanced");
 
     companion object {
-        val DEFAULT = BEGINNER
-        fun parse(s: String?): UiMode = entries.firstOrNull { it.key == s } ?: DEFAULT
+        val DEFAULT = SIMPLE
+        /** Also reads the old "beginner" / "pro" values so existing installs keep their choice. */
+        fun parse(s: String?): UiMode = when (s) {
+            "simple", "beginner" -> SIMPLE
+            "advanced", "pro" -> ADVANCED
+            else -> DEFAULT
+        }
     }
 }
 
-/** One lineup as a compact card in the Pro grid / Beginner situation strip, numbered like its radar marker. */
+/** One lineup as a compact card in the Advanced grid / Simple situation strip, numbered like its radar marker. */
 data class CueCard(
     /** 1-based, matches the number drawn on the radar. */
     val number: Int,
@@ -30,7 +35,7 @@ data class CueCard(
     val distance: Double?,
 )
 
-/** One step of the Beginner cue HUD. */
+/** One step of the Simple cue HUD. */
 data class Cue(val kind: Kind, val title: String, val detail: String?) {
     enum class Kind(val label: String) { POSITION("POSITION"), AIM("AIM"), THROW("THROW"), TIP("TIP") }
 }
@@ -67,6 +72,7 @@ object QuickPicks {
 
     private val starterOrder: Comparator<Lineup> = compareBy<Lineup>(
         { it.placeholder },
+        { !isForgiving(it) },
         { movementRank(it.movement) },
         { if (it.stance == Stance.STAND) 0 else 1 },
         { it.id },
@@ -78,6 +84,40 @@ object QuickPicks {
         Movement.JUMP -> 2
         Movement.RUN -> 3
         Movement.RUN_JUMP -> 4
+    }
+
+    /** Throws per landing spot kept in Simple mode. */
+    const val SIMPLE_PER_SPOT = 2
+
+    /** Note/aim phrases that mean a throw needs exact timing, alignment or extra steps. */
+    private val HARD_PHRASES = listOf(
+        "precise", "pixel", "release", "full-screen", "hold \"", "crouch-jump",
+        "move back", "move left", "move right", "move until", "move to",
+    )
+
+    private fun text(l: Lineup) = ((l.notes ?: "") + " " + l.aim.description).lowercase()
+
+    private fun isForgiving(l: Lineup) = "forgiving" in text(l)
+
+    /** Recorded, thrown standing/walking/jumping (no run or run-jump timing), and not marked pixel-perfect. */
+    fun isEasy(l: Lineup): Boolean =
+        !l.placeholder &&
+            l.movement != Movement.RUN && l.movement != Movement.RUN_JUMP &&
+            HARD_PHRASES.none { it in text(l) }
+
+    /**
+     * Simple mode's lineups (ids): for every landing spot more than one lineup goes to
+     * (the common, important ones), up to [SIMPLE_PER_SPOT] easy throws, most forgiving first.
+     * [keep] lineups (your own, favourites) are always in. Grouped over the whole map so
+     * filters don't change what counts as important.
+     */
+    fun simpleSet(all: List<Lineup>, keep: (Lineup) -> Boolean = { false }): Set<String> {
+        val out = all.filter(keep).mapTo(mutableSetOf()) { it.id }
+        for (spot in Targets.group(all)) {
+            if (spot.lineups.size < 2) continue
+            spot.lineups.filter(::isEasy).sortedWith(starterOrder).take(SIMPLE_PER_SPOT).forEach { out += it.id }
+        }
+        return out
     }
 
     fun card(number: Int, l: Lineup, distance: Double? = null) = CueCard(
@@ -111,7 +151,7 @@ object QuickPicks {
         return parts.joinToString("·")
     }
 
-    /** Big one-word labels for the Beginner Stance / Move / Click tiles. */
+    /** Big one-word labels for the Simple Stance / Move / Click tiles. */
     fun stanceWord(l: Lineup) = if (l.stance == Stance.CROUCH) "CROUCH" else "STAND"
     fun moveWord(l: Lineup) = when (l.movement) {
         Movement.STILL -> "STILL"
@@ -130,7 +170,7 @@ object QuickPicks {
     fun tag(l: Lineup) = stanceWord(l).lowercase().replaceFirstChar { it.uppercase() } + " · " +
         moveWord(l).lowercase().replaceFirstChar { it.uppercase() }
 
-    /** The Beginner cue sequence: go to the spot, aim, throw, then the tip if any. Same text as [LineupSteps]. */
+    /** The Simple cue sequence: go to the spot, aim, throw, then the tip if any. Same text as [LineupSteps]. */
     fun cues(l: Lineup, radar: Radar? = null): List<Cue> =
         LineupSteps.of(l, radar).mapIndexed { i, s ->
             val kind = when (i) {

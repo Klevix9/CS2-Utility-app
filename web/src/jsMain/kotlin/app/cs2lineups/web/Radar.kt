@@ -35,9 +35,9 @@ class RadarScene(
     val draft: List<WorldPos>,
     val level: Level?,
     val highlighted: Lineup?,
-    /** Pro mode: lineups drawn as numbered trajectories (from → landing spot), tap a number to open it. */
+    /** Lineups near you drawn as numbered trajectories (from → landing spot), tap a number to open it. */
     val cards: List<CueCard> = emptyList(),
-    /** Beginner mode: the one lineup to walk through, drawn as a "Stand here" → "Lands: …" path. */
+    /** Simple mode: the picked lineup, drawn as a "Stand here" → "Lands: …" path. */
     val guide: Lineup? = null,
 )
 
@@ -139,13 +139,11 @@ class Radar(
     private fun tap(o: Pair<Double, Double>) {
         val s = scene ?: return
         val world = RadarProjection(s.map.radar).toWorld((o.first - panX) / zoom / size, (o.second - panY) / zoom / size)
-        if (s.picking || s.guide != null) { onMapTap(world); return }
+        if (s.picking) { onMapTap(world); return }
         fun dist(p: WorldPos) = at(s, p).let { hypot(it.first - o.first, it.second - o.second) }
         if (s.cards.isNotEmpty()) {
             fun d(m: Marker) = hypot(m.x - o.first, m.y - o.second)
-            val hit = markers.minByOrNull(::d)?.takeIf { d(it) <= HIT }
-            if (hit != null) onOptionTap(hit.card.lineup) else onMapTap(world)
-            return
+            markers.minByOrNull(::d)?.takeIf { d(it) <= HIT }?.let { onOptionTap(it.card.lineup); return }
         }
         val option = s.options.filter { onLevel(s, it) }.minByOrNull { dist(it.from) }?.takeIf { dist(it.from) <= HIT }
         val target = s.targets.filter { t -> t.lineups.any { onLevel(s, it) } }.minByOrNull { dist(it.pos) }?.takeIf { dist(it.pos) <= HIT }
@@ -169,13 +167,13 @@ class Radar(
         else grid()
 
         val drawMe = { s.me?.let { m -> at(s, m).let { (x, y) -> circle(x, y, 8.0, fill = "#FFFFFF"); circle(x, y, 6.0, stroke = PRIMARY, width = 2.0) } } }
-        s.guide?.let { guide(s, it); drawMe(); return }
-        if (s.cards.isNotEmpty()) { trajectories(s); drawMe(); return }
-        drawMe()
-
+        // Layers stack: landing spots (faded once something is picked), a picked spot's throw spots,
+        // trajectories from your position, the Simple "Stand here" path, then you.
+        markers = emptyList()
+        val dimmed = s.selectedTarget != null || s.cards.isNotEmpty()
         for (t in s.targets) {
             if (t.id == s.selectedTarget?.id || t.lineups.none { onLevel(s, it) }) continue
-            val alpha = if (s.selectedTarget != null) 0.3 else if (s.reachable(t)) 1.0 else 0.35
+            val alpha = if (dimmed) 0.3 else if (s.reachable(t)) 1.0 else 0.35
             at(s, t.pos).let { (x, y) -> icon(t.grenade, x, y, alpha) }
         }
 
@@ -196,6 +194,9 @@ class Radar(
             circle(tx, ty, 19.0, stroke = "#FFFFFF", width = 2.0)
             icon(t.grenade, tx, ty, 1.0)
         }
+        if (s.cards.isNotEmpty()) trajectories(s)
+        s.guide?.let { guide(s, it) }
+        drawMe()
 
         if (s.draft.size == 2) {
             val (a, b) = at(s, s.draft[0]) to at(s, s.draft[1])
@@ -208,7 +209,7 @@ class Radar(
         }
     }
 
-    /** Pro: one line per card from its throw spot to where it lands, numbered at the landing end. */
+    /** From your position: one line per card from its throw spot to where it lands, numbered at the landing end. */
     private fun trajectories(s: RadarScene) {
         val shown = s.cards.filter { onLevel(s, it.lineup) }
         for (c in shown) {
@@ -247,10 +248,10 @@ class Radar(
     }
 
     private class Marker(val card: CueCard, val x: Double, val y: Double)
-    /** Where the Pro markers were last drawn, for hit-testing taps. */
+    /** Where the trajectory markers were last drawn, for hit-testing taps. */
     private var markers = emptyList<Marker>()
 
-    /** Beginner: a dashed teal path from "Stand here" to "Lands: …". */
+    /** Simple: a dashed teal path from "Stand here" to "Lands: …". */
     private fun guide(s: RadarScene, l: Lineup) {
         if (!onLevel(s, l)) return
         val (fx, fy) = at(s, l.from)
