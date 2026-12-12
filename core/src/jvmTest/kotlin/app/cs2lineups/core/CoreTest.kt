@@ -208,7 +208,7 @@ class FilterTest {
         assertEquals(setOf("a"), Favourites.prune(setOf("a", "gone"), all))
     }
 
-    @Test fun `steps include setpos only when fully recorded`() {
+    @Test fun `practice command is available only when fully recorded`() {
         val plain = l("a", Grenade.SMOKE, Side.T, "t")
         assertEquals(null, LineupSteps.setposCommand(plain))
         assertEquals(3, LineupSteps.of(plain).size)
@@ -294,9 +294,9 @@ class LineupCardsTest {
         assertEquals(listOf("Back into the corner"), c[0].lines)
         assertEquals("setpos 1 2 10;setang -10 90 0", c[0].command)
         assertEquals("Crouch, then aim", c[1].headline)
-        assertEquals(listOf("Top of the antenna", "pitch -10, yaw 90"), c[1].lines)
-        assertEquals("Jump throw · left click", c[2].headline)
-        assertEquals(listOf("Full throw, lands at Xbox", "Tip: Jump bind"), c[2].lines)
+        assertEquals(listOf("Top of the antenna"), c[1].lines)
+        assertEquals("Crouch · left click · jump throw", c[2].headline)
+        assertEquals(listOf("Hold left click, then jump and release to throw.", "Lands at Xbox", "Jump bind"), c[2].lines)
     }
 
     @Test fun `unrecorded aim says so and has no command`() {

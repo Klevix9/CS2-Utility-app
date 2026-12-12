@@ -4,32 +4,89 @@ package app.cs2lineups.core
 data class ThrowStep(val title: String, val detail: String? = null)
 
 object LineupSteps {
-    /** Step-by-step throw instructions: position, aim, throw type, then notes. */
+    /** Player-facing instructions; exact coordinates remain in [setposCommand] for practice. */
     fun of(l: Lineup, radar: Radar? = null): List<ThrowStep> {
-        val steps = mutableListOf<ThrowStep>()
+        val notes = noteLines(l)
         val level = radar?.takeIf { it.hasLowerLevel }?.let { l.fromLevel(it) }
-        val where = if (level == Level.LOWER) "${l.fromName} (lower level)" else l.fromName
-        steps += ThrowStep("Go to $where", setposCommand(l))
-        steps += ThrowStep(
-            if (l.stance == Stance.CROUCH) "Crouch" else "Stand",
-            "Aim: ${l.aim.description}" + (angles(l.aim)?.let { " ($it)" } ?: ""),
+        val name = l.fromName.trim().ifBlank { "the throw spot" }
+        val where = if (level == Level.LOWER) "$name (lower level)" else name
+        val position = positionHint(l) ?: "Position reference not recorded yet."
+        val instructions = notes.filter { isThrowNote(it) && !isPracticeNote(it) }
+            .map { if (it.startsWith("Throw:", ignoreCase = true)) it.substringAfter(':').trim() else it }
+        val tips = notes.filterNot {
+            it.startsWith("Position:", ignoreCase = true) || isPracticeNote(it) || isThrowNote(it)
+        }
+        val steps = mutableListOf(
+            ThrowStep("Go to $where", position),
+            ThrowStep(if (l.stance == Stance.CROUCH) "Crouch, then aim" else "Stand and aim", aimText(l)),
+            ThrowStep(throwTitle(l), (instructions + clickInstruction(l)).joinToString("\n")),
         )
-        steps += ThrowStep(
-            when (l.movement) {
-                Movement.STILL -> "Stand still"
-                Movement.JUMP -> "Jump throw"
-                Movement.RUN -> "Run throw"
-                Movement.WALK -> "Walk throw"
-                Movement.RUN_JUMP -> "Run + jump throw"
-            },
-            when (l.click) {
-                Click.LEFT -> "Left click (full throw)"
-                Click.RIGHT -> "Right click (short lob)"
-                Click.BOTH -> "Both buttons (medium)"
-            },
-        )
-        l.notes?.takeIf { it.isNotBlank() }?.let { steps += ThrowStep("Tip", it) }
+        tips.takeIf { it.isNotEmpty() }?.let { steps += ThrowStep("Tip", it.joinToString("\n")) }
         return steps
+    }
+
+    /** An authored map cue, without the missing-reference message used by the reader. */
+    fun positionHint(l: Lineup): String? =
+        l.positionHint?.trim()?.takeIf { it.isNotBlank() && !isPracticeNote(it) }
+            ?: noteLines(l).firstOrNull { it.startsWith("Position:", ignoreCase = true) }
+                ?.substringAfter(':')?.trim()?.takeIf { it.isNotBlank() && !isPracticeNote(it) }
+
+    /** Missing screenshots never replace a written aim reference. */
+    fun aimText(l: Lineup): String = l.aim.description.trim()
+        .takeIf { it.isNotBlank() && !l.placeholder && !isPracticeNote(it) }
+        ?: "No aim point recorded yet"
+
+    /** Attribution and technical notes belong with the optional practice information. */
+    fun practiceNotes(l: Lineup): String? = noteLines(l).filter(::isPracticeNote)
+        .joinToString("\n").ifBlank { null }
+
+    private fun noteLines(l: Lineup): List<String> = l.notes.orEmpty().lines().map { it.trim() }.filter { it.isNotBlank() }
+
+    private fun isPracticeNote(line: String): Boolean =
+        line.startsWith("Source:", ignoreCase = true) ||
+            Regex("\\b(setpos|setang|getpos|pitch|yaw)\\b", RegexOption.IGNORE_CASE).containsMatchIn(line)
+
+    private fun isThrowNote(line: String): Boolean =
+        line.startsWith("Throw:", ignoreCase = true) ||
+            line.startsWith("Walk forward, then jump", ignoreCase = true) ||
+            line.startsWith("Crouch-jump while throwing", ignoreCase = true)
+
+    private fun throwTitle(l: Lineup): String = listOf(
+        if (l.stance == Stance.CROUCH) "Crouch" else "Stand",
+        when (l.click) {
+            Click.LEFT -> "left click"
+            Click.RIGHT -> "right click"
+            Click.BOTH -> "both mouse buttons"
+        },
+        when (l.movement) {
+            Movement.STILL -> "stationary throw"
+            Movement.JUMP -> "jump throw"
+            Movement.RUN -> "run throw"
+            Movement.WALK -> "walk throw"
+            Movement.RUN_JUMP -> "run + jump throw"
+        },
+    ).joinToString(" · ")
+
+    private fun clickInstruction(l: Lineup): String {
+        val hold = when (l.click) {
+            Click.LEFT -> "Hold left click"
+            Click.RIGHT -> "Hold right click"
+            Click.BOTH -> "Hold both mouse buttons"
+        }
+        val release = if (l.click == Click.BOTH) "release both buttons" else "release"
+        val action = when (l.movement) {
+            Movement.STILL -> "$release while stationary"
+            Movement.JUMP -> "jump and $release"
+            Movement.RUN -> "$release while running"
+            Movement.WALK -> "$release while walking"
+            Movement.RUN_JUMP -> "run, jump and $release"
+        }
+        val strength = when (l.click) {
+            Click.LEFT -> "to throw"
+            Click.RIGHT -> "for a short lob"
+            Click.BOTH -> "for a medium throw"
+        }
+        return "$hold, then $action $strength."
     }
 
     /** Console command for a practice server, only when the exact spot and angles are recorded. */
@@ -39,9 +96,6 @@ object LineupSteps {
         val yaw = l.aim.yaw ?: return null
         return "setpos ${fmt(l.from.x)} ${fmt(l.from.y)} ${fmt(z)};setang ${fmt(pitch)} ${fmt(yaw)} 0"
     }
-
-    private fun angles(a: Aim): String? =
-        if (a.pitch != null && a.yaw != null) "pitch ${fmt(a.pitch)}, yaw ${fmt(a.yaw)}" else null
 
     /** Whole numbers bare, others to 2 decimals (no String.format, so this also runs on the web). */
     internal fun fmt(v: Double): String {

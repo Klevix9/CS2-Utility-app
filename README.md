@@ -2,7 +2,7 @@
 
 An Android app for CS2 grenade lineups. Pick a grenade, tap where you're standing on the radar, and see the lineups you can throw from there: where to aim, stance, movement and which click, plus an optional aim screenshot.
 
-Maps: Dust II, Mirage, Inferno, Nuke, Ancient, Anubis and Cache (the CS2 Premier pool, which FACEIT's pool also contains). Switch maps by tapping the map name. Every map ships with Valve's CS2 radar image. Every map ships with community lineups (566 in all, 36–114 per map) (smokes, flashes, molotovs and HEs for both sides) with the exact `setpos`/`setang`, where to aim and how to throw; see [docs/LINEUP_SOURCES.md](docs/LINEUP_SOURCES.md). Dust II also keeps its remaining *unrecorded* placeholder spots. The lineup data and logic are kept apart from the Android UI so a desktop companion can reuse them later.
+Maps: Dust II, Mirage, Inferno, Nuke, Ancient, Anubis and Cache (the CS2 Premier pool, which FACEIT's pool also contains). Switch maps by tapping the map name. Every map ships with Valve's CS2 radar image. Every map ships with community lineups (564 in all, 36–113 per map) (smokes, flashes, molotovs and HEs for both sides) with the exact `setpos`/`setang`, where to aim and how to throw; see [docs/LINEUP_SOURCES.md](docs/LINEUP_SOURCES.md). Dust II also keeps its remaining *unrecorded* placeholder spots. The lineup data and logic are kept apart from the Android UI so a desktop companion can reuse them later.
 
 ## Install
 
@@ -75,6 +75,23 @@ Positions are CS2 world units, exactly as `getpos` prints them (`setpos x y z;se
   "replaces": "d2-t-smoke-xbox-from-t-spawn"   // optional: the placeholder this records
 }
 ```
+
+### Writing lineup instructions
+
+Write instructions that a player can follow using landmarks on the map:
+
+1. **Position** (`positionHint`): say where to stand and how to align, such as
+   "Climb onto the tires and tuck into the corner against the wall."
+2. **Aim** (`aim.description`): name a visible reference and the exact part to aim at,
+   such as "Aim at the second iron peg from the left."
+3. **Throw** (`stance`, `movement`, `click`): record the actual stance and throw type.
+   Put special movement direction, distance or release cues in `notes`.
+
+These are wording examples, not a verified throw. Screenshots and videos can be
+added later; the text should be useful without them. Keep exact world positions
+and view angles for radar placement and optional practice commands. Imported
+`Position:` notes also supply position instructions until an explicit `positionHint`
+is saved. Do not invent a landmark when a reference has not been recorded.
 
 ### Adding a map
 

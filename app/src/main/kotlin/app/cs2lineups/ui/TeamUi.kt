@@ -81,6 +81,7 @@ import app.cs2lineups.core.CallRole
 import app.cs2lineups.core.Click
 import app.cs2lineups.core.LayoutPhase
 import app.cs2lineups.core.Lineup
+import app.cs2lineups.core.LineupSteps
 import app.cs2lineups.core.Playlist
 import app.cs2lineups.core.TeamCall
 import app.cs2lineups.core.TeamGroup
@@ -695,6 +696,7 @@ private fun ThrowDetails(
     modifier: Modifier,
 ) {
     val l = throws[index].second
+    val instructions = LineupSteps.of(l, repo.map.radar)
     val image = remember(l.image) { l.image?.let(repo::loadImage) }
     Column(modifier.clipToBounds(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -716,11 +718,11 @@ private fun ThrowDetails(
             }
         }
         Text(
-            "From ${l.fromName}" + (l.positionHint?.takeIf { it.isNotBlank() }?.let { " · $it" } ?: ""),
+            "${instructions[0].title} · ${instructions[0].detail.orEmpty()}",
             style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
         )
         Text(
-            "Aim: ${l.aim.description}", style = MaterialTheme.typography.bodyMedium,
+            "${instructions[1].title}: ${instructions[1].detail.orEmpty()}", style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis,
         )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -732,6 +734,9 @@ private fun ThrowDetails(
                         .padding(horizontal = 8.dp, vertical = 3.dp),
                 )
             }
+        }
+        instructions[2].detail?.let {
+            Text(it, style = MaterialTheme.typography.bodyMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
         }
         image?.let {
             Image(

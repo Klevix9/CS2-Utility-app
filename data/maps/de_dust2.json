@@ -2073,32 +2073,6 @@
       "notes": "Position: Stand in corner.\nSource: csnades.gg/dust2/smokes/xbox-from-t-spawn-railing-b (Dec 2026)."
     },
     {
-      "id": "d2-t-smoke-b-doors-from-outside-b-tunnels-b",
-      "title": "B Doors smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": -1332.02,
-        "y": 491.93
-      },
-      "fromName": "Outside B Tunnels",
-      "fromZ": 72.03,
-      "target": {
-        "x": -1335.55,
-        "y": 2189.21
-      },
-      "targetName": "B Doors",
-      "stance": "stand",
-      "movement": "jump",
-      "click": "left",
-      "aim": {
-        "description": "Aim at top left line, right of corner",
-        "pitch": -60.06,
-        "yaw": 88.7
-      },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/dust2/smokes/b-doors-from-outside-b-tunnels-b (Dec 2026)."
-    },
-    {
       "id": "d2-t-smoke-a-cross-from-long-doors-b",
       "title": "A Cross smoke",
       "grenade": "smoke",

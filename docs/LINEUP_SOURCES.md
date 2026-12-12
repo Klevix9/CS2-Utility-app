@@ -1,5 +1,14 @@
 # Bundled lineup sources
 
+## Curation after the original import
+
+The 12 December 2026 first pass retains **564 recorded lineups** (Dust II 88,
+Mirage 113; other maps unchanged), plus 26 Dust II placeholders. The counts below
+describe the original import. See [the curation and research log](LINEUP_RESEARCH.md)
+for removals, retained alternatives, and replacement candidates awaiting validation.
+
+## Original import
+
 The real (non-placeholder) lineups in `data/maps/*.json` were collected on 8 December 2026 from
 [csnades.gg](https://csnades.gg), a community site of CS2 grenade lineups. Each lineup's `notes`
 end with a `Source:` line pointing at its page there, which has a video of the throw.

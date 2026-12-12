@@ -6,6 +6,7 @@ import app.cs2lineups.core.ExecutePlan
 import app.cs2lineups.core.LayoutPhase
 import app.cs2lineups.core.Level
 import app.cs2lineups.core.Lineup
+import app.cs2lineups.core.LineupSteps
 import app.cs2lineups.core.Playlist
 import app.cs2lineups.core.Playlists
 import app.cs2lineups.core.TeamCall
@@ -515,14 +516,14 @@ object TeamViews {
                     ExecuteViews.player(role.name, null, ExecutePlan.steps(listOf(l), Actions.map.radar))
                 }
             }
-            val radar = Actions.map.radar
-            val lower = radar.hasLowerLevel && l.fromLevel(radar) == Level.LOWER
-            add("b", "ldspot ell", "Go to ${l.fromName}" + if (lower) " (lower level)" else "")
-            l.positionHint?.takeIf { it.isNotBlank() }?.let { add("p", "ldhint clamp2", it) }
-            add("p", "ldaim clamp3", "Aim: ${l.aim.description}")
+            val instructions = LineupSteps.of(l, Actions.map.radar)
+            add("b", "ldspot ell", instructions[0].title)
+            instructions[0].detail?.let { add("p", "ldhint clamp2", it) }
+            add("p", "ldaim clamp3", "${instructions[1].title}: ${instructions[1].detail.orEmpty()}")
             add("div", "ldchips") {
                 for (c in listOf(l.stance.label, l.movement.label, l.click.short)) add("span", "lchip", c)
             }
+            instructions[2].detail?.let { add("p", "ldhint", it) }
             l.image?.let { path -> add("div", "ldimg") { Views.screenshot(this, path) } }
         }
     }

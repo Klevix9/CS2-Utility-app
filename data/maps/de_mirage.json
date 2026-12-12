@@ -10,32 +10,6 @@
   },
   "lineups": [
     {
-      "id": "mi-t-smoke-ticket-booth-from-tetris",
-      "title": "Ticket Booth smoke",
-      "grenade": "smoke",
-      "side": "t",
-      "from": {
-        "x": -31.92,
-        "y": -1418.03
-      },
-      "fromName": "Tetris",
-      "fromZ": -104.37,
-      "target": {
-        "x": -940.37,
-        "y": -2364.61
-      },
-      "targetName": "Ticket Booth",
-      "stance": "stand",
-      "movement": "still",
-      "click": "left",
-      "aim": {
-        "description": "Aim at bottom left of window",
-        "pitch": -32.57,
-        "yaw": -116.92
-      },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/ticket-booth-from-tetris (Dec 2026)."
-    },
-    {
       "id": "mi-t-smoke-top-mid-from-t-spawn",
       "title": "Top Mid smoke",
       "grenade": "smoke",
@@ -2980,7 +2954,7 @@
       "name": "A: smoke cover (CT, Jungle, Stairs, Connector)",
       "side": "t",
       "site": "A",
-      "notes": "Four smokes that cut A site off from CT, Jungle, Stairs and Connector. Connector is thrown first because it flies longest from T Spawn; the other three follow 2 seconds later so all four bloom together. The CT smoke is the Ticket Booth smoke, which blocks the CT spawn entrance to A.",
+      "notes": "Four smokes for CT, Jungle, Stairs and Connector. The CT smoker uses the A Ramp door-frame lineup, so nobody needs to reach Tetris before throwing CT cover. Times are suggested rehearsal release offsets, not verified bloom synchronization. Wait for all four smokes to bloom before committing; adjust the offsets in practice.",
       "builtIn": true,
       "roles": [
         {
@@ -2997,10 +2971,10 @@
         {
           "id": "smoker-ct",
           "name": "CT smoker",
-          "startName": "Tetris",
+          "startName": "A Ramp",
           "throws": [
             {
-              "lineupId": "mi-t-smoke-ticket-booth-from-tetris",
+              "lineupId": "mi-t-smoke-ticket-booth-from-a-ramp-b",
               "at": 2.0
             }
           ]
@@ -3050,29 +3024,6 @@
             },
             {
               "lineupId": "mi-t-smoke-stairs-from-a-ramp-b"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "mi-t-tetris-smoke-molly",
-      "name": "A: CT smoke and Triple Box molly from Tetris",
-      "side": "t",
-      "site": "A",
-      "notes": "Solo setup: both are standing throws from the same Tetris corner, no drops needed.",
-      "builtIn": true,
-      "roles": [
-        {
-          "id": "solo",
-          "name": "Tetris player",
-          "startName": "Tetris",
-          "throws": [
-            {
-              "lineupId": "mi-t-smoke-ticket-booth-from-tetris"
-            },
-            {
-              "lineupId": "mi-t-molotov-triple-box-from-tetris"
             }
           ]
         }

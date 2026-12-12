@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import app.cs2lineups.core.Lineup
+import app.cs2lineups.core.LineupSteps
 import app.cs2lineups.core.MapData
 import app.cs2lineups.core.RadarProjection
 import app.cs2lineups.core.WorldPos
@@ -108,6 +109,7 @@ fun LineupWalkthrough(
     val tm = rememberTextMeasurer()
     val scheme = MaterialTheme.colorScheme
     val proj = remember(map.id) { RadarProjection(map.radar) }
+    val instructions = LineupSteps.of(l, map.radar)
     val near = me?.let { m -> map.layout?.callouts?.minByOrNull { it.pos.distanceTo(m) }?.name }
 
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
@@ -137,13 +139,13 @@ fun LineupWalkthrough(
             Text(
                 when (step) {
                     0 -> if (me != null && k < 0.5f && near != l.fromName) "You're near ${near ?: "your spot"}. Walk to ${l.fromName}."
-                    else l.positionHint ?: "Stand at ${l.fromName}, facing ${l.targetName}."
+                    else instructions[0].detail.orEmpty()
                     1 -> when {
-                        aimImage == null -> "Throw type below."
-                        k < AIM_LOCK -> "Find: ${l.aim.description}"
-                        else -> "Aim locked: ${l.aim.description}"
+                        aimImage == null -> instructions[1].detail.orEmpty()
+                        k < AIM_LOCK -> "Find: ${LineupSteps.aimText(l)}"
+                        else -> "Aim locked: ${LineupSteps.aimText(l)}"
                     }
-                    else -> "Lands on ${l.targetName}."
+                    else -> instructions[2].detail.orEmpty() + "\nLands on ${l.targetName}."
                 },
                 style = MaterialTheme.typography.bodyLarge,
             )
@@ -183,7 +185,7 @@ private fun ThrowCue(l: Lineup, highlight: Int) {
 private fun NoScreenshot(l: Lineup) {
     Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
         Text(
-            "No aim screenshot yet.\n\n${l.aim.description}",
+            "${LineupSteps.aimText(l)}\n\nAim screenshot not added yet.",
             color = Color.White.copy(alpha = 0.8f),
             style = MaterialTheme.typography.bodyLarge,
         )
@@ -289,7 +291,7 @@ private fun DrawScope.aim(l: Lineup, image: ImageBitmap, tm: TextMeasurer, k: Fl
         val mark = c + Offset(ox, oy)
         drawCircle(accent, 14.dp.toPx(), mark, style = Stroke(2.dp.toPx()))
         drawLine(accent, mark + Offset(10.dp.toPx(), 10.dp.toPx()), mark + Offset(40.dp.toPx(), 36.dp.toPx()), strokeWidth = 2.dp.toPx())
-        label(tm, l.aim.description, mark + Offset(40.dp.toPx(), 36.dp.toPx()))
+        label(tm, LineupSteps.aimText(l), mark + Offset(40.dp.toPx(), 36.dp.toPx()))
     } else {
         magnifier(image, sc)
     }

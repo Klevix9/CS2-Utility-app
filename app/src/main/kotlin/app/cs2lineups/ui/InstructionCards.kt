@@ -17,7 +17,10 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,11 +35,11 @@ import app.cs2lineups.LineupRepository
 import app.cs2lineups.core.InstructionCard
 import app.cs2lineups.core.Lineup
 import app.cs2lineups.core.LineupCards
+import app.cs2lineups.core.LineupSteps
 
 /** The optional cards layout: "Location instruction", "Where to aim", "Throw instructions", stacked. */
 @Composable
 internal fun InstructionCards(l: Lineup, repo: LineupRepository, onCopied: (String) -> Unit) {
-    val clipboard = LocalClipboardManager.current
     val image = remember(l.image) { l.image?.let(repo::loadImage) }
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         for (card in LineupCards.of(l, repo.map.radar)) {
@@ -52,12 +55,30 @@ internal fun InstructionCards(l: Lineup, repo: LineupRepository, onCopied: (Stri
                     InstructionCard.Kind.THROW -> {}
                 }
                 CardText(card.headline, card.lines)
-                card.command?.let { cmd ->
-                    Text(
-                        cmd, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    TextButton(onClick = { clipboard.setText(AnnotatedString(cmd)); onCopied("Command copied") }) { Text("Copy practice command") }
+            }
+        }
+        PracticeDetails(l, onCopied)
+    }
+}
+
+/** Practice-only coordinates and source notes, kept out of the playing instructions. */
+@Composable
+internal fun PracticeDetails(l: Lineup, onCopied: (String) -> Unit) {
+    val command = LineupSteps.setposCommand(l)
+    val notes = LineupSteps.practiceNotes(l)
+    if (command == null && notes == null) return
+    var expanded by remember(l.id) { mutableStateOf(false) }
+    val clipboard = LocalClipboardManager.current
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        TextButton(onClick = { expanded = !expanded }) {
+            Text(if (expanded) "Hide practice details" else "Practice details")
+        }
+        if (expanded) {
+            notes?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            command?.let { cmd ->
+                Text(cmd, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall)
+                TextButton(onClick = { clipboard.setText(AnnotatedString(cmd)); onCopied("Command copied") }) {
+                    Text("Copy practice command")
                 }
             }
         }

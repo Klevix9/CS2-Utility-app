@@ -110,13 +110,12 @@ object ExecutePlan {
             val pickUp = if (count >= CarryLimit.of(l.grenade)) "Pick up the ${name(l.grenade)} your teammate dropped first." else null
             val position = lines[0]
             val detail = listOfNotNull(
-                l.positionHint,
                 if (sameSpot) "Same spot as the last throw." else null,
                 pickUp,
                 position.detail,
             ).joinToString("\n").ifBlank { null }
             out += ExecStep(ExecStep.Kind.POSITION, l, i, n, if (sameSpot) "Stay at ${l.fromName}" else position.title, detail)
-            out += ExecStep(ExecStep.Kind.AIM, l, i, n, "${lines[1].title} and aim", lines[1].detail)
+            out += ExecStep(ExecStep.Kind.AIM, l, i, n, lines[1].title, lines[1].detail)
             val tip = lines.getOrNull(3)?.detail
             out += ExecStep(
                 ExecStep.Kind.THROW, l, i, n,

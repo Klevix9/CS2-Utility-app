@@ -85,7 +85,7 @@ object QuickPicks {
         lineup = l,
         pill = pill(l),
         stand = l.fromName.ifBlank { "Throw spot" },
-        aim = l.aim.description.ifBlank { if (l.placeholder) "Not recorded yet" else "See screenshot" },
+        aim = LineupSteps.aimText(l),
         distance = distance,
     )
 
@@ -139,16 +139,7 @@ object QuickPicks {
                 2 -> Cue.Kind.THROW
                 else -> Cue.Kind.TIP
             }
-            // The position step's detail is the setpos command: not useful mid-match, so show the hint instead.
-            when (kind) {
-                Cue.Kind.POSITION -> Cue(kind, s.title, l.positionHint?.takeIf { it.isNotBlank() })
-                Cue.Kind.AIM -> Cue(
-                    kind,
-                    (if (l.stance == Stance.CROUCH) "Crouch" else "Stand") + " and aim",
-                    l.aim.description.ifBlank { "No aim point recorded yet" },
-                )
-                else -> Cue(kind, s.title, s.detail)
-            }
+            Cue(kind, s.title, s.detail)
         }
 
     /** HUD header, e.g. "CUE 2 OF 3 · AIM". */

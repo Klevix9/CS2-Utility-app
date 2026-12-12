@@ -32,13 +32,10 @@ object CardViews {
                         InstructionCard.Kind.THROW -> {}
                     }
                     text(this, card.headline, card.lines)
-                    card.command?.let { cmd ->
-                        add("code", "cmdline", cmd)
-                        button("Copy practice command", "link") { copy(cmd, "Command copied") }
-                    }
                 }
             }
         }
+        Views.practiceDetails(p, l)
     }
 
     /** One execute / playlist step as a single card. */
@@ -74,7 +71,7 @@ object CardViews {
     private fun text(p: HTMLElement, headline: String, lines: List<String>) {
         p.add("b", "cardhead", headline)
         for (line in lines) {
-            if (line.startsWith("setpos ")) p.add("code", "cmdline", line) else p.add("p", "cardline", line)
+            p.add("p", "cardline", line)
         }
     }
 

@@ -37,6 +37,7 @@ import app.cs2lineups.core.Click
 import app.cs2lineups.core.Getpos
 import app.cs2lineups.core.Grenade
 import app.cs2lineups.core.Lineup
+import app.cs2lineups.core.LineupSteps
 import app.cs2lineups.core.Movement
 import app.cs2lineups.core.Side
 import app.cs2lineups.core.Stance
@@ -64,7 +65,7 @@ fun LineupForm(
     var getpos by rememberSaveable { mutableStateOf("") }
     var image by rememberSaveable { mutableStateOf(initial.image) }
     var video by rememberSaveable { mutableStateOf(initial.video) }
-    var positionHint by rememberSaveable { mutableStateOf(initial.positionHint.orEmpty()) }
+    var positionHint by rememberSaveable { mutableStateOf(LineupSteps.positionHint(initial).orEmpty()) }
     val preview = remember(image) { image?.let(loadImage) }
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -118,7 +119,7 @@ fun LineupForm(
         FormSection("Throw mechanics") {
             OutlinedTextField(
                 positionHint, { positionHint = it },
-                label = { Text("How to stand") },
+                label = { Text("Where to stand (map landmarks)") },
                 placeholder = { Text("e.g. back into the corner, wall on your left") },
                 modifier = Modifier.fillMaxWidth(),
             )

@@ -108,9 +108,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -1214,7 +1212,6 @@ private fun LineupDetail(
             Text(l.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
             Text("From ${l.fromName} to ${l.targetName}", color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        if (!repo.cardLayout) l.positionHint?.let { Text("Position: $it") }
         if (l.placeholder) {
             Text(
                 "Not recorded yet. The spot is approximate and there's no aim point. On a practice server, stand here, aim, and tap Record this lineup below.",
@@ -1306,8 +1303,6 @@ internal fun ThrowInstructions(l: Lineup, repo: LineupRepository, onCopied: ((St
     val loadImage: (String) -> ImageBitmap? = repo::loadImage
     val radar = repo.map.radar
     val image = remember(l.image) { l.image?.let(loadImage) }
-    val clipboard = LocalClipboardManager.current
-    val setpos = LineupSteps.setposCommand(l)
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         image?.let {
             Image(
@@ -1316,15 +1311,9 @@ internal fun ThrowInstructions(l: Lineup, repo: LineupRepository, onCopied: ((St
             )
         }
         LineupSteps.of(l, radar).forEachIndexed { i, step ->
-            val isSetpos = setpos != null && step.detail == setpos
-            Step(i + 1, step.title, if (isSetpos) "Practice server: $setpos" else step.detail)
-            if (isSetpos && setpos != null) {
-                TextButton(
-                    onClick = { clipboard.setText(AnnotatedString(setpos)); notify("Command copied") },
-                    modifier = Modifier.padding(start = 32.dp),
-                ) { Text("Copy command") }
-            }
+            Step(i + 1, step.title, step.detail)
         }
+        PracticeDetails(l, notify)
     }
 }
 

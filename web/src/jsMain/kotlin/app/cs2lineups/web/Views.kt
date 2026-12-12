@@ -119,17 +119,29 @@ object Views {
     /** The default layout: aim screenshot, then numbered steps. */
     fun steps(p: HTMLElement, l: Lineup) {
         l.image?.let { path -> screenshot(p, path) }
-        val setpos = LineupSteps.setposCommand(l)
         LineupSteps.of(l, Actions.map.radar).forEachIndexed { i, step ->
-            val isSetpos = setpos != null && step.detail == setpos
             p.add("div", "step") {
                 add("span", "n", "${i + 1}")
                 add("div", "grow") {
                     add("b", text = step.title)
-                    val d = if (isSetpos) "Practice server: $setpos" else step.detail
-                    if (d != null) add("p", "muted", d)
-                    if (isSetpos && setpos != null) button("Copy command", "link", Icons.COPY) { copy(setpos, "Command copied") }
+                    step.detail?.let { add("p", "muted", it) }
                 }
+            }
+        }
+        practiceDetails(p, l)
+    }
+
+    /** Optional practice coordinates and provenance, outside the numbered instructions. */
+    internal fun practiceDetails(p: HTMLElement, l: Lineup) {
+        val command = LineupSteps.setposCommand(l)
+        val notes = LineupSteps.practiceNotes(l)
+        if (command == null && notes == null) return
+        p.add("details", "practice-details") {
+            add("summary", text = "Practice details")
+            notes?.let { add("p", "muted", it) }
+            command?.let { cmd ->
+                add("code", "cmdline", cmd)
+                button("Copy practice command", "link", Icons.COPY) { copy(cmd, "Command copied") }
             }
         }
     }
@@ -286,6 +298,8 @@ object Views {
                 sBox = chipField { }; sChips()
                 val fromName = field("Throw from (e.g. T spawn)", initial.fromName)
                 val targetName = field("Lands at (e.g. Xbox)", initial.targetName)
+                val positionHint = field("Where to stand (map landmarks)", LineupSteps.positionHint(initial).orEmpty(), multi = true)
+                    .apply { setAttribute("placeholder", "e.g. get on top of the tires and back into the wall corner") }
 
                 section("Throw mechanics")
                 add("p", "label", "Stance")
@@ -345,7 +359,8 @@ object Views {
                                 description = value(aim).ifEmpty { "No aim description yet." },
                                 pitch = parsed?.pitch ?: initial.aim.pitch, yaw = parsed?.yaw ?: initial.aim.yaw,
                             ),
-                            image = image, notes = value(notes).ifEmpty { null }, placeholder = false,
+                            image = image, notes = value(notes).ifEmpty { null },
+                            positionHint = value(positionHint).ifEmpty { null }, placeholder = false,
                         ))
                     }
                     button("Cancel", "link") { closeTop(); onCancel() }

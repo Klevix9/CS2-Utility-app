@@ -26,47 +26,25 @@ object LineupCards {
         listOf(location(l, radar), aim(l), throwCard(l))
 
     fun location(l: Lineup, radar: Radar? = null): InstructionCard {
-        val level = radar?.takeIf { it.hasLowerLevel }?.let { l.fromLevel(it) }
-        val where = if (level == Level.LOWER) "${l.fromName} (lower level)" else l.fromName
+        val step = LineupSteps.of(l, radar)[0]
         return InstructionCard(
-            InstructionCard.Kind.LOCATION,
-            "Go to $where",
-            listOfNotNull(l.positionHint?.takeIf { it.isNotBlank() }),
-            LineupSteps.setposCommand(l),
+            InstructionCard.Kind.LOCATION, step.title, listOfNotNull(step.detail), LineupSteps.setposCommand(l),
         )
     }
 
-    fun aim(l: Lineup): InstructionCard = InstructionCard(
-        InstructionCard.Kind.AIM,
-        if (l.stance == Stance.CROUCH) "Crouch, then aim" else "Stand and aim",
-        listOfNotNull(
-            l.aim.description.takeIf { it.isNotBlank() } ?: "No aim point recorded yet",
-            angles(l.aim),
-        ),
-    )
+    fun aim(l: Lineup): InstructionCard {
+        val step = LineupSteps.of(l)[1]
+        return InstructionCard(InstructionCard.Kind.AIM, step.title, listOfNotNull(step.detail))
+    }
 
-    fun throwCard(l: Lineup): InstructionCard = InstructionCard(
-        InstructionCard.Kind.THROW,
-        when (l.movement) {
-            Movement.STILL -> "Stand still"
-            Movement.JUMP -> "Jump throw"
-            Movement.RUN -> "Run throw"
-            Movement.WALK -> "Walk throw"
-            Movement.RUN_JUMP -> "Run + jump throw"
-        } + " · " + when (l.click) {
-            Click.LEFT -> "left click"
-            Click.RIGHT -> "right click"
-            Click.BOTH -> "both buttons"
-        },
-        listOfNotNull(
-            when (l.click) {
-                Click.LEFT -> "Full throw"
-                Click.RIGHT -> "Short lob"
-                Click.BOTH -> "Medium throw"
-            } + ", lands at ${l.targetName}",
-            l.notes?.takeIf { it.isNotBlank() }?.let { "Tip: $it" },
-        ),
-    )
+    fun throwCard(l: Lineup): InstructionCard {
+        val steps = LineupSteps.of(l)
+        return InstructionCard(
+            InstructionCard.Kind.THROW,
+            steps[2].title,
+            listOfNotNull(steps[2].detail, "Lands at ${l.targetName}", steps.getOrNull(3)?.detail),
+        )
+    }
 
     /** Which card an execute/playlist step belongs to. */
     fun kindOf(kind: ExecStep.Kind): InstructionCard.Kind = when (kind) {
@@ -74,8 +52,5 @@ object LineupCards {
         ExecStep.Kind.AIM -> InstructionCard.Kind.AIM
         ExecStep.Kind.THROW -> InstructionCard.Kind.THROW
     }
-
-    private fun angles(a: Aim): String? =
-        if (a.pitch != null && a.yaw != null) "pitch ${LineupSteps.fmt(a.pitch)}, yaw ${LineupSteps.fmt(a.yaw)}" else null
 
 }
