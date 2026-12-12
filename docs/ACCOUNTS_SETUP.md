@@ -55,6 +55,16 @@ Release builds: add GitHub secrets `SUPABASE_URL` and `SUPABASE_KEY`. The releas
 
 ## How sync works
 
-- Each map's own lineups and favourites are one row; screenshots go to `screenshots/<user id>/`.
-- Changes upload right after you make them. On app start the app downloads anything newer.
-- If the same map is edited offline on two devices, the device that syncs first loses its edits for that map (whole-map last write wins). Settings → Account → Sync now forces a sync.
+- Each map stores your lineups and favourites together with per-item revisions (`sync_state`) and a monotonic row `version`; screenshots go to `screenshots/<user id>/`.
+- Unrelated edits on separate devices (adding/editing different lineups, deleting one lineup while adding another, or starring/unstarring different lineups) merge cleanly without overwriting each other.
+- Deletions propagate via tombstones so deleted lineups do not reappear from an offline device.
+- Editing the same lineup differently on two offline devices (or editing a lineup deleted elsewhere) surfaces an explicit conflict (`Keep mine`, `Use cloud`, or `Keep both`) rather than silently discarding either side.
+- Sync state shows `Pending`, `Syncing`, `Synced`, `Sync failed` (with **Retry**), or `Conflict`.
+
+## Database migration & deployment order (conflict-safe sync)
+
+For existing Supabase projects created before `sync_state` and `version` were added:
+
+1. **Apply the database migration first (manual step):** open Supabase **SQL Editor → New query**, paste [`supabase/migrations/001_conflict_safe_sync.sql`](../supabase/migrations/001_conflict_safe_sync.sql), and run it. The migration is additive and idempotent: existing `map_data` rows get `version = 1` and `sync_state = '{}'`, and older clients continue working via `touch_updated_at()`.
+2. **Deploy updated Web and Android clients second:** updated clients use `sync_save_map` for optimistic-concurrency merges when present and automatically fall back to legacy `map_data` columns if the migration has not been run yet.
+3. **Verify:** sign in on two devices, edit separate lineups offline, reconnect, and confirm both edits survive and `sync_state` / `version` advance in `public.map_data`.

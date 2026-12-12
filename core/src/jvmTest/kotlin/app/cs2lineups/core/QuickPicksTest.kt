@@ -62,6 +62,33 @@ class QuickPicksTest {
     }
 
     @Test
+    fun `simple overview stays map wide when position is chosen`() {
+        val all = listOf(
+            l("near", 0.0, tx = 0.0),
+            l("nearby", 100.0, tx = 800.0),
+            l("other", 200.0, tx = 1600.0),
+            l("far", 6000.0, tx = 6000.0),
+        )
+        val cards = QuickPicks.simpleCards(all, WorldPos(0.0, 0.0), null, limit = 3)
+        assertEquals(3, cards.size)
+        assertEquals("near", cards.first().lineup.id)
+        assertTrue(cards.any { it.lineup.id == "far" })
+        assertEquals(listOf(1, 2, 3), cards.map { it.number })
+        assertEquals(3, QuickPicks.simpleCards(all, null, null, limit = 3).map { it.lineup.target }.toSet().size)
+        assertTrue(QuickPicks.simpleCards(emptyList(), WorldPos(0.0, 0.0), null).isEmpty())
+    }
+
+    @Test
+    fun `simple selected target keeps every visible option beyond overview limit`() {
+        val all = (1..8).map { l("option$it", it * 100.0) }
+        val target = Targets.group(all).single()
+        val visible = all.drop(1)
+        val cards = QuickPicks.simpleCards(visible, WorldPos(0.0, 0.0), target, limit = 2)
+        assertEquals(7, cards.size)
+        assertEquals(visible.map { it.id }, cards.map { it.lineup.id })
+    }
+
+    @Test
     fun `cues follow the steps with a header`() {
         val cues = QuickPicks.cues(l("a", 0.0, movement = Movement.JUMP).copy(positionHint = "corner"))
         assertEquals(listOf(Cue.Kind.POSITION, Cue.Kind.AIM, Cue.Kind.THROW), cues.map { it.kind })
@@ -73,10 +100,16 @@ class QuickPicksTest {
     }
 
     @Test
-    fun `ui mode parses with beginner default`() {
+    fun `ui mode preserves old preferences behind simple and advanced labels`() {
         assertEquals(UiMode.BEGINNER, UiMode.parse("beginner"))
         assertEquals(UiMode.PRO, UiMode.parse("pro"))
         assertEquals(UiMode.BEGINNER, UiMode.parse(null))
         assertEquals(UiMode.BEGINNER, UiMode.parse("junk"))
+        assertEquals(UiMode.BEGINNER, UiMode.parse("simple"))
+        assertEquals(UiMode.PRO, UiMode.parse("advanced"))
+        assertEquals("Simple", UiMode.BEGINNER.label)
+        assertEquals("Advanced", UiMode.PRO.label)
+        assertEquals("beginner", UiMode.BEGINNER.key)
+        assertEquals("pro", UiMode.PRO.key)
     }
 }

@@ -13,6 +13,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -33,6 +34,10 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
@@ -111,12 +116,32 @@ fun EnhancedRadarView(
         EnhancedTapState(shownTargets, selectedTarget, shownOptions, shownCards, picking, onMapTap, onTargetTap, onOptionTap, onCardTap)
     )
 
+    val radarSummary = buildString {
+        append(map.displayName)
+        if (level != null) append(if (level == Level.LOWER) ", lower floor" else ", upper floor")
+        append(". ")
+        if (picking) {
+            append(if (draft.isEmpty()) "Tap to pick throw spot." else "Tap to pick landing spot.")
+        } else {
+            append("${shownTargets.size} landing spot${if (shownTargets.size == 1) "" else "s"} shown")
+            selectedTarget?.let { append(", selected ${it.name} with ${shownOptions.size} throw options") }
+            if (me != null) append(", your position is marked")
+            append(". Tap the radar or use the selectable list below.")
+        }
+    }
+
     Box(
         modifier
             .fillMaxWidth()
             .aspectRatio(1f)
             .background(MaterialTheme.colorScheme.surface)
-            .clipToBounds(),
+            .clipToBounds()
+            .semantics {
+                contentDescription = radarSummary
+                if (zoomable && z.zoomed) {
+                    customActions = listOf(CustomAccessibilityAction("Reset radar zoom") { z.reset(); true })
+                }
+            },
     ) {
         Canvas(
             Modifier
@@ -261,7 +286,10 @@ fun EnhancedRadarView(
         if (zoomState == null && zoomable && z.zoomed) {
             TextButton(
                 onClick = { z.reset() },
-                modifier = Modifier.align(Alignment.BottomStart).padding(8.dp)
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(8.dp)
+                    .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
                     .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.85f), MaterialTheme.shapes.small),
             ) { Text("Reset zoom") }
         }

@@ -24,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
@@ -39,18 +40,35 @@ import app.cs2lineups.core.LineupSteps
 
 /** The optional cards layout: "Location instruction", "Where to aim", "Throw instructions", stacked. */
 @Composable
-internal fun InstructionCards(l: Lineup, repo: LineupRepository, onCopied: (String) -> Unit) {
+internal fun InstructionCards(
+    l: Lineup,
+    repo: LineupRepository,
+    onCopied: (String) -> Unit,
+    onOpenImage: ((ImageBitmap, String) -> Unit)? = null,
+) {
     val image = remember(l.image) { l.image?.let(repo::loadImage) }
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         for (card in LineupCards.of(l, repo.map.radar)) {
             CardPanel(card.kind.title) {
                 when (card.kind) {
                     InstructionCard.Kind.LOCATION -> Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { SpotRadar(l, repo) }
-                    InstructionCard.Kind.AIM -> image?.let {
-                        Image(
-                            it, contentDescription = "Aim point", contentScale = ContentScale.FillWidth,
-                            modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium),
-                        )
+                    InstructionCard.Kind.AIM -> image?.let { img ->
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Image(
+                                img,
+                                contentDescription = "Aim point, tap to zoom fullscreen",
+                                contentScale = ContentScale.FillWidth,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(MaterialTheme.shapes.medium)
+                                    .clickable(enabled = onOpenImage != null, onClickLabel = "Open aim screenshot fullscreen") {
+                                        onOpenImage?.invoke(img, l.title)
+                                    },
+                            )
+                            if (onOpenImage != null) {
+                                Text("Tap image to zoom", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
                     }
                     InstructionCard.Kind.THROW -> {}
                 }
@@ -117,7 +135,11 @@ internal fun CardText(headline: String, lines: List<String>) {
 @Composable
 internal fun CardLayoutSwitch(repo: LineupRepository) {
     Row(
-        Modifier.fillMaxWidth().clickable { repo.changeCardLayout(!repo.cardLayout) }.padding(vertical = 4.dp),
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .clickable { repo.changeCardLayout(!repo.cardLayout) }
+            .padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(

@@ -1,5 +1,9 @@
 package app.cs2lineups.web
 
+import app.cs2lineups.core.Maps
+import app.cs2lineups.core.SyncConflictKind
+import app.cs2lineups.core.SyncConflictResolution
+import app.cs2lineups.core.SyncStateKind
 import org.w3c.dom.HTMLElement
 import org.w3c.dom.HTMLInputElement
 
@@ -39,7 +43,8 @@ object AccountViews {
     }
 
     private fun signIn(b: HTMLElement) {
-        b.add("p", "muted", "Sign in to keep your lineups, favourites and screenshots in sync with the Android app and your other devices. " +
+        b.add("p", "muted", "Sign in to sync your lineups, favourites, and aim screenshots with the Android app and your other devices. " +
+            "Playlists stay local in this browser and personal video files are not uploaded by screenshot sync (use Export backup in the menu for portable backups). " +
             "No password: we email you a 6-digit code. New email addresses get an account automatically.")
         b.add("label", "label", "Email")
         val mail = b.add("input", "field") {
@@ -76,10 +81,64 @@ object AccountViews {
     private fun signedIn(b: HTMLElement, email: String) {
         b.add("small", "kicker", "SIGNED IN")
         b.add("h2", text = email)
-        b.add("p", "muted", if (WebAccount.syncing) "Syncing…" else "Your lineups, favourites and screenshots sync with this account.")
+        val status = WebAccount.syncStatus
+        val statusClass = when (status.kind) {
+            SyncStateKind.FAILED, SyncStateKind.CONFLICT -> "errbox"
+            else -> "muted"
+        }
+        val statusText = when (status.kind) {
+            SyncStateKind.LOCAL_ONLY -> "Local only"
+            SyncStateKind.PENDING -> "Pending sync (${status.pendingMaps.size} map${if (status.pendingMaps.size == 1) "" else "s"} queued)"
+            SyncStateKind.SYNCING -> "Syncing…"
+            SyncStateKind.SYNCED -> "Synced"
+            SyncStateKind.FAILED -> "Sync failed: ${status.lastError ?: "Check your connection"}"
+            SyncStateKind.CONFLICT -> "${WebAccount.conflicts.size} sync conflict${if (WebAccount.conflicts.size == 1) "" else "s"} need review"
+        }
+        b.add("p", statusClass, statusText)
+        b.add("p", "muted", "Syncs lineups, favourites, and aim screenshots. Playlists stay local to this browser and personal video files are not uploaded.")
         b.add("div", "actions") {
-            button("Sync now", "btn") { WebAccount.sync() }
+            if (status.kind == SyncStateKind.FAILED) {
+                button("Retry sync", "btn primary") { WebAccount.retrySync() }
+            } else {
+                button(if (WebAccount.syncing) "Syncing…" else "Sync now", "btn") { WebAccount.sync() }
+            }
             button("Sign out", "btn") { WebAccount.signOut { toast("Signed out. Your lineups stay in this browser.") } }
+        }
+        if (WebAccount.conflicts.isNotEmpty()) {
+            b.add("h4", "section", "Sync conflicts")
+            for (c in WebAccount.conflicts) {
+                val mapName = Maps.displayName(c.mapId)
+                val title = c.local?.title?.ifBlank { null } ?: c.remote?.title?.ifBlank { null } ?: c.lineupId
+                val detail = when (c.kind) {
+                    SyncConflictKind.EDIT_EDIT ->
+                        "Edited differently in this browser (\"${c.local?.title.orEmpty()}\") and in cloud (\"${c.remote?.title.orEmpty()}\")."
+                    SyncConflictKind.LOCAL_EDIT_REMOTE_DELETE ->
+                        "Edited in this browser, but deleted on another device."
+                    SyncConflictKind.LOCAL_DELETE_REMOTE_EDIT ->
+                        "Deleted in this browser, but updated on another device (\"${c.remote?.title.orEmpty()}\")."
+                }
+                b.add("div", "import-card") {
+                    add("b", text = "$mapName · $title")
+                    add("p", "muted", detail)
+                    add("div", "actions") {
+                        when (c.kind) {
+                            SyncConflictKind.EDIT_EDIT -> {
+                                button("Keep mine", "btn small") { WebAccount.resolveConflict(c, SyncConflictResolution.KEEP_LOCAL, ::toast) }
+                                button("Use cloud", "btn small") { WebAccount.resolveConflict(c, SyncConflictResolution.USE_REMOTE, ::toast) }
+                                button("Keep both", "btn small") { WebAccount.resolveConflict(c, SyncConflictResolution.KEEP_BOTH, ::toast) }
+                            }
+                            SyncConflictKind.LOCAL_EDIT_REMOTE_DELETE -> {
+                                button("Keep mine", "btn small") { WebAccount.resolveConflict(c, SyncConflictResolution.KEEP_LOCAL, ::toast) }
+                                button("Accept delete", "btn small") { WebAccount.resolveConflict(c, SyncConflictResolution.USE_REMOTE, ::toast) }
+                            }
+                            SyncConflictKind.LOCAL_DELETE_REMOTE_EDIT -> {
+                                button("Use cloud", "btn small") { WebAccount.resolveConflict(c, SyncConflictResolution.USE_REMOTE, ::toast) }
+                                button("Delete everywhere", "btn small") { WebAccount.resolveConflict(c, SyncConflictResolution.KEEP_LOCAL, ::toast) }
+                            }
+                        }
+                    }
+                }
+            }
         }
         b.add("h4", "section", "Delete account")
         b.add("p", "muted", "Deletes the account, its synced lineups and screenshots from the server. Lineups saved in this browser stay.")

@@ -145,21 +145,30 @@ class ExchangeTest {
 
     @Test
     fun `round trips an export`() {
-        assertEquals(listOf(l), LineupExchange.decode(LineupExchange.encode("de_dust2", listOf(l))))
+        val parsed = LineupExchange.decode(LineupExchange.encode("de_dust2", listOf(l)))
+        assertEquals("de_dust2", parsed.mapId)
+        assertEquals(listOf(l), parsed.lineups)
     }
 
     @Test
     fun `round trips walkthrough fields`() {
         val w = l.copy(video = "videos/x.mp4", positionHint = "Back into the corner")
-        assertEquals(listOf(w), LineupExchange.decode(LineupExchange.encode("de_dust2", listOf(w))))
+        val parsed = LineupExchange.decode(LineupExchange.encode("de_dust2", listOf(w)))
+        assertEquals("de_dust2", parsed.mapId)
+        assertEquals(listOf(w), parsed.lineups)
     }
 
     @Test
     fun `reads a bare list and a map file`() {
         val dataDir = java.io.File(System.getProperty("dataDir"))
         val mapText = java.io.File(dataDir, "maps/de_dust2.json").readText()
-        assertTrue(LineupExchange.decode(mapText).isNotEmpty())
-        assertEquals(1, LineupExchange.decode("[" + LineupExchange.encode("x", listOf(l)).substringAfter("[").substringBeforeLast("]") + "]").size)
+        val parsedMap = LineupExchange.decode(mapText)
+        assertEquals("de_dust2", parsedMap.mapId)
+        assertTrue(parsedMap.lineups.isNotEmpty())
+        val bareList = "[" + LineupExchange.encode("x", listOf(l)).substringAfter("[").substringBeforeLast("]") + "]"
+        val parsedLegacy = LineupExchange.decode(bareList)
+        assertEquals(null, parsedLegacy.mapId)
+        assertEquals(1, parsedLegacy.lineups.size)
     }
 
     @Test

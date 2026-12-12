@@ -286,3 +286,36 @@ canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: none; borde
 .cardbox .link { align-self: flex-start; padding-left: 0; }
 .spotmap { width: 100%; max-width: 360px; aspect-ratio: 1; border-radius: 8px; align-self: center; margin-bottom: 4px; }
 .exec .card { margin-top: 4px; }
+
+/* Import preview & storage recovery banners */
+.errbox { color: #F2B8B5; background: rgba(239,83,80,.14); border: 1px solid rgba(239,83,80,.4); border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+.import-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 10px 0; font-size: 14px; }
+.import-list { margin: 6px 0 10px; padding-left: 20px; font-size: 14px; }
+.import-list li { margin: 4px 0; word-break: break-word; }
+.import-list.err li { color: #F2B8B5; }
+.import-select { width: 100%; max-width: 320px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--outline); background: var(--surface); color: var(--fg); }
+.checkrow { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 0; font-size: 14px; cursor: pointer; }
+.checkrow input { width: 20px; height: 20px; flex: none; accent-color: var(--primary); }
+
+/* Phase 5 UI polish, explicit side filter, throw codes, lightbox, accessibility */
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.sidegroup { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+.listbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 2px 12px 6px; }
+.listbar .hint { margin: 4px 0; }
+.codekey { margin: 0 12px 8px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 13px; }
+.codekey summary { cursor: pointer; color: var(--primary); min-height: 36px; display: flex; align-items: center; }
+.codekey-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 10px; padding: 4px 0 6px; color: var(--muted); }
+.verline { margin: 4px 0; font-size: 13px; color: var(--primary); font-weight: 600; }
+.verbadge { display: inline-block; margin: 4px 0; font-size: 12px; color: var(--muted); background: var(--surface2); border-radius: 6px; padding: 3px 8px; }
+.verbadge.on { color: var(--mine); }
+.shotbtn { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 12px; }
+.shotbtn .shot { display: block; cursor: zoom-in; }
+.lightbox { z-index: 30; }
+.lightbox .bar h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zoomreadout { font-size: 13px; color: var(--muted); padding: 0 6px; }
+.lightbox-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; background: #0A0908; }
+.lightbox-img { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: center center; user-select: none; -webkit-user-select: none; }
+.lightbox-controls { display: flex; justify-content: center; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--surface); }
+@media (max-width: 360px) {
+  .cuegrid { grid-template-columns: 1fr; }
+}

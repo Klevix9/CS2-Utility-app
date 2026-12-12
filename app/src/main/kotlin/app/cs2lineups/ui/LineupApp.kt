@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -57,6 +58,7 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Star
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -109,6 +111,9 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -129,11 +134,14 @@ import app.cs2lineups.core.Level
 import app.cs2lineups.core.Lineup
 import app.cs2lineups.core.LineupFilter
 import app.cs2lineups.core.LineupSteps
+import app.cs2lineups.core.PickResult
 import app.cs2lineups.core.Playlist
 import app.cs2lineups.core.Playlists
 import app.cs2lineups.core.QuickPicks
 import app.cs2lineups.core.Radar
 import app.cs2lineups.core.Side
+import app.cs2lineups.core.SimpleLineups
+import app.cs2lineups.core.SyncStateKind
 import app.cs2lineups.core.Target
 import app.cs2lineups.core.Targets
 import app.cs2lineups.core.UiMode
@@ -190,6 +198,11 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
     var creatingFrom by rememberSaveable { mutableStateOf<String?>(null) }
     var teamOpen by rememberSaveable { mutableStateOf(false) }
     var jobOpen by rememberSaveable { mutableStateOf(false) }
+    var pendingImport by remember { mutableStateOf<LineupRepository.PendingImport?>(null) }
+    var confirmResetCorrupted by remember { mutableStateOf(false) }
+    var showAllMatches by rememberSaveable { mutableStateOf(false) }
+    var browseSpots by rememberSaveable { mutableStateOf(false) }
+    var fullscreenImage by remember { mutableStateOf<Pair<ImageBitmap, String>?>(null) }
     // Hoisted so "Reset zoom" can float over the radar with the other chips. LineupApp is keyed per map.
     val radarZoom = remember { RadarZoom() }
     val pro = settings.uiMode == UiMode.PRO
@@ -203,13 +216,25 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
     }
     val exporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) runCatching { repo.exportTo(uri) }
-            .onSuccess { toast("Exported $it lineup${if (it == 1) "" else "s"}") }
+            .onSuccess { toast("Exported $it lineup${if (it == 1) "" else "s"} (JSON only, excludes media)") }
             .onFailure { toast("Couldn't save the file. Try another folder.") }
     }
+    val backupExporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
+        if (uri != null) runCatching { repo.exportBackupTo(uri) }
+            .onSuccess { s ->
+                toast("Exported backup: ${s.lineupCount} lineups, ${s.playlistCount} playlists, ${s.imageCount + s.videoCount} media files")
+            }
+            .onFailure { toast("Couldn't save backup. Try another folder.") }
+    }
     val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) runCatching { repo.importFrom(uri) }
-            .onSuccess { toast(if (it == 0) "No ${map.displayName} lineups in that file" else "Imported $it lineup${if (it == 1) "" else "s"}") }
-            .onFailure { toast("That file isn't a lineup export.") }
+        if (uri != null) runCatching { repo.inspectImportUri(uri) }
+            .onSuccess { pendingImport = it }
+            .onFailure { toast(it.message ?: "That file isn't a valid lineup export or backup.") }
+    }
+    val corruptedExporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) runCatching { repo.exportCorruptedTo(uri) }
+            .onSuccess { toast("Saved a copy of the corrupted file") }
+            .onFailure { toast(it.message ?: "Couldn't save a copy.") }
     }
 
     // Grenade type for a new lineup: the only selected one, else smoke.
@@ -221,29 +246,46 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
         favouritesOnly = favouritesOnly,
         includeUnrecorded = pro,
     )
-    val visible = filter.apply(repo.allLineups, repo.favourites)
+    val catalogue = if (pro) repo.allLineups else SimpleLineups.select(repo.allLineups)
+    val visible = filter.apply(catalogue, repo.favourites)
     val targets = Targets.group(visible)
     val target = targets.firstOrNull { it.id == targetId }
     val options = target?.let { Targets.throwOptions(it, me) } ?: emptyList()
     val reachable: (Target) -> Boolean = { t -> me?.let { Targets.reachable(t, it) } ?: true }
     val browsing = mode == Mode.BROWSE
-    // The throws worth showing now (a picked landing spot's throw spots, or the ones near you), numbered like the radar.
-    // A picked landing spot lists all its throw spots in Pro (as the old list did); from your position, the nearest few.
-    val limit = if (!pro) BEGINNER_LIMIT else if (target != null) Int.MAX_VALUE else QuickPicks.LIMIT
-    val cards = if (browsing) QuickPicks.cards(visible, me, target, limit) else emptyList()
+    // Simple keeps map-wide essentials available; Advanced keeps its nearby cue grid.
+    val limit = if (target != null) Int.MAX_VALUE else QuickPicks.LIMIT
+    val pickResult = if (!browsing) PickResult(emptyList(), 0)
+    else if (pro) QuickPicks.cardsWithTotal(visible, me, target, limit)
+    else QuickPicks.simpleCardsWithTotal(visible, me, target, BEGINNER_LIMIT)
+    val radarCards = pickResult.cards.take(QuickPicks.LIMIT)
+    val cards = if (browsing && showAllMatches) QuickPicks.allMatching(visible, me, target) else pickResult.cards
+    val totalMatching = if (target != null) cards.size else pickResult.totalMatching
     val pick = if (pro) null else cards.firstOrNull { it.lineup.id == pickId } ?: cards.firstOrNull()
 
     fun cancelAdd() { mode = Mode.BROWSE; draft = emptyList() }
-    fun clearPosition() { me = null; targetId = null; selectedId = null; pickId = null }
-    BackHandler(enabled = mode != Mode.BROWSE || target != null || selected != null) {
+    fun clearPosition() { me = null; targetId = null; selectedId = null; pickId = null; showAllMatches = false }
+    BackHandler(enabled = mode != Mode.BROWSE || target != null || selected != null || browseSpots) {
         when {
             mode != Mode.BROWSE -> cancelAdd()
             selected != null -> selectedId = null
-            else -> { targetId = null; pickId = null }
+            browseSpots -> browseSpots = false
+            else -> { targetId = null; pickId = null; showAllMatches = false }
         }
     }
     BackHandler(enabled = drawer.isOpen) { scope.launch { drawer.close() } }
     fun fromMenu(action: () -> Unit) { scope.launch { drawer.close() }; action() }
+    var previousUiMode by remember { mutableStateOf(settings.uiMode) }
+    LaunchedEffect(settings.uiMode) {
+        if (previousUiMode != settings.uiMode) {
+            targetId = null
+            selectedId = null
+            pickId = null
+            showAllMatches = false
+            browseSpots = false
+            previousUiMode = settings.uiMode
+        }
+    }
     fun toggleMode() { settings.changeUiMode(if (pro) UiMode.BEGINNER else UiMode.PRO) }
 
     // Swipe-to-open stays off so it can't fight panning the map; the menu button opens it.
@@ -255,7 +297,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                 Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 16.dp)) {
                     MenuHeader("Play & Build")
                     NavigationDrawerItem(
-                        label = { Text("Beginner mode") },
+                        label = { Text("Simple mode") },
                         icon = { Icon(Icons.Filled.Face, contentDescription = null) },
                         badge = { Switch(checked = !pro, onCheckedChange = null) },
                         selected = false,
@@ -273,10 +315,19 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                         }
                     }
                     MenuHeader("Share & Backup")
-                    MenuItem(Icons.Filled.KeyboardArrowDown, "Import lineups…") {
-                        fromMenu { importer.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }
+                    MenuItem(Icons.Filled.KeyboardArrowDown, "Import lineups or backup…") {
+                        fromMenu { importer.launch(arrayOf("application/zip", "application/json", "text/plain", "application/octet-stream")) }
                     }
-                    MenuItem(Icons.Filled.Share, "Export my lineups…") {
+                    MenuItem(Icons.Filled.Share, "Export backup (media & playlists)…") {
+                        fromMenu {
+                            if (repo.userLineups.isEmpty() && repo.playlists.isEmpty()) {
+                                toast("You haven't added any lineups or playlists yet")
+                            } else {
+                                backupExporter.launch("${map.id.removePrefix("de_")}-backup.zip")
+                            }
+                        }
+                    }
+                    MenuItem(Icons.Filled.Share, "Export JSON only (excludes media)…") {
                         fromMenu {
                             if (repo.userLineups.isEmpty()) toast("You haven't added any lineups yet")
                             else exporter.launch("${map.id.removePrefix("de_")}-lineups.json")
@@ -293,21 +344,25 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
         Column(Modifier.safeDrawingPadding()) {
             // One compact row; the same height whether the search field is open or not, so the map never jumps.
             Row(
-                Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 4.dp),
+                Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconButton(onClick = { scope.launch { drawer.open() } }) { Icon(Icons.Filled.Menu, contentDescription = "Menu") }
                 if (searchOpen && browsing) {
                     SearchField(
                         value = query,
-                        onChange = { query = it; targetId = null },
-                        onClear = { if (query.isEmpty()) searchOpen = false else { query = ""; targetId = null } },
+                        onChange = { query = it; targetId = null; showAllMatches = false },
+                        onClear = { if (query.isEmpty()) searchOpen = false else { query = ""; targetId = null; showAllMatches = false } },
                         modifier = Modifier.weight(1f),
                     )
                 } else {
                     Box(Modifier.weight(1f)) {
                         Row(
-                            Modifier.clip(MaterialTheme.shapes.small).clickable { mapMenuOpen = true }.padding(horizontal = 4.dp, vertical = 2.dp),
+                            Modifier
+                                .heightIn(min = 48.dp)
+                                .clip(MaterialTheme.shapes.small)
+                                .clickable { mapMenuOpen = true }
+                                .padding(horizontal = 4.dp, vertical = 2.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
@@ -341,7 +396,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
             }
 
             if (browsing) {
-                // One scrollable row: grenades, side (Both -> T -> CT), favourites.
+                // One scrollable row: grenades, explicit All / T / CT side options, favourites.
                 Row(
                     Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -350,26 +405,28 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                     for (g in Grenade.entries) {
                         FilterChip(
                             selected = g in grenades,
-                            onClick = { grenades = if (g in grenades) grenades - g else grenades + g; targetId = null },
+                            onClick = {
+                                grenades = if (g in grenades) grenades - g else grenades + g
+                                targetId = null; showAllMatches = false
+                            },
                             label = { Text(g.label) },
                             leadingIcon = { Dot(g.color) },
                         )
                     }
-                    FilterChip(
-                        selected = side != null,
-                        onClick = {
-                            side = when (side) {
-                                null -> Side.T
-                                Side.T -> Side.CT
-                                else -> null
-                            }
-                            targetId = null
-                        },
-                        label = { Text(side?.label ?: "Both") },
-                    )
+                    for (s in listOf<Side?>(null, Side.T, Side.CT)) {
+                        val label = s?.label ?: "All"
+                        FilterChip(
+                            selected = side == s,
+                            onClick = { side = s; targetId = null; showAllMatches = false },
+                            label = { Text(label) },
+                            modifier = Modifier.semantics {
+                                contentDescription = if (s == null) "All sides" else "${s.label} side"
+                            },
+                        )
+                    }
                     FilterChip(
                         selected = favouritesOnly,
-                        onClick = { favouritesOnly = !favouritesOnly; targetId = null },
+                        onClick = { favouritesOnly = !favouritesOnly; targetId = null; showAllMatches = false },
                         label = {
                             Icon(
                                 Icons.Filled.Star,
@@ -404,6 +461,39 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                 }
             }
 
+            repo.storageError?.let { storageErr ->
+                CorruptedStorageBanner(
+                    mapName = map.displayName,
+                    error = storageErr,
+                    onSaveCopy = { corruptedExporter.launch("${map.id.removePrefix("de_")}-corrupted.json") },
+                    onReset = { confirmResetCorrupted = true },
+                    onRetry = {
+                        if (repo.retryLoad()) toast("Reloaded saved lineups")
+                        else toast("Saved file is still unreadable")
+                    },
+                )
+            }
+
+            if (account.enabled && account.email != null) {
+                val status = account.syncStatus
+                if (status.kind == SyncStateKind.FAILED || status.kind == SyncStateKind.CONFLICT) {
+                    SyncWarningBanner(
+                        statusKind = status.kind,
+                        error = status.lastError,
+                        conflictCount = status.conflictCount,
+                        syncing = account.syncing,
+                        onRetry = {
+                            scope.launch {
+                                runCatching { account.retrySync() }
+                                    .onSuccess { toast("Synced") }
+                                    .onFailure { toast(it.message ?: "Sync failed") }
+                            }
+                        },
+                        onReview = { settingsOpen = true },
+                    )
+                }
+            }
+
           BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             val w = maxWidth
             val h = maxHeight
@@ -411,25 +501,23 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
 
             val hasLower = map.radar.hasLowerLevel
             val shownLevel = if (hasLower) level else Level.UPPER
-            // Beginner shows just one lineup's path once there is something to throw.
-            val beginnerPath = if (!pro && browsing && cards.isNotEmpty()) selected ?: pick?.lineup else null
-            // Pro from your position: trajectories to numbered markers. A picked landing spot keeps its numbered throw spots.
-            val proCards = if (pro && browsing && me != null && target == null) cards else emptyList()
+            // Pro from your position: trajectories to numbered markers (kept capped at QuickPicks.LIMIT on the radar).
+            val proCards = if (pro && browsing && me != null && target == null) radarCards else emptyList()
             val radarPane: @Composable (Modifier) -> Unit = { m ->
                 Box(m) {
                     EnhancedRadarView(
                         map = map,
                         radarImage = if (shownLevel == Level.LOWER) repo.lowerRadarImage ?: repo.radarImage else repo.radarImage,
-                        targets = if (browsing && beginnerPath == null) targets else emptyList(),
+                        targets = if (browsing) targets else emptyList(),
                         reachable = reachable,
-                        selectedTarget = if (browsing && beginnerPath == null) target else null,
-                        options = if (browsing && beginnerPath == null) options.map { it.lineup } else emptyList(),
+                        selectedTarget = if (browsing) target else null,
+                        options = if (browsing) options.map { it.lineup } else emptyList(),
                         me = if (browsing) me else null,
                         picking = !browsing,
                         draft = draft,
                         onMapTap = { p ->
                             when (mode) {
-                                Mode.BROWSE -> { me = p; targetId = null; selectedId = null; pickId = null }
+                                Mode.BROWSE -> { me = p; targetId = null; selectedId = null; pickId = null; showAllMatches = false; browseSpots = false }
                                 Mode.PICK_FROM -> { draft = listOf(p); mode = Mode.PICK_TARGET }
                                 Mode.PICK_TARGET -> {
                                     editing = Lineup(
@@ -447,13 +535,13 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                                 }
                             }
                         },
-                        onTargetTap = { targetId = it.id; selectedId = null; pickId = null },
+                        onTargetTap = { targetId = it.id; selectedId = null; pickId = null; showAllMatches = false; browseSpots = false },
                         onOptionTap = { selectedId = it.id },
                         level = if (hasLower && browsing) shownLevel else null,
                         highlighted = selected,
                         cards = proCards,
                         onCardTap = { selectedId = it.id },
-                        path = beginnerPath,
+                        path = null,
                         zoomState = radarZoom,
                     )
                     if (browsing && me != null) {
@@ -495,7 +583,11 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                             onToggleFavourite = { repo.toggleFavourite(selected.id) },
                             mine = repo.isUserLineup(selected),
                             onEdit = { selectedId = null; editing = selected },
-                            onDelete = { repo.delete(selected); selectedId = null },
+                            onDelete = {
+                                runCatching { repo.delete(selected) }
+                                    .onSuccess { selectedId = null }
+                                    .onFailure { toast(it.message ?: "Couldn't delete lineup.") }
+                            },
                             onRecord = {
                                 selectedId = null
                                 editing = selected.copy(
@@ -514,26 +606,45 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                                 targets.firstOrNull { t -> t.lineups.any { it.id == l.id } }?.let { targetId = it.id }
                             },
                             onWalkthrough = { walkthroughId = selected.id },
+                            onOpenImage = { img, title -> fullscreenImage = img to title },
                             onCopied = ::toast,
                             onClose = { selectedId = null },
                             modifier = m,
                         )
                     }
+                } else if (browsing && browseSpots && target == null) {
+                    TargetList(
+                        g = grenades.singleOrNull()?.label?.lowercase() ?: "grenade",
+                        filtered = !filter.copy(grenades = emptySet()).isDefault,
+                        targets = targets,
+                        me = me,
+                        onSelect = { targetId = it.id; browseSpots = false; showAllMatches = false },
+                        onBackToThrows = { browseSpots = false },
+                        modifier = m,
+                    )
                 } else if (browsing && pro && cards.isNotEmpty()) {
                     CueGrid(
                         cards = cards,
-                        numbered = me != null || target != null,
+                        totalMatching = totalMatching,
+                        showingAll = showAllMatches,
+                        numbered = me != null || target != null || showAllMatches,
                         title = when {
                             target != null -> "${target.grenade.label} ${target.name}"
+                            showAllMatches -> "All matching throws"
                             me != null -> "Near you"
                             else -> "Quick picks"
                         },
                         subtitle = when {
-                            target != null -> "Pick where to throw from"
-                            me != null -> "Throws from close to where you are"
-                            else -> "Tap the map where you are, or tap a landing spot"
+                            target != null -> "Pick where to throw from (${cards.size} of $totalMatching)"
+                            totalMatching > cards.size -> "Showing ${cards.size} of $totalMatching matching throws"
+                            me != null -> "Showing ${cards.size} of $totalMatching throws near you"
+                            else -> "Showing ${cards.size} of $totalMatching · tap the map or a spot"
                         },
-                        onBack = if (target != null) ({ targetId = null }) else null,
+                        onBack = if (target != null) ({ targetId = null; showAllMatches = false }) else null,
+                        onToggleShowAll = if (target == null && totalMatching > pickResult.cards.size) {
+                            { showAllMatches = !showAllMatches }
+                        } else null,
+                        onBrowseSpots = if (target == null && targets.isNotEmpty()) ({ browseSpots = true }) else null,
                         loadImage = repo::loadImage,
                         onOpen = { selectedId = it.id },
                         modifier = m,
@@ -541,26 +652,36 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                 } else if (browsing && !pro && pick != null) {
                     BeginnerPane(
                         cards = cards,
+                        totalMatching = totalMatching,
+                        showingAll = showAllMatches,
+                        canShowAll = target == null && totalMatching > pickResult.cards.size,
                         current = pick,
                         target = target,
                         hasMe = me != null,
                         radar = map.radar,
                         loadImage = repo::loadImage,
                         onPick = { pickId = it.lineup.id },
-                        onBack = { targetId = null; pickId = null },
+                        onBack = { targetId = null; pickId = null; showAllMatches = false },
+                        onToggleShowAll = { showAllMatches = !showAllMatches },
+                        onBrowseSpots = if (target == null && targets.isNotEmpty()) ({ browseSpots = true }) else null,
                         onWalkthrough = { walkthroughId = it.id },
+                        onOpenImage = { img, title -> fullscreenImage = img to title },
                         onDetails = { selectedId = it.id },
                         modifier = m,
                     )
                 } else if (browsing && !pro) {
-                    BeginnerGuide(hasSpots = targets.isNotEmpty(), modifier = m)
+                    BeginnerGuide(
+                        hasSpots = targets.isNotEmpty(),
+                        onBrowseSpots = if (targets.isNotEmpty()) ({ browseSpots = true }) else null,
+                        modifier = m,
+                    )
                 } else {
                     TargetList(
                         g = grenades.singleOrNull()?.label?.lowercase() ?: "grenade",
                         filtered = !filter.copy(grenades = emptySet()).isDefault,
                         targets = targets,
                         me = me,
-                        onSelect = { targetId = it.id },
+                        onSelect = { targetId = it.id; browseSpots = false },
                         modifier = m,
                     )
                 }
@@ -649,13 +770,18 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                 importVideo = repo::importVideo,
                 loadImage = repo::loadImage,
                 onSave = { saved ->
-                    repo.save(saved)
-                    editing = null
-                    cancelAdd()
-                    if (grenades.isNotEmpty() && saved.grenade !in grenades) grenades = grenades + saved.grenade
-                    targetId = Targets.group(filter.copy(grenades = grenades).apply(repo.allLineups, repo.favourites))
-                        .firstOrNull { t -> t.lineups.any { it.id == saved.id } }?.id
-                    selectedId = saved.id
+                    runCatching { repo.save(saved) }
+                        .onSuccess {
+                            editing = null
+                            cancelAdd()
+                            if (grenades.isNotEmpty() && saved.grenade !in grenades) grenades = grenades + saved.grenade
+                            targetId = Targets.group(filter.copy(grenades = grenades).apply(repo.allLineups, repo.favourites))
+                                .firstOrNull { t -> t.lineups.any { it.id == saved.id } }?.id
+                            selectedId = saved.id
+                        }
+                        .onFailure { err ->
+                            toast(err.message ?: "Couldn't save lineup.")
+                        }
                 },
                 onCancel = { editing = null; cancelAdd() },
             )
@@ -691,6 +817,169 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
     )
 
     ExecuteSheets(repo, executesOpen, side, onClose = { executesOpen = false })
+
+    when (val pending = pendingImport) {
+        is LineupRepository.PendingImport.Json -> {
+            ImportPreviewDialog(
+                parsed = pending.parsed,
+                repo = repo,
+                maps = maps,
+                onSwitchMap = { newMapId ->
+                    pendingImport = null
+                    onSwitchMap(newMapId)
+                },
+                onConfirm = { targetMapId, options ->
+                    runCatching { repo.applyImport(pending.parsed, targetMapId, options) }
+                        .onSuccess { result ->
+                            pendingImport = null
+                            val count = result.importedCount
+                            toast(
+                                if (count == 0) "No new lineups imported"
+                                else "Imported $count lineup${if (count == 1) "" else "s"}",
+                            )
+                            if (targetMapId != map.id) onSwitchMap(targetMapId)
+                        }
+                        .onFailure { err ->
+                            toast(err.message ?: "Couldn't import lineups.")
+                        }
+                },
+                onDismiss = { pendingImport = null },
+            )
+        }
+        is LineupRepository.PendingImport.Archive -> {
+            ArchiveImportPreviewDialog(
+                parsed = pending.parsed,
+                repo = repo,
+                maps = maps,
+                onSwitchMap = { newMapId ->
+                    pendingImport = null
+                    onSwitchMap(newMapId)
+                },
+                onConfirm = { options ->
+                    runCatching { repo.applyArchiveImport(pending.uri, pending.parsed, map.id, options) }
+                        .onSuccess { res ->
+                            pendingImport = null
+                            val lCount = res.lineupResult.importedCount
+                            val pCount = res.addedPlaylists + res.updatedPlaylists
+                            toast("Imported $lCount lineups, $pCount playlists, ${res.importedMediaCount} media files")
+                        }
+                        .onFailure { err ->
+                            toast(err.message ?: "Couldn't import backup.")
+                        }
+                },
+                onDismiss = { pendingImport = null },
+            )
+        }
+        null -> Unit
+    }
+
+    if (confirmResetCorrupted) {
+        AlertDialog(
+            onDismissRequest = { confirmResetCorrupted = false },
+            title = { Text("Reset corrupted lineups?") },
+            text = {
+                Text("A copy of the unreadable ${map.displayName} file will be kept in app storage before resetting your saved lineups for this map to empty.")
+            },
+            confirmButton = {
+                Button(onClick = {
+                    confirmResetCorrupted = false
+                    runCatching { repo.backupCorruptedAndReset() }
+                        .onSuccess { backup -> toast("Backed up to ${backup.name} and reset") }
+                        .onFailure { err -> toast(err.message ?: "Couldn't reset saved file.") }
+                }) {
+                    Text("Reset & keep backup")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmResetCorrupted = false }) { Text("Cancel") }
+            },
+        )
+    }
+
+    fullscreenImage?.let { (img, title) ->
+        FullscreenImageViewer(
+            image = img,
+            title = title,
+            onClose = { fullscreenImage = null },
+        )
+    }
+}
+
+@Composable
+private fun CorruptedStorageBanner(
+    mapName: String,
+    error: String,
+    onSaveCopy: () -> Unit,
+    onReset: () -> Unit,
+    onRetry: () -> Unit,
+) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 6.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .background(MaterialTheme.colorScheme.errorContainer)
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text(
+            "Saved $mapName lineups couldn't be read",
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onErrorContainer,
+            fontWeight = FontWeight.SemiBold,
+        )
+        Text(
+            "$error Your original file was kept intact so nothing is overwritten.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onErrorContainer,
+        )
+        Row(
+            Modifier.horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            OutlinedButton(onClick = onSaveCopy) { Text("Save copy…") }
+            OutlinedButton(onClick = onReset) { Text("Reset & keep backup") }
+            TextButton(onClick = onRetry) { Text("Retry") }
+        }
+    }
+}
+
+@Composable
+private fun SyncWarningBanner(
+    statusKind: SyncStateKind,
+    error: String?,
+    conflictCount: Int,
+    syncing: Boolean,
+    onRetry: () -> Unit,
+    onReview: () -> Unit,
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 4.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            text = when (statusKind) {
+                SyncStateKind.CONFLICT -> "$conflictCount sync conflict${if (conflictCount == 1) "" else "s"} need review."
+                else -> error ?: "Sync failed. Changes are saved locally."
+            },
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSecondaryContainer,
+            modifier = Modifier.weight(1f),
+        )
+        if (statusKind == SyncStateKind.CONFLICT) {
+            TextButton(onClick = onReview) { Text("Review") }
+        } else {
+            TextButton(onClick = onRetry, enabled = !syncing) {
+                Text(if (syncing) "Syncing…" else "Retry")
+            }
+        }
+    }
 }
 
 /** PRO amber / BEGINNER teal; tap to switch. */
@@ -700,20 +989,27 @@ private fun ModePill(mode: UiMode, onToggle: () -> Unit) {
     val fg = if (pro) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
     val bg = if (pro) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.secondaryContainer
     val shape = RoundedCornerShape(50)
-    Text(
-        mode.label.uppercase(),
-        style = MaterialTheme.typography.labelMedium,
-        fontWeight = FontWeight.Bold,
-        color = fg,
-        letterSpacing = 1.sp,
-        modifier = Modifier
-            .padding(horizontal = 4.dp)
+    Box(
+        Modifier
+            .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
             .clip(shape)
-            .background(bg)
-            .border(1.dp, fg.copy(alpha = 0.6f), shape)
             .clickable(onClickLabel = "Switch interface mode", onClick = onToggle)
-            .padding(horizontal = 10.dp, vertical = 4.dp),
-    )
+            .padding(horizontal = 4.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            mode.label.uppercase(),
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.Bold,
+            color = fg,
+            letterSpacing = 1.sp,
+            modifier = Modifier
+                .clip(shape)
+                .background(bg)
+                .border(1.dp, fg.copy(alpha = 0.6f), shape)
+                .padding(horizontal = 10.dp, vertical = 4.dp),
+        )
+    }
 }
 
 /** Compact one-line search that fits the top bar; the close button clears, then hides it. */
@@ -723,8 +1019,8 @@ private fun SearchField(value: String, onChange: (String) -> Unit, onClear: () -
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     Row(
         modifier
-            .height(40.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(24.dp))
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .padding(start = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -742,45 +1038,89 @@ private fun SearchField(value: String, onChange: (String) -> Unit, onClear: () -
                 modifier = Modifier.fillMaxWidth().focusRequester(focus),
             )
         }
-        IconButton(onClick = onClear, modifier = Modifier.size(40.dp)) {
+        IconButton(onClick = onClear, modifier = Modifier.size(48.dp)) {
             Icon(Icons.Filled.Close, contentDescription = if (value.isEmpty()) "Close search" else "Clear search", modifier = Modifier.size(18.dp))
         }
     }
 }
 
-/** Pro: a 2-column grid of cue cards, numbered like the radar markers. */
+/** Pro: a responsive grid of cue cards, numbered like the radar markers. */
 @Composable
 private fun CueGrid(
     cards: List<CueCard>,
+    totalMatching: Int,
+    showingAll: Boolean,
     numbered: Boolean,
     title: String,
     subtitle: String?,
     onBack: (() -> Unit)?,
+    onToggleShowAll: (() -> Unit)?,
+    onBrowseSpots: (() -> Unit)?,
     loadImage: (String) -> ImageBitmap?,
     onOpen: (Lineup) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    LazyVerticalGrid(
-        columns = GridCells.Fixed(2),
-        modifier = modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        item(span = { GridItemSpan(maxLineSpan) }) {
-            Row(Modifier.fillMaxWidth().padding(start = 4.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(title, style = MaterialTheme.typography.titleMedium)
-                    subtitle?.let {
-                        Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    var showLegend by remember { mutableStateOf(false) }
+    val denseText = LocalDensity.current.fontScale >= 1.3f
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val cols = if (maxWidth < 340.dp || denseText) 1 else 2
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(cols),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                Column(Modifier.fillMaxWidth().padding(start = 4.dp, top = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(title, style = MaterialTheme.typography.titleMedium)
+                            subtitle?.let {
+                                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                        onBack?.let { TextButton(onClick = it, modifier = Modifier.defaultMinSize(minHeight = 48.dp)) { Text("All spots") } }
+                    }
+                    Row(
+                        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        onToggleShowAll?.let {
+                            OutlinedButton(onClick = it, modifier = Modifier.defaultMinSize(minHeight = 48.dp)) {
+                                Text(if (showingAll) "Show fewer" else "Show all matching throws ($totalMatching)")
+                            }
+                        }
+                        onBrowseSpots?.let {
+                            TextButton(onClick = it, modifier = Modifier.defaultMinSize(minHeight = 48.dp)) {
+                                Text("Spots list")
+                            }
+                        }
+                        TextButton(onClick = { showLegend = !showLegend }, modifier = Modifier.defaultMinSize(minHeight = 48.dp)) {
+                            Text(if (showLegend) "Hide throw codes" else "Throw codes")
+                        }
+                    }
+                    if (showLegend) {
+                        Column(
+                            Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                                .padding(10.dp),
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                        ) {
+                            for ((code, meaning) in QuickPicks.pillLegend) {
+                                Text("$code = $meaning", style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
                     }
                 }
-                onBack?.let { TextButton(onClick = it) { Text("All spots") } }
             }
-        }
-        items(cards.size, key = { cards[it].lineup.id }) { i ->
-            val c = cards[i]
-            CueCardView(c, numbered = numbered, emphasised = i == 0, loadImage = loadImage, onClick = { onOpen(c.lineup) })
+            items(cards.size, key = { cards[it].lineup.id }) { i ->
+                val c = cards[i]
+                CueCardView(c, numbered = numbered, emphasised = i == 0, loadImage = loadImage, onClick = { onOpen(c.lineup) })
+            }
         }
     }
 }
@@ -856,6 +1196,7 @@ private fun CueCardView(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f).padding(end = 4.dp),
                 )
+                val pillDesc = "${c.pill}: ${QuickPicks.pillExplanation(l)}"
                 Text(
                     c.pill,
                     style = MaterialTheme.typography.labelSmall,
@@ -863,6 +1204,7 @@ private fun CueCardView(
                     color = if (emphasised) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSecondaryContainer,
                     maxLines = 1,
                     modifier = Modifier
+                        .semantics { contentDescription = pillDesc }
                         .background(
                             if (emphasised) amber else MaterialTheme.colorScheme.secondaryContainer,
                             RoundedCornerShape(6.dp),
@@ -895,6 +1237,9 @@ private fun CueLine(label: String, value: String, labelColor: Color) {
 @Composable
 private fun BeginnerPane(
     cards: List<CueCard>,
+    totalMatching: Int,
+    showingAll: Boolean,
+    canShowAll: Boolean,
     current: CueCard,
     target: Target?,
     hasMe: Boolean,
@@ -902,7 +1247,10 @@ private fun BeginnerPane(
     loadImage: (String) -> ImageBitmap?,
     onPick: (CueCard) -> Unit,
     onBack: () -> Unit,
+    onToggleShowAll: () -> Unit,
+    onBrowseSpots: (() -> Unit)?,
     onWalkthrough: (Lineup) -> Unit,
+    onOpenImage: (ImageBitmap, String) -> Unit,
     onDetails: (Lineup) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -913,18 +1261,40 @@ private fun BeginnerPane(
         if (target != null) {
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text("${target.grenade.label} ${target.name}", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                TextButton(onClick = onBack) { Text("All spots") }
+                TextButton(onClick = onBack, modifier = Modifier.defaultMinSize(minHeight = 48.dp)) { Text("All spots") }
             }
-        } else if (!hasMe) {
+        } else {
+            val countText = if (totalMatching > cards.size) "Showing ${cards.size} of $totalMatching matching throws"
+            else "Showing ${cards.size} of $totalMatching"
             Text(
-                "Starter throws · tap the map where you're standing for nearby ones",
+                when {
+                    showingAll -> "$countText · all matching throws"
+                    hasMe -> "$countText · nearest suggestion first"
+                    else -> "$countText · tap a landing spot or choose a throw"
+                },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 16.dp).padding(top = 4.dp),
             )
+            if (canShowAll || onBrowseSpots != null) {
+                Row(
+                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (canShowAll) {
+                        OutlinedButton(onClick = onToggleShowAll, modifier = Modifier.defaultMinSize(minHeight = 48.dp)) {
+                            Text(if (showingAll) "Show fewer" else "Show all matching throws ($totalMatching)")
+                        }
+                    }
+                    onBrowseSpots?.let {
+                        TextButton(onClick = it, modifier = Modifier.defaultMinSize(minHeight = 48.dp)) { Text("Spots list") }
+                    }
+                }
+            }
         }
         Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp).padding(top = 6.dp),
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp).padding(top = 2.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             for (c in cards) SituationChip(c, c.lineup.id == current.lineup.id) { onPick(c) }
@@ -935,6 +1305,7 @@ private fun BeginnerPane(
                 radar = radar,
                 loadImage = loadImage,
                 onWalkthrough = { onWalkthrough(current.lineup) },
+                onOpenImage = onOpenImage,
                 onDetails = { onDetails(current.lineup) },
             )
         }
@@ -944,19 +1315,24 @@ private fun BeginnerPane(
 @Composable
 private fun SituationChip(c: CueCard, selected: Boolean, onClick: () -> Unit) {
     val shape = RoundedCornerShape(10.dp)
-    Text(
-        "${c.number}. ${c.lineup.title}",
-        style = MaterialTheme.typography.labelLarge,
-        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-        color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-        maxLines = 1,
-        modifier = Modifier
+    Box(
+        Modifier
+            .defaultMinSize(minHeight = 48.dp)
             .clip(shape)
             .background(if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh)
             .border(1.dp, if (selected) MaterialTheme.colorScheme.primary else Color.Transparent, shape)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 8.dp),
-    )
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            "${c.number}. ${c.lineup.title}",
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+        )
+    }
 }
 
 /** One cue at a time: header, big instruction, Stance / Move / Click tiles, Walkthrough and Next cue. */
@@ -966,6 +1342,7 @@ private fun CueHud(
     radar: Radar,
     loadImage: (String) -> ImageBitmap?,
     onWalkthrough: () -> Unit,
+    onOpenImage: (ImageBitmap, String) -> Unit,
     onDetails: () -> Unit,
 ) {
     val cues = remember(l, radar) { QuickPicks.cues(l, radar) }
@@ -987,7 +1364,7 @@ private fun CueHud(
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
                 QuickPicks.cueHeader(i, cues),
                 style = MaterialTheme.typography.labelMedium,
@@ -1005,14 +1382,26 @@ private fun CueHud(
                     .padding(horizontal = 8.dp, vertical = 3.dp),
             )
         }
+        l.verificationLabel()?.let { badge ->
+            Text(
+                badge,
+                style = MaterialTheme.typography.labelSmall,
+                color = if (l.isVerified) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         Text(cue.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         cue.detail?.let {
             Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (cue.kind == Cue.Kind.AIM && image != null) {
             Image(
-                image, contentDescription = "Aim point", contentScale = ContentScale.FillWidth,
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)),
+                image,
+                contentDescription = "Aim point, tap to zoom fullscreen",
+                contentScale = ContentScale.FillWidth,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable(onClickLabel = "Open aim screenshot fullscreen") { onOpenImage(image, l.title) },
             )
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1021,16 +1410,16 @@ private fun CueHud(
             CueTile("Click", QuickPicks.clickWord(l), teal, Modifier.weight(1f))
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = onWalkthrough, modifier = Modifier.weight(1f)) {
+            Button(onClick = onWalkthrough, modifier = Modifier.weight(1f).defaultMinSize(minHeight = 48.dp)) {
                 Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                 Text("Walkthrough", maxLines = 1, modifier = Modifier.padding(start = 6.dp))
             }
-            OutlinedButton(onClick = { index = if (last) 0 else i + 1 }, modifier = Modifier.weight(1f)) {
+            OutlinedButton(onClick = { index = if (last) 0 else i + 1 }, modifier = Modifier.weight(1f).defaultMinSize(minHeight = 48.dp)) {
                 Text(if (last) "Start over" else "Next cue", maxLines = 1)
                 if (!last) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
             }
         }
-        TextButton(onClick = onDetails, modifier = Modifier.align(Alignment.End)) { Text("Details") }
+        TextButton(onClick = onDetails, modifier = Modifier.align(Alignment.End).defaultMinSize(minHeight = 48.dp)) { Text("Details") }
     }
 }
 
@@ -1052,7 +1441,11 @@ private fun CueTile(label: String, value: String, color: Color, modifier: Modifi
 
 /** Beginner with nothing picked yet: say what to do first. */
 @Composable
-private fun BeginnerGuide(hasSpots: Boolean, modifier: Modifier = Modifier) {
+private fun BeginnerGuide(
+    hasSpots: Boolean,
+    onBrowseSpots: (() -> Unit)? = null,
+    modifier: Modifier = Modifier,
+) {
     val shape = RoundedCornerShape(12.dp)
     Column(modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp)) {
         Column(
@@ -1065,14 +1458,19 @@ private fun BeginnerGuide(hasSpots: Boolean, modifier: Modifier = Modifier) {
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Icon(Icons.Filled.Place, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
-            Text("Tap the map where you're standing", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text("Explore the essential lineups", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Text(
-                if (hasSpots) "You'll get the throws you can do from there, one cue at a time. " +
-                    "Or tap a grenade icon on the map to pick where you want it to land."
+                if (hasSpots) "Explore essential throws across the map. Tap a grenade icon to choose a landing spot, " +
+                    "or set your position to sort the choices by distance."
                 else "No lineups match your filters. Try another grenade or side.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            onBrowseSpots?.let {
+                OutlinedButton(onClick = it, modifier = Modifier.defaultMinSize(minHeight = 48.dp)) {
+                    Text("Browse landing spots")
+                }
+            }
         }
     }
 }
@@ -1085,6 +1483,7 @@ private fun TargetList(
     targets: List<Target>,
     me: WorldPos?,
     onSelect: (Target) -> Unit,
+    onBackToThrows: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     if (targets.isEmpty()) {
@@ -1100,19 +1499,30 @@ private fun TargetList(
         .sortedBy { it.second ?: 0.0 }
     LazyColumn(modifier.fillMaxWidth()) {
         item {
-            Text(
-                if (me == null) "Tap the map where you are to see throws near you, or tap a landing spot."
-                else "Faded icons can't be reached from near you. Tap an icon to see where to throw from.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
-            )
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    if (me == null) "Tap the map where you are to see throws near you, or pick a landing spot below."
+                    else "Faded spots can't be reached from near you. Pick a landing spot to see where to throw from.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f),
+                )
+                onBackToThrows?.let {
+                    TextButton(onClick = it, modifier = Modifier.defaultMinSize(minHeight = 48.dp)) {
+                        Text("Back to throws")
+                    }
+                }
+            }
         }
         items(rows, key = { it.first.id }) { (t, d) ->
             val reachable = me == null || Targets.reachable(t, me)
             Row(
                 Modifier
                     .fillMaxWidth()
+                    .heightIn(min = 56.dp)
                     .clickable { onSelect(t) }
                     .padding(horizontal = 16.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -1175,6 +1585,7 @@ private fun LineupDetail(
     onDelete: () -> Unit,
     onRecord: () -> Unit,
     onWalkthrough: () -> Unit,
+    onOpenImage: (ImageBitmap, String) -> Unit,
     onCopied: (String) -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
@@ -1202,15 +1613,27 @@ private fun LineupDetail(
                 letterSpacing = 1.sp,
                 modifier = Modifier.padding(start = 8.dp).weight(1f),
             )
-            IconButton(onClick = onToggleFavourite) {
+            IconButton(onClick = onToggleFavourite, modifier = Modifier.size(48.dp)) {
                 if (favourite) Icon(Icons.Filled.Star, contentDescription = "Remove from favourites", tint = Palette.warn)
                 else Icon(Icons.Outlined.Star, contentDescription = "Add to favourites", tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f))
             }
-            IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = "Close") }
+            IconButton(onClick = onClose, modifier = Modifier.size(48.dp)) { Icon(Icons.Filled.Close, contentDescription = "Close") }
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(l.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
             Text("From ${l.fromName} to ${l.targetName}", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                "${QuickPicks.pill(l)} · ${QuickPicks.pillExplanation(l)}",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            l.verificationLabel()?.let { ver ->
+                Text(
+                    if (l.isVerified) ver else "$ver — test on a practice server before relying on it in a match.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (l.isVerified) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
         if (l.placeholder) {
             Text(
@@ -1225,14 +1648,14 @@ private fun LineupDetail(
         }
         // Primary actions.
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Button(onClick = onWalkthrough) {
+            Button(onClick = onWalkthrough, modifier = Modifier.defaultMinSize(minHeight = 48.dp)) {
                 Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                 Text("Walkthrough", modifier = Modifier.padding(start = 6.dp))
             }
             PlaylistButton(l, playlists, onToggleIn, onNewPlaylist)
         }
         CardLayoutSwitch(repo)
-        ThrowInstructions(l, repo, onCopied)
+        ThrowInstructions(l, repo, onCopied, onOpenImage)
         if (sameSpot.isNotEmpty()) {
             Text("Also from this spot", style = MaterialTheme.typography.titleSmall)
             Row(
@@ -1296,19 +1719,36 @@ private fun LineupDetail(
  * [onCopied] confirms a copied command (a snackbar); without one, a short toast.
  */
 @Composable
-internal fun ThrowInstructions(l: Lineup, repo: LineupRepository, onCopied: ((String) -> Unit)? = null) {
+internal fun ThrowInstructions(
+    l: Lineup,
+    repo: LineupRepository,
+    onCopied: ((String) -> Unit)? = null,
+    onOpenImage: ((ImageBitmap, String) -> Unit)? = null,
+) {
     val context = LocalContext.current
     val notify: (String) -> Unit = onCopied ?: { msg -> Toast.makeText(context, msg, Toast.LENGTH_SHORT).show() }
-    if (repo.cardLayout) { InstructionCards(l, repo, notify); return }
+    if (repo.cardLayout) { InstructionCards(l, repo, notify, onOpenImage); return }
     val loadImage: (String) -> ImageBitmap? = repo::loadImage
     val radar = repo.map.radar
     val image = remember(l.image) { l.image?.let(loadImage) }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        image?.let {
-            Image(
-                it, contentDescription = "Aim point", contentScale = ContentScale.FillWidth,
-                modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium),
-            )
+        image?.let { img ->
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Image(
+                    img,
+                    contentDescription = "Aim point, tap to zoom fullscreen",
+                    contentScale = ContentScale.FillWidth,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(MaterialTheme.shapes.medium)
+                        .clickable(enabled = onOpenImage != null, onClickLabel = "Open aim screenshot fullscreen") {
+                            onOpenImage?.invoke(img, l.title)
+                        },
+                )
+                if (onOpenImage != null) {
+                    Text("Tap image to zoom", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
         }
         LineupSteps.of(l, radar).forEachIndexed { i, step ->
             Step(i + 1, step.title, step.detail)

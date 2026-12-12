@@ -1,17 +1,21 @@
 package app.cs2lineups.core
 
-/** Which main screen to show: guided Beginner (one lineup, one cue at a time) or dense Pro (radar + cue grid). */
+/** Simple essentials with guided cues, or the full Advanced catalogue and cue grid. */
 enum class UiMode {
     BEGINNER, PRO;
 
     /** Stored pref value (`uiMode`). */
     val key: String get() = name.lowercase()
 
-    val label: String get() = if (this == PRO) "Pro" else "Beginner"
+    val label: String get() = if (this == PRO) "Advanced" else "Simple"
 
     companion object {
         val DEFAULT = BEGINNER
-        fun parse(s: String?): UiMode = entries.firstOrNull { it.key == s } ?: DEFAULT
+        fun parse(s: String?): UiMode = when (s) {
+            "simple" -> BEGINNER
+            "advanced" -> PRO
+            else -> entries.firstOrNull { it.key == s } ?: DEFAULT
+        }
     }
 }
 
@@ -35,6 +39,11 @@ data class Cue(val kind: Kind, val title: String, val detail: String?) {
     enum class Kind(val label: String) { POSITION("POSITION"), AIM("AIM"), THROW("THROW"), TIP("TIP") }
 }
 
+data class PickResult(
+    val cards: List<CueCard>,
+    val totalMatching: Int,
+)
+
 object QuickPicks {
     /** Most cards shown at once (radar stays readable). */
     const val LIMIT = 8
@@ -46,7 +55,10 @@ object QuickPicks {
      *   (or the few nearest ones when none are that close);
      * - else starter picks: one representative throw per landing cluster (recorded and easiest first).
      */
-    fun cards(visible: List<Lineup>, me: WorldPos?, target: Target?, limit: Int = LIMIT): List<CueCard> {
+    fun cards(visible: List<Lineup>, me: WorldPos?, target: Target?, limit: Int = LIMIT): List<CueCard> =
+        cardsWithTotal(visible, me, target, limit).cards
+
+    fun cardsWithTotal(visible: List<Lineup>, me: WorldPos?, target: Target?, limit: Int = LIMIT): PickResult {
         val picked: List<Pair<Lineup, Double?>> = when {
             target != null -> Targets.throwOptions(target, me).map { it.lineup to me?.let { _ -> it.distance } }
             me != null -> {
@@ -62,7 +74,73 @@ object QuickPicks {
                 )
                 .mapNotNull { g -> g.lineups.minWithOrNull(starterOrder)?.let { it to null } }
         }
-        return picked.take(limit).mapIndexed { i, (l, d) -> card(i + 1, l, d) }
+        val cards = picked.take(limit).mapIndexed { i, (l, d) -> card(i + 1, l, d) }
+        val total = if (target != null) picked.size else visible.size
+        return PickResult(cards = cards, totalMatching = maxOf(cards.size, total))
+    }
+
+    /**
+     * Overview of an already filtered Simple catalogue, spread across different landing spots.
+     * Your position picks the first suggestion but never restricts the catalogue to nearby throws.
+     * Once a target is selected, all of its visible throw options remain available.
+     */
+    fun simpleCards(visible: List<Lineup>, me: WorldPos?, target: Target?, limit: Int = 5): List<CueCard> {
+        if (target != null) {
+            val ids = visible.mapTo(HashSet()) { it.id }
+            return Targets.throwOptions(target, me).filter { it.lineup.id in ids }
+                .mapIndexed { i, match -> card(i + 1, match.lineup, me?.let { match.distance }) }
+        }
+        if (visible.isEmpty() || limit <= 0) return emptyList()
+        val remaining = Targets.group(visible).mapNotNull { group ->
+            if (me == null) group.lineups.minWithOrNull(starterOrder)
+            else group.lineups.minByOrNull { it.from.distanceTo(me) }
+        }.toMutableList()
+        val picked = mutableListOf<Lineup>()
+        val first = if (me == null) remaining.first() else remaining.minBy { it.from.distanceTo(me) }
+        picked += first
+        remaining.remove(first)
+        while (picked.size < limit && remaining.isNotEmpty()) {
+            // Farthest-first avoids filling the overview with several throws to the same part of a map.
+            val next = remaining.maxBy { candidate ->
+                picked.minOf { chosen -> candidate.target.distanceTo(chosen.target) + candidate.from.distanceTo(chosen.from) }
+            }
+            picked += next
+            remaining.remove(next)
+        }
+        return picked.mapIndexed { i, l -> card(i + 1, l, me?.let(l.from::distanceTo)) }
+    }
+
+    fun simpleCardsWithTotal(visible: List<Lineup>, me: WorldPos?, target: Target?, limit: Int = 5): PickResult {
+        val cards = simpleCards(visible, me, target, limit)
+        val total = if (target != null) cards.size else visible.size
+        return PickResult(cards = cards, totalMatching = maxOf(cards.size, total))
+    }
+
+    /** Returns every matching throw in [visible] (or in [target]), for "Show all matching throws". */
+    fun allMatching(visible: List<Lineup>, me: WorldPos?, target: Target?): List<CueCard> {
+        if (target != null) {
+            val ids = visible.mapTo(HashSet()) { it.id }
+            return Targets.throwOptions(target, me)
+                .filter { it.lineup.id in ids }
+                .mapIndexed { i, match -> card(i + 1, match.lineup, me?.let { match.distance }) }
+        }
+        if (me != null) {
+            return visible
+                .map { it to it.from.distanceTo(me) }
+                .sortedWith(compareBy<Pair<Lineup, Double>> { it.second }.thenBy { it.first.title.lowercase() }.thenBy { it.first.id })
+                .mapIndexed { i, (l, d) -> card(i + 1, l, d) }
+        }
+        return visible
+            .sortedWith(
+                compareBy<Lineup>(
+                    { it.placeholder },
+                    { it.targetName.lowercase() },
+                    { movementRank(it.movement) },
+                    { it.title.lowercase() },
+                    { it.id },
+                ),
+            )
+            .mapIndexed { i, l -> card(i + 1, l, null) }
     }
 
     private val starterOrder: Comparator<Lineup> = compareBy<Lineup>(
@@ -110,6 +188,44 @@ object QuickPicks {
         }
         return parts.joinToString("·")
     }
+
+    /** Plain-English explanation of [pill], e.g. "CR·JMP·L" -> "Crouch, jump throw, left click". */
+    fun pillExplanation(l: Lineup): String {
+        val action = when (l.stance) {
+            Stance.CROUCH -> when (l.movement) {
+                Movement.STILL -> "Crouch still"
+                Movement.JUMP -> "Crouch, jump throw"
+                Movement.RUN -> "Crouch, run throw"
+                Movement.WALK -> "Crouch, walk throw"
+                Movement.RUN_JUMP -> "Crouch, run and jump throw"
+            }
+            Stance.STAND -> when (l.movement) {
+                Movement.STILL -> "Stand still"
+                Movement.JUMP -> "Jump throw"
+                Movement.RUN -> "Run throw"
+                Movement.WALK -> "Walk throw"
+                Movement.RUN_JUMP -> "Run and jump throw"
+            }
+        }
+        val click = when (l.click) {
+            Click.LEFT -> "left click"
+            Click.RIGHT -> "right click"
+            Click.BOTH -> "both mouse buttons"
+        }
+        return "$action, $click"
+    }
+
+    val pillLegend: List<Pair<String, String>> = listOf(
+        "STL" to "Stand still",
+        "CR" to "Crouch",
+        "JMP" to "Jump throw",
+        "WLK" to "Walk throw",
+        "RUN" to "Run throw",
+        "RJMP" to "Run + jump throw",
+        "L" to "Left click (full)",
+        "R" to "Right click (short)",
+        "LR" to "Both clicks (medium)",
+    )
 
     /** Big one-word labels for the Beginner Stance / Move / Click tiles. */
     fun stanceWord(l: Lineup) = if (l.stance == Stance.CROUCH) "CROUCH" else "STAND"

@@ -2,27 +2,42 @@ package app.cs2lineups.web
 
 import app.cs2lineups.core.Aim
 import app.cs2lineups.core.Click
+import app.cs2lineups.core.ConflictResolution
 import app.cs2lineups.core.ExecutePlan
 import app.cs2lineups.core.Getpos
 import app.cs2lineups.core.Grenade
+import app.cs2lineups.core.ImportMapStatus
+import app.cs2lineups.core.ImportOptions
 import app.cs2lineups.core.Lineup
 import app.cs2lineups.core.LineupSteps
+import app.cs2lineups.core.MapData
+import app.cs2lineups.core.Maps
 import app.cs2lineups.core.Movement
+import app.cs2lineups.core.ParsedImportFile
+import app.cs2lineups.core.ParsedPortableArchive
 import app.cs2lineups.core.PracticeConfig
+import app.cs2lineups.core.QuickPicks
 import app.cs2lineups.core.Side
 import app.cs2lineups.core.Stance
+import app.cs2lineups.core.SyncStateKind
 import app.cs2lineups.core.UiMode
 import app.cs2lineups.core.Targets
+import app.cs2lineups.core.ZipIndexEntry
 import kotlinx.browser.document
 import kotlinx.browser.window
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.launch
 import org.w3c.dom.HTMLElement
 import org.w3c.dom.HTMLInputElement
+import org.w3c.dom.HTMLSelectElement
 import org.w3c.dom.HTMLTextAreaElement
 import org.w3c.dom.get
+import org.w3c.dom.pointerevents.PointerEvent
 import org.w3c.dom.set
 import org.w3c.dom.url.URL
 import org.w3c.files.File
 import org.w3c.files.get
+import kotlin.math.hypot
 
 /** Side panel contents and full-screen sheets (menu, settings, lineup form). */
 object Views {
@@ -56,8 +71,15 @@ object Views {
             p.add("p", "hint", if (!Actions.filterIsDefault) "No $g lineups match your search or filters." else "No $g lineups yet. Open the menu and tap Add lineup to record one.")
             return
         }
-        if (hint) p.add("p", "hint", if (me == null) "Tap the map where you are to see throws near you, or tap a landing spot."
-            else "Faded icons can't be reached from near you. Tap an icon to see where to throw from.")
+        if (hint) {
+            p.add("div", "listbar") {
+                add("p", "hint grow", if (me == null) "Tap the map where you are to see throws near you, or pick a landing spot below."
+                    else "Faded spots can't be reached from near you. Pick a landing spot to see where to throw from.")
+                if (Actions.browseSpots) {
+                    button("Back to throws", "link") { Actions.toggleBrowseSpots(false) }
+                }
+            }
+        }
         val rows = targets.map { t -> t to me?.let { m -> t.lineups.minOf { it.from.distanceTo(m) } } }.sortedBy { it.second ?: 0.0 }
         for ((t, d) in rows) {
             val reachable = me == null || Targets.reachable(t, me)
@@ -90,6 +112,14 @@ object Views {
             }
             add("h2", text = l.title)
             add("p", "muted", "From ${l.fromName} to ${l.targetName}")
+            add("p", "verline", "${QuickPicks.pill(l)} · ${QuickPicks.pillExplanation(l)}")
+            l.verificationLabel()?.let { ver ->
+                add(
+                    "p",
+                    if (l.isVerified) "verbadge on" else "verbadge",
+                    if (l.isVerified) ver else "$ver — test on a practice server before relying on it in a match.",
+                )
+            }
             if (l.placeholder) add("p", "warnbox", "Not recorded yet. The spot is approximate and there's no aim point. On a practice server, stand here, aim, and tap Record this lineup.")
             add("div", "actions") {
                 if (l.placeholder) {
@@ -118,7 +148,7 @@ object Views {
 
     /** The default layout: aim screenshot, then numbered steps. */
     fun steps(p: HTMLElement, l: Lineup) {
-        l.image?.let { path -> screenshot(p, path) }
+        l.image?.let { path -> screenshot(p, path, l.title) }
         LineupSteps.of(l, Actions.map.radar).forEachIndexed { i, step ->
             p.add("div", "step") {
                 add("span", "n", "${i + 1}")
@@ -146,9 +176,142 @@ object Views {
         }
     }
 
-    internal fun screenshot(parent: HTMLElement, path: String) {
-        val img = parent.add("img", "shot") { setAttribute("alt", "Aim point") }
-        Store.loadImage(path).then { blob -> if (blob != null) img.setAttribute("src", URL.createObjectURL(blob)) else img.remove() }
+    internal fun screenshot(parent: HTMLElement, path: String, title: String = "Aim point", clickable: Boolean = true) {
+        if (!clickable) {
+            val img = parent.add("img", "shot") { setAttribute("alt", "Aim point") }
+            Store.loadImage(path).then { blob -> if (blob != null) img.setAttribute("src", URL.createObjectURL(blob)) else img.remove() }
+            return
+        }
+        val btn = parent.add("button", "shotbtn") {
+            setAttribute("type", "button")
+            setAttribute("aria-label", "Open aim screenshot fullscreen for $title")
+            setAttribute("title", "Tap to zoom fullscreen")
+        }
+        val img = btn.add("img", "shot") { setAttribute("alt", "Aim point for $title") }
+        Store.loadImage(path).then { blob ->
+            if (blob != null) {
+                val url = URL.createObjectURL(blob)
+                img.setAttribute("src", url)
+                btn.addEventListener("click", { fullscreenImage(url, title) })
+            } else {
+                btn.remove()
+            }
+        }
+    }
+
+    fun fullscreenImage(src: String, title: String) {
+        var scale = 1.0
+        var panX = 0.0
+        var panY = 0.0
+        val pointers = mutableMapOf<Int, Pair<Double, Double>>()
+
+        lateinit var imgEl: HTMLElement
+        lateinit var zoomLabel: HTMLElement
+        lateinit var resetBtn: HTMLElement
+        lateinit var stage: HTMLElement
+        lateinit var closeBtn: HTMLElement
+
+        fun clampPan() {
+            val w = stage.clientWidth.toDouble()
+            val h = stage.clientHeight.toDouble()
+            val maxX = ((scale - 1.0) * w / 2.0).coerceAtLeast(0.0)
+            val maxY = ((scale - 1.0) * h / 2.0).coerceAtLeast(0.0)
+            panX = panX.coerceIn(-maxX, maxX)
+            panY = panY.coerceIn(-maxY, maxY)
+        }
+
+        fun syncTransform() {
+            clampPan()
+            imgEl.style.transform = "translate(${panX}px, ${panY}px) scale($scale)"
+            val tenths = (scale * 10.0).toInt() / 10.0
+            zoomLabel.textContent = "${tenths}×"
+            if (scale > 1.01) resetBtn.removeAttribute("disabled") else resetBtn.setAttribute("disabled", "true")
+        }
+
+        fun setScale(next: Double) {
+            scale = next.coerceIn(1.0, 6.0)
+            if (scale <= 1.01) {
+                scale = 1.0
+                panX = 0.0
+                panY = 0.0
+            }
+            syncTransform()
+        }
+
+        val s = sheet("page lightbox") {
+            setAttribute("role", "dialog")
+            setAttribute("aria-modal", "true")
+            setAttribute("aria-label", "Fullscreen aim screenshot: $title")
+            setAttribute("tabindex", "-1")
+
+            add("div", "bar") {
+                closeBtn = iconButton(Icons.CLOSE, "Close fullscreen aim screenshot") { closeTop() }
+                add("h2", "grow", title.ifBlank { "Aim screenshot" })
+                zoomLabel = add("span", "zoomreadout", "1×")
+                resetBtn = iconButton(Icons.REFRESH, "Reset zoom") { setScale(1.0) }
+                resetBtn.setAttribute("disabled", "true")
+            }
+
+            stage = add("div", "lightbox-stage") {
+                imgEl = add("img", "lightbox-img") {
+                    setAttribute("src", src)
+                    setAttribute("alt", "Aim screenshot for $title")
+                }
+            }
+
+            add("div", "lightbox-controls") {
+                button("−", "btn small") { setScale(scale / 1.5) }.setAttribute("aria-label", "Zoom out")
+                button("1×", "btn small") { setScale(1.0) }.setAttribute("aria-label", "Reset zoom")
+                button("+", "btn small") { setScale(scale * 1.5) }.setAttribute("aria-label", "Zoom in")
+            }
+        }
+
+        stage.addEventListener("pointerdown", { e ->
+            e as PointerEvent
+            stage.setPointerCapture(e.pointerId)
+            pointers[e.pointerId] = e.clientX.toDouble() to e.clientY.toDouble()
+        })
+        stage.addEventListener("pointermove", { e ->
+            e as PointerEvent
+            val prev = pointers[e.pointerId] ?: return@addEventListener
+            val now = e.clientX.toDouble() to e.clientY.toDouble()
+            if (pointers.size == 1 && scale > 1.01) {
+                panX += now.first - prev.first
+                panY += now.second - prev.second
+                syncTransform()
+            } else if (pointers.size == 2) {
+                val other = pointers.entries.first { it.key != e.pointerId }.value
+                val d0 = hypot(prev.first - other.first, prev.second - other.second)
+                val d1 = hypot(now.first - other.first, now.second - other.second)
+                if (d0 > 0.0) {
+                    scale = (scale * (d1 / d0)).coerceIn(1.0, 6.0)
+                    syncTransform()
+                }
+            }
+            pointers[e.pointerId] = now
+        })
+        val endPointer = { e: org.w3c.dom.events.Event ->
+            e as PointerEvent
+            pointers.remove(e.pointerId)
+            Unit
+        }
+        stage.addEventListener("pointerup", endPointer)
+        stage.addEventListener("pointercancel", endPointer)
+        stage.addEventListener("dblclick", { setScale(if (scale > 1.05) 1.0 else 2.5) })
+        stage.addEventListener("wheel", { e ->
+            e.preventDefault()
+            val delta = e.asDynamic().deltaY as Double
+            setScale(if (delta < 0) scale * 1.2 else scale / 1.2)
+        }, js("({passive: false})"))
+
+        s.addEventListener("keydown", { e ->
+            when (e.asDynamic().key as? String) {
+                "+", "=" -> setScale(scale * 1.3)
+                "-" -> setScale(scale / 1.3)
+                "0" -> setScale(1.0)
+            }
+        })
+        closeBtn.focus()
     }
 
     // ---- sheets ----
@@ -184,17 +347,326 @@ object Views {
                 add("hr")
                 add("h4", text = "Share & Backup")
                 val input = add("input") {
-                    setAttribute("type", "file"); setAttribute("accept", ".json,application/json,text/plain"); hidden = true
+                    setAttribute("type", "file"); setAttribute("accept", ".zip,.json,application/zip,application/json,text/plain"); hidden = true
                 } as HTMLInputElement
                 input.addEventListener("change", { input.files?.get(0)?.let { f: File -> closeTop(); Actions.import(f) } })
-                item(Icons.DOWNLOAD, "Import lineups…") { input.click() }
-                item(Icons.UPLOAD, "Export my lineups…") { closeTop(); Actions.export() }
+                item(Icons.DOWNLOAD, "Import lineups or backup…") { input.click() }
+                item(Icons.UPLOAD, "Export backup (media & playlists)…") { closeTop(); Actions.exportBackup() }
+                item(Icons.UPLOAD, "Export JSON only (excludes media)…") { closeTop(); Actions.export() }
                 if (WebAccount.enabled) {
-                    item(Icons.ACCOUNT, WebAccount.email?.let { "Signed in: $it" } ?: "Sign in to sync…") { closeTop(); AccountViews.open() }
+                    val accountLabel = WebAccount.email?.let { mail ->
+                        when (WebAccount.syncStatus.kind) {
+                            SyncStateKind.FAILED -> "$mail · Sync failed"
+                            SyncStateKind.CONFLICT -> "$mail · ${WebAccount.conflicts.size} conflict"
+                            SyncStateKind.PENDING -> "$mail · Pending"
+                            SyncStateKind.SYNCING -> "$mail · Syncing…"
+                            else -> "Signed in: $mail"
+                        }
+                    } ?: "Sign in to sync…"
+                    item(Icons.ACCOUNT, accountLabel) { closeTop(); AccountViews.open() }
                 }
                 add("hr")
                 item(Icons.SETTINGS, "Settings") { closeTop(); settings() }
             }
+        }
+    }
+
+    fun importPreview(parsed: ParsedImportFile) {
+        var targetMap: MapData = Actions.map
+        var confirmLegacy = false
+        var conflictResolution = ConflictResolution.ABORT
+        var skipRejected = false
+        var loadError: String? = null
+
+        lateinit var body: HTMLElement
+        fun renderBody() {
+            body.clear()
+            loadError?.let { err ->
+                body.add("p", "errbox", err)
+                return
+            }
+            val preview = runCatching { Actions.previewImport(parsed, targetMap, confirmLegacy) }
+                .getOrElse {
+                    body.add("p", "errbox", it.message ?: "Couldn't validate that lineup file.")
+                    return
+                }
+            val options = ImportOptions(
+                confirmLegacyMap = confirmLegacy,
+                conflictResolution = conflictResolution,
+                skipRejected = skipRejected,
+            )
+
+            when (val status = preview.mapStatus) {
+                is ImportMapStatus.WrongMap -> {
+                    body.add("p", "errbox", status.message)
+                    body.add("div", "actions") {
+                        if (Maps.all.any { it.first == status.fileMapId }) {
+                            button("Switch to ${status.fileMapName}", "btn primary") {
+                                closeTop()
+                                Actions.switchMap(status.fileMapId)
+                            }
+                        }
+                        button("Close", "link") { closeTop() }
+                    }
+                    return
+                }
+                ImportMapStatus.LegacyNeedsConfirmation,
+                ImportMapStatus.LegacyConfirmed -> {
+                    body.add("p", "warnbox", "This file has no map identifier (legacy format). Choose the target map and confirm below.")
+                    body.add("p", "label", "Target map")
+                    val sel = body.add("select", "import-select") {
+                        setAttribute("aria-label", "Target map")
+                        for ((id, name) in Maps.all) add("option", text = name) { setAttribute("value", id) }
+                    } as HTMLSelectElement
+                    sel.value = targetMap.id
+                    sel.addEventListener("change", {
+                        val nextId = sel.value
+                        Actions.fetchMap(nextId).then { nextMap ->
+                            targetMap = nextMap
+                            confirmLegacy = false
+                            loadError = null
+                            renderBody()
+                        }.catch {
+                            loadError = "Couldn't load map data for $nextId."
+                            renderBody()
+                        }
+                    })
+                    body.add("label", "checkrow") {
+                        val cb = add("input") { setAttribute("type", "checkbox") } as HTMLInputElement
+                        cb.checked = confirmLegacy
+                        cb.addEventListener("change", { confirmLegacy = cb.checked; renderBody() })
+                        add("span", text = "I confirm these lineups belong to ${preview.targetMapName}")
+                    }
+                }
+                ImportMapStatus.Matched -> {
+                    body.add("p", "label", "Target map: ${preview.targetMapName} (${preview.totalEntries} entries in file)")
+                }
+            }
+
+            body.add("div", "import-card") {
+                add("div", text = "Add: ${preview.additions.size} · Update: ${preview.updates.size} · Unchanged: ${preview.unchanged.size}")
+                add("small", text = "Conflicts: ${preview.conflicts.size} · Rejected: ${preview.rejected.size}")
+            }
+
+            if (preview.conflicts.isNotEmpty()) {
+                body.add("h4", "section", "Conflicts (${preview.conflicts.size})")
+                body.add("ul", "import-list") {
+                    for (c in preview.conflicts) {
+                        add("li", text = "${c.incoming.title.ifBlank { c.incoming.id }}: ${c.reason}")
+                    }
+                }
+                body.add("p", "label", "Choose how to handle conflicts:")
+                body.add("div", "chips") {
+                    button("Skip conflicts", if (conflictResolution == ConflictResolution.SKIP) "chip on" else "chip") {
+                        conflictResolution = ConflictResolution.SKIP; renderBody()
+                    }
+                    button("Import as new copies", if (conflictResolution == ConflictResolution.KEEP_BOTH) "chip on" else "chip") {
+                        conflictResolution = ConflictResolution.KEEP_BOTH; renderBody()
+                    }
+                }
+            }
+
+            if (preview.rejected.isNotEmpty()) {
+                body.add("h4", "section", "Rejected entries (${preview.rejected.size})")
+                body.add("ul", "import-list err") {
+                    for (r in preview.rejected) {
+                        val label = r.title?.takeIf { it.isNotBlank() } ?: r.id?.takeIf { it.isNotBlank() } ?: "Entry #${r.index + 1}"
+                        add("li", text = "$label: ${r.reason}")
+                    }
+                }
+                val hasValid = preview.additions.isNotEmpty() || preview.updates.isNotEmpty() || preview.conflicts.isNotEmpty()
+                if (hasValid) {
+                    body.add("label", "checkrow") {
+                        val cb = add("input") { setAttribute("type", "checkbox") } as HTMLInputElement
+                        cb.checked = skipRejected
+                        cb.addEventListener("change", { skipRejected = cb.checked; renderBody() })
+                        add("span", text = "Skip ${preview.rejected.size} invalid entr${if (preview.rejected.size == 1) "y" else "ies"} and import valid ones")
+                    }
+                }
+            }
+
+            if (preview.additions.isNotEmpty()) {
+                body.add("h4", "section", "Additions (${preview.additions.size})")
+                body.add("ul", "import-list") {
+                    for (a in preview.additions.take(12)) {
+                        add("li", text = "${a.lineup.title.ifBlank { a.lineup.id }} (${a.lineup.fromName} → ${a.lineup.targetName})")
+                    }
+                    if (preview.additions.size > 12) add("li", "muted", "…and ${preview.additions.size - 12} more")
+                }
+            }
+
+            if (preview.updates.isNotEmpty()) {
+                body.add("h4", "section", "Updates (${preview.updates.size})")
+                body.add("ul", "import-list") {
+                    for (u in preview.updates.take(12)) add("li", text = u.updated.title.ifBlank { u.updated.id })
+                    if (preview.updates.size > 12) add("li", "muted", "…and ${preview.updates.size - 12} more")
+                }
+            }
+
+            preview.blockingReason(options)?.let { reason ->
+                body.add("p", "warnbox", reason)
+            }
+
+            val importCount = preview.willImportCount(options)
+            val canImport = preview.canApply(options) && importCount > 0
+            body.add("div", "actions") {
+                val btn = button(if (importCount > 0) "Import $importCount" else "Import", "btn primary") {
+                    runCatching { Actions.applyImport(parsed, targetMap, options) }
+                        .onSuccess { res ->
+                            closeTop()
+                            val n = res.importedCount
+                            toast(if (n == 0) "No new lineups imported" else "Imported $n lineup${if (n == 1) "" else "s"}")
+                        }
+                        .onFailure { err ->
+                            toast(err.message ?: "Couldn't import lineups.")
+                        }
+                }
+                if (!canImport) btn.setAttribute("disabled", "true")
+                button("Cancel", "link") { closeTop() }
+            }
+        }
+
+        sheet("page") {
+            add("div", "bar") {
+                iconButton(Icons.CLOSE, "Cancel") { closeTop() }
+                add("h2", text = "Import preview")
+            }
+            body = add("div", "scroll") {}
+            renderBody()
+        }
+    }
+
+    fun archiveImportPreview(parsed: ParsedPortableArchive, archiveBytes: ByteArray, index: List<ZipIndexEntry>) {
+        var conflictResolution = ConflictResolution.ABORT
+        var skipRejected = false
+        var importing = false
+        val scope = MainScope()
+
+        lateinit var body: HTMLElement
+        fun renderBody() {
+            body.clear()
+            val preview = runCatching { Actions.previewArchiveImport(parsed) }
+                .getOrElse {
+                    body.add("p", "errbox", it.message ?: "Couldn't validate that backup archive.")
+                    return
+                }
+            val lp = preview.lineupPreview
+            val pp = preview.playlistPreview
+            val options = ImportOptions(
+                confirmLegacyMap = false,
+                conflictResolution = conflictResolution,
+                skipRejected = skipRejected,
+            )
+
+            val wrongMapStatus = lp.mapStatus as? ImportMapStatus.WrongMap
+            if (wrongMapStatus != null) {
+                body.add("p", "errbox", wrongMapStatus.message)
+                body.add("div", "actions") {
+                    if (Maps.all.any { it.first == wrongMapStatus.fileMapId }) {
+                        button("Switch to ${wrongMapStatus.fileMapName}", "btn primary") {
+                            closeTop()
+                            Actions.switchMap(wrongMapStatus.fileMapId)
+                        }
+                    }
+                    button("Close", "link") { closeTop() }
+                }
+                return
+            }
+
+            body.add("p", "label", "Target map: ${lp.targetMapName} · Backup v${parsed.manifest.schemaVersion}")
+            body.add("div", "import-card") {
+                add("div", text = "Lineups — Add: ${lp.additions.size} · Update: ${lp.updates.size} · Unchanged: ${lp.unchanged.size}")
+                add("div", text = "Playlists — Add: ${pp.additions.size} · Update: ${pp.updates.size} · Unchanged: ${pp.unchanged.size}" +
+                    if (pp.prunedLineupRefs > 0) " (${pp.prunedLineupRefs} missing refs pruned)" else "")
+                add("small", text = "Screenshots to import: ${preview.mediaToImport.size} · Conflicts: ${lp.conflicts.size} · Rejected: ${lp.rejected.size + pp.rejected.size}")
+            }
+
+            if (preview.missingMedia.isNotEmpty()) {
+                body.add("h4", "section", "Missing or skipped media (${preview.missingMedia.size})")
+                body.add("ul", "import-list") {
+                    for (m in preview.missingMedia.take(8)) {
+                        add("li", text = "${m.lineupTitle} (${m.kind}): ${m.reason}")
+                    }
+                    if (preview.missingMedia.size > 8) add("li", "muted", "…and ${preview.missingMedia.size - 8} more")
+                }
+            }
+
+            if (lp.conflicts.isNotEmpty()) {
+                body.add("h4", "section", "Conflicts (${lp.conflicts.size})")
+                body.add("ul", "import-list") {
+                    for (c in lp.conflicts) add("li", text = "${c.incoming.title.ifBlank { c.incoming.id }}: ${c.reason}")
+                }
+                body.add("p", "label", "Choose how to handle conflicts:")
+                body.add("div", "chips") {
+                    button("Skip conflicts", if (conflictResolution == ConflictResolution.SKIP) "chip on" else "chip") {
+                        conflictResolution = ConflictResolution.SKIP; renderBody()
+                    }
+                    button("Import as new copies", if (conflictResolution == ConflictResolution.KEEP_BOTH) "chip on" else "chip") {
+                        conflictResolution = ConflictResolution.KEEP_BOTH; renderBody()
+                    }
+                }
+            }
+
+            val totalRejected = lp.rejected.size + pp.rejected.size
+            if (totalRejected > 0) {
+                body.add("h4", "section", "Rejected entries ($totalRejected)")
+                body.add("ul", "import-list err") {
+                    for (r in lp.rejected) {
+                        val label = r.title?.takeIf { it.isNotBlank() } ?: r.id?.takeIf { it.isNotBlank() } ?: "Entry #${r.index + 1}"
+                        add("li", text = "$label: ${r.reason}")
+                    }
+                    for (pr in pp.rejected) {
+                        add("li", text = "Playlist ${pr.name ?: pr.id ?: "#${pr.index + 1}"}: ${pr.reason}")
+                    }
+                }
+                val hasValid = lp.additions.isNotEmpty() || lp.updates.isNotEmpty() || lp.conflicts.isNotEmpty() ||
+                    pp.additions.isNotEmpty() || pp.updates.isNotEmpty()
+                if (hasValid) {
+                    body.add("label", "checkrow") {
+                        val cb = add("input") { setAttribute("type", "checkbox") } as HTMLInputElement
+                        cb.checked = skipRejected
+                        cb.addEventListener("change", { skipRejected = cb.checked; renderBody() })
+                        add("span", text = "Skip $totalRejected invalid entr${if (totalRejected == 1) "y" else "ies"} and import valid ones")
+                    }
+                }
+            }
+
+            preview.blockingReason(options)?.let { reason ->
+                body.add("p", "warnbox", reason)
+            }
+
+            val importCount = preview.willImportCount(options)
+            val canImport = !importing && preview.canApply(options) && importCount > 0
+            body.add("div", "actions") {
+                val btn = button(if (importing) "Importing…" else if (importCount > 0) "Import $importCount" else "Import", "btn primary") {
+                    if (importing) return@button
+                    importing = true; renderBody()
+                    scope.launch {
+                        runCatching { Actions.applyArchiveImport(parsed, archiveBytes, index, options) }
+                            .onSuccess { res ->
+                                closeTop()
+                                val lCount = res.lineupResult.importedCount
+                                val pCount = res.addedPlaylists + res.updatedPlaylists
+                                toast("Imported $lCount lineups, $pCount playlists, ${res.importedMediaCount} screenshots")
+                            }
+                            .onFailure { err ->
+                                importing = false; renderBody()
+                                toast(err.message ?: "Couldn't import backup.")
+                            }
+                    }
+                }
+                if (!canImport) btn.setAttribute("disabled", "true")
+                button("Cancel", "link") { closeTop() }
+            }
+        }
+
+        sheet("page") {
+            add("div", "bar") {
+                iconButton(Icons.CLOSE, "Cancel") { closeTop() }
+                add("h2", text = "Backup import preview")
+            }
+            body = add("div", "scroll") {}
+            renderBody()
         }
     }
 
@@ -211,8 +683,8 @@ object Views {
                 section("Interface mode")
                 add("div", "modecard") {
                     modeSwitch { rerender() }
-                    add("p", "muted", "Beginner: pick a throw near you and follow it one cue at a time.")
-                    add("p", "muted", "Pro: every throw near you on the map at once, with compact cue cards.")
+                    add("p", "muted", "Simple: essential, less demanding throws across the map, with step-by-step cues.")
+                    add("p", "muted", "Advanced: the full lineup catalogue, with throw lines and compact cue cards.")
                 }
 
                 section("When the app opens")
@@ -228,7 +700,7 @@ object Views {
                 toggle(this, "Card view for instructions", "Shows each lineup as three panels: where to stand, where to aim, how to throw.", Store.cardLayout) {
                     Store.cardLayout = it; Actions.refresh()
                 }
-                toggle(this, "Show unrecorded lineups", "Pro mode only: lineups with an approximate spot and no aim screenshot yet. Hidden in Beginner mode.", Store.showUnrecorded) {
+                toggle(this, "Show unrecorded lineups", "Advanced mode only: lineups with an approximate spot and no aim screenshot yet. Hidden in Simple mode.", Store.showUnrecorded) {
                     Store.showUnrecorded = it; Actions.settingsChanged()
                 }
 
@@ -243,9 +715,10 @@ object Views {
                 section("About")
                 val email = WebAccount.email
                 add("p", "muted", when {
-                    email != null -> "CS2 Utility for the web. Signed in as $email: your lineups, favourites and screenshots sync with your account. Playlists stay in this browser."
+                    email != null -> "CS2 Utility for the web. Signed in as $email: your lineups, favourites, and aim screenshots sync with your account. " +
+                        "Playlists stay in this browser and personal video files are not uploaded by screenshot sync (use Export backup in the menu to save them)."
                     WebAccount.enabled -> "CS2 Utility for the web. Everything you add is stored only in this browser until you sign in (menu → Sign in to sync). " +
-                        "Add it to your Home Screen so the browser keeps it."
+                        "Add it to your Home Screen so the browser keeps it, or use Export backup for portable ZIP backups."
                     else -> "CS2 Utility for the web. Everything you add is stored only in this browser. Add it to your Home Screen so the browser keeps it."
                 })
             }

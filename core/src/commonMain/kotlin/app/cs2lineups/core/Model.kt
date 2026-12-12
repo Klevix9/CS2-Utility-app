@@ -90,7 +90,26 @@ data class Lineup(
     val placeholder: Boolean = false,
     /** Id of the unrecorded lineup this one was recorded to replace, if any. */
     val replaces: String? = null,
+    /** Optional ISO date string (e.g. "2026-12-12") when this throw was verified in-game. */
+    val verifiedAt: String? = null,
+    /** Optional CS2 map/patch revision label associated with [verifiedAt]. */
+    val mapRevision: String? = null,
 ) {
+    val isVerified: Boolean get() = !verifiedAt.isNullOrBlank()
+
+    fun verificationLabel(): String? = when {
+        placeholder -> null
+        isVerified -> buildString {
+            append("Verified ")
+            append(verifiedAt!!.trim())
+            mapRevision?.trim()?.takeIf { it.isNotEmpty() }?.let {
+                append(" · ")
+                append(it)
+            }
+        }
+        else -> "Unverified"
+    }
+
     /** Level of the throw spot. Unknown height counts as upper. */
     fun fromLevel(radar: Radar): Level =
         if (radar.lowerBelowZ != null && fromZ != null && fromZ < radar.lowerBelowZ) Level.LOWER else Level.UPPER

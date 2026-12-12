@@ -70,7 +70,8 @@ fun SignInScreen(account: Account, guestLabel: String, onGuest: () -> Unit, onSi
                 Text("CS2 UTILITY", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, letterSpacing = 1.5.sp)
                 Text("Keep your lineups safe", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
                 Text(
-                    "Sign in to back up the lineups and favourites you add, and get them on your other phones and tablets. " +
+                    "Sign in to sync your lineups, favourites, and aim screenshots across phones and tablets. " +
+                        "Playlists stay local to each device and personal video clips are not uploaded (use Export backup in the menu for full backups). " +
                         "No password: we email you a code. Guests keep everything on this device.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

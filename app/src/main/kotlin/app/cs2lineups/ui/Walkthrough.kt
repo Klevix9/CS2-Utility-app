@@ -7,6 +7,7 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -97,6 +99,7 @@ fun LineupWalkthrough(
     }
     var step by remember { mutableIntStateOf(0) }
     var replay by remember { mutableIntStateOf(0) }
+    var fullscreenAim by remember { mutableStateOf(false) }
     val progress = remember { Animatable(0f) }
     LaunchedEffect(step, replay, moving) {
         progress.snapTo(if (moving) 0f else 1f)
@@ -129,7 +132,11 @@ fun LineupWalkthrough(
             ) {
                 when {
                     step == 0 -> Canvas(Modifier.fillMaxSize()) { walk(l, map, proj, radarImage, me, tm, scheme, k) }
-                    step == 1 && aimImage != null -> Canvas(Modifier.fillMaxSize()) { aim(l, aimImage, tm, k) }
+                    step == 1 && aimImage != null -> Canvas(
+                        Modifier
+                            .fillMaxSize()
+                            .clickable(onClickLabel = "Open aim screenshot fullscreen") { fullscreenAim = true },
+                    ) { aim(l, aimImage, tm, k) }
                     step == 1 -> NoScreenshot(l)
                     videoPath != null -> ThrowVideo(videoPath)
                     else -> Canvas(Modifier.fillMaxSize()) { throwArc(l, map, proj, radarImage, aimImage, tm, scheme, k) }
@@ -158,6 +165,13 @@ fun LineupWalkthrough(
                 if (moving) TextButton(onClick = { replay++ }) { Text("Replay") }
                 if (step < 2) Button(onClick = { step++ }) { Text("Next") }
             }
+        }
+        if (fullscreenAim && aimImage != null) {
+            FullscreenImageViewer(
+                image = aimImage,
+                title = "${l.title} — Aim point",
+                onClose = { fullscreenAim = false },
+            )
         }
     }
 }

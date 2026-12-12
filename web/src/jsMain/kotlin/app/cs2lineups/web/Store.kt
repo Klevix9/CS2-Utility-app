@@ -13,6 +13,11 @@ import org.w3c.files.Blob
 import kotlin.js.Promise
 import kotlin.random.Random
 
+sealed interface StoreLoadResult {
+    data class Ok(val lineups: List<Lineup>) : StoreLoadResult
+    data class Corrupted(val raw: String, val message: String) : StoreLoadResult
+}
+
 /**
  * Browser storage, using the same keys and formats as the Android app's preferences
  * and lineup files so data can move between them (and to account sync later).
@@ -49,11 +54,33 @@ object Store {
     /** Called after the player changes a map's own lineups or favourites. */
     var onChanged: (String) -> Unit = {}
 
+    fun loadLineups(mapId: String): StoreLoadResult {
+        val raw = get("lineups_$mapId") ?: return StoreLoadResult.Ok(emptyList())
+        return try {
+            StoreLoadResult.Ok(json.decodeFromString(list, raw))
+        } catch (t: Throwable) {
+            StoreLoadResult.Corrupted(raw, t.message?.substringBefore('\n') ?: "Malformed saved lineups")
+        }
+    }
+
     fun lineups(mapId: String): List<Lineup> =
-        get("lineups_$mapId")?.let { runCatching { json.decodeFromString(list, it) }.getOrNull() }.orEmpty()
+        (loadLineups(mapId) as? StoreLoadResult.Ok)?.lineups.orEmpty()
 
     fun saveLineups(mapId: String, l: List<Lineup>) { putLineups(mapId, l); onChanged(mapId) }
-    fun putLineups(mapId: String, l: List<Lineup>) = set("lineups_$mapId", json.encodeToString(list, l))
+    fun putLineups(mapId: String, l: List<Lineup>) {
+        val existing = loadLineups(mapId)
+        if (existing is StoreLoadResult.Corrupted) {
+            throw IllegalStateException("Saved lineups for $mapId are unreadable. Back up or reset them before saving.")
+        }
+        set("lineups_$mapId", json.encodeToString(list, l))
+    }
+
+    fun backupCorruptedAndReset(mapId: String): String? {
+        val raw = get("lineups_$mapId") ?: return null
+        set("lineups_${mapId}_corrupted_backup", raw)
+        set("lineups_$mapId", "[]")
+        return raw
+    }
 
     /** Same key and format as Android ("playlists_<map>"). */
     fun playlists(mapId: String) = app.cs2lineups.core.Playlists.decode(get("playlists_$mapId"))

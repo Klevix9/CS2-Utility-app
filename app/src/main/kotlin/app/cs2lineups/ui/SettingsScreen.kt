@@ -2,6 +2,7 @@ package app.cs2lineups.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -36,6 +37,7 @@ import androidx.compose.runtime.setValue
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
@@ -46,8 +48,13 @@ import app.cs2lineups.Account
 import app.cs2lineups.AppSettings
 import app.cs2lineups.LineupRepository
 import app.cs2lineups.core.Grenade
+import app.cs2lineups.core.Maps
 import app.cs2lineups.core.PracticeConfig
 import app.cs2lineups.core.Side
+import app.cs2lineups.core.SyncConflict
+import app.cs2lineups.core.SyncConflictKind
+import app.cs2lineups.core.SyncConflictResolution
+import app.cs2lineups.core.SyncStateKind
 import app.cs2lineups.core.UiMode
 
 /** Full-screen settings, opened from the menu. */
@@ -95,7 +102,7 @@ fun SettingsScreen(
                 }
                 Toggle(
                     "Show unrecorded lineups",
-                    "Pro mode only: lineups with an approximate spot and no aim screenshot yet. Hidden in Beginner mode.",
+                    "Advanced mode only: lineups with an approximate spot and no aim screenshot yet. Hidden in Simple mode.",
                     repo.showUnrecorded,
                 ) { repo.changeShowUnrecorded(it); onShowUnrecordedChanged() }
                 Toggle(
@@ -150,8 +157,12 @@ fun SettingsScreen(
                 val email = account.email
                 Text(
                     "CS2 Utility $version\n" + (
-                        if (account.enabled && email != null) "Your lineups are saved on this device and synced to your account ($email)."
-                        else "Everything you add is stored only on this device."
+                        if (account.enabled && email != null) {
+                            "Signed in as $email. Your lineups, favourites, and aim screenshots sync with your account. " +
+                                "Playlists stay local to this device, and personal video clips are not uploaded by screenshot sync—use Export backup in the menu to back them up."
+                        } else {
+                            "Everything you add is stored only on this device. Use Export backup in the menu to save lineups, playlists, and media."
+                        }
                     ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -176,11 +187,11 @@ private fun InterfaceModeCard(settings: AppSettings) {
         Text("Interface mode", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
         ChoiceChips(UiMode.entries, settings.uiMode, { it.label }, settings::changeUiMode)
         Text(
-            "Beginner: one lineup at a time, with step-by-step cues.",
+            "Simple: essential, less demanding throws across the map, with step-by-step cues.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(
-            "Pro: throw lines on the map and a grid of quick cue cards.",
+            "Advanced: the full lineup catalogue, with throw lines and compact cue cards.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
@@ -234,17 +245,49 @@ private fun AccountSection(account: Account, onSignIn: () -> Unit, onMessage: (S
         return
     }
     Text("Signed in as $email", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(horizontal = 16.dp))
+    val status = account.syncStatus
+    val statusText = when (status.kind) {
+        SyncStateKind.LOCAL_ONLY -> "Local only"
+        SyncStateKind.PENDING -> "Pending sync (${status.pendingMaps.size} map${if (status.pendingMaps.size == 1) "" else "s"} queued)"
+        SyncStateKind.SYNCING -> "Syncing…"
+        SyncStateKind.SYNCED -> "Synced"
+        SyncStateKind.FAILED -> "Sync failed: ${status.lastError ?: "Check your connection"}"
+        SyncStateKind.CONFLICT -> "${account.conflicts.size} sync conflict${if (account.conflicts.size == 1) "" else "s"} to resolve"
+    }
     Text(
-        "Lineups you add and your favourites sync automatically.",
+        statusText,
+        style = MaterialTheme.typography.bodySmall,
+        color = when (status.kind) {
+            SyncStateKind.FAILED, SyncStateKind.CONFLICT -> MaterialTheme.colorScheme.error
+            SyncStateKind.PENDING, SyncStateKind.SYNCING -> MaterialTheme.colorScheme.primary
+            else -> MaterialTheme.colorScheme.onSurfaceVariant
+        },
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
+    )
+    Text(
+        "Syncs lineups, favourites, and aim screenshots. Playlists are local-only and personal video clips are not uploaded.",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(horizontal = 16.dp),
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
     )
     Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(onClick = { run("Synced") { account.syncNow() } }, enabled = !account.syncing) {
-            Text(if (account.syncing) "Syncing…" else "Sync now")
+        if (status.kind == SyncStateKind.FAILED) {
+            Button(onClick = { run("Synced") { account.retrySync() } }, enabled = !account.syncing) {
+                Text("Retry sync")
+            }
+        } else {
+            OutlinedButton(onClick = { run("Synced") { account.syncNow() } }, enabled = !account.syncing) {
+                Text(if (account.syncing) "Syncing…" else "Sync now")
+            }
         }
         TextButton(onClick = { run("Signed out. Your lineups stay on this device.") { account.signOut() } }) { Text("Sign out") }
+    }
+    if (account.conflicts.isNotEmpty()) {
+        ConflictList(
+            conflicts = account.conflicts,
+            enabled = !account.syncing,
+            onResolve = { c, res -> run("Conflict resolved") { account.resolveConflict(c, res) } },
+        )
     }
     if (confirmDelete) {
         Text(
@@ -260,6 +303,73 @@ private fun AccountSection(account: Account, onSignIn: () -> Unit, onMessage: (S
     } else {
         TextButton(onClick = { confirmDelete = true }, modifier = Modifier.padding(horizontal = 4.dp)) {
             Text("Delete account", color = MaterialTheme.colorScheme.error)
+        }
+    }
+}
+
+@Composable
+private fun ConflictList(
+    conflicts: List<SyncConflict>,
+    enabled: Boolean,
+    onResolve: (SyncConflict, SyncConflictResolution) -> Unit,
+) {
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        for (c in conflicts) {
+            val mapName = Maps.displayName(c.mapId)
+            val title = c.local?.title?.ifBlank { null } ?: c.remote?.title?.ifBlank { null } ?: c.lineupId
+            val summary = when (c.kind) {
+                SyncConflictKind.EDIT_EDIT ->
+                    "Edited differently on this device (\"${c.local?.title.orEmpty()}\") and in cloud (\"${c.remote?.title.orEmpty()}\")."
+                SyncConflictKind.LOCAL_EDIT_REMOTE_DELETE ->
+                    "Edited on this device, but deleted on another device."
+                SyncConflictKind.LOCAL_DELETE_REMOTE_EDIT ->
+                    "Deleted on this device, but updated on another device (\"${c.remote?.title.orEmpty()}\")."
+            }
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                    .padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Text("$mapName · $title", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    when (c.kind) {
+                        SyncConflictKind.EDIT_EDIT -> {
+                            OutlinedButton(onClick = { onResolve(c, SyncConflictResolution.KEEP_LOCAL) }, enabled = enabled) {
+                                Text("Keep mine")
+                            }
+                            OutlinedButton(onClick = { onResolve(c, SyncConflictResolution.USE_REMOTE) }, enabled = enabled) {
+                                Text("Use cloud")
+                            }
+                            OutlinedButton(onClick = { onResolve(c, SyncConflictResolution.KEEP_BOTH) }, enabled = enabled) {
+                                Text("Keep both")
+                            }
+                        }
+                        SyncConflictKind.LOCAL_EDIT_REMOTE_DELETE -> {
+                            OutlinedButton(onClick = { onResolve(c, SyncConflictResolution.KEEP_LOCAL) }, enabled = enabled) {
+                                Text("Keep mine")
+                            }
+                            OutlinedButton(onClick = { onResolve(c, SyncConflictResolution.USE_REMOTE) }, enabled = enabled) {
+                                Text("Accept delete")
+                            }
+                        }
+                        SyncConflictKind.LOCAL_DELETE_REMOTE_EDIT -> {
+                            OutlinedButton(onClick = { onResolve(c, SyncConflictResolution.USE_REMOTE) }, enabled = enabled) {
+                                Text("Use cloud")
+                            }
+                            OutlinedButton(onClick = { onResolve(c, SyncConflictResolution.KEEP_LOCAL) }, enabled = enabled) {
+                                Text("Delete everywhere")
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

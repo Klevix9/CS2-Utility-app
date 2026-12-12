@@ -9,17 +9,31 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import app.cs2lineups.core.ArchiveApplyResult
+import app.cs2lineups.core.ArchiveExportSummary
+import app.cs2lineups.core.ArchiveImportPreview
+import app.cs2lineups.core.CorruptedLineupStoreException
 import app.cs2lineups.core.Favourites
+import app.cs2lineups.core.ImportApplyResult
+import app.cs2lineups.core.ImportOptions
+import app.cs2lineups.core.ImportPreview
+import app.cs2lineups.core.JvmPortableArchive
 import app.cs2lineups.core.Lineup
 import app.cs2lineups.core.LineupExchange
-import app.cs2lineups.core.RadarProjection
+import app.cs2lineups.core.LocalLineupStore
+import app.cs2lineups.core.LocalLoadResult
 import app.cs2lineups.core.MapData
 import app.cs2lineups.core.MapParser
+import app.cs2lineups.core.ParsedImportFile
+import app.cs2lineups.core.ParsedPortableArchive
 import app.cs2lineups.core.Playlist
 import app.cs2lineups.core.Playlists
-import kotlinx.serialization.builtins.ListSerializer
-import kotlinx.serialization.json.Json
+import app.cs2lineups.core.PortableArchive
 import java.io.File
+import java.io.FileOutputStream
+import java.nio.file.AtomicMoveNotSupportedException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import java.util.UUID
 
 /**
@@ -36,16 +50,50 @@ class LineupRepository(
         context.assets.open("maps/$mapId.json").bufferedReader().use { it.readText() }
     )
 
-    private val json = Json { prettyPrint = true; ignoreUnknownKeys = true }
-    private val listSerializer = ListSerializer(Lineup.serializer())
     private val userFile = userFile(context, map.id)
     private val radarFile = File(context.filesDir, "radars/${map.id}.png")
 
-    val userLineups = mutableStateListOf<Lineup>().apply {
-        if (userFile.exists()) {
-            runCatching { json.decodeFromString(listSerializer, userFile.readText()) }
-                .onSuccess { addAll(it) }
+    val userLineups = mutableStateListOf<Lineup>()
+
+    /** Non-null when the saved lineups file exists on disk but failed to parse; kept intact for recovery. */
+    var storageError by mutableStateOf<String?>(null)
+        private set
+
+    val hasCorruptedStorage: Boolean get() = storageError != null
+
+    init {
+        loadUserLineupsFromDisk()
+    }
+
+    private fun loadUserLineupsFromDisk(): Boolean = when (val res = LocalLineupStore.load(userFile)) {
+        is LocalLoadResult.Ok -> {
+            userLineups.clear()
+            userLineups.addAll(res.lineups)
+            storageError = null
+            true
         }
+        is LocalLoadResult.Corrupted -> {
+            userLineups.clear()
+            storageError = res.message
+            false
+        }
+    }
+
+    fun retryLoad(): Boolean = loadUserLineupsFromDisk()
+
+    fun exportCorruptedTo(uri: Uri) {
+        check(userFile.exists()) { "Saved lineups file is missing." }
+        val bytes = userFile.readBytes()
+        val out = context.contentResolver.openOutputStream(uri, "wt")
+            ?: throw IllegalStateException("Couldn't open destination file.")
+        out.use { it.write(bytes) }
+    }
+
+    fun backupCorruptedAndReset(): File {
+        val backup = LocalLineupStore.backupCorruptedAndReset(userFile)
+        userLineups.clear()
+        storageError = null
+        return backup
     }
 
     var radarImage by mutableStateOf(loadRadar())
@@ -142,22 +190,174 @@ class LineupRepository(
         return list.size
     }
 
-    /** Adds lineups from a shared file. Returns how many were added or updated. */
-    fun importFrom(uri: Uri): Int {
-        val text = context.contentResolver.openInputStream(uri)!!.bufferedReader().use { it.readText() }
-        val bundledIds = map.lineups.map { it.id }.toSet()
-        val incoming = LineupExchange.decode(text)
-            .filter { RadarProjection(map.radar).toRadar(it.from).let { (u, v) -> u in 0.0..1.0 && v in 0.0..1.0 } }
-            .map { l ->
-                val id = if (l.id in bundledIds || !l.id.startsWith("user-")) newId() else l.id
-                l.copy(id = id, image = null, video = l.video?.takeUnless { it.startsWith(USER_PREFIX) }, placeholder = false)
-            }
-        for (l in incoming) {
-            val i = userLineups.indexOfFirst { it.id == l.id }
-            if (i >= 0) userLineups[i] = l else userLineups.add(l)
+    /** Writes a portable ZIP backup (lineups, playlists, attached screenshots & videos). */
+    fun exportBackupTo(uri: Uri): ArchiveExportSummary {
+        val out = context.contentResolver.openOutputStream(uri, "wt")
+            ?: throw IllegalStateException("Couldn't open destination file.")
+        return JvmPortableArchive.writeArchive(
+            out = out,
+            mapId = map.id,
+            lineups = userLineups.toList(),
+            playlists = playlists,
+            resolveMediaFile = { ref -> if (ref.startsWith(USER_PREFIX)) userImageFile(ref) else null },
+        )
+    }
+
+    /** Inspects an import URI (either portable ZIP backup or JSON lineup file). */
+    fun inspectImportUri(uri: Uri): PendingImport {
+        val header = ByteArray(4)
+        val n = context.contentResolver.openInputStream(uri)?.use { it.read(header) }
+            ?: throw IllegalArgumentException("Couldn't read that file.")
+        if (n >= 4 && PortableArchive.isZipHeader(header)) {
+            val parsed = JvmPortableArchive.inspectArchive(openStream = {
+                context.contentResolver.openInputStream(uri)
+                    ?: throw IllegalArgumentException("Couldn't reopen backup file.")
+            })
+            return PendingImport.Archive(uri, parsed)
         }
-        persist()
-        return incoming.size
+        return PendingImport.Json(readImportFile(uri))
+    }
+
+    /** Validates and previews a portable backup archive without extracting media or modifying saved data. */
+    fun previewArchiveImport(parsed: ParsedPortableArchive, targetMapId: String = map.id): ArchiveImportPreview {
+        val targetMap = loadMapData(targetMapId)
+        val existing = loadUserLineupsFor(targetMapId)
+        val existingPlaylists = loadPlaylistsFor(targetMapId)
+        return PortableArchive.prepareArchiveImport(
+            parsed = parsed,
+            targetMap = targetMap,
+            existingUserLineups = existing,
+            existingPlaylists = existingPlaylists,
+            allowVideos = true,
+            newId = ::newId,
+        )
+    }
+
+    /** Extracts validated archive media and applies lineups + playlists atomically. */
+    fun applyArchiveImport(
+        uri: Uri,
+        parsed: ParsedPortableArchive,
+        targetMapId: String = map.id,
+        options: ImportOptions = ImportOptions(),
+    ): ArchiveApplyResult {
+        val targetMap = loadMapData(targetMapId)
+        val existing = loadUserLineupsFor(targetMapId)
+        val existingPlaylists = loadPlaylistsFor(targetMapId)
+        val preview = PortableArchive.prepareArchiveImport(
+            parsed = parsed,
+            targetMap = targetMap,
+            existingUserLineups = existing,
+            existingPlaylists = existingPlaylists,
+            allowVideos = true,
+            newId = ::newId,
+        )
+        preview.blockingReason(options)?.let { throw IllegalArgumentException(it) }
+
+        val remap = JvmPortableArchive.extractReferencedMedia(
+            openStream = {
+                context.contentResolver.openInputStream(uri)
+                    ?: throw IllegalArgumentException("Couldn't reopen backup file.")
+            },
+            mediaToImport = preview.mediaToImport,
+        ) { plan ->
+            val ext = if (plan.kind == "image") "img" else "mp4"
+            val newRef = "$USER_PREFIX${UUID.randomUUID().toString().take(12)}.$ext"
+            newRef to userImageFile(newRef)
+        }
+
+        try {
+            val applied = PortableArchive.applyArchiveImport(
+                preview = preview,
+                existingUserLineups = existing,
+                existingPlaylists = existingPlaylists,
+                options = options,
+                extractedMediaMap = remap,
+                newId = ::newId,
+            )
+            if (targetMapId == map.id) {
+                persistList(applied.lineupResult.resultingLineups)
+                userLineups.clear()
+                userLineups.addAll(applied.lineupResult.resultingLineups)
+                storePlaylists(applied.resultingPlaylists)
+                onChanged(map.id)
+            } else {
+                LocalLineupStore.save(userFile(context, targetMapId), applied.lineupResult.resultingLineups)
+                storePlaylistsFor(targetMapId, applied.resultingPlaylists)
+                onChanged(targetMapId)
+            }
+            return applied
+        } catch (t: Throwable) {
+            remap.values.forEach { ref -> runCatching { userImageFile(ref).delete() } }
+            throw t
+        }
+    }
+
+    private fun loadPlaylistsFor(targetMapId: String): List<Playlist> =
+        if (targetMapId == map.id) playlists
+        else Playlists.decode(prefs.getString("playlists_$targetMapId", null))
+
+    private fun storePlaylistsFor(targetMapId: String, list: List<Playlist>) {
+        if (targetMapId == map.id) storePlaylists(list)
+        else prefs.edit().putString("playlists_$targetMapId", Playlists.encode(list)).apply()
+    }
+
+    /** Decodes a shared JSON lineup file before validating it against a map. */
+    fun readImportFile(uri: Uri): ParsedImportFile {
+        val text = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+            ?: throw IllegalArgumentException("Couldn't read that file.")
+        return LineupExchange.decode(text)
+    }
+
+    /** Validates and previews an import against [targetMapId] without modifying saved data. */
+    fun previewImport(
+        parsed: ParsedImportFile,
+        targetMapId: String = map.id,
+        confirmLegacyMap: Boolean = false,
+    ): ImportPreview {
+        val targetMap = loadMapData(targetMapId)
+        val existing = loadUserLineupsFor(targetMapId)
+        return LineupExchange.prepareImport(parsed, targetMap, existing, confirmLegacyMap, ::newId)
+    }
+
+    /** Applies a validated import atomically to [targetMapId]. Throws on failed validation or storage error. */
+    fun applyImport(
+        parsed: ParsedImportFile,
+        targetMapId: String = map.id,
+        options: ImportOptions = ImportOptions(),
+    ): ImportApplyResult {
+        val targetMap = loadMapData(targetMapId)
+        val existing = loadUserLineupsFor(targetMapId)
+        val preview = LineupExchange.prepareImport(parsed, targetMap, existing, options.confirmLegacyMap, ::newId)
+        val result = LineupExchange.applyImport(preview, existing, options, ::newId)
+        if (targetMapId == map.id) {
+            persistList(result.resultingLineups)
+            userLineups.clear()
+            userLineups.addAll(result.resultingLineups)
+            onChanged(map.id)
+        } else {
+            LocalLineupStore.save(userFile(context, targetMapId), result.resultingLineups)
+            onChanged(targetMapId)
+        }
+        return result
+    }
+
+    /** Adds lineups from a shared file. Throws [IllegalArgumentException] on validation failure. */
+    fun importFrom(uri: Uri, options: ImportOptions = ImportOptions()): ImportApplyResult =
+        applyImport(readImportFile(uri), map.id, options)
+
+    private fun loadMapData(targetMapId: String): MapData =
+        if (targetMapId == map.id) map
+        else MapParser.parse(context.assets.open("maps/$targetMapId.json").bufferedReader().use { it.readText() })
+
+    private fun loadUserLineupsFor(targetMapId: String): List<Lineup> {
+        if (targetMapId == map.id) {
+            storageError?.let { throw CorruptedLineupStoreException(userFile, it) }
+            return userLineups.toList()
+        }
+        return when (val res = LocalLineupStore.load(userFile(context, targetMapId))) {
+            is LocalLoadResult.Ok -> res.lineups
+            is LocalLoadResult.Corrupted -> throw CorruptedLineupStoreException(res.file, res.message, res.cause)
+        }
     }
 
     fun isUserLineup(l: Lineup) = userLineups.any { it.id == l.id }
@@ -165,17 +365,24 @@ class LineupRepository(
     fun newId() = "user-" + UUID.randomUUID().toString().take(8)
 
     fun save(lineup: Lineup) {
-        val i = userLineups.indexOfFirst { it.id == lineup.id }
+        storageError?.let { throw CorruptedLineupStoreException(userFile, it) }
+        val next = userLineups.toMutableList()
+        val i = next.indexOfFirst { it.id == lineup.id }
+        if (i >= 0) next[i] = lineup else next.add(lineup)
+        persistList(next)
         if (i >= 0) userLineups[i] = lineup else userLineups.add(lineup)
-        persist()
+        onChanged(map.id)
     }
 
     fun delete(lineup: Lineup) {
+        storageError?.let { throw CorruptedLineupStoreException(userFile, it) }
+        val next = userLineups.filterNot { it.id == lineup.id }
+        persistList(next)
         userLineups.removeAll { it.id == lineup.id }
         if (lineup.id in favourites) toggleFavourite(lineup.id)
         if (playlists.any { lineup.id in it.lineupIds }) storePlaylists(playlists.map { Playlists.remove(it, lineup.id) })
         listOfNotNull(lineup.image, lineup.video).filter { it.startsWith(USER_PREFIX) }.forEach { userImageFile(it).delete() }
-        persist()
+        onChanged(map.id)
     }
 
     /** Copies a picked image into app storage and returns its image path for a lineup. */
@@ -229,17 +436,35 @@ class LineupRepository(
     private fun userImageFile(path: String) = userImageFile(context, path.removePrefix(USER_PREFIX))
 
     private fun copy(uri: Uri, dest: File): Boolean = runCatching {
-        dest.parentFile?.mkdirs()
-        context.contentResolver.openInputStream(uri)!!.use { input ->
-            dest.outputStream().use { input.copyTo(it) }
+        val parent = dest.absoluteFile.parentFile
+        if (parent != null && !parent.exists()) parent.mkdirs()
+        val tmp = File(parent, ".${dest.name}.${UUID.randomUUID()}.tmp")
+        try {
+            context.contentResolver.openInputStream(uri)!!.use { input ->
+                FileOutputStream(tmp).use { output ->
+                    input.copyTo(output)
+                    output.flush()
+                    output.fd.sync()
+                }
+            }
+            try {
+                Files.move(tmp.toPath(), dest.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+            } catch (_: AtomicMoveNotSupportedException) {
+                Files.move(tmp.toPath(), dest.toPath(), StandardCopyOption.REPLACE_EXISTING)
+            }
+            true
+        } finally {
+            if (tmp.exists()) runCatching { tmp.delete() }
         }
-        true
     }.getOrDefault(false)
 
-    private fun persist() {
-        userFile.parentFile?.mkdirs()
-        userFile.writeText(json.encodeToString(listSerializer, userLineups.toList()))
-        onChanged(map.id)
+    private fun persistList(lineups: List<Lineup>) {
+        LocalLineupStore.save(userFile, lineups)
+    }
+
+    sealed interface PendingImport {
+        data class Json(val parsed: ParsedImportFile) : PendingImport
+        data class Archive(val uri: Uri, val parsed: ParsedPortableArchive) : PendingImport
     }
 
     companion object {
