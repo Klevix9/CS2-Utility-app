@@ -100,16 +100,42 @@ class QuickPicksTest {
     }
 
     @Test
-    fun `ui mode preserves old preferences behind simple and advanced labels`() {
-        assertEquals(UiMode.BEGINNER, UiMode.parse("beginner"))
-        assertEquals(UiMode.PRO, UiMode.parse("pro"))
-        assertEquals(UiMode.BEGINNER, UiMode.parse(null))
-        assertEquals(UiMode.BEGINNER, UiMode.parse("junk"))
-        assertEquals(UiMode.BEGINNER, UiMode.parse("simple"))
-        assertEquals(UiMode.PRO, UiMode.parse("advanced"))
-        assertEquals("Simple", UiMode.BEGINNER.label)
-        assertEquals("Advanced", UiMode.PRO.label)
-        assertEquals("beginner", UiMode.BEGINNER.key)
-        assertEquals("pro", UiMode.PRO.key)
+    fun `ui mode parses new and old values with simple default`() {
+        assertEquals(UiMode.SIMPLE, UiMode.parse("simple"))
+        assertEquals(UiMode.SIMPLE, UiMode.parse("beginner"))
+        assertEquals(UiMode.ADVANCED, UiMode.parse("advanced"))
+        assertEquals(UiMode.ADVANCED, UiMode.parse("pro"))
+        assertEquals(UiMode.SIMPLE, UiMode.parse(null))
+        assertEquals(UiMode.SIMPLE, UiMode.parse("junk"))
+        assertEquals("Simple", UiMode.SIMPLE.label)
+        assertEquals("Advanced", UiMode.ADVANCED.label)
+    }
+
+    @Test
+    fun `simple set keeps up to two easy throws per common landing spot`() {
+        val all = listOf(
+            l("stl", 0.0),
+            l("jmp", 10.0, movement = Movement.JUMP),
+            l("walk", 20.0, movement = Movement.WALK),
+            l("run", 30.0, movement = Movement.RUN),
+            l("precise", 40.0).copy(notes = "Very precise: use the exact setpos."),
+            l("lonely", 50.0, tx = 9000.0),
+            l("mine", 60.0, tx = 20000.0),
+        )
+        val set = QuickPicks.simpleSet(all) { it.id == "mine" }
+        assertEquals(setOf("stl", "walk", "mine"), set)
+        assertTrue(!QuickPicks.isEasy(all[3]) && !QuickPicks.isEasy(all[4]) && QuickPicks.isEasy(all[1]))
+    }
+
+    @Test
+    fun `bundled maps give simple mode a spread of lineups, fewer than advanced`() {
+        val dir = java.io.File(System.getProperty("dataDir"), "maps")
+        for (f in dir.listFiles { x -> x.extension == "json" }!!) {
+            val m = MapParser.parse(f.readText())
+            val n = QuickPicks.simpleSet(m.lineups).size
+            println("simple ${m.id}: $n of ${m.lineups.size}")
+            assertTrue(n >= 10, "${m.id}: only $n simple lineups")
+            assertTrue(n < m.lineups.size / 2, "${m.id}: $n of ${m.lineups.size} is not a curated subset")
+        }
     }
 }

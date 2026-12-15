@@ -173,7 +173,7 @@ fun SettingsScreen(
     }
 }
 
-/** Beginner / Pro choice, near the top so it's easy to find. */
+/** Simple / Advanced choice, near the top so it's easy to find. */
 @Composable
 private fun InterfaceModeCard(settings: AppSettings) {
     Column(
@@ -187,11 +187,11 @@ private fun InterfaceModeCard(settings: AppSettings) {
         Text("Interface mode", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
         ChoiceChips(UiMode.entries, settings.uiMode, { it.label }, settings::changeUiMode)
         Text(
-            "Simple: essential, less demanding throws across the map, with step-by-step cues.",
+            "Simple: the common, forgiving lineups across the map, with step-by-step cues.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(
-            "Advanced: the full lineup catalogue, with throw lines and compact cue cards.",
+            "Advanced: every lineup, with throw lines on the map and a grid of quick cue cards.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }

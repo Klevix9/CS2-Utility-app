@@ -140,7 +140,6 @@ import app.cs2lineups.core.Playlists
 import app.cs2lineups.core.QuickPicks
 import app.cs2lineups.core.Radar
 import app.cs2lineups.core.Side
-import app.cs2lineups.core.SimpleLineups
 import app.cs2lineups.core.SyncStateKind
 import app.cs2lineups.core.Target
 import app.cs2lineups.core.Targets
@@ -154,8 +153,8 @@ import kotlinx.serialization.serializer
 
 private enum class Mode { BROWSE, PICK_FROM, PICK_TARGET }
 
-/** Situation cards shown at once in Beginner mode. */
-private const val BEGINNER_LIMIT = 5
+/** Situation cards shown at once in Simple mode. */
+private const val SIMPLE_LIMIT = 5
 
 // Lineup/WorldPos are kotlinx @Serializable, not Bundle-able, so save them as JSON strings.
 private inline fun <reified T> jsonSaver() = Saver<T, String>(
@@ -184,7 +183,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
     var targetId by rememberSaveable { mutableStateOf<String?>(null) }
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
     val selected = selectedId?.let { id -> repo.allLineups.firstOrNull { it.id == id } }
-    // Beginner: which situation card is picked (null = the first one).
+    // Simple: which situation card is picked (null = the first one).
     var pickId by rememberSaveable { mutableStateOf<String?>(null) }
     var mode by rememberSaveable { mutableStateOf(Mode.BROWSE) }
     var draft by rememberSaveable(stateSaver = jsonSaver<List<WorldPos>>()) { mutableStateOf(emptyList()) }
@@ -205,7 +204,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
     var fullscreenImage by remember { mutableStateOf<Pair<ImageBitmap, String>?>(null) }
     // Hoisted so "Reset zoom" can float over the radar with the other chips. LineupApp is keyed per map.
     val radarZoom = remember { RadarZoom() }
-    val pro = settings.uiMode == UiMode.PRO
+    val advanced = settings.uiMode == UiMode.ADVANCED
 
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -244,24 +243,28 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
         grenades = grenades,
         side = side,
         favouritesOnly = favouritesOnly,
-        includeUnrecorded = pro,
+        includeUnrecorded = advanced,
     )
-    val catalogue = if (pro) repo.allLineups else SimpleLineups.select(repo.allLineups)
-    val visible = filter.apply(catalogue, repo.favourites)
+    // Simple: only the curated set (common landing spots, forgiving throws), plus your own lineups and favourites.
+    val simpleIds = remember(repo.allLineups, repo.favourites) {
+        QuickPicks.simpleSet(repo.allLineups) { repo.isUserLineup(it) || it.id in repo.favourites }
+    }
+    val visible = filter.apply(repo.allLineups, repo.favourites).let { all -> if (advanced) all else all.filter { it.id in simpleIds } }
     val targets = Targets.group(visible)
     val target = targets.firstOrNull { it.id == targetId }
     val options = target?.let { Targets.throwOptions(it, me) } ?: emptyList()
     val reachable: (Target) -> Boolean = { t -> me?.let { Targets.reachable(t, it) } ?: true }
     val browsing = mode == Mode.BROWSE
-    // Simple keeps map-wide essentials available; Advanced keeps its nearby cue grid.
+    // The throws worth showing now (a picked landing spot's throw spots, or the ones near you), numbered like the radar.
+    // A picked landing spot lists all its throw spots in Advanced (as the old list did); from your position, the nearest few.
     val limit = if (target != null) Int.MAX_VALUE else QuickPicks.LIMIT
     val pickResult = if (!browsing) PickResult(emptyList(), 0)
-    else if (pro) QuickPicks.cardsWithTotal(visible, me, target, limit)
-    else QuickPicks.simpleCardsWithTotal(visible, me, target, BEGINNER_LIMIT)
+    else if (advanced) QuickPicks.cardsWithTotal(visible, me, target, limit)
+    else QuickPicks.simpleCardsWithTotal(visible, me, target, SIMPLE_LIMIT)
     val radarCards = pickResult.cards.take(QuickPicks.LIMIT)
     val cards = if (browsing && showAllMatches) QuickPicks.allMatching(visible, me, target) else pickResult.cards
     val totalMatching = if (target != null) cards.size else pickResult.totalMatching
-    val pick = if (pro) null else cards.firstOrNull { it.lineup.id == pickId } ?: cards.firstOrNull()
+    val pick = if (advanced) null else cards.firstOrNull { it.lineup.id == pickId } ?: cards.firstOrNull()
 
     fun cancelAdd() { mode = Mode.BROWSE; draft = emptyList() }
     fun clearPosition() { me = null; targetId = null; selectedId = null; pickId = null; showAllMatches = false }
@@ -286,7 +289,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
             previousUiMode = settings.uiMode
         }
     }
-    fun toggleMode() { settings.changeUiMode(if (pro) UiMode.BEGINNER else UiMode.PRO) }
+    fun toggleMode() { settings.changeUiMode(if (advanced) UiMode.SIMPLE else UiMode.ADVANCED) }
 
     // Swipe-to-open stays off so it can't fight panning the map; the menu button opens it.
     ModalNavigationDrawer(
@@ -299,7 +302,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                     NavigationDrawerItem(
                         label = { Text("Simple mode") },
                         icon = { Icon(Icons.Filled.Face, contentDescription = null) },
-                        badge = { Switch(checked = !pro, onCheckedChange = null) },
+                        badge = { Switch(checked = !advanced, onCheckedChange = null) },
                         selected = false,
                         onClick = ::toggleMode,
                     )
@@ -501,8 +504,10 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
 
             val hasLower = map.radar.hasLowerLevel
             val shownLevel = if (hasLower) level else Level.UPPER
-            // Pro from your position: trajectories to numbered markers (kept capped at QuickPicks.LIMIT on the radar).
-            val proCards = if (pro && browsing && me != null && target == null) radarCards else emptyList()
+            // Simple keeps every curated landing spot on the map and adds the picked lineup's "Stand here" path on top.
+            val simplePath = if (!advanced && browsing && cards.isNotEmpty()) selected ?: pick?.lineup else null
+            // From your position: trajectories to numbered markers (kept capped at QuickPicks.LIMIT on the radar).
+            val nearCards = if (browsing && me != null && target == null) radarCards else emptyList()
             val radarPane: @Composable (Modifier) -> Unit = { m ->
                 Box(m) {
                     EnhancedRadarView(
@@ -536,12 +541,13 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                             }
                         },
                         onTargetTap = { targetId = it.id; selectedId = null; pickId = null; showAllMatches = false; browseSpots = false },
-                        onOptionTap = { selectedId = it.id },
+                        // Simple: a numbered throw becomes the picked one (cue HUD); Advanced opens it.
+                        onOptionTap = { if (advanced) selectedId = it.id else pickId = it.id },
                         level = if (hasLower && browsing) shownLevel else null,
-                        highlighted = selected,
-                        cards = proCards,
-                        onCardTap = { selectedId = it.id },
-                        path = null,
+                        highlighted = selected ?: pick?.lineup,
+                        cards = nearCards,
+                        onCardTap = { if (advanced) selectedId = it.id else pickId = it.id },
+                        path = simplePath,
                         zoomState = radarZoom,
                     )
                     if (browsing && me != null) {
@@ -622,7 +628,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                         onBackToThrows = { browseSpots = false },
                         modifier = m,
                     )
-                } else if (browsing && pro && cards.isNotEmpty()) {
+                } else if (browsing && advanced && cards.isNotEmpty()) {
                     CueGrid(
                         cards = cards,
                         totalMatching = totalMatching,
@@ -649,8 +655,8 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                         onOpen = { selectedId = it.id },
                         modifier = m,
                     )
-                } else if (browsing && !pro && pick != null) {
-                    BeginnerPane(
+                } else if (browsing && !advanced && pick != null) {
+                    SimplePane(
                         cards = cards,
                         totalMatching = totalMatching,
                         showingAll = showAllMatches,
@@ -669,8 +675,8 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                         onDetails = { selectedId = it.id },
                         modifier = m,
                     )
-                } else if (browsing && !pro) {
-                    BeginnerGuide(
+                } else if (browsing && !advanced) {
+                    SimpleGuide(
                         hasSpots = targets.isNotEmpty(),
                         onBrowseSpots = if (targets.isNotEmpty()) ({ browseSpots = true }) else null,
                         modifier = m,
@@ -982,12 +988,12 @@ private fun SyncWarningBanner(
     }
 }
 
-/** PRO amber / BEGINNER teal; tap to switch. */
+/** ADVANCED amber / SIMPLE teal; tap to switch. */
 @Composable
 private fun ModePill(mode: UiMode, onToggle: () -> Unit) {
-    val pro = mode == UiMode.PRO
-    val fg = if (pro) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
-    val bg = if (pro) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.secondaryContainer
+    val advanced = mode == UiMode.ADVANCED
+    val fg = if (advanced) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
+    val bg = if (advanced) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.secondaryContainer
     val shape = RoundedCornerShape(50)
     Box(
         Modifier
@@ -1044,7 +1050,7 @@ private fun SearchField(value: String, onChange: (String) -> Unit, onClear: () -
     }
 }
 
-/** Pro: a responsive grid of cue cards, numbered like the radar markers. */
+/** Advanced: a responsive grid of cue cards, numbered like the radar markers. */
 @Composable
 private fun CueGrid(
     cards: List<CueCard>,
@@ -1233,9 +1239,9 @@ private fun CueLine(label: String, value: String, labelColor: Color) {
     )
 }
 
-/** Beginner: the situation strip, then the cue HUD for the picked lineup. */
+/** Simple: the situation strip, then the cue HUD for the picked lineup. */
 @Composable
-private fun BeginnerPane(
+private fun SimplePane(
     cards: List<CueCard>,
     totalMatching: Int,
     showingAll: Boolean,
@@ -1439,9 +1445,9 @@ private fun CueTile(label: String, value: String, color: Color, modifier: Modifi
     }
 }
 
-/** Beginner with nothing picked yet: say what to do first. */
+/** Simple with nothing picked yet: say what to do first. */
 @Composable
-private fun BeginnerGuide(
+private fun SimpleGuide(
     hasSpots: Boolean,
     onBrowseSpots: (() -> Unit)? = null,
     modifier: Modifier = Modifier,

@@ -318,7 +318,7 @@ object Views {
 
     private fun HTMLElement.item(icon: String, text: String, onClick: () -> Unit) = button(text, "item", icon, onClick)
 
-    /** Beginner / Pro choice as two segments. */
+    /** Simple / Advanced choice as two segments. */
     private fun HTMLElement.modeSwitch(onChange: () -> Unit) = add("div", "seg") {
         setAttribute("role", "group"); setAttribute("aria-label", "Interface mode")
         for (m in UiMode.entries) button(m.label, if (Actions.uiMode == m) "on" else "") {
@@ -683,8 +683,8 @@ object Views {
                 section("Interface mode")
                 add("div", "modecard") {
                     modeSwitch { rerender() }
-                    add("p", "muted", "Simple: essential, less demanding throws across the map, with step-by-step cues.")
-                    add("p", "muted", "Advanced: the full lineup catalogue, with throw lines and compact cue cards.")
+                    add("p", "muted", "Simple: the common, forgiving lineups across the map, followed one cue at a time.")
+                    add("p", "muted", "Advanced: every lineup, with throw lines on the map and compact cue cards.")
                 }
 
                 section("When the app opens")

@@ -9,7 +9,7 @@ import org.w3c.dom.Element
 import org.w3c.dom.HTMLElement
 import org.w3c.dom.url.URL
 
-/** The lower pane of the two interface modes: Pro's cue card grid and Beginner's situation cards + cue HUD. */
+/** The lower pane of the two interface modes: Advanced's cue card grid and Simple's situation cards + cue HUD. */
 object QuickViews {
     private const val AMBER = "#F0B54A"
     private const val TEAL = "#6FD3C7"
@@ -51,9 +51,9 @@ object QuickViews {
         }
     }
 
-    // ---- Pro ----
+    // ---- Advanced ----
 
-    fun pro(p: HTMLElement, cards: List<CueCard>, totalMatching: Int, showingAll: Boolean, canShowAll: Boolean, target: Target?, hasMe: Boolean) {
+    fun advanced(p: HTMLElement, cards: List<CueCard>, totalMatching: Int, showingAll: Boolean, canShowAll: Boolean, target: Target?, hasMe: Boolean) {
         header(p, target, hasMe, cards.size, totalMatching, showingAll, canShowAll)
         val numbered = target != null || hasMe || showingAll
         p.add("details", "codekey") {
@@ -110,9 +110,9 @@ object QuickViews {
         }
     }
 
-    // ---- Beginner ----
+    // ---- Simple ----
 
-    fun beginner(
+    fun simple(
         p: HTMLElement,
         cards: List<CueCard>,
         totalMatching: Int,

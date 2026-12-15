@@ -26,7 +26,7 @@ class AppSettings(context: Context) {
     var keepScreenOn by mutableStateOf(prefs.getBoolean("keepScreenOn", true))
         private set
 
-    /** Beginner (guided, one lineup at a time) or Pro (trajectory map + cue grid). Pref `uiMode`. */
+    /** Simple (curated easy lineups, guided cues) or Advanced (every lineup, trajectory map + cue grid). Pref `uiMode`. */
     var uiMode by mutableStateOf(UiMode.parse(prefs.getString("uiMode", null)))
         private set
 

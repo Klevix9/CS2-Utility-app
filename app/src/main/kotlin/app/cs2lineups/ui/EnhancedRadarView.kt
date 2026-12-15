@@ -71,9 +71,9 @@ class RadarZoom {
  * Browsing: a grenade icon on every landing spot (faded when nothing near
  * [me] can reach it). With a [selectedTarget], its throw spots show as
  * numbered markers with dashed lines to where the grenade lands.
- * With [cards] (Pro, from your position): each card is a trajectory from its
+ * With [cards] (from your position): each card is a trajectory from its
  * throw spot to a numbered marker where it lands; tapping a marker calls [onCardTap].
- * With [path] (Beginner): just that lineup, "Stand here" to "Lands: ...".
+ * With [path] (Simple): the picked lineup, "Stand here" to "Lands: ...".
  * Adding a lineup ([picking] = true): every tap is a map position.
  * Pass [zoomState] to hoist zoom/pan (the caller then shows its own reset control).
  */
@@ -231,7 +231,7 @@ fun EnhancedRadarView(
                 drawGrenadeIcon(textMeasurer, t.grenade, at(t.pos), 1f)
             }
 
-            // Pro trajectories: throw spot -> numbered landing marker, solid for smokes, dashed otherwise.
+            // Trajectories: throw spot -> numbered landing marker, solid for smokes, dashed otherwise.
             if (shownCards.isNotEmpty()) {
                 val markers = cardMarkers(shownCards, ::at, MARKER_GAP.dp.toPx())
                 for ((card, end) in markers) {
@@ -255,7 +255,7 @@ fun EnhancedRadarView(
                 }
             }
 
-            // Beginner: one lineup, from "Stand here" to where it lands.
+            // Simple: the picked lineup, from "Stand here" to where it lands.
             path?.let { l ->
                 val a = at(l.from)
                 val b = at(l.target)
