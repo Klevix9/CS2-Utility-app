@@ -2,12 +2,15 @@ package app.cs2lineups.web
 
 import app.cs2lineups.core.Playlists
 import app.cs2lineups.core.QuickPicks
+import app.cs2lineups.core.RadarOrientation
 import app.cs2lineups.core.UiMode
 import app.cs2lineups.core.Aim
 import app.cs2lineups.core.ArchiveApplyResult
 import app.cs2lineups.core.ArchiveEntryMeta
 import app.cs2lineups.core.ArchiveImportPreview
 import app.cs2lineups.core.ArchiveMediaEntry
+import app.cs2lineups.core.GamePhase
+import app.cs2lineups.core.GamePhases
 import app.cs2lineups.core.Grenade
 import app.cs2lineups.core.ImportApplyResult
 import app.cs2lineups.core.ImportOptions
@@ -70,6 +73,8 @@ private object App {
 
     var grenades = setOf(Store.defaultGrenade)
     var side = Store.defaultSide
+    var phase: GamePhase? = null
+    var phaseMenuOpen = false
     var query = ""
     var favouritesOnly = false
     var level = Level.UPPER
@@ -107,6 +112,7 @@ private object App {
         query = query,
         grenades = grenades,
         side = side,
+        phase = phase,
         favouritesOnly = favouritesOnly,
         includeUnrecorded = Store.uiMode == UiMode.ADVANCED,
     )
@@ -121,12 +127,17 @@ private object App {
         }
         return simpleCache
     }
-    val visible: List<Lineup> get() {
+    private val baseWithoutPhase: List<Lineup> get() {
         val all = allLineups
-        val shown = filter.apply(all, favourites)
+        val shown = filter.copy(phase = null).apply(all, favourites)
         if (Store.uiMode == UiMode.ADVANCED) return shown
         val ids = simpleIds(all)
         return shown.filter { it.id in ids }
+    }
+    val visible: List<Lineup> get() {
+        val base = baseWithoutPhase
+        val p = phase ?: return base
+        return base.filter { p in GamePhases.of(it) }
     }
     val targets get() = Targets.group(visible)
     val target get() = targets.firstOrNull { it.id == targetId }
@@ -143,6 +154,7 @@ private object App {
             image = loadImage(map.radar.image)
             lowerImage = map.radar.lowerImage?.let(::loadImage)
             grenades = setOf(Store.defaultGrenade); side = Store.defaultSide
+            phase = null; phaseMenuOpen = false
             query = ""; (byId("search") as HTMLInputElement).value = ""; searchOpen = false
             favouritesOnly = false; level = Level.UPPER; me = null; targetId = null; selectedId = null
             mode = Mode.BROWSE; draft = emptyList(); pickId = null; cueIndex = 0; showAllMatches = false; browseSpots = false
@@ -268,6 +280,7 @@ private object App {
             // Numbered trajectories capped at QuickPicks.LIMIT so the radar stays uncluttered.
             cards = if (browsing && me != null && target == null) radarCards else emptyList(),
             guide = if (browsing && simple) pick?.lineup else null,
+            quarterTurns = RadarOrientation.quarterTurns(map, side),
         )
         val panel = byId("panel")
         panel.clear()
@@ -312,34 +325,82 @@ private object App {
     }
 
     fun setUiMode(m: UiMode) {
-        Store.uiMode = m; targetId = null; selectedId = null; pickId = null; cueIndex = 0; showAllMatches = false; browseSpots = false
+        Store.uiMode = m; targetId = null; selectedId = null; pickId = null; cueIndex = 0; showAllMatches = false; browseSpots = false; phaseMenuOpen = false
         render()
     }
 
-    /** One horizontally scrolling row: grenades, explicit All / T / CT side options, favourites. */
+    /** Always-visible phase switcher + scrollable grenades, explicit All / T / CT side options, favourites. */
     private fun renderControls() {
         val c = byId("controls")
+        val prevScrollLeft = (c.querySelector(".scrollrow") as? HTMLElement)?.scrollLeft ?: 0.0
         c.clear()
         if (mode == Mode.BROWSE) {
-            c.add("div", "chips scrollrow") {
-                for (g in Grenade.entries) chip(g.label, g in grenades, dot = g.color) {
-                    grenades = if (g in grenades) grenades - g else grenades + g; targetId = null; showAllMatches = false; render()
-                }
-                add("div", "sidegroup") {
-                    setAttribute("role", "group"); setAttribute("aria-label", "Side filter")
-                    for (s in listOf<Side?>(null, Side.T, Side.CT)) {
-                        val label = s?.label ?: "All"
-                        chip(label, side == s) {
-                            side = s; targetId = null; showAllMatches = false; render()
-                        }.setAttribute("aria-label", if (s == null) "All sides" else "${s.label} side")
+            val pool = baseWithoutPhase
+            val allCount = pool.size
+            val counts = GamePhase.entries.associateWith { p -> pool.count { p in GamePhases.of(it) } }
+            c.add("div", "controlsbar") {
+                add("div", "phasewrap") {
+                    addEventListener("click", { e -> e.stopPropagation() })
+                    val currentLabel = phase?.shortLabel ?: "All phases"
+                    val fullLabel = phase?.label ?: "All phases"
+                    add("button", if (phase != null) "phasebtn on" else "phasebtn") {
+                        setAttribute("type", "button")
+                        setAttribute("aria-haspopup", "menu")
+                        setAttribute("aria-expanded", phaseMenuOpen.toString())
+                        setAttribute("aria-label", "Round phase: $fullLabel")
+                        add("span", text = currentLabel)
+                        add("span", "caret", "▾")
+                        addEventListener("click", {
+                            phaseMenuOpen = !phaseMenuOpen
+                            renderControls()
+                        })
+                    }
+                    if (phaseMenuOpen) {
+                        add("div", "phasemenu") {
+                            setAttribute("role", "menu")
+                            fun option(p: GamePhase?, title: String, count: Int) {
+                                add("button", if (phase == p) "phaseopt on" else "phaseopt") {
+                                    setAttribute("type", "button")
+                                    setAttribute("role", "menuitemradio")
+                                    setAttribute("aria-checked", (phase == p).toString())
+                                    add("span", "grow", title)
+                                    add("small", text = count.toString())
+                                    addEventListener("click", {
+                                        phase = p
+                                        phaseMenuOpen = false
+                                        targetId = null; pickId = null; cueIndex = 0; showAllMatches = false
+                                        render()
+                                    })
+                                }
+                            }
+                            option(null, "All phases", allCount)
+                            for (p in GamePhase.entries) option(p, p.label, counts[p] ?: 0)
+                        }
                     }
                 }
-                add("button", if (favouritesOnly) "chip fav on" else "chip fav") {
-                    setAttribute("type", "button"); setAttribute("aria-pressed", favouritesOnly.toString())
-                    setAttribute("aria-label", "Favourites only"); setAttribute("title", "Favourites only")
-                    appendChild(Icons.svg(if (favouritesOnly) Icons.STAR else Icons.STAR_BORDER, 20))
-                    addEventListener("click", { favouritesOnly = !favouritesOnly; targetId = null; showAllMatches = false; render() })
+                add("div", "chips scrollrow grow") {
+                    for (g in Grenade.entries) chip(g.label, g in grenades, dot = g.color) {
+                        grenades = if (g in grenades) grenades - g else grenades + g; targetId = null; showAllMatches = false; render()
+                    }
+                    add("div", "sidegroup") {
+                        setAttribute("role", "group"); setAttribute("aria-label", "Side filter")
+                        for (s in listOf<Side?>(null, Side.T, Side.CT)) {
+                            val label = s?.label ?: "All"
+                            chip(label, side == s) {
+                                side = s; targetId = null; showAllMatches = false; render()
+                            }.setAttribute("aria-label", if (s == null) "All sides" else "${s.label} side")
+                        }
+                    }
+                    add("button", if (favouritesOnly) "chip fav on" else "chip fav") {
+                        setAttribute("type", "button"); setAttribute("aria-pressed", favouritesOnly.toString())
+                        setAttribute("aria-label", "Favourites only"); setAttribute("title", "Favourites only")
+                        appendChild(Icons.svg(if (favouritesOnly) Icons.STAR else Icons.STAR_BORDER, 20))
+                        addEventListener("click", { favouritesOnly = !favouritesOnly; targetId = null; showAllMatches = false; render() })
+                    }
                 }
+            }
+            if (prevScrollLeft > 0.0) {
+                (c.querySelector(".scrollrow") as? HTMLElement)?.scrollLeft = prevScrollLeft
             }
         } else {
             c.add("div", "chips scrollrow") {
@@ -738,7 +799,20 @@ fun main() {
     byId("modePill").addEventListener("click", { App.setUiMode(if (Store.uiMode == UiMode.ADVANCED) UiMode.SIMPLE else UiMode.ADVANCED) })
     byId("clearPos").apply { insertBefore(Icons.svg(Icons.CLOSE, 16), firstChild); addEventListener("click", { App.clearPos() }) }
     byId("resetZoom").apply { insertBefore(Icons.svg(Icons.REFRESH, 16), firstChild); addEventListener("click", { App.radar.resetZoom() }) }
-    window.addEventListener("keydown", { e -> if (e.asDynamic().key == "Escape" && !Views.closeTop()) App.cancelAdd() })
+    window.addEventListener("click", {
+        if (App.phaseMenuOpen) {
+            App.phaseMenuOpen = false
+            App.render()
+        }
+    })
+    window.addEventListener("keydown", { e ->
+        if (e.asDynamic().key == "Escape") {
+            when {
+                App.phaseMenuOpen -> { App.phaseMenuOpen = false; App.render() }
+                !Views.closeTop() -> App.cancelAdd()
+            }
+        }
+    })
 
     TeamViews.install()
     AccountViews.install()

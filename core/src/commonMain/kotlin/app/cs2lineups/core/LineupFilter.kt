@@ -7,6 +7,8 @@ data class LineupFilter(
     val grenades: Set<Grenade> = emptySet(),
     /** Lineups for [Side.BOTH] always match. Null means any side. */
     val side: Side? = null,
+    /** Round phase filter. Null means all phases. */
+    val phase: GamePhase? = null,
     val favouritesOnly: Boolean = false,
     val includeUnrecorded: Boolean = true,
 ) {
@@ -15,6 +17,7 @@ data class LineupFilter(
     fun matches(l: Lineup, favourites: Set<String> = emptySet()): Boolean =
         (grenades.isEmpty() || l.grenade in grenades) &&
             (side == null || l.side == Side.BOTH || l.side == side) &&
+            (phase == null || phase in GamePhases.of(l)) &&
             (!favouritesOnly || l.id in favourites) &&
             (includeUnrecorded || !l.placeholder) &&
             matchesQuery(l)
@@ -26,8 +29,10 @@ data class LineupFilter(
     private fun matchesQuery(l: Lineup): Boolean {
         val words = query.lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
         if (words.isEmpty()) return true
-        val haystack = listOfNotNull(l.title, l.fromName, l.targetName, l.aim.description, l.notes, l.grenade.name)
-            .joinToString(" ").lowercase()
+        val haystack = (
+            listOfNotNull(l.title, l.fromName, l.targetName, l.aim.description, l.notes, l.grenade.name) +
+                GamePhases.of(l).map(GamePhases::label)
+            ).joinToString(" ").lowercase()
         return words.all { it in haystack }
     }
 }

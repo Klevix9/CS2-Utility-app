@@ -4,6 +4,8 @@ import app.cs2lineups.core.Aim
 import app.cs2lineups.core.Click
 import app.cs2lineups.core.ConflictResolution
 import app.cs2lineups.core.ExecutePlan
+import app.cs2lineups.core.GamePhase
+import app.cs2lineups.core.GamePhases
 import app.cs2lineups.core.Getpos
 import app.cs2lineups.core.Grenade
 import app.cs2lineups.core.ImportMapStatus
@@ -119,6 +121,9 @@ object Views {
                     if (l.isVerified) "verbadge on" else "verbadge",
                     if (l.isVerified) ver else "$ver — test on a practice server before relying on it in a match.",
                 )
+            }
+            add("div", "phasebadges") {
+                for (p in GamePhases.of(l)) add("span", "phasebadge", p.label)
             }
             if (l.placeholder) add("p", "warnbox", "Not recorded yet. The spot is approximate and there's no aim point. On a practice server, stand here, aim, and tap Record this lineup.")
             add("div", "actions") {
@@ -741,6 +746,7 @@ object Views {
         var stance = initial.stance
         var movement = initial.movement
         var click = initial.click
+        var phases = initial.phases
         var image = initial.image
         sheet("page") {
             add("div", "bar") {
@@ -761,16 +767,45 @@ object Views {
 
                 section("Basics")
                 val title = field("Name (e.g. Xbox smoke)", initial.title)
+                var refreshPhases: (() -> Unit)? = null
                 add("p", "label", "Grenade")
                 lateinit var gBox: HTMLElement
-                fun gChips() { gBox.clear(); gBox.chips(Grenade.entries, { it == grenade }, { it.label }, { it.color }) { grenade = it; gChips() } }
+                fun gChips() { gBox.clear(); gBox.chips(Grenade.entries, { it == grenade }, { it.label }, { it.color }) { grenade = it; gChips(); refreshPhases?.invoke() } }
                 gBox = chipField { }; gChips()
                 lateinit var sBox: HTMLElement
-                fun sChips() { sBox.clear(); sBox.chips(listOf(Side.T, Side.CT, Side.BOTH), { it == side }, { it.label }) { side = it; sChips() } }
+                fun sChips() { sBox.clear(); sBox.chips(listOf(Side.T, Side.CT, Side.BOTH), { it == side }, { it.label }) { side = it; sChips(); refreshPhases?.invoke() } }
                 add("p", "label", "Side")
                 sBox = chipField { }; sChips()
                 val fromName = field("Throw from (e.g. T spawn)", initial.fromName)
                 val targetName = field("Lands at (e.g. Xbox)", initial.targetName)
+                add("p", "label", "Round phase (optional, multiple allowed)")
+                lateinit var phBox: HTMLElement
+                phBox = chipField { }
+                val phHint = add("small", "muted")
+                fun syncPhases() {
+                    phBox.clear()
+                    phBox.chips(GamePhase.entries, { it in phases }, { it.label }) { p ->
+                        phases = if (p in phases) phases - p else phases + p
+                        syncPhases()
+                    }
+                    phHint.textContent = if (phases.isNotEmpty()) {
+                        "Selected: " + GamePhase.entries.filter { it in phases }.joinToString(" · ") { it.label }
+                    } else {
+                        val inferred = GamePhases.infer(
+                            initial.copy(
+                                title = value(title).ifEmpty { initial.title },
+                                grenade = grenade,
+                                side = side,
+                                fromName = value(fromName).ifEmpty { initial.fromName },
+                                targetName = value(targetName).ifEmpty { initial.targetName },
+                            ),
+                        )
+                        "Auto: " + inferred.joinToString(" · ") { it.label } + " (tap chips to override)"
+                    }
+                }
+                refreshPhases = ::syncPhases
+                listOf(title, fromName, targetName).forEach { it.addEventListener("input", { syncPhases() }) }
+                syncPhases()
                 val positionHint = field("Where to stand (map landmarks)", LineupSteps.positionHint(initial).orEmpty(), multi = true)
                     .apply { setAttribute("placeholder", "e.g. get on top of the tires and back into the wall corner") }
 
@@ -833,7 +868,9 @@ object Views {
                                 pitch = parsed?.pitch ?: initial.aim.pitch, yaw = parsed?.yaw ?: initial.aim.yaw,
                             ),
                             image = image, notes = value(notes).ifEmpty { null },
-                            positionHint = value(positionHint).ifEmpty { null }, placeholder = false,
+                            positionHint = value(positionHint).ifEmpty { null },
+                            phases = phases,
+                            placeholder = false,
                         ))
                     }
                     button("Cancel", "link") { closeTop(); onCancel() }

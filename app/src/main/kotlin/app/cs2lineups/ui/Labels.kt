@@ -2,6 +2,8 @@ package app.cs2lineups.ui
 
 import androidx.compose.ui.graphics.Color
 import app.cs2lineups.core.Click
+import app.cs2lineups.core.GamePhase
+import app.cs2lineups.core.GamePhases
 import app.cs2lineups.core.Grenade
 import app.cs2lineups.core.Movement
 import app.cs2lineups.core.Side
@@ -38,6 +40,9 @@ val Side.label: String
         Side.CT -> "CT"
         Side.BOTH -> "T / CT"
     }
+
+val GamePhase.label: String get() = GamePhases.label(this)
+val GamePhase.shortLabel: String get() = GamePhases.shortLabel(this)
 
 val Stance.label: String
     get() = when (this) {

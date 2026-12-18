@@ -5,13 +5,13 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html, body { height: 100%; }
-html { touch-action: manipulation; } /* no double-tap page zoom on iOS; the map handles its own pinch */
+html, body { height: 100%; background: var(--bg); }
+html { touch-action: manipulation; overscroll-behavior: none; } /* no double-tap page zoom on iOS; the map handles its own pinch */
 body {
-  margin: 0; background: var(--bg); color: var(--fg);
+  position: fixed; inset: 0; margin: 0; background: var(--bg); color: var(--fg);
   font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  display: flex; flex-direction: column; height: 100dvh; overflow: hidden;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  display: flex; flex-direction: column; overflow: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
   -webkit-tap-highlight-color: transparent;
 }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -62,7 +62,7 @@ main {
 .controls { grid-area: controls; padding: 0 12px; min-width: 0; }
 .radarPane { grid-area: radar; display: flex; justify-content: center; padding-top: 4px; }
 .radarBox { position: relative; width: min(100%, 55dvh); width: min(100%, 55svh); }
-.panel { grid-area: panel; overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; padding-bottom: 24px; }
+.panel { grid-area: panel; overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
 @media (min-aspect-ratio: 1/1) and (min-width: 640px) {
   main { grid-template-areas: "radar controls" "radar panel"; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .radarPane { align-items: center; padding: 0 8px 8px; }
@@ -218,11 +218,11 @@ canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: none; borde
 .item:active { background: var(--surface2); }
 .page {
   background: var(--bg); display: flex; flex-direction: column;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
 }
 .bar { display: flex; align-items: center; gap: 4px; padding: 4px; border-bottom: 1px solid var(--line); }
 .bar h2 { margin: 0; font-size: 20px; }
-.scroll { flex: 1; overflow-y: auto; padding: 0 16px 40px; -webkit-overflow-scrolling: touch; }
+.scroll { flex: 1; overflow-y: auto; padding: 0 16px calc(40px + env(safe-area-inset-bottom)); -webkit-overflow-scrolling: touch; }
 .section { color: var(--primary); font-weight: 500; font-size: 14px; margin: 20px 0 4px; padding-top: 12px; border-top: 1px solid var(--line); }
 .section:first-child { border-top: 0; }
 .label { margin: 12px 0 4px; font-size: 14px; }
@@ -315,7 +315,35 @@ canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: none; borde
 .zoomreadout { font-size: 13px; color: var(--muted); padding: 0 6px; }
 .lightbox-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; background: #0A0908; }
 .lightbox-img { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: center center; user-select: none; -webkit-user-select: none; }
-.lightbox-controls { display: flex; justify-content: center; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--surface); }
+.lightbox-controls { display: flex; justify-content: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
 @media (max-width: 360px) {
   .cuegrid { grid-template-columns: 1fr; }
+}
+
+/* Round phase category switcher + detail badges */
+.controlsbar { display: flex; align-items: center; gap: 6px; margin: 2px 0 6px; min-width: 0; }
+.controlsbar .scrollrow { margin: 0; padding: 0 2px; flex: 1; min-width: 0; }
+.phasewrap { position: relative; flex: none; z-index: 6; }
+.phasebtn {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 4px 10px;
+  border-radius: 10px; border: 1px solid var(--outline); background: var(--surface);
+  color: var(--fg); font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.phasebtn.on { background: var(--chip-on); border-color: rgba(111,211,199,.55); color: var(--chip-on-fg); }
+.phasebtn .caret { font-size: 11px; opacity: .8; }
+.phasemenu {
+  position: absolute; top: calc(100% + 4px); left: 0; min-width: 210px; padding: 4px;
+  background: var(--surface2); border: 1px solid var(--outline); border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.45); display: flex; flex-direction: column; gap: 2px; z-index: 20;
+}
+.phaseopt {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  min-height: 40px; padding: 6px 10px; border: 0; border-radius: 8px; background: none; font-size: 14px;
+}
+.phaseopt:hover, .phaseopt:focus-visible { background: var(--surface); }
+.phaseopt.on { background: var(--chip-on); color: var(--chip-on-fg); font-weight: 600; }
+.phasebadges { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 2px; }
+.phasebadge {
+  display: inline-block; font-size: 12px; font-weight: 600; color: var(--chip-on-fg);
+  background: var(--chip-on); border: 1px solid rgba(111,211,199,.35); border-radius: 6px; padding: 2px 8px;
 }

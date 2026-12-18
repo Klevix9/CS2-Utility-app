@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -34,6 +35,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import app.cs2lineups.core.Aim
 import app.cs2lineups.core.Click
+import app.cs2lineups.core.GamePhase
+import app.cs2lineups.core.GamePhases
 import app.cs2lineups.core.Getpos
 import app.cs2lineups.core.Grenade
 import app.cs2lineups.core.Lineup
@@ -41,6 +44,11 @@ import app.cs2lineups.core.LineupSteps
 import app.cs2lineups.core.Movement
 import app.cs2lineups.core.Side
 import app.cs2lineups.core.Stance
+
+private val phasesSaver = Saver<Set<GamePhase>, ArrayList<String>>(
+    save = { ArrayList(it.map { p -> p.name }) },
+    restore = { it.mapNotNullTo(LinkedHashSet()) { n -> runCatching { GamePhase.valueOf(n) }.getOrNull() } },
+)
 
 /** Form for adding or editing one of the player's own lineups. */
 @Composable
@@ -57,6 +65,7 @@ fun LineupForm(
     var targetName by rememberSaveable { mutableStateOf(initial.targetName) }
     var grenade by rememberSaveable { mutableStateOf(initial.grenade) }
     var side by rememberSaveable { mutableStateOf(initial.side) }
+    var phases by rememberSaveable(stateSaver = phasesSaver) { mutableStateOf(initial.phases) }
     var stance by rememberSaveable { mutableStateOf(initial.stance) }
     var movement by rememberSaveable { mutableStateOf(initial.movement) }
     var click by rememberSaveable { mutableStateOf(initial.click) }
@@ -101,6 +110,24 @@ fun LineupForm(
             ChoiceChips(Grenade.entries, grenade, { it.label }, { grenade = it }, dotColor = { it.color })
             FieldLabel("Side")
             ChoiceChips(listOf(Side.T, Side.CT, Side.BOTH), side, { it.label }, { side = it })
+            FieldLabel("Round phase (optional, multiple allowed)")
+            MultiChoiceChips(GamePhase.entries, phases, { it.label }, { phases = it })
+            val previewPhases = if (phases.isNotEmpty()) {
+                "Selected: " + GamePhase.entries.filter { it in phases }.joinToString(" · ") { it.label }
+            } else {
+                val inferred = GamePhases.infer(
+                    initial.copy(
+                        title = title.trim().ifEmpty { initial.title },
+                        grenade = grenade,
+                        side = side,
+                        fromName = fromName.trim().ifEmpty { initial.fromName },
+                        targetName = targetName.trim().ifEmpty { initial.targetName },
+                        notes = notes.trim().ifEmpty { null },
+                    ),
+                )
+                "Auto: " + inferred.joinToString(" · ") { it.label } + " (tap chips to override)"
+            }
+            Text(previewPhases, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             OutlinedTextField(
                 fromName, { fromName = it },
                 label = { Text("Throw from") },
@@ -198,6 +225,7 @@ fun LineupForm(
                             video = video,
                             positionHint = positionHint.trim().ifEmpty { null },
                             notes = notes.trim().ifEmpty { null },
+                            phases = phases,
                             placeholder = false,
                         )
                     )

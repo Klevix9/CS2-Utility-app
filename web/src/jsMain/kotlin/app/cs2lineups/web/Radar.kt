@@ -39,6 +39,8 @@ class RadarScene(
     val cards: List<CueCard> = emptyList(),
     /** Simple mode: the picked lineup, drawn as a "Stand here" → "Lands: …" path. */
     val guide: Lineup? = null,
+    /** Clockwise 90-degree orientation steps (0..3) applied to the radar. */
+    val quarterTurns: Int = 0,
 )
 
 /** The map canvas: draws a [RadarScene], pans with one finger, pinch- or wheel-zooms, and reports taps. */
@@ -51,7 +53,7 @@ class Radar(
 ) {
     var scene: RadarScene? = null
         set(v) {
-            if (v?.map?.id != field?.map?.id) resetZoom()
+            if (v?.map?.id != field?.map?.id || v?.quarterTurns != field?.quarterTurns) resetZoom()
             field = v
             draw()
         }
@@ -130,7 +132,7 @@ class Radar(
     }
 
     private fun at(s: RadarScene, p: WorldPos): Pair<Double, Double> {
-        val (u, v) = RadarProjection(s.map.radar).toRadar(p)
+        val (u, v) = RadarProjection(s.map.radar).toRadar(p, s.quarterTurns)
         return u * size * zoom + panX to v * size * zoom + panY
     }
 
@@ -138,7 +140,7 @@ class Radar(
 
     private fun tap(o: Pair<Double, Double>) {
         val s = scene ?: return
-        val world = RadarProjection(s.map.radar).toWorld((o.first - panX) / zoom / size, (o.second - panY) / zoom / size)
+        val world = RadarProjection(s.map.radar).toWorld((o.first - panX) / zoom / size, (o.second - panY) / zoom / size, s.quarterTurns)
         if (s.picking) { onMapTap(world); return }
         fun dist(p: WorldPos) = at(s, p).let { hypot(it.first - o.first, it.second - o.second) }
         if (s.cards.isNotEmpty()) {
@@ -163,8 +165,21 @@ class Radar(
         ctx.setTransform(dpr, 0.0, 0.0, dpr, 0.0, 0.0)
         ctx.fillStyle = "#11100E"
         ctx.fillRect(0.0, 0.0, size, size)
-        if (s.image != null && s.image.complete) ctx.drawImage(s.image, panX, panY, size * zoom, size * zoom)
-        else grid()
+        if (s.image != null && s.image.complete) {
+            val drawSize = size * zoom
+            val turns = ((s.quarterTurns % 4) + 4) % 4
+            if (turns == 0) {
+                ctx.drawImage(s.image, panX, panY, drawSize, drawSize)
+            } else {
+                val cx = panX + drawSize / 2.0
+                val cy = panY + drawSize / 2.0
+                ctx.save()
+                ctx.translate(cx, cy)
+                ctx.rotate(turns * PI / 2.0)
+                ctx.drawImage(s.image, -drawSize / 2.0, -drawSize / 2.0, drawSize, drawSize)
+                ctx.restore()
+            }
+        } else grid()
 
         val drawMe = { s.me?.let { m -> at(s, m).let { (x, y) -> circle(x, y, 8.0, fill = "#FFFFFF"); circle(x, y, 6.0, stroke = PRIMARY, width = 2.0) } } }
         // Layers stack: landing spots (faded once something is picked), a picked spot's throw spots,

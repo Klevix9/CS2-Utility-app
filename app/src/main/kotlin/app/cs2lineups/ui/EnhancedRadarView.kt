@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
@@ -99,7 +100,9 @@ fun EnhancedRadarView(
     path: Lineup? = null,
     zoomState: RadarZoom? = null,
     zoomable: Boolean = true,
+    quarterTurns: Int = 0,
 ) {
+    val normalizedTurns = ((quarterTurns % 4) + 4) % 4
     val proj = RadarProjection(map.radar)
     val onLevel: (Lineup) -> Boolean = { l -> level == null || l.fromLevel(map.radar) == level }
     val shownTargets = targets.filter { t -> t.lineups.any(onLevel) }
@@ -113,7 +116,7 @@ fun EnhancedRadarView(
     val ownZoom = remember(map.id) { RadarZoom() }
     val z = zoomState ?: ownZoom
     val state by rememberUpdatedState(
-        EnhancedTapState(shownTargets, selectedTarget, shownOptions, shownCards, picking, onMapTap, onTargetTap, onOptionTap, onCardTap)
+        EnhancedTapState(shownTargets, selectedTarget, shownOptions, shownCards, picking, normalizedTurns, onMapTap, onTargetTap, onOptionTap, onCardTap)
     )
 
     val radarSummary = buildString {
@@ -164,11 +167,11 @@ fun EnhancedRadarView(
                     detectTapGestures { o ->
                         val s = state
                         fun px(p: WorldPos): Offset {
-                            val (u, v) = proj.toRadar(p)
+                            val (u, v) = proj.toRadar(p, s.quarterTurns)
                             return Offset((u * size.width).toFloat(), (v * size.height).toFloat()) * z.zoom + z.pan
                         }
                         val c = (o - z.pan) / z.zoom
-                        val world = proj.toWorld(c.x.toDouble() / size.width, c.y.toDouble() / size.height)
+                        val world = proj.toWorld(c.x.toDouble() / size.width, c.y.toDouble() / size.height, s.quarterTurns)
                         if (s.picking) {
                             s.onMapTap(world); return@detectTapGestures
                         }
@@ -192,18 +195,35 @@ fun EnhancedRadarView(
             val zoom = z.zoom
             val pan = z.pan
             fun at(p: WorldPos): Offset {
-                val (u, v) = proj.toRadar(p)
+                val (u, v) = proj.toRadar(p, normalizedTurns)
                 return Offset((u * size.width).toFloat(), (v * size.height).toFloat()) * zoom + pan
             }
 
             val layout = map.layout
             when {
-                radarImage != null ->
-                    drawImage(
-                        radarImage,
-                        dstOffset = IntOffset(pan.x.toInt(), pan.y.toInt()),
-                        dstSize = IntSize((size.width * zoom).toInt(), (size.height * zoom).toInt()),
-                    )
+                radarImage != null -> {
+                    val imgW = size.width * zoom
+                    val imgH = size.height * zoom
+                    if (normalizedTurns == 0) {
+                        drawImage(
+                            radarImage,
+                            dstOffset = IntOffset(pan.x.toInt(), pan.y.toInt()),
+                            dstSize = IntSize(imgW.toInt(), imgH.toInt()),
+                        )
+                    } else {
+                        withTransform({
+                            translate(pan.x + imgW / 2f, pan.y + imgH / 2f)
+                            rotate(degrees = normalizedTurns * 90f, pivot = Offset.Zero)
+                            translate(-imgW / 2f, -imgH / 2f)
+                        }) {
+                            drawImage(
+                                radarImage,
+                                dstOffset = IntOffset.Zero,
+                                dstSize = IntSize(imgW.toInt(), imgH.toInt()),
+                            )
+                        }
+                    }
+                }
                 layout != null -> drawLayout(layout, textMeasurer, primary, secondary, surfaceVariant, ::at)
                 else -> drawEnhancedGrid()
             }
@@ -335,6 +355,7 @@ private class EnhancedTapState(
     val options: List<Lineup>,
     val cards: List<CueCard>,
     val picking: Boolean,
+    val quarterTurns: Int,
     val onMapTap: (WorldPos) -> Unit,
     val onTargetTap: (Target) -> Unit,
     val onOptionTap: (Lineup) -> Unit,

@@ -53,6 +53,14 @@ enum class Click {
     @SerialName("both") BOTH,
 }
 
+/** Round phase(s) when a lineup is typically used. A lineup can belong to multiple phases. */
+@Serializable
+enum class GamePhase {
+    @SerialName("early") EARLY,
+    @SerialName("mid") MID,
+    @SerialName("late_retake") LATE_RETAKE,
+}
+
 /** Where to aim. [pitch]/[yaw] are the `setang` values from `getpos`, when known. */
 @Serializable
 data class Aim(
@@ -94,6 +102,8 @@ data class Lineup(
     val verifiedAt: String? = null,
     /** Optional CS2 map/patch revision label associated with [verifiedAt]. */
     val mapRevision: String? = null,
+    /** Optional explicit round phase(s). Empty means inferred from the lineup details. */
+    val phases: Set<GamePhase> = emptySet(),
 ) {
     val isVerified: Boolean get() = !verifiedAt.isNullOrBlank()
 

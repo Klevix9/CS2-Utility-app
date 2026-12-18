@@ -129,6 +129,8 @@ import app.cs2lineups.Team
 import app.cs2lineups.core.Aim
 import app.cs2lineups.core.Cue
 import app.cs2lineups.core.CueCard
+import app.cs2lineups.core.GamePhase
+import app.cs2lineups.core.GamePhases
 import app.cs2lineups.core.Grenade
 import app.cs2lineups.core.Level
 import app.cs2lineups.core.Lineup
@@ -139,6 +141,7 @@ import app.cs2lineups.core.Playlist
 import app.cs2lineups.core.Playlists
 import app.cs2lineups.core.QuickPicks
 import app.cs2lineups.core.Radar
+import app.cs2lineups.core.RadarOrientation
 import app.cs2lineups.core.Side
 import app.cs2lineups.core.SyncStateKind
 import app.cs2lineups.core.Target
@@ -173,6 +176,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
     val map = repo.map
     var grenades by rememberSaveable(stateSaver = grenadesSaver) { mutableStateOf(setOf(settings.defaultGrenade)) }
     var side by rememberSaveable { mutableStateOf(settings.defaultSide) }
+    var phase by rememberSaveable { mutableStateOf<GamePhase?>(null) }
     var settingsOpen by rememberSaveable { mutableStateOf(false) }
     var signInOpen by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -204,6 +208,9 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
     var fullscreenImage by remember { mutableStateOf<Pair<ImageBitmap, String>?>(null) }
     // Hoisted so "Reset zoom" can float over the radar with the other chips. LineupApp is keyed per map.
     val radarZoom = remember { RadarZoom() }
+    val filterScroll = rememberScrollState()
+    val radarQuarterTurns = RadarOrientation.quarterTurns(map, side)
+    LaunchedEffect(radarQuarterTurns) { radarZoom.reset() }
     val advanced = settings.uiMode == UiMode.ADVANCED
 
     val snackbar = remember { SnackbarHostState() }
@@ -242,6 +249,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
         query = query,
         grenades = grenades,
         side = side,
+        phase = phase,
         favouritesOnly = favouritesOnly,
         includeUnrecorded = advanced,
     )
@@ -249,7 +257,13 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
     val simpleIds = remember(repo.allLineups, repo.favourites) {
         QuickPicks.simpleSet(repo.allLineups) { repo.isUserLineup(it) || it.id in repo.favourites }
     }
-    val visible = filter.apply(repo.allLineups, repo.favourites).let { all -> if (advanced) all else all.filter { it.id in simpleIds } }
+    val baseCatalogue = remember(repo.allLineups, simpleIds, advanced) {
+        if (advanced) repo.allLineups else repo.allLineups.filter { it.id in simpleIds }
+    }
+    val baseWithoutPhase = filter.copy(phase = null).apply(baseCatalogue, repo.favourites)
+    val visible = if (phase == null) baseWithoutPhase else baseWithoutPhase.filter { phase!! in GamePhases.of(it) }
+    val phaseAllCount = baseWithoutPhase.size
+    val phaseCounts = GamePhase.entries.associateWith { p -> baseWithoutPhase.count { p in GamePhases.of(it) } }
     val targets = Targets.group(visible)
     val target = targets.firstOrNull { it.id == targetId }
     val options = target?.let { Targets.throwOptions(it, me) } ?: emptyList()
@@ -399,45 +413,62 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
             }
 
             if (browsing) {
-                // One scrollable row: grenades, explicit All / T / CT side options, favourites.
+                // Always-visible phase switcher button + horizontally scrollable grenades, side options, favourites.
                 Row(
-                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    Modifier.fillMaxWidth().padding(start = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    for (g in Grenade.entries) {
-                        FilterChip(
-                            selected = g in grenades,
-                            onClick = {
-                                grenades = if (g in grenades) grenades - g else grenades + g
-                                targetId = null; showAllMatches = false
-                            },
-                            label = { Text(g.label) },
-                            leadingIcon = { Dot(g.color) },
-                        )
-                    }
-                    for (s in listOf<Side?>(null, Side.T, Side.CT)) {
-                        val label = s?.label ?: "All"
-                        FilterChip(
-                            selected = side == s,
-                            onClick = { side = s; targetId = null; showAllMatches = false },
-                            label = { Text(label) },
-                            modifier = Modifier.semantics {
-                                contentDescription = if (s == null) "All sides" else "${s.label} side"
-                            },
-                        )
-                    }
-                    FilterChip(
-                        selected = favouritesOnly,
-                        onClick = { favouritesOnly = !favouritesOnly; targetId = null; showAllMatches = false },
-                        label = {
-                            Icon(
-                                Icons.Filled.Star,
-                                contentDescription = if (favouritesOnly) "Showing favourites only" else "Favourites only",
-                                modifier = Modifier.size(18.dp),
-                            )
+                    PhaseSwitcherButton(
+                        selected = phase,
+                        allCount = phaseAllCount,
+                        counts = phaseCounts,
+                        onSelect = { next ->
+                            phase = next
+                            targetId = null
+                            pickId = null
+                            showAllMatches = false
                         },
                     )
+                    Row(
+                        Modifier.weight(1f).horizontalScroll(filterScroll).padding(end = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        for (g in Grenade.entries) {
+                            FilterChip(
+                                selected = g in grenades,
+                                onClick = {
+                                    grenades = if (g in grenades) grenades - g else grenades + g
+                                    targetId = null; showAllMatches = false
+                                },
+                                label = { Text(g.label) },
+                                leadingIcon = { Dot(g.color) },
+                            )
+                        }
+                        for (s in listOf<Side?>(null, Side.T, Side.CT)) {
+                            val label = s?.label ?: "All"
+                            FilterChip(
+                                selected = side == s,
+                                onClick = { side = s; targetId = null; showAllMatches = false },
+                                label = { Text(label) },
+                                modifier = Modifier.semantics {
+                                    contentDescription = if (s == null) "All sides" else "${s.label} side"
+                                },
+                            )
+                        }
+                        FilterChip(
+                            selected = favouritesOnly,
+                            onClick = { favouritesOnly = !favouritesOnly; targetId = null; showAllMatches = false },
+                            label = {
+                                Icon(
+                                    Icons.Filled.Star,
+                                    contentDescription = if (favouritesOnly) "Showing favourites only" else "Favourites only",
+                                    modifier = Modifier.size(18.dp),
+                                )
+                            },
+                        )
+                    }
                 }
             } else {
                 ChoiceChips(
@@ -549,6 +580,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                         onCardTap = { if (advanced) selectedId = it.id else pickId = it.id },
                         path = simplePath,
                         zoomState = radarZoom,
+                        quarterTurns = radarQuarterTurns,
                     )
                     if (browsing && me != null) {
                         OverlayChip(
@@ -983,6 +1015,66 @@ private fun SyncWarningBanner(
         } else {
             TextButton(onClick = onRetry, enabled = !syncing) {
                 Text(if (syncing) "Syncing…" else "Retry")
+            }
+        }
+    }
+}
+
+/** Pinned main-screen button to switch between All / Early / Mid / Late-retake lineups easily. */
+@Composable
+private fun PhaseSwitcherButton(
+    selected: GamePhase?,
+    allCount: Int,
+    counts: Map<GamePhase, Int>,
+    onSelect: (GamePhase?) -> Unit,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    val label = selected?.shortLabel ?: "All phases"
+    val fullName = selected?.label ?: "All phases"
+    val bg = if (selected != null) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh
+    val fg = if (selected != null) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface
+    val borderColor = if (selected != null) MaterialTheme.colorScheme.secondary.copy(alpha = 0.65f) else MaterialTheme.colorScheme.outlineVariant
+    val shape = RoundedCornerShape(10.dp)
+    Box(
+        Modifier
+            .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+            .semantics { contentDescription = "Round phase filter: $fullName. Tap to switch category." },
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Row(
+            Modifier
+                .clip(shape)
+                .background(bg)
+                .border(1.dp, borderColor, shape)
+                .clickable(onClickLabel = "Switch round phase category") { expanded = true }
+                .padding(horizontal = 10.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            Text(label, style = MaterialTheme.typography.labelLarge, color = fg, maxLines = 1)
+            Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = fg, modifier = Modifier.size(18.dp))
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            DropdownMenuItem(
+                text = {
+                    Text(
+                        "All phases ($allCount)",
+                        fontWeight = if (selected == null) FontWeight.Bold else FontWeight.Normal,
+                    )
+                },
+                onClick = { expanded = false; onSelect(null) },
+            )
+            for (p in GamePhase.entries) {
+                val c = counts[p] ?: 0
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            "${p.label} ($c)",
+                            fontWeight = if (selected == p) FontWeight.Bold else FontWeight.Normal,
+                        )
+                    },
+                    onClick = { expanded = false; onSelect(p) },
+                )
             }
         }
     }
@@ -1639,6 +1731,22 @@ private fun LineupDetail(
                     style = MaterialTheme.typography.bodySmall,
                     color = if (l.isVerified) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+            }
+            val lineupPhases = GamePhases.of(l)
+            Row(
+                Modifier.horizontalScroll(rememberScrollState()).padding(top = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                for (p in lineupPhases) {
+                    Text(
+                        p.label,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        modifier = Modifier
+                            .background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.7f), RoundedCornerShape(6.dp))
+                            .padding(horizontal = 8.dp, vertical = 3.dp),
+                    )
+                }
             }
         }
         if (l.placeholder) {

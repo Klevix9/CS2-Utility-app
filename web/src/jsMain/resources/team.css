@@ -25,7 +25,7 @@
 .stepper .btn { min-width: 44px; }
 .stepper span { color: var(--muted); font-size: 14px; }
 /* Layout panel: full screen, never scrolls. Header, timer, then content that shrinks to fit. */
-.lpanel { bottom: auto; height: 100vh; height: 100dvh; overflow: hidden; }
+.lpanel { overflow: hidden; }
 .ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .clamp2, .clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
 .clamp2 { -webkit-line-clamp: 2; }
@@ -34,7 +34,7 @@
 .lphead h2 { margin: 0; font-size: 19px; }
 .lphase { flex: none; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--chip-on-fg); background: var(--chip-on); border-radius: 10px; padding: 3px 8px; }
 .lpcancel .link { padding: 4px 8px; }
-.lpbody { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 10px; overflow: hidden; }
+.lpbody { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); overflow: hidden; }
 .lpcol { display: flex; flex-direction: column; gap: 8px; min-height: 0; min-width: 0; overflow: hidden; }
 .lpleft { flex: 1 1 auto; }
 .lpbody.split .lpleft { flex: 0 1 auto; max-height: 58%; }

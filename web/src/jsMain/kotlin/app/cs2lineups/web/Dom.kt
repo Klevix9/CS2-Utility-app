@@ -1,6 +1,8 @@
 package app.cs2lineups.web
 
 import app.cs2lineups.core.Click
+import app.cs2lineups.core.GamePhase
+import app.cs2lineups.core.GamePhases
 import app.cs2lineups.core.Grenade
 import app.cs2lineups.core.Movement
 import app.cs2lineups.core.Side
@@ -46,6 +48,8 @@ val Grenade.label get() = when (this) { Grenade.SMOKE -> "Smoke"; Grenade.FLASH 
 val Grenade.letter get() = when (this) { Grenade.SMOKE -> "S"; Grenade.FLASH -> "F"; Grenade.HE -> "H"; Grenade.MOLOTOV -> "M" }
 val Grenade.color get() = when (this) { Grenade.SMOKE -> "#B0BEC5"; Grenade.FLASH -> "#FFF176"; Grenade.HE -> "#EF5350"; Grenade.MOLOTOV -> "#FF8A65" }
 val Side.label get() = when (this) { Side.T -> "T"; Side.CT -> "CT"; Side.BOTH -> "T / CT" }
+val GamePhase.label get() = GamePhases.label(this)
+val GamePhase.shortLabel get() = GamePhases.shortLabel(this)
 val Stance.label get() = when (this) { Stance.STAND -> "Standing"; Stance.CROUCH -> "Crouching" }
 val Movement.label get() = when (this) {
     Movement.STILL -> "Stand still"; Movement.JUMP -> "Jump throw"; Movement.RUN -> "Run throw"
