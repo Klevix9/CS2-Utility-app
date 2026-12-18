@@ -105,7 +105,7 @@ object CardViews {
             ctx.restore()
             ctx.beginPath(); ctx.arc(ax, ay, 10.0, 0.0, 2 * PI); ctx.fillStyle = "#FFFFFF"; ctx.fill()
             ctx.lineWidth = 3.0; ctx.strokeStyle = color; ctx.stroke()
-            ctx.beginPath(); ctx.arc(bx, by, 12.0, 0.0, 2 * PI); ctx.fillStyle = color; ctx.fill()
+            drawGrenadeMarker(ctx, l.grenade, bx, by, alpha = 1.0, radius = 13.0)
         }
         // Wait a frame so the canvas has its laid-out width.
         if (img.complete && img.naturalWidth > 0) window.requestAnimationFrame { draw() }

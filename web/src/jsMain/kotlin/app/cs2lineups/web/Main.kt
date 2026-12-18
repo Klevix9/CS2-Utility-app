@@ -44,6 +44,7 @@ import org.khronos.webgl.Int8Array
 import org.khronos.webgl.Uint8Array
 import org.khronos.webgl.get
 import org.w3c.dom.HTMLCanvasElement
+import org.w3c.dom.Element
 import org.w3c.dom.HTMLElement
 import org.w3c.dom.HTMLImageElement
 import org.w3c.dom.HTMLInputElement
@@ -282,7 +283,7 @@ private object App {
             // Numbered trajectories capped at QuickPicks.LIMIT so the radar stays uncluttered.
             cards = if (browsing && me != null && target == null) radarCards else emptyList(),
             guide = if (browsing && simple) pick?.lineup else null,
-            quarterTurns = RadarOrientation.quarterTurns(map, side),
+            quarterTurns = if (Store.rotateMapBySide) RadarOrientation.quarterTurns(map, side) else 0,
         )
         val panel = byId("panel")
         val prevSitScroll = (panel.querySelector(".situations") as? HTMLElement)?.scrollLeft ?: 0.0
@@ -376,7 +377,7 @@ private object App {
             }
             add("div", "chips scrollrow grow") {
                 for (g in Grenade.entries) {
-                    grenadeBtns[g] = chip(g.label, g in grenades, dot = g.color) {
+                    grenadeBtns[g] = chip(g.label, g in grenades, icon = Icons.grenadeSvg(g, 16)) {
                         grenades = if (g in grenades) grenades - g else grenades + g
                         targetId = null; showAllMatches = false
                         render()
@@ -473,7 +474,7 @@ private object App {
             browseControls = null
             c.clear()
             c.add("div", "chips scrollrow") {
-                for (g in Grenade.entries) chip(g.label, g == grenade, dot = g.color) { grenades = setOf(g); render() }
+                for (g in Grenade.entries) chip(g.label, g == grenade, icon = Icons.grenadeSvg(g, 16)) { grenades = setOf(g); render() }
             }
             c.add("div", "banner") {
                 add("span", text = if (mode == Mode.PICK_FROM) "Step 1 of 2: tap where you throw from" else "Step 2 of 2: tap where the grenade lands")
@@ -510,11 +511,19 @@ private object App {
         }
     }
 
-    private fun HTMLElement.chip(text: String, on: Boolean, dot: String? = null, onTap: () -> Unit) =
-        button(text, if (on) "chip on" else "chip") { onTap() }.apply {
-            setAttribute("aria-pressed", on.toString())
-            if (dot != null) insertBefore(el("span", "dot") { style.background = dot }, firstChild)
+    private fun HTMLElement.chip(
+        text: String,
+        on: Boolean,
+        dot: String? = null,
+        icon: Element? = null,
+        onTap: () -> Unit,
+    ) = button(text, if (on) "chip on" else "chip") { onTap() }.apply {
+        setAttribute("aria-pressed", on.toString())
+        when {
+            icon != null -> insertBefore(icon, firstChild)
+            dot != null -> insertBefore(el("span", "dot") { style.background = dot }, firstChild)
         }
+    }
 
     private fun renderLevel(hasLower: Boolean, shown: Level) {
         val box = byId("level")

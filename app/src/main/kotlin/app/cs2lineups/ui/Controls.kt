@@ -40,6 +40,7 @@ fun <T> ChoiceChips(
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
     dotColor: ((T) -> Color)? = null,
+    leadingIcon: (@Composable (T) -> Unit)? = null,
     trailing: @Composable () -> Unit = {},
 ) {
     Row(
@@ -51,7 +52,7 @@ fun <T> ChoiceChips(
                 selected = o == selected,
                 onClick = { onSelect(o) },
                 label = { Text(label(o)) },
-                leadingIcon = dotColor?.let { c -> { Dot(c(o)) } },
+                leadingIcon = leadingIcon?.let { icon -> { icon(o) } } ?: dotColor?.let { c -> { Dot(c(o)) } },
             )
         }
         trailing()

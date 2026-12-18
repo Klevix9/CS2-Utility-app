@@ -8,6 +8,7 @@ import app.cs2lineups.core.Movement
 import app.cs2lineups.core.Side
 import app.cs2lineups.core.Stance
 import kotlinx.browser.document
+import org.w3c.dom.Element
 import org.w3c.dom.HTMLElement
 
 /** Builds an element. Text always goes in as textContent, never HTML, since lineups can come from imported files. */
@@ -33,12 +34,22 @@ fun HTMLElement.button(text: String, cls: String = "btn", icon: String? = null, 
 fun HTMLElement.clear() { while (firstChild != null) removeChild(firstChild!!) }
 
 /** A row of single- or multi-select chips. */
-fun <T> HTMLElement.chips(options: List<T>, isOn: (T) -> Boolean, label: (T) -> String, dot: ((T) -> String)? = null, onTap: (T) -> Unit) {
+fun <T> HTMLElement.chips(
+    options: List<T>,
+    isOn: (T) -> Boolean,
+    label: (T) -> String,
+    dot: ((T) -> String)? = null,
+    icon: ((T) -> Element)? = null,
+    onTap: (T) -> Unit,
+) {
     add("div", "chips") {
         for (o in options) {
             button(label(o), if (isOn(o)) "chip on" else "chip") { onTap(o) }.apply {
                 setAttribute("aria-pressed", isOn(o).toString())
-                if (dot != null) insertBefore(el("span", "dot") { style.background = dot(o) }, firstChild)
+                when {
+                    icon != null -> insertBefore(icon(o), firstChild)
+                    dot != null -> insertBefore(el("span", "dot") { style.background = dot(o) }, firstChild)
+                }
             }
         }
     }

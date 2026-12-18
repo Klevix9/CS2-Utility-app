@@ -209,7 +209,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
     // Hoisted so "Reset zoom" can float over the radar with the other chips. LineupApp is keyed per map.
     val radarZoom = remember { RadarZoom() }
     val filterScroll = rememberScrollState()
-    val radarQuarterTurns = RadarOrientation.quarterTurns(map, side)
+    val radarQuarterTurns = if (settings.rotateMapBySide) RadarOrientation.quarterTurns(map, side) else 0
     LaunchedEffect(radarQuarterTurns) { radarZoom.reset() }
     val advanced = settings.uiMode == UiMode.ADVANCED
 
@@ -443,7 +443,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                                     targetId = null; showAllMatches = false
                                 },
                                 label = { Text(g.label) },
-                                leadingIcon = { Dot(g.color) },
+                                leadingIcon = { GrenadeIcon(g, size = 16.dp) },
                             )
                         }
                         for (s in listOf<Side?>(null, Side.T, Side.CT)) {
@@ -475,7 +475,7 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                     Grenade.entries, grenade, { it.label },
                     { grenades = setOf(it) },
                     modifier = Modifier.padding(horizontal = 12.dp),
-                    dotColor = { it.color },
+                    leadingIcon = { GrenadeIcon(it, size = 16.dp) },
                 )
                 Row(
                     Modifier
@@ -1625,7 +1625,7 @@ private fun TargetList(
                     .padding(horizontal = 16.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Dot(t.grenade.color.copy(alpha = if (reachable) 1f else 0.35f))
+                GrenadeIcon(t.grenade, tint = t.grenade.color.copy(alpha = if (reachable) 1f else 0.35f), size = 18.dp)
                 Column(Modifier.padding(start = 12.dp).weight(1f)) {
                     Text(t.name, fontWeight = FontWeight.SemiBold, color = if (reachable) Color.Unspecified else MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
@@ -1703,7 +1703,7 @@ private fun LineupDetail(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Dot(l.grenade.color)
+            GrenadeIcon(l.grenade, size = 18.dp)
             Text(
                 "${l.grenade.label.uppercase()} · ${l.side.label} SIDE",
                 style = MaterialTheme.typography.labelMedium,
@@ -1780,7 +1780,7 @@ private fun LineupDetail(
                     AssistChip(
                         onClick = { onOpen(o) },
                         label = { Text(o.title, maxLines = 1) },
-                        leadingIcon = { Dot(o.grenade.color) },
+                        leadingIcon = { GrenadeIcon(o.grenade, size = 16.dp) },
                     )
                 }
             }

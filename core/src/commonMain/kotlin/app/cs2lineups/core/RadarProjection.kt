@@ -30,20 +30,20 @@ class RadarProjection(private val radar: Radar) {
     fun radarDistanceToWorld(d: Double): Double = d * sizeWorld
 }
 
-/** Side-based radar orientation helpers so T vs CT views keep the opposing spawn/sites at the bottom. */
+/** Side-based radar orientation helpers so the selected side's spawn sits at the bottom. */
 object RadarOrientation {
     /**
      * Clockwise 90-degree turns for [map] when filtering by [side]:
-     * - [Side.T]: CT spawn side rotated to the bottom of the radar.
-     * - [Side.CT]: T spawn side rotated to the bottom of the radar.
+     * - [Side.T]: T spawn side rotated to the bottom of the radar.
+     * - [Side.CT]: CT spawn side rotated to the bottom of the radar.
      * - `null` or [Side.BOTH]: default upright orientation (`0`).
      */
     fun quarterTurns(map: MapData, side: Side?): Int {
         if (side == null || side == Side.BOTH) return 0
         val ctAtBottom = ctAtBottomTurns(map)
         return when (side) {
-            Side.T -> ctAtBottom
-            Side.CT -> (ctAtBottom + 2) % 4
+            Side.CT -> ctAtBottom
+            Side.T -> (ctAtBottom + 2) % 4
             Side.BOTH -> 0
         }
     }

@@ -107,7 +107,7 @@ fun LineupForm(
                 modifier = Modifier.fillMaxWidth(),
             )
             FieldLabel("Grenade")
-            ChoiceChips(Grenade.entries, grenade, { it.label }, { grenade = it }, dotColor = { it.color })
+            ChoiceChips(Grenade.entries, grenade, { it.label }, { grenade = it }, leadingIcon = { GrenadeIcon(it, size = 16.dp) })
             FieldLabel("Side")
             ChoiceChips(listOf(Side.T, Side.CT, Side.BOTH), side, { it.label }, { side = it })
             FieldLabel("Round phase (optional, multiple allowed)")

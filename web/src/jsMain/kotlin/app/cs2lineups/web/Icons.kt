@@ -1,11 +1,16 @@
 package app.cs2lineups.web
 
+import app.cs2lineups.core.Grenade
 import kotlinx.browser.document
 import org.w3c.dom.Element
 import org.w3c.dom.HTMLElement
 
 /** Inline SVG icons (Material Icons paths, 24×24), so buttons don't rely on unicode symbols that render differently per device. */
 object Icons {
+    const val GRENADE_SMOKE = "M6.5 18h11.2a3.8 3.8 0 0 0 .55-7.56A5.5 5.5 0 0 0 7.4 8.75 4.2 4.2 0 0 0 6.5 18z"
+    const val GRENADE_FLASH = "M12 2L13.8 8.2L18.8 5.2L15.8 10.2L22 12L15.8 13.8L18.8 18.8L13.8 15.8L12 22L10.2 15.8L5.2 18.8L8.2 13.8L2 12L8.2 10.2L5.2 5.2L10.2 8.2Z"
+    const val GRENADE_MOLOTOV = "M13.5 2.5C13.9 6.2 10.5 7.8 10.2 10.6C9.1 9.8 8.7 8.4 8.9 7C6.4 8.9 5 11.7 5 14.3C5 18.3 8.1 21.5 12 21.5C15.9 21.5 19 18.3 19 14.3C19 10.3 16.8 5.6 13.5 2.5ZM12 19C10.1 19 8.7 17.6 8.7 15.8C8.7 14.4 9.5 13.4 10.8 12.6C10.9 13.8 11.7 14.4 12.4 14.5C12.1 12.8 13.1 11.2 14.3 10.2C15.1 11.6 15.5 13.5 15.5 15.2C15.5 17.4 13.9 19 12 19Z"
+    const val GRENADE_HE = "M9.5 4.5H15.6L19 7.8L17.6 9.2L15 6.8H14V8.4C16.4 9.1 18 11.5 18 14.4C18 18.1 15.4 21 12 21C8.6 21 6 18.1 6 14.4C6 11.5 7.6 9.1 10 8.4V6.8H9.5V4.5ZM7.2 5.4A1.9 1.9 0 1 0 7.2 9.2A1.9 1.9 0 1 0 7.2 5.4ZM7.2 6.5A0.8 0.8 0 1 1 7.2 8.1A0.8 0.8 0 1 1 7.2 6.5Z"
     const val MENU = "M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"
     const val SEARCH = "M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
     const val CLOSE = "M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
@@ -40,9 +45,26 @@ object Icons {
         s.setAttribute("width", "$size"); s.setAttribute("height", "$size")
         s.setAttribute("aria-hidden", "true"); s.setAttribute("focusable", "false")
         s.setAttribute("class", "ic")
-        s.appendChild(document.createElementNS(ns, "path").apply { setAttribute("d", path); setAttribute("fill", "currentColor") })
+        s.appendChild(document.createElementNS(ns, "path").apply {
+            setAttribute("d", path)
+            setAttribute("fill", "currentColor")
+            setAttribute("fill-rule", "evenodd")
+        })
         return s
     }
+
+    fun grenadePath(g: Grenade): String = when (g) {
+        Grenade.SMOKE -> GRENADE_SMOKE
+        Grenade.FLASH -> GRENADE_FLASH
+        Grenade.HE -> GRENADE_HE
+        Grenade.MOLOTOV -> GRENADE_MOLOTOV
+    }
+
+    fun grenadeSvg(g: Grenade, size: Int = 16, color: String = g.color): Element =
+        svg(grenadePath(g), size).apply {
+            setAttribute("class", "ic gic")
+            (this as? HTMLElement)?.style?.color = color
+        }
 }
 
 /** Icon-only button; [label] is read out by screen readers. */

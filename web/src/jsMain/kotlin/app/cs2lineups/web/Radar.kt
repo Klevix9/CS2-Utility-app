@@ -282,9 +282,10 @@ class Radar(
         ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(tx, ty); ctx.stroke()
         ctx.restore()
         circle(fx, fy, 9.0, fill = TEAL); circle(fx, fy, 9.0, stroke = "#11100E", width = 2.0)
-        circle(tx, ty, 11.0, fill = l.grenade.color); circle(tx, ty, 11.0, stroke = "#ECE6DD", width = 2.0)
+        circle(tx, ty, 17.0, stroke = "#ECE6DD", width = 2.0)
+        icon(l.grenade, tx, ty, 1.0)
         label("Stand here", fx, fy, 14.0, "#B8EFE7")
-        label("Lands: ${l.targetName}", tx, ty, 16.0, "#ECE6DD")
+        label("Lands: ${l.targetName}", tx, ty, 20.0, "#ECE6DD")
     }
 
     /** A text label beside a point, on a dark backing, flipped to the left side near the right edge. */
@@ -306,13 +307,7 @@ class Radar(
     }
 
     private fun icon(g: Grenade, x: Double, y: Double, alpha: Double) {
-        ctx.save(); ctx.globalAlpha = alpha
-        circle(x, y, 13.0, fill = g.color)
-        ctx.globalAlpha = 0.7 * alpha
-        circle(x, y, 13.0, stroke = "#000000", width = 1.5)
-        ctx.globalAlpha = alpha
-        text(g.letter, x, y, "#000000")
-        ctx.restore()
+        drawGrenadeMarker(ctx, g, x, y, alpha)
     }
 
     private fun circle(x: Double, y: Double, r: Double, fill: String? = null, stroke: String? = null, width: Double = 1.0) {
@@ -344,4 +339,38 @@ class Radar(
         private const val MAX_ZOOM = 6.0
         private const val HIT = 22.0
     }
+}
+
+private val makePath2D: (String) -> dynamic = js("(function(d){ return new Path2D(d); })").unsafeCast<(String) -> dynamic>()
+private val grenadePathCache = mutableMapOf<Grenade, dynamic>()
+
+private fun grenadePath2D(g: Grenade): dynamic =
+    grenadePathCache.getOrPut(g) { makePath2D(Icons.grenadePath(g)) }
+
+internal fun drawGrenadeMarker(
+    ctx: CanvasRenderingContext2D,
+    g: Grenade,
+    x: Double,
+    y: Double,
+    alpha: Double = 1.0,
+    radius: Double = 14.0,
+) {
+    ctx.save()
+    ctx.globalAlpha = alpha
+    ctx.beginPath()
+    ctx.arc(x, y, radius, 0.0, 2 * PI)
+    ctx.fillStyle = g.color
+    ctx.fill()
+    ctx.globalAlpha = 0.85 * alpha
+    ctx.strokeStyle = "#11100E"
+    ctx.lineWidth = 1.75
+    ctx.stroke()
+
+    ctx.globalAlpha = alpha
+    val scale = (radius * 1.35) / 24.0
+    ctx.translate(x - 12.0 * scale, y - 12.0 * scale)
+    ctx.scale(scale, scale)
+    ctx.fillStyle = "#11100E"
+    ctx.asDynamic().fill(grenadePath2D(g), "evenodd")
+    ctx.restore()
 }

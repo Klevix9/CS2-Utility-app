@@ -88,7 +88,7 @@ fun SettingsScreen(
                 Label("Show this grenade")
                 ChoiceChips(
                     Grenade.entries, settings.defaultGrenade, { it.label }, settings::changeDefaultGrenade,
-                    modifier = Modifier.padding(horizontal = 16.dp), dotColor = { it.color },
+                    modifier = Modifier.padding(horizontal = 16.dp), leadingIcon = { GrenadeIcon(it, size = 16.dp) },
                 )
                 Label("Show this side")
                 ChoiceChips(
@@ -100,6 +100,11 @@ fun SettingsScreen(
                 Toggle("Keep screen on", "Stops the phone sleeping while it sits next to your PC.", settings.keepScreenOn) {
                     settings.changeKeepScreenOn(it)
                 }
+                Toggle(
+                    "Rotate map for T / CT",
+                    "Rotates the radar so your selected side's spawn sits at the bottom. Off keeps the standard map orientation.",
+                    settings.rotateMapBySide,
+                ) { settings.changeRotateMapBySide(it) }
                 Toggle(
                     "Show unrecorded lineups",
                     "Advanced mode only: lineups with an approximate spot and no aim screenshot yet. Hidden in Simple mode.",

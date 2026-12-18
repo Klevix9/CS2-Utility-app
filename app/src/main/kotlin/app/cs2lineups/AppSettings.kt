@@ -26,6 +26,10 @@ class AppSettings(context: Context) {
     var keepScreenOn by mutableStateOf(prefs.getBoolean("keepScreenOn", true))
         private set
 
+    /** Rotates the radar so the selected side's spawn sits at the bottom. Off by default. */
+    var rotateMapBySide by mutableStateOf(prefs.getBoolean("rotateMapBySide", false))
+        private set
+
     /** Simple (curated easy lineups, guided cues) or Advanced (every lineup, trajectory map + cue grid). Pref `uiMode`. */
     var uiMode by mutableStateOf(UiMode.parse(prefs.getString("uiMode", null)))
         private set
@@ -39,4 +43,5 @@ class AppSettings(context: Context) {
     fun changeDefaultSide(s: Side?) { defaultSide = s; prefs.edit().putString("defaultSide", s?.name).apply() }
     fun changeUiMode(m: UiMode) { uiMode = m; prefs.edit().putString("uiMode", m.key).apply() }
     fun changeKeepScreenOn(on: Boolean) { keepScreenOn = on; prefs.edit().putBoolean("keepScreenOn", on).apply() }
+    fun changeRotateMapBySide(on: Boolean) { rotateMapBySide = on; prefs.edit().putBoolean("rotateMapBySide", on).apply() }
 }

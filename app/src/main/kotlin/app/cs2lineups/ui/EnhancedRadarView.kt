@@ -232,7 +232,7 @@ fun EnhancedRadarView(
             for (t in shownTargets) {
                 if (t.id == selectedTarget?.id) continue
                 val alpha = if (dimmed) 0.3f else if (reachable(t)) 1f else 0.35f
-                drawGrenadeIcon(textMeasurer, t.grenade, at(t.pos), alpha)
+                drawGrenadeMarker(t.grenade, at(t.pos), alpha)
             }
 
             selectedTarget?.let { t ->
@@ -248,7 +248,7 @@ fun EnhancedRadarView(
                     drawCentredText(textMeasurer, "${i + 1}", at(l.from), Color.Black)
                 }
                 drawCircle(Color.White, 19.dp.toPx(), at(t.pos), style = Stroke(2.dp.toPx()))
-                drawGrenadeIcon(textMeasurer, t.grenade, at(t.pos), 1f)
+                drawGrenadeMarker(t.grenade, at(t.pos), 1f)
             }
 
             // Trajectories: throw spot -> numbered landing marker, solid for smokes, dashed otherwise.
@@ -285,7 +285,7 @@ fun EnhancedRadarView(
                 )
                 drawCircle(secondary, 7.dp.toPx(), a)
                 drawCircle(Color.White, 7.dp.toPx(), a, style = Stroke(2.dp.toPx()))
-                drawGrenadeIcon(textMeasurer, l.grenade, b, 1f)
+                drawGrenadeMarker(l.grenade, b, 1f)
                 drawLabel(textMeasurer, "Stand here", a + Offset(0f, -22.dp.toPx()), secondary)
                 drawLabel(textMeasurer, "Lands: ${l.targetName}", b + Offset(0f, -26.dp.toPx()), l.grenade.color)
             }
@@ -379,12 +379,6 @@ private fun DrawScope.drawLabel(tm: TextMeasurer, text: String, center: Offset, 
         cornerRadius = CornerRadius(4.dp.toPx()),
     )
     drawText(layout, topLeft = topLeft + Offset(pad, pad / 2f))
-}
-
-private fun DrawScope.drawGrenadeIcon(tm: TextMeasurer, g: Grenade, at: Offset, alpha: Float) {
-    drawCircle(g.color.copy(alpha = alpha), 13.dp.toPx(), at)
-    drawCircle(Color.Black.copy(alpha = 0.7f * alpha), 13.dp.toPx(), at, style = Stroke(1.5.dp.toPx()))
-    drawCentredText(tm, g.letter, at, Color.Black.copy(alpha = alpha))
 }
 
 private fun DrawScope.drawCentredText(tm: TextMeasurer, text: String, at: Offset, color: Color) {

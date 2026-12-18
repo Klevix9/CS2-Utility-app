@@ -32,6 +32,8 @@ object Store {
     var mapId: String? get() = get("map"); set(v) = set("map", v)
     var showUnrecorded: Boolean get() = get("showUnrecorded") != "false"; set(v) = set("showUnrecorded", v.toString())
     var keepScreenOn: Boolean get() = get("keepScreenOn") != "false"; set(v) = set("keepScreenOn", v.toString())
+    /** Rotates the radar so the selected side's spawn sits at the bottom; off keeps the standard map orientation. */
+    var rotateMapBySide: Boolean get() = get("rotateMapBySide") == "true"; set(v) = set("rotateMapBySide", v.toString())
     var defaultGrenade: Grenade
         get() = Grenade.entries.firstOrNull { it.name == get("defaultGrenade") } ?: Grenade.SMOKE
         set(v) = set("defaultGrenade", v.name)

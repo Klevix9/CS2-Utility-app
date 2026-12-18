@@ -116,7 +116,7 @@ canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: none; borde
 .row:active { background: var(--surface2); }
 .row b { display: block; font-weight: 600; }
 .row.faded b { color: var(--muted); }
-.row.faded .dot { opacity: .35; }
+.row.faded .dot, .row.faded .gic { opacity: .35; }
 .mine { color: var(--mine); }
 .head { display: flex; align-items: center; gap: 8px; padding: 6px 4px 6px 16px; }
 .head h3 { margin: 0; font-size: 17px; }
@@ -347,3 +347,4 @@ canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: none; borde
   display: inline-block; font-size: 12px; font-weight: 600; color: var(--chip-on-fg);
   background: var(--chip-on); border: 1px solid rgba(111,211,199,.35); border-radius: 6px; padding: 2px 8px;
 }
+.gic { flex: none; display: inline-block; }

@@ -87,7 +87,7 @@ object Views {
             val reachable = me == null || Targets.reachable(t, me)
             p.add("button", if (reachable) "row" else "row faded") {
                 setAttribute("type", "button")
-                add("span", "dot") { style.background = t.grenade.color }
+                appendChild(Icons.grenadeSvg(t.grenade, 18))
                 add("span", "grow") {
                     add("b", text = t.name)
                     add("small", text = "${t.lineups.size} throw spot${if (t.lineups.size == 1) "" else "s"}")
@@ -106,7 +106,7 @@ object Views {
         val fav = l.id in Actions.favourites
         p.add("div", "detail") {
             add("div", "head") {
-                add("span", "dot") { style.background = l.grenade.color }
+                appendChild(Icons.grenadeSvg(l.grenade, 18))
                 add("span", "kicker grow", "${l.grenade.label.uppercase()} · ${l.side.label} SIDE")
                 iconButton(if (fav) Icons.STAR else Icons.STAR_BORDER, if (fav) "Remove from favourites" else "Add to favourites",
                     if (fav) "icon star on" else "icon star") { Actions.toggleFavourite(l.id) }
@@ -694,13 +694,16 @@ object Views {
 
                 section("When the app opens")
                 add("p", "label", "Show this grenade")
-                chips(Grenade.entries, { it == Store.defaultGrenade }, { it.label }, { it.color }) { Store.defaultGrenade = it; rerender() }
+                chips(Grenade.entries, { it == Store.defaultGrenade }, { it.label }, icon = { Icons.grenadeSvg(it, 16) }) { Store.defaultGrenade = it; rerender() }
                 add("p", "label", "Show this side")
                 chips(listOf<Side?>(null, Side.T, Side.CT), { it == Store.defaultSide }, { it?.label ?: "Both sides" }) { Store.defaultSide = it; rerender() }
 
                 section("Display")
                 toggle(this, "Keep screen on", "Stops the phone sleeping while it sits next to your PC.", Store.keepScreenOn) {
                     Store.keepScreenOn = it; Actions.settingsChanged()
+                }
+                toggle(this, "Rotate map for T / CT", "Rotates the radar so your selected side's spawn sits at the bottom. Off keeps the standard map orientation.", Store.rotateMapBySide) {
+                    Store.rotateMapBySide = it; Actions.refresh()
                 }
                 toggle(this, "Card view for instructions", "Shows each lineup as three panels: where to stand, where to aim, how to throw.", Store.cardLayout) {
                     Store.cardLayout = it; Actions.refresh()
@@ -770,7 +773,7 @@ object Views {
                 var refreshPhases: (() -> Unit)? = null
                 add("p", "label", "Grenade")
                 lateinit var gBox: HTMLElement
-                fun gChips() { gBox.clear(); gBox.chips(Grenade.entries, { it == grenade }, { it.label }, { it.color }) { grenade = it; gChips(); refreshPhases?.invoke() } }
+                fun gChips() { gBox.clear(); gBox.chips(Grenade.entries, { it == grenade }, { it.label }, icon = { Icons.grenadeSvg(it, 16) }) { grenade = it; gChips(); refreshPhases?.invoke() } }
                 gBox = chipField { }; gChips()
                 lateinit var sBox: HTMLElement
                 fun sChips() { sBox.clear(); sBox.chips(listOf(Side.T, Side.CT, Side.BOTH), { it == side }, { it.label }) { side = it; sChips(); refreshPhases?.invoke() } }

@@ -31,7 +31,7 @@ class RadarOrientationTest {
     }
 
     @Test
-    fun `every bundled map puts CT spawn at bottom for T filter and T spawn at bottom for CT filter`() {
+    fun `every bundled map puts T spawn at bottom for T filter and CT spawn at bottom for CT filter`() {
         val dir = File(System.getProperty("dataDir"), "maps")
         val files = dir.listFiles { f -> f.extension == "json" }.orEmpty()
         assertTrue(files.isNotEmpty())
@@ -54,11 +54,11 @@ class RadarOrientationTest {
 
             val ctAvgVUnderT = ctSpawns.map { proj.toRadar(it.from, tTurns).second }.average()
             val tAvgVUnderT = tSpawns.map { proj.toRadar(it.from, tTurns).second }.average()
-            assertTrue(ctAvgVUnderT > tAvgVUnderT, "${map.id}: expected CT spawn below T spawn when Side.T is selected")
+            assertTrue(tAvgVUnderT > ctAvgVUnderT, "${map.id}: expected T spawn below CT spawn when Side.T is selected")
 
             val ctAvgVUnderCt = ctSpawns.map { proj.toRadar(it.from, ctTurns).second }.average()
             val tAvgVUnderCt = tSpawns.map { proj.toRadar(it.from, ctTurns).second }.average()
-            assertTrue(tAvgVUnderCt > ctAvgVUnderCt, "${map.id}: expected T spawn below CT spawn when Side.CT is selected")
+            assertTrue(ctAvgVUnderCt > tAvgVUnderCt, "${map.id}: expected CT spawn below T spawn when Side.CT is selected")
         }
     }
 
@@ -88,7 +88,7 @@ class RadarOrientationTest {
         val tTurns = RadarOrientation.quarterTurns(custom, Side.T)
         val ctTurns = RadarOrientation.quarterTurns(custom, Side.CT)
         val proj = RadarProjection(radar)
-        assertTrue(proj.toRadar(custom.lineups[1].from, tTurns).second > proj.toRadar(custom.lineups[0].from, tTurns).second)
-        assertTrue(proj.toRadar(custom.lineups[0].from, ctTurns).second > proj.toRadar(custom.lineups[1].from, ctTurns).second)
+        assertTrue(proj.toRadar(custom.lineups[0].from, tTurns).second > proj.toRadar(custom.lineups[1].from, tTurns).second)
+        assertTrue(proj.toRadar(custom.lineups[1].from, ctTurns).second > proj.toRadar(custom.lineups[0].from, ctTurns).second)
     }
 }
