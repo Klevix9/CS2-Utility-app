@@ -55,6 +55,8 @@ import org.w3c.files.File
 import org.w3c.files.FilePropertyBag
 import kotlin.js.Date
 import kotlin.js.Promise
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
 private enum class Mode { BROWSE, PICK_FROM, PICK_TARGET }
 
@@ -283,6 +285,7 @@ private object App {
             quarterTurns = RadarOrientation.quarterTurns(map, side),
         )
         val panel = byId("panel")
+        val prevSitScroll = (panel.querySelector(".situations") as? HTMLElement)?.scrollLeft ?: 0.0
         panel.clear()
         when {
             selected != null -> Views.detail(panel, selected)
@@ -291,6 +294,9 @@ private object App {
             simple -> QuickViews.simple(panel, cards, totalMatching, showAllMatches, canShowAll, pick, target, cueIndex, me != null)
             cards.isNotEmpty() -> QuickViews.advanced(panel, cards, totalMatching, showAllMatches, canShowAll, target, me != null)
             else -> Views.targetList(panel)
+        }
+        if (prevSitScroll > 0.0) {
+            (panel.querySelector(".situations") as? HTMLElement)?.scrollLeft = prevSitScroll
         }
     }
 
@@ -329,80 +335,143 @@ private object App {
         render()
     }
 
-    /** Always-visible phase switcher + scrollable grenades, explicit All / T / CT side options, favourites. */
+    private class BrowseControls(
+        val phaseBtn: HTMLElement,
+        val phaseBtnText: HTMLElement,
+        val phaseMenu: HTMLElement,
+        val grenadeBtns: Map<Grenade, HTMLElement>,
+        val sideBtns: Map<Side?, HTMLElement>,
+        val favBtn: HTMLElement,
+        val errorSlot: HTMLElement,
+    )
+
+    private var browseControls: BrowseControls? = null
+
+    private fun buildBrowseControls(c: HTMLElement): BrowseControls {
+        lateinit var phaseBtn: HTMLElement
+        lateinit var phaseBtnText: HTMLElement
+        lateinit var phaseMenu: HTMLElement
+        val grenadeBtns = LinkedHashMap<Grenade, HTMLElement>()
+        val sideBtns = LinkedHashMap<Side?, HTMLElement>()
+        lateinit var favBtn: HTMLElement
+
+        c.clear()
+        c.add("div", "controlsbar") {
+            add("div", "phasewrap") {
+                addEventListener("click", { e -> e.stopPropagation() })
+                phaseBtn = add("button", "phasebtn") {
+                    setAttribute("type", "button")
+                    setAttribute("aria-haspopup", "menu")
+                    phaseBtnText = add("span", text = "All phases")
+                    add("span", "caret", "▾")
+                    addEventListener("click", {
+                        phaseMenuOpen = !phaseMenuOpen
+                        renderControls()
+                    })
+                }
+                phaseMenu = add("div", "phasemenu") {
+                    setAttribute("role", "menu")
+                    hidden = true
+                }
+            }
+            add("div", "chips scrollrow grow") {
+                for (g in Grenade.entries) {
+                    grenadeBtns[g] = chip(g.label, g in grenades, dot = g.color) {
+                        grenades = if (g in grenades) grenades - g else grenades + g
+                        targetId = null; showAllMatches = false
+                        render()
+                    }
+                }
+                add("div", "sidegroup") {
+                    setAttribute("role", "group"); setAttribute("aria-label", "Side filter")
+                    for (s in listOf<Side?>(null, Side.T, Side.CT)) {
+                        val label = s?.label ?: "All"
+                        sideBtns[s] = chip(label, side == s) {
+                            side = s; targetId = null; showAllMatches = false
+                            render()
+                        }.apply {
+                            setAttribute("aria-label", if (s == null) "All sides" else "${s.label} side")
+                        }
+                    }
+                }
+                favBtn = add("button", "chip fav") {
+                    setAttribute("type", "button")
+                    addEventListener("click", {
+                        favouritesOnly = !favouritesOnly; targetId = null; showAllMatches = false
+                        render()
+                    })
+                }
+            }
+        }
+        val errorSlot = c.add("div", "storage-err-slot")
+        return BrowseControls(phaseBtn, phaseBtnText, phaseMenu, grenadeBtns, sideBtns, favBtn, errorSlot)
+    }
+
+    /** Always-visible phase switcher + persistent scrollable filter bar (never resets scrollLeft on tap). */
     private fun renderControls() {
         val c = byId("controls")
-        val prevScrollLeft = (c.querySelector(".scrollrow") as? HTMLElement)?.scrollLeft ?: 0.0
-        c.clear()
         if (mode == Mode.BROWSE) {
+            val ctrl = browseControls?.takeIf { it.phaseBtn.parentElement != null } ?: buildBrowseControls(c).also {
+                browseControls = it
+            }
             val pool = baseWithoutPhase
             val allCount = pool.size
             val counts = GamePhase.entries.associateWith { p -> pool.count { p in GamePhases.of(it) } }
-            c.add("div", "controlsbar") {
-                add("div", "phasewrap") {
-                    addEventListener("click", { e -> e.stopPropagation() })
-                    val currentLabel = phase?.shortLabel ?: "All phases"
-                    val fullLabel = phase?.label ?: "All phases"
-                    add("button", if (phase != null) "phasebtn on" else "phasebtn") {
+            val currentLabel = phase?.shortLabel ?: "All phases"
+            val fullLabel = phase?.label ?: "All phases"
+
+            ctrl.phaseBtn.apply {
+                className = if (phase != null) "phasebtn on" else "phasebtn"
+                setAttribute("aria-expanded", phaseMenuOpen.toString())
+                setAttribute("aria-label", "Round phase: $fullLabel")
+            }
+            ctrl.phaseBtnText.textContent = currentLabel
+            ctrl.phaseMenu.hidden = !phaseMenuOpen
+            if (phaseMenuOpen) {
+                ctrl.phaseMenu.clear()
+                fun option(p: GamePhase?, title: String, count: Int) {
+                    ctrl.phaseMenu.add("button", if (phase == p) "phaseopt on" else "phaseopt") {
                         setAttribute("type", "button")
-                        setAttribute("aria-haspopup", "menu")
-                        setAttribute("aria-expanded", phaseMenuOpen.toString())
-                        setAttribute("aria-label", "Round phase: $fullLabel")
-                        add("span", text = currentLabel)
-                        add("span", "caret", "▾")
+                        setAttribute("role", "menuitemradio")
+                        setAttribute("aria-checked", (phase == p).toString())
+                        add("span", "grow", title)
+                        add("small", text = count.toString())
                         addEventListener("click", {
-                            phaseMenuOpen = !phaseMenuOpen
-                            renderControls()
+                            phase = p
+                            phaseMenuOpen = false
+                            targetId = null; pickId = null; cueIndex = 0; showAllMatches = false
+                            render()
                         })
                     }
-                    if (phaseMenuOpen) {
-                        add("div", "phasemenu") {
-                            setAttribute("role", "menu")
-                            fun option(p: GamePhase?, title: String, count: Int) {
-                                add("button", if (phase == p) "phaseopt on" else "phaseopt") {
-                                    setAttribute("type", "button")
-                                    setAttribute("role", "menuitemradio")
-                                    setAttribute("aria-checked", (phase == p).toString())
-                                    add("span", "grow", title)
-                                    add("small", text = count.toString())
-                                    addEventListener("click", {
-                                        phase = p
-                                        phaseMenuOpen = false
-                                        targetId = null; pickId = null; cueIndex = 0; showAllMatches = false
-                                        render()
-                                    })
-                                }
-                            }
-                            option(null, "All phases", allCount)
-                            for (p in GamePhase.entries) option(p, p.label, counts[p] ?: 0)
-                        }
-                    }
                 }
-                add("div", "chips scrollrow grow") {
-                    for (g in Grenade.entries) chip(g.label, g in grenades, dot = g.color) {
-                        grenades = if (g in grenades) grenades - g else grenades + g; targetId = null; showAllMatches = false; render()
-                    }
-                    add("div", "sidegroup") {
-                        setAttribute("role", "group"); setAttribute("aria-label", "Side filter")
-                        for (s in listOf<Side?>(null, Side.T, Side.CT)) {
-                            val label = s?.label ?: "All"
-                            chip(label, side == s) {
-                                side = s; targetId = null; showAllMatches = false; render()
-                            }.setAttribute("aria-label", if (s == null) "All sides" else "${s.label} side")
-                        }
-                    }
-                    add("button", if (favouritesOnly) "chip fav on" else "chip fav") {
-                        setAttribute("type", "button"); setAttribute("aria-pressed", favouritesOnly.toString())
-                        setAttribute("aria-label", "Favourites only"); setAttribute("title", "Favourites only")
-                        appendChild(Icons.svg(if (favouritesOnly) Icons.STAR else Icons.STAR_BORDER, 20))
-                        addEventListener("click", { favouritesOnly = !favouritesOnly; targetId = null; showAllMatches = false; render() })
-                    }
-                }
+                option(null, "All phases", allCount)
+                for (p in GamePhase.entries) option(p, p.label, counts[p] ?: 0)
             }
-            if (prevScrollLeft > 0.0) {
-                (c.querySelector(".scrollrow") as? HTMLElement)?.scrollLeft = prevScrollLeft
+
+            for ((g, btn) in ctrl.grenadeBtns) {
+                val on = g in grenades
+                btn.className = if (on) "chip on" else "chip"
+                btn.setAttribute("aria-pressed", on.toString())
             }
+            for ((s, btn) in ctrl.sideBtns) {
+                val on = side == s
+                btn.className = if (on) "chip on" else "chip"
+                btn.setAttribute("aria-pressed", on.toString())
+            }
+            ctrl.favBtn.apply {
+                className = if (favouritesOnly) "chip fav on" else "chip fav"
+                setAttribute("aria-pressed", favouritesOnly.toString())
+                setAttribute("aria-label", if (favouritesOnly) "Showing favourites only" else "Favourites only")
+                setAttribute("title", "Favourites only")
+                clear()
+                appendChild(Icons.svg(if (favouritesOnly) Icons.STAR else Icons.STAR_BORDER, 20))
+            }
+
+            ctrl.errorSlot.clear()
+            renderStorageErrorInto(ctrl.errorSlot)
         } else {
+            browseControls = null
+            c.clear()
             c.add("div", "chips scrollrow") {
                 for (g in Grenade.entries) chip(g.label, g == grenade, dot = g.color) { grenades = setOf(g); render() }
             }
@@ -410,9 +479,13 @@ private object App {
                 add("span", text = if (mode == Mode.PICK_FROM) "Step 1 of 2: tap where you throw from" else "Step 2 of 2: tap where the grenade lands")
                 button("Cancel", "link") { cancelAdd() }
             }
+            renderStorageErrorInto(c)
         }
+    }
+
+    private fun renderStorageErrorInto(host: HTMLElement) {
         storageError?.let { err ->
-            c.add("div", "errbox") {
+            host.add("div", "errbox") {
                 add("div", text = "Saved ${map.displayName} lineups couldn't be read ($err). Your saved data was kept intact.")
                 add("div", "actions") {
                     button("Download backup", "btn small") {
@@ -787,7 +860,51 @@ object Actions {
     fun settingsChanged() { App.targetId = null; App.selectedId = null; App.render(); applyWakeLock() }
 }
 
+private var lastViewportHeightPx = -1
+
+/**
+ * Sets `--app-h` dynamically to cover 100% of every viewport, including iPhone standalone PWAs
+ * where `100vh`/`100dvh` stop short of the home-indicator / Dynamic Island region.
+ */
+private fun syncViewportHeight() {
+    val win = window.asDynamic()
+    val nav = window.navigator.asDynamic()
+    val innerH = window.innerHeight.toDouble()
+    val innerW = window.innerWidth.toDouble()
+    val docH = document.documentElement?.asDynamic()?.clientHeight?.toString()?.toDoubleOrNull() ?: innerH
+    val vv = win.visualViewport
+    val vvH = vv?.height?.toString()?.toDoubleOrNull() ?: innerH
+    val vvScale = vv?.scale?.toString()?.toDoubleOrNull() ?: 1.0
+    val keyboardOpen = vv != null && vvScale <= 1.01 && vvH < innerH - 100.0
+    val isStandalone = nav.standalone == true || window.matchMedia("(display-mode: standalone)").matches
+
+    var targetH = if (keyboardOpen) vvH else maxOf(innerH, docH)
+    if (!keyboardOpen && isStandalone) {
+        val sw = win.screen?.width?.toString()?.toDoubleOrNull() ?: innerW
+        val sh = win.screen?.height?.toString()?.toDoubleOrNull() ?: innerH
+        val landscape = innerW > innerH
+        val expectedW = if (landscape) maxOf(sw, sh) else minOf(sw, sh)
+        val fullScreenH = if (landscape) minOf(sw, sh) else maxOf(sw, sh)
+        if (abs(innerW - expectedW) <= 2.0 && fullScreenH >= targetH && (fullScreenH - targetH) <= 120.0) {
+            targetH = fullScreenH
+        }
+    }
+
+    val px = targetH.roundToInt()
+    if (px > 0 && px != lastViewportHeightPx) {
+        lastViewportHeightPx = px
+        document.documentElement?.asDynamic()?.style?.setProperty("--app-h", "${px}px")
+        if (App.loaded) App.radar.draw()
+    }
+}
+
 fun main() {
+    syncViewportHeight()
+    window.addEventListener("resize", { syncViewportHeight() })
+    window.addEventListener("orientationchange", { window.setTimeout({ syncViewportHeight() }, 120) })
+    window.addEventListener("pageshow", { syncViewportHeight() })
+    window.asDynamic().visualViewport?.addEventListener("resize", { syncViewportHeight() })
+
     val select = byId("mapSelect") as HTMLSelectElement
     for ((id, name) in Maps.all) select.appendChild(el("option", text = name) { setAttribute("value", id) })
     select.addEventListener("change", { App.loadMap(select.value) })

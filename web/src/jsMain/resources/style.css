@@ -5,10 +5,10 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html, body { height: 100%; background: var(--bg); }
-html { touch-action: manipulation; overscroll-behavior: none; } /* no double-tap page zoom on iOS; the map handles its own pinch */
+html { height: 100%; background: var(--bg); touch-action: manipulation; overscroll-behavior: none; } /* no double-tap page zoom on iOS; the map handles its own pinch */
 body {
-  position: fixed; inset: 0; margin: 0; background: var(--bg); color: var(--fg);
+  position: fixed; top: 0; left: 0; right: 0; height: var(--app-h, 100dvh);
+  margin: 0; background: var(--bg); color: var(--fg);
   font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   display: flex; flex-direction: column; overflow: hidden;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
@@ -61,12 +61,12 @@ main {
 }
 .controls { grid-area: controls; padding: 0 12px; min-width: 0; }
 .radarPane { grid-area: radar; display: flex; justify-content: center; padding-top: 4px; }
-.radarBox { position: relative; width: min(100%, 55dvh); width: min(100%, 55svh); }
+.radarBox { position: relative; width: min(100%, 52vh); width: min(100%, calc(var(--app-h, 100dvh) * 0.52)); }
 .panel { grid-area: panel; overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
 @media (min-aspect-ratio: 1/1) and (min-width: 640px) {
   main { grid-template-areas: "radar controls" "radar panel"; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .radarPane { align-items: center; padding: 0 8px 8px; }
-  .radarBox { width: min(60vw, calc(100dvh - 72px - env(safe-area-inset-top) - env(safe-area-inset-bottom))); }
+  .radarBox { width: min(60vw, calc(var(--app-h, 100dvh) - 72px - env(safe-area-inset-top) - env(safe-area-inset-bottom))); }
   .controls { padding-top: 8px; }
 }
 canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: none; border-radius: 8px; user-select: none; -webkit-user-select: none; }
@@ -192,7 +192,7 @@ canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: none; borde
 .guidecard b { font-size: 17px; }
 .guidecard p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
 
-.sheet { position: fixed; inset: 0; z-index: 10; }
+.sheet { position: fixed; top: 0; left: 0; right: 0; height: var(--app-h, 100dvh); z-index: 10; }
 .drawer { background: rgba(0,0,0,.5); }
 .drawer nav {
   width: min(300px, 85vw); height: 100%; background: var(--surface); overflow-y: auto;

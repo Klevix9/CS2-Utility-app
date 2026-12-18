@@ -53,8 +53,14 @@ class Radar(
 ) {
     var scene: RadarScene? = null
         set(v) {
-            if (v?.map?.id != field?.map?.id || v?.quarterTurns != field?.quarterTurns) resetZoom()
+            val changed = v?.map?.id != field?.map?.id || v?.quarterTurns != field?.quarterTurns
             field = v
+            if (changed) {
+                zoom = 1.0
+                panX = 0.0
+                panY = 0.0
+                onZoomChanged(false)
+            }
             draw()
         }
 
