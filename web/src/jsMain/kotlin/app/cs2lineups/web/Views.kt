@@ -349,26 +349,30 @@ object Views {
                     add("h4", text = "Team")
                     item(Icons.GROUP, WebTeam.group?.let { "Team group (${it.code})" } ?: "Create or join a team…") { closeTop(); TeamViews.open() }
                 }
-                add("hr")
-                add("h4", text = "Share & Backup")
-                val input = add("input") {
-                    setAttribute("type", "file"); setAttribute("accept", ".zip,.json,application/zip,application/json,text/plain"); hidden = true
-                } as HTMLInputElement
-                input.addEventListener("change", { input.files?.get(0)?.let { f: File -> closeTop(); Actions.import(f) } })
-                item(Icons.DOWNLOAD, "Import lineups or backup…") { input.click() }
-                item(Icons.UPLOAD, "Export backup (media & playlists)…") { closeTop(); Actions.exportBackup() }
-                item(Icons.UPLOAD, "Export JSON only (excludes media)…") { closeTop(); Actions.export() }
-                if (WebAccount.enabled) {
-                    val accountLabel = WebAccount.email?.let { mail ->
-                        when (WebAccount.syncStatus.kind) {
-                            SyncStateKind.FAILED -> "$mail · Sync failed"
-                            SyncStateKind.CONFLICT -> "$mail · ${WebAccount.conflicts.size} conflict"
-                            SyncStateKind.PENDING -> "$mail · Pending"
-                            SyncStateKind.SYNCING -> "$mail · Syncing…"
-                            else -> "Signed in: $mail"
-                        }
-                    } ?: "Sign in to sync…"
+                val signedIn = WebAccount.enabled && WebAccount.email != null
+                if (signedIn) {
+                    add("hr")
+                    add("h4", text = "Share & Backup")
+                    val input = add("input") {
+                        setAttribute("type", "file"); setAttribute("accept", ".zip,.json,application/zip,application/json,text/plain"); hidden = true
+                    } as HTMLInputElement
+                    input.addEventListener("change", { input.files?.get(0)?.let { f: File -> closeTop(); Actions.import(f) } })
+                    item(Icons.DOWNLOAD, "Import lineups or backup…") { input.click() }
+                    item(Icons.UPLOAD, "Export backup (media & playlists)…") { closeTop(); Actions.exportBackup() }
+                    item(Icons.UPLOAD, "Export JSON only (excludes media)…") { closeTop(); Actions.export() }
+                    val mail = WebAccount.email!!
+                    val accountLabel = when (WebAccount.syncStatus.kind) {
+                        SyncStateKind.FAILED -> "$mail · Sync failed"
+                        SyncStateKind.CONFLICT -> "$mail · ${WebAccount.conflicts.size} conflict"
+                        SyncStateKind.PENDING -> "$mail · Pending"
+                        SyncStateKind.SYNCING -> "$mail · Syncing…"
+                        else -> "Signed in: $mail"
+                    }
                     item(Icons.ACCOUNT, accountLabel) { closeTop(); AccountViews.open() }
+                } else if (WebAccount.enabled) {
+                    add("hr")
+                    add("h4", text = "Account")
+                    item(Icons.ACCOUNT, "Sign in to sync, import & export…") { closeTop(); AccountViews.open() }
                 }
                 add("hr")
                 item(Icons.SETTINGS, "Settings") { closeTop(); settings() }
@@ -725,8 +729,8 @@ object Views {
                 add("p", "muted", when {
                     email != null -> "CS2 Utility for the web. Signed in as $email: your lineups, favourites, and aim screenshots sync with your account. " +
                         "Playlists stay in this browser and personal video files are not uploaded by screenshot sync (use Export backup in the menu to save them)."
-                    WebAccount.enabled -> "CS2 Utility for the web. Everything you add is stored only in this browser until you sign in (menu → Sign in to sync). " +
-                        "Add it to your Home Screen so the browser keeps it, or use Export backup for portable ZIP backups."
+                    WebAccount.enabled -> "CS2 Utility for the web. Everything you add is stored only in this browser until you sign in (menu → Sign in). " +
+                        "Sign in to sync with your account and unlock import/export backups."
                     else -> "CS2 Utility for the web. Everything you add is stored only in this browser. Add it to your Home Screen so the browser keeps it."
                 })
             }

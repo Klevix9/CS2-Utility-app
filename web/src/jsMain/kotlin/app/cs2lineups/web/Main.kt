@@ -539,6 +539,7 @@ private object App {
     private val ioScope = MainScope()
 
     fun export() {
+        if (!WebAccount.enabled || WebAccount.email == null) { toast("Sign in to import or export lineups"); return }
         if (userLineups.isEmpty()) { toast("You haven't added any lineups yet"); return }
         val text = LineupExchange.encode(map.id, userLineups.map { it.copy(image = null) })
         val name = "${map.id.removePrefix("de_")}-lineups.json"
@@ -547,6 +548,7 @@ private object App {
     }
 
     fun exportBackup() {
+        if (!WebAccount.enabled || WebAccount.email == null) { toast("Sign in to import or export lineups"); return }
         val playlists = Store.playlists(map.id)
         if (userLineups.isEmpty() && playlists.isEmpty()) {
             toast("You haven't added any lineups or playlists yet")
@@ -591,6 +593,7 @@ private object App {
     }
 
     fun import(file: File) {
+        if (!WebAccount.enabled || WebAccount.email == null) { toast("Sign in to import or export lineups"); return }
         ioScope.launch {
             runCatching {
                 val bytes = blobToBytes(file)

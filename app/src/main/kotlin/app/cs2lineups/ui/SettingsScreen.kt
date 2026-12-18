@@ -165,8 +165,10 @@ fun SettingsScreen(
                         if (account.enabled && email != null) {
                             "Signed in as $email. Your lineups, favourites, and aim screenshots sync with your account. " +
                                 "Playlists stay local to this device, and personal video clips are not uploaded by screenshot sync—use Export backup in the menu to back them up."
+                        } else if (account.enabled) {
+                            "Everything you add is stored only on this device. Sign in to sync with your account and unlock import/export backups."
                         } else {
-                            "Everything you add is stored only on this device. Use Export backup in the menu to save lineups, playlists, and media."
+                            "Everything you add is stored only on this device."
                         }
                     ),
                     style = MaterialTheme.typography.bodyMedium,

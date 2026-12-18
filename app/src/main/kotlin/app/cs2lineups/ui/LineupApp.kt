@@ -331,23 +331,31 @@ fun LineupApp(repo: LineupRepository, settings: AppSettings, account: Account, t
                             fromMenu { teamOpen = true }
                         }
                     }
-                    MenuHeader("Share & Backup")
-                    MenuItem(Icons.Filled.KeyboardArrowDown, "Import lineups or backup…") {
-                        fromMenu { importer.launch(arrayOf("application/zip", "application/json", "text/plain", "application/octet-stream")) }
-                    }
-                    MenuItem(Icons.Filled.Share, "Export backup (media & playlists)…") {
-                        fromMenu {
-                            if (repo.userLineups.isEmpty() && repo.playlists.isEmpty()) {
-                                toast("You haven't added any lineups or playlists yet")
-                            } else {
-                                backupExporter.launch("${map.id.removePrefix("de_")}-backup.zip")
+                    val signedIn = account.enabled && account.email != null
+                    if (signedIn) {
+                        MenuHeader("Share & Backup")
+                        MenuItem(Icons.Filled.KeyboardArrowDown, "Import lineups or backup…") {
+                            fromMenu { importer.launch(arrayOf("application/zip", "application/json", "text/plain", "application/octet-stream")) }
+                        }
+                        MenuItem(Icons.Filled.Share, "Export backup (media & playlists)…") {
+                            fromMenu {
+                                if (repo.userLineups.isEmpty() && repo.playlists.isEmpty()) {
+                                    toast("You haven't added any lineups or playlists yet")
+                                } else {
+                                    backupExporter.launch("${map.id.removePrefix("de_")}-backup.zip")
+                                }
                             }
                         }
-                    }
-                    MenuItem(Icons.Filled.Share, "Export JSON only (excludes media)…") {
-                        fromMenu {
-                            if (repo.userLineups.isEmpty()) toast("You haven't added any lineups yet")
-                            else exporter.launch("${map.id.removePrefix("de_")}-lineups.json")
+                        MenuItem(Icons.Filled.Share, "Export JSON only (excludes media)…") {
+                            fromMenu {
+                                if (repo.userLineups.isEmpty()) toast("You haven't added any lineups yet")
+                                else exporter.launch("${map.id.removePrefix("de_")}-lineups.json")
+                            }
+                        }
+                    } else if (account.enabled) {
+                        MenuHeader("Account")
+                        MenuItem(Icons.Filled.Person, "Sign in to sync, import & export…") {
+                            fromMenu { signInOpen = true }
                         }
                     }
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
