@@ -30,12 +30,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand against the chain-link fence post under Silo where the two fence sections meet at the concrete base.",
       "aim": {
-        "description": "Align to edge of building and silo",
+        "description": "Aim in the sky just right of Silo's vertical pipe, level with a small pipe bracket and above the white shed.",
         "pitch": -22.23,
         "yaw": -16.96
       },
-      "notes": "Position: Stand between fences.\nSource: csnades.gg/nuke/smokes/secret-far-from-under-silo (Dec 2026)."
+      "notes": "Position: Stand between fences."
     },
     {
       "id": "nu-t-smoke-secret-far-from-outside-t-spawn",
@@ -56,12 +57,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Tuck into the corner where the chain-link fence meets the grey concrete wall, right beside the vertical grey drainpipe.",
       "aim": {
-        "description": "Aim at corner on container",
+        "description": "Aim at the top right corner of the blue metal box's front panel, right where it meets the corner post.",
         "pitch": -11.18,
         "yaw": -22.4
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/smokes/secret-far-from-outside-t-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "nu-t-smoke-secret-far-from-t-spawn",
@@ -82,12 +84,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand against the side of the white flatbed truck, lined up with the front edge of the red container behind the cab.",
       "aim": {
-        "description": "Aim at corner of wall/wire",
+        "description": "Aim where the overhead wire meets the top-left corner of the concrete building wall, just below the roof railing.",
         "pitch": -44.94,
         "yaw": -24.9
       },
-      "notes": "Position: Stand at edge of container.\nSource: csnades.gg/nuke/smokes/secret-far-from-t-spawn (Dec 2026)."
+      "notes": "Position: Stand at edge of container."
     },
     {
       "id": "nu-t-smoke-garage-from-under-silo",
@@ -108,12 +111,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand against the chain-link fence under Silo, directly below the left edge of the yellow caution sign.",
       "aim": {
-        "description": "Align to edge and top wire",
+        "description": "Aim at the top overhead wire directly above the right edge of the white corrugated shed attached to Silo.",
         "pitch": -19.71,
         "yaw": 0.36
       },
-      "notes": "Position: Stand under left of sign.\nSource: csnades.gg/nuke/smokes/garage-from-under-silo (Dec 2026)."
+      "notes": "Position: Stand under left of sign."
     },
     {
       "id": "nu-t-smoke-vent-from-t-spawn-a",
@@ -134,12 +138,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Shoot out the window first. Then tuck into the corner where the ribbed wall meets the open chain-link gate, just past the yellow dumpster.",
       "aim": {
-        "description": "Stand in corner; Align to left of line and top of concrete",
+        "description": "Aim at the top of the concrete wall above the garage door, right of the light and left of the vertical seam.",
         "pitch": -15.34,
         "yaw": -11.16
       },
-      "notes": "Position: Break window.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/smokes/vent-from-t-spawn-a (Dec 2026)."
+      "notes": "Position: Break window.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-t-smoke-vent-from-t-spawn-b",
@@ -160,12 +165,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Shoot out the window first. Then stand against the grey building wall at the fourth shuttered window from the yellow handrail.",
       "aim": {
-        "description": "Stand at 4th window; Crouch, aim to right of top of line",
+        "description": "Aim at the top edge of the distant grey rooftop box above the ribbed wall, just right of its right vertical line.",
         "pitch": -19.72,
         "yaw": -10.65
       },
-      "notes": "Position: Shoot windows.\nCrouch-jump while throwing.\nSource: csnades.gg/nuke/smokes/vent-from-t-spawn-b (Dec 2026)."
+      "notes": "Position: Shoot windows.\nCrouch-jump while throwing."
     },
     {
       "id": "nu-t-smoke-t-red-from-under-silo",
@@ -186,12 +192,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Line up under Silo along the left edge of the chain-link fence shadow on the asphalt, facing the blue box.",
       "aim": {
-        "description": "Aim at top of fence",
+        "description": "Aim at the top bar of the far chain-link fence, at the first post left of the corner beside the tall light pole.",
         "pitch": -5.24,
         "yaw": -55.16
       },
-      "notes": "Position: Run along shadow.\nBounces before landing.\nForgiving: small aim errors still work.\nSource: csnades.gg/nuke/smokes/t-red-from-under-silo (Dec 2026)."
+      "notes": "Position: Run along shadow.\nBounces before landing.\nForgiving: small aim errors still work."
     },
     {
       "id": "nu-t-smoke-ct-red-from-under-silo",
@@ -212,12 +219,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand on the right border of the yellow striped triangle in front of the blue box, just past its bottom-right corner.",
       "aim": {
-        "description": "Aim at silo support",
+        "description": "Aim at the middle horizontal support bracket on the vertical grey pipe along the right edge of Silo.",
         "pitch": -36.35,
         "yaw": 17.49
       },
-      "notes": "Position: Stand next to line on dot.\nSource: csnades.gg/nuke/smokes/ct-red-from-under-silo (Dec 2026)."
+      "notes": "Position: Stand next to line on dot."
     },
     {
       "id": "nu-t-smoke-a-main-from-t-roof",
@@ -238,12 +246,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "both",
+      "positionHint": "Shoot out the window first. Then tuck in behind the silver roof pipes, where they bend up the blue-striped wall.",
       "aim": {
-        "description": "Stand in corner; Align to red dot and top of window",
+        "description": "Aim inside the yellow doorway above the red dot on the ladder's left side, level with the small window's top edge.",
         "pitch": -11.5,
         "yaw": -58.41
       },
-      "notes": "Position: Break window.\nSource: csnades.gg/nuke/smokes/a-main-from-t-roof (Dec 2026)."
+      "notes": "Position: Break window."
     },
     {
       "id": "nu-t-smoke-outside-main-from-outside-t-spawn",
@@ -264,12 +273,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Tuck into the corner where the chain-link fence meets the grey concrete wall, right beside the vertical grey drainpipe.",
       "aim": {
-        "description": "Align to railing and silo border",
+        "description": "Aim at the grey silo's horizontal seam below the white band, aligned vertically with the right end of the roof railing.",
         "pitch": -18.4,
         "yaw": -11.94
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/smokes/outside-main-from-outside-t-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "nu-t-smoke-garage-from-outside-t-spawn",
@@ -290,12 +300,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Press against the narrow front edge of the concrete wall beside the yellow dumpster and chain-link fence.",
       "aim": {
-        "description": "Align to shadow and 2nd ladder rung",
+        "description": "Aim at the second rung from the top of the yellow ladder, where the dark rail shadow meets it.",
         "pitch": -20.38,
         "yaw": -20.68
       },
-      "notes": "Position: Stand at edge of wall.\nSource: csnades.gg/nuke/smokes/garage-from-outside-t-spawn (Dec 2026)."
+      "notes": "Position: Stand at edge of wall."
     },
     {
       "id": "nu-t-smoke-heaven-from-silo",
@@ -316,12 +327,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand on top of silo, centered on the small metal rim support facing the roof with the yellow ladder. Shoot out the window before you throw.",
       "aim": {
-        "description": "Shoot window; Aim at left of tip of blue",
+        "description": "Aim at the dome's outer rib, just left of the blue tip above the silver pipes.",
         "pitch": -21.66,
         "yaw": 47.2
       },
-      "notes": "Position: Stand on silo support.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/smokes/heaven-from-silo (Dec 2026)."
+      "notes": "Position: Stand on silo support.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-t-smoke-lockers-from-t-spawn-b",
@@ -342,12 +354,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Jump onto the yellow dumpster and tuck into the corner between the grey building wall and the ribbed concrete wall.",
       "aim": {
-        "description": "Aim below dirt at line",
+        "description": "Aim at the horizontal seam below the rough patch on the concrete wall cap, right of the metal fence post.",
         "pitch": -37.19,
         "yaw": 1.33
       },
-      "notes": "Position: Stand in corner on box.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/smokes/lockers-from-t-spawn-b (Dec 2026)."
+      "notes": "Position: Stand in corner on box.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-t-smoke-top-a-main-from-t-spawn",
@@ -368,12 +381,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand directly behind the yellow bollard next to the yellow trash can on the right side of the alley.",
       "aim": {
-        "description": "Aim at vent",
+        "description": "Aim at the small grey vent high on the right concrete wall, just below the metal roof railing.",
         "pitch": -25.7,
         "yaw": -10.04
       },
-      "notes": "Position: Stand at pillar.\nSource: csnades.gg/nuke/smokes/top-a-main-from-t-spawn (Dec 2026)."
+      "notes": "Position: Stand at pillar."
     },
     {
       "id": "nu-t-smoke-ramp-from-trophy-a",
@@ -394,12 +408,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Stand against the red wall directly under the blue Cedar Creek logo, above the grey handrail.",
       "aim": {
-        "description": "Aim at corner of door",
+        "description": "Aim at the top-left corner of the glass double door frame through the blue doorway.",
         "pitch": -8.55,
         "yaw": 131.84
       },
-      "notes": "Position: Stand under logo.\nBounces before landing.\nSource: csnades.gg/nuke/smokes/ramp-from-trophy-a (Dec 2026)."
+      "notes": "Position: Stand under logo.\nBounces before landing."
     },
     {
       "id": "nu-t-smoke-secret-close-from-under-silo",
@@ -420,12 +435,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand against the chain-link fence post under Silo where the two fence sections meet at the concrete base.",
       "aim": {
-        "description": "Aim at tip of box",
+        "description": "Aim at the top-left corner tip of the light blue box next to Silo.",
         "pitch": -2.32,
         "yaw": -10.39
       },
-      "notes": "Position: Stand between fences.\nSource: csnades.gg/nuke/smokes/secret-close-from-under-silo (Dec 2026)."
+      "notes": "Position: Stand between fences."
     },
     {
       "id": "nu-t-smoke-a-main-from-under-silo",
@@ -446,12 +462,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Back against the chain-link fence under Silo until the right edge of the blue box aligns with the vertical seam on the grey box.",
       "aim": {
-        "description": "Align blue box and grey box line; Align with box and top wire",
+        "description": "Aim at the top overhead wire, above the right part of the light blue box, just right of the white shed.",
         "pitch": -19.51,
         "yaw": 9.88
       },
-      "notes": "Position: Stand roughly at fence.\nThrow: Run + Left click throw, let go at bottom wire.\nBounces before landing.\nSource: csnades.gg/nuke/smokes/a-main-from-under-silo (Dec 2026)."
+      "notes": "Position: Stand roughly at fence.\nThrow: Run + Left click throw, let go at bottom wire.\nBounces before landing."
     },
     {
       "id": "nu-t-smoke-ramp-from-trophy-b",
@@ -472,12 +489,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Tuck into the corner between the red Cedar Creek wall with the blue chairs and the glass trophy display case.",
       "aim": {
-        "description": "Aim at sign on corner",
+        "description": "Aim at the red-and-white warning sign on the far red wall corner past the glass doors.",
         "pitch": -1.63,
         "yaw": 107.37
       },
-      "notes": "Position: Stand in corner.\nBounces before landing.\nForgiving: small aim errors still work.\nSource: csnades.gg/nuke/smokes/ramp-from-trophy-b (Dec 2026)."
+      "notes": "Position: Stand in corner.\nBounces before landing.\nForgiving: small aim errors still work."
     },
     {
       "id": "nu-ct-smoke-t-red-from-ct-red",
@@ -498,12 +516,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Stand in the open asphalt area back from the grey container, lined up with the gap between the container and the yellow door.",
       "aim": {
-        "description": "Aim at blue box",
+        "description": "Aim through the gap at the distant small blue box just left of the open yellow door, below the red container.",
         "pitch": 1.69,
         "yaw": -134.53
       },
-      "notes": "Position: Stand roughly here.\nThrow: Run + Left click throw, release at CT red.\nForgiving: small aim errors still work.\nSource: csnades.gg/nuke/smokes/t-red-from-ct-red (Dec 2026)."
+      "notes": "Position: Stand roughly here.\nThrow: Run + Left click throw, release at CT red.\nForgiving: small aim errors still work."
     },
     {
       "id": "nu-ct-smoke-squeaky-from-heaven",
@@ -524,12 +543,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand on the metal threshold of the Heaven opening, pressed against the left door frame and yellow pillar facing A Site.",
       "aim": {
-        "description": "Aim at lamp",
+        "description": "Aim at the bottom of the silver ceiling lamp below and left of the big nearest lamp, above the yellow crane.",
         "pitch": -8.19,
         "yaw": -120.16
       },
-      "notes": "Position: Stand at edge of door frame.\nSource: csnades.gg/nuke/smokes/squeaky-from-heaven (Dec 2026)."
+      "notes": "Position: Stand at edge of door frame."
     },
     {
       "id": "nu-ct-smoke-top-silo-from-ct-spawn",
@@ -550,12 +570,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand in the concrete wall corner next to the vertical grey pillar behind the red crate in CT Spawn.",
       "aim": {
-        "description": "Align below edge of air conduit, just above height of vents",
+        "description": "Aim on the white wall just below the right side of the round silver roof vent, slightly higher than the small grey vents.",
         "pitch": -17.62,
         "yaw": -155.53
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/smokes/top-silo-from-ct-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "nu-t-smoke-lockers-from-t-spawn-a",
@@ -576,12 +597,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Tuck into the corner beside the yellow handrail of the blue door, where the pebbled wall meets the shuttered window wall.",
       "aim": {
-        "description": "Aim at air conduit",
+        "description": "Aim at the right elbow of the silver overhead air conduit above the distant white building roof.",
         "pitch": -18.5,
         "yaw": 0.32
       },
-      "notes": "Position: Stand in corner.\nThrow: Run + Jump + Left click throw, release at box.\nSource: csnades.gg/nuke/smokes/lockers-from-t-spawn-a (Dec 2026)."
+      "notes": "Position: Stand in corner.\nThrow: Run + Jump + Left click throw, release at box."
     },
     {
       "id": "nu-ct-smoke-double-doors-from-b-ramp",
@@ -602,12 +624,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Stand against the grey wall beside the red fire extinguisher at the bottom of B Ramp, next to the doorway into B Site.",
       "aim": {
-        "description": "Aim at wall",
+        "description": "Aim through the double doors at the curved white wall below the yellow railing, just right of the vertical yellow corner.",
         "pitch": 5.73,
         "yaw": -59.95
       },
-      "notes": "Position: Stand at wall.\nSource: csnades.gg/nuke/smokes/double-doors-from-b-ramp (Dec 2026)."
+      "notes": "Position: Stand at wall."
     },
     {
       "id": "nu-t-smoke-decon-cross-from-back-vents",
@@ -628,12 +651,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "With the door open, stand in the green wall corner at the foot of the stairs, beside the white electrical box.",
       "aim": {
-        "description": "Stand at left of sign; Align to sink and sign",
+        "description": "Aim through the blue doors on the wall left of the Decontamination sign, directly above the left sink's left edge.",
         "pitch": -0.81,
         "yaw": 143.43
       },
-      "notes": "Position: Have door open.\nBounces before landing.\nSource: csnades.gg/nuke/smokes/decon-cross-from-back-vents (Dec 2026)."
+      "notes": "Position: Have door open.\nBounces before landing."
     },
     {
       "id": "nu-t-smoke-secret-close-from-outside-t-spawn",
@@ -654,12 +678,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Tuck into the corner where the chain-link fence meets the grey concrete wall, right beside the vertical grey drainpipe.",
       "aim": {
-        "description": "Align to edge on container and top of silo",
+        "description": "Aim at the grey silo's top rim, directly above the inner edge of the blue metal box's right corner post.",
         "pitch": -24.4,
         "yaw": -21.9
       },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/smokes/secret-close-from-outside-t-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-t-smoke-a-main-from-t-roof-b",
@@ -680,12 +705,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "both",
+      "positionHint": "Shoot out the window first. Then stand on the right-hand silver roof pipe, just before it bends up the blue-striped wall.",
       "aim": {
-        "description": "Stand on right vent; Aim at to left side of ladder notch",
+        "description": "Aim at the left side of the small notch on the yellow ladder's left rail inside the yellow doorway.",
         "pitch": -2.86,
         "yaw": -61.55
       },
-      "notes": "Position: Break glass.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/smokes/a-main-from-t-roof-b (Dec 2026)."
+      "notes": "Position: Break glass.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-t-smoke-outside-garage-from-outside-t-spawn",
@@ -706,12 +732,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Tuck into the corner where the chain-link fence meets the grey concrete wall, right beside the vertical grey drainpipe.",
       "aim": {
-        "description": "Align to right of notch and top of silo pipe",
+        "description": "Aim above the grey silo rim, level with the pipe tip and just right of the notch in the rim.",
         "pitch": -25.33,
         "yaw": -21.38
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/smokes/outside-garage-from-outside-t-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "nu-ct-smoke-trophy-from-ramp",
@@ -732,12 +759,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand in the corner against the yellow pillar and white electrical box beside the closed white shutter door at Ramp.",
       "aim": {
-        "description": "Aim at right of white middle ramp",
+        "description": "Aim at the far-right corner of the middle floor section, where the right metal rail meets the top edge.",
         "pitch": 10.31,
         "yaw": -119.92
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/smokes/trophy-from-ramp (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "nu-t-smoke-lockers-from-under-silo",
@@ -758,12 +786,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Tuck into the chain-link fence corner under Silo, right beside the tall grey light pole outside the fence.",
       "aim": {
-        "description": "Crouch, aim between dots, uncrouch",
+        "description": "Aim while crouched at the top edge of the grey box between the left two brackets, above the white diamond.",
         "pitch": -6.73,
         "yaw": 28.16
       },
-      "notes": "Position: Stand in corner.\nThrow: Run + Jump + Left click throw, release when aiming at box.\nSource: csnades.gg/nuke/smokes/lockers-from-under-silo (Dec 2026)."
+      "notes": "Position: Stand in corner.\nThrow: Run + Jump + Left click throw, release when aiming at box."
     },
     {
       "id": "nu-t-smoke-secret-far-from-t-spawn-b",
@@ -784,12 +813,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand against the back-left edge of the white flatbed truck, lined up behind the coiled hose and red container.",
       "aim": {
-        "description": "Aim at second notch from left",
+        "description": "Aim at the second small clip from the left on the thin white wire along the concrete wall.",
         "pitch": -37.72,
         "yaw": -22.87
       },
-      "notes": "Position: Stand at edge of truck.\nSource: csnades.gg/nuke/smokes/secret-far-from-t-spawn-b (Dec 2026)."
+      "notes": "Position: Stand at edge of truck."
     },
     {
       "id": "nu-t-smoke-outside-main-from-t-spawn",
@@ -810,12 +840,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Tuck into the shallow corner of the pebbled grey building wall, right beside the protruding concrete shuttered window frame.",
       "aim": {
-        "description": "Align to window and end of white wire",
+        "description": "Aim on the concrete wall below the leftmost upper window, level with the left end of the thin white wire.",
         "pitch": -18.91,
         "yaw": -18.06
       },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/smokes/outside-main-from-t-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-t-smoke-front-garage-from-t-spawn",
@@ -836,12 +867,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand against the back-left edge of the white flatbed truck, lined up behind the coiled hose and red container.",
       "aim": {
-        "description": "Align black shadow with horizontal white line",
+        "description": "Aim where the black latch shadow crosses the white strip along the top edge of the red container.",
         "pitch": -34.38,
         "yaw": -18.42
       },
-      "notes": "Position: Stand at edge of truck.\nSource: csnades.gg/nuke/smokes/front-garage-from-t-spawn (Dec 2026)."
+      "notes": "Position: Stand at edge of truck."
     },
     {
       "id": "nu-t-smoke-top-main-from-t-spawn-b",
@@ -862,12 +894,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand against the pebbled grey wall at the vertical seam just left of the blue No Entry door.",
       "aim": {
-        "description": "Aim at left edge of left lightbulb",
+        "description": "Aim at the left edge of the left lightbulb on the twin streetlamp above the concrete building.",
         "pitch": -44.91,
         "yaw": -18.11
       },
-      "notes": "Position: Stand at line on wall.\nSource: csnades.gg/nuke/smokes/top-main-from-t-spawn-b (Dec 2026)."
+      "notes": "Position: Stand at line on wall."
     },
     {
       "id": "nu-t-smoke-outside-main-from-t-spawn-b",
@@ -888,12 +921,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand against the pebbled grey wall at the vertical seam just left of the blue No Entry door.",
       "aim": {
-        "description": "Aim at right edge of left lightbulb",
+        "description": "Aim at the right edge of the left lightbulb on the twin streetlamp above the concrete building.",
         "pitch": -44.86,
         "yaw": -19.53
       },
-      "notes": "Position: Stand at line in wall.\nSource: csnades.gg/nuke/smokes/outside-main-from-t-spawn-b (Dec 2026)."
+      "notes": "Position: Stand at line in wall."
     },
     {
       "id": "nu-t-smoke-front-garage-from-t-spawn-b",
@@ -914,12 +948,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand against the pebbled grey wall at the vertical seam between the blue No Entry door and the outside corner.",
       "aim": {
-        "description": "Aim at top-left corner of railing",
+        "description": "Aim at the top-left corner of the metal roof railing on the concrete building above the red container.",
         "pitch": -30.59,
         "yaw": -22.05
       },
-      "notes": "Position: Stand at line on wall.\nSource: csnades.gg/nuke/smokes/front-garage-from-t-spawn-b (Dec 2026)."
+      "notes": "Position: Stand at line on wall."
     },
     {
       "id": "nu-t-smoke-a-main-from-t-roof-c",
@@ -940,12 +975,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "both",
+      "positionHint": "Shoot out the window first. Then tuck into the corner behind the bend of the large silver pipe, next to the white square vent box.",
       "aim": {
-        "description": "Align center of emblem with blue line, then a little left",
+        "description": "Aim at the thin horizontal blue stripe on the white wall, slightly left of the round blue logo's center.",
         "pitch": -7.13,
         "yaw": -47.25
       },
-      "notes": "Position: Shoot window, stand in corner of pipe.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/smokes/a-main-from-t-roof-c (Dec 2026)."
+      "notes": "Position: Shoot window, stand in corner of pipe.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-t-flash-ramp-from-trophy",
@@ -966,12 +1002,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Stand on the light floor tiles in front of the red wall, roughly under the blue Cedar Creek logo.",
       "aim": {
-        "description": "Aim at sign",
+        "description": "Aim at the red-and-white warning sign on the far red wall corner past the glass doors.",
         "pitch": -1.79,
         "yaw": 106.18
       },
-      "notes": "Position: Stand roughly under logo.\nBounces before landing.\nForgiving: small aim errors still work.\nSource: csnades.gg/nuke/flashbangs/ramp-from-trophy (Dec 2026)."
+      "notes": "Position: Stand roughly under logo.\nBounces before landing.\nForgiving: small aim errors still work."
     },
     {
       "id": "nu-t-flash-hut-from-lobby-a",
@@ -992,12 +1029,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Stand in Lobby at the corner of the metal floor hatch frame closest to the yellow ladder, facing the Hut doorway.",
       "aim": {
-        "description": "Aim at door frame",
+        "description": "Aim at the right grey door frame of Hut, two-thirds up and level with the top of the red arrow sign.",
         "pitch": -2.92,
         "yaw": -61.28
       },
-      "notes": "Position: Stand roughly at corner.\nBounces before landing.\nForgiving: small aim errors still work.\nSource: csnades.gg/nuke/flashbangs/hut-from-lobby-a (Dec 2026)."
+      "notes": "Position: Stand roughly at corner.\nBounces before landing.\nForgiving: small aim errors still work."
     },
     {
       "id": "nu-t-flash-hut-from-lobby",
@@ -1018,12 +1056,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand in the corner of the alcove beside the Hut doorway, against the yellow pillar at the end of the coat-hook wall.",
       "aim": {
-        "description": "Aim at top left corner",
+        "description": "Aim through the Hut doorway at the top-left corner of the white electrical box on the far corrugated wall.",
         "pitch": -3.68,
         "yaw": 29.15
       },
-      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work.\nSource: csnades.gg/nuke/flashbangs/hut-from-lobby (Dec 2026)."
+      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work."
     },
     {
       "id": "nu-ct-flash-a-site-from-heaven",
@@ -1044,12 +1083,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand in the back corner of Heaven against the yellow pillar beside the red fire extinguisher, behind the ladder hatch.",
       "aim": {
-        "description": "Aim below at intersection of lines",
+        "description": "Aim at the floor lines at the bottom of the A Site opening, just below the right end of the white pipes.",
         "pitch": 12.71,
         "yaw": 165.67
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/flashbangs/a-site-from-heaven (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "nu-ct-flash-vent-from-tetris",
@@ -1070,12 +1110,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand pressed against the middle of the white-and-blue corrugated Hut wall beside the Tetris boxes, aligned with the ceiling duct above.",
       "aim": {
-        "description": "Aim at top of vent",
+        "description": "Aim at the outer top-right curve of the silver ceiling air duct elbow, just above the bend toward the windows.",
         "pitch": -66.34,
         "yaw": -89.91
       },
-      "notes": "Position: Stand at hut, align to top vent.\nSource: csnades.gg/nuke/flashbangs/vent-from-tetris (Dec 2026)."
+      "notes": "Position: Stand at hut, align to top vent."
     },
     {
       "id": "nu-t-flash-a-main-from-a-main-roof",
@@ -1096,12 +1137,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "right",
+      "positionHint": "Stand on A Main Roof at the intersection of the two light concrete seam lines near the pale square patch.",
       "aim": {
-        "description": "Aim at wires",
+        "description": "Aim at the second power wire from the top, about one insulator length right of its white tip.",
         "pitch": -56.63,
         "yaw": 3.06
       },
-      "notes": "Position: Stand at intersection of lines.\nForgiving: small aim errors still work.\nSource: csnades.gg/nuke/flashbangs/a-main-from-a-main-roof (Dec 2026)."
+      "notes": "Position: Stand at intersection of lines.\nForgiving: small aim errors still work."
     },
     {
       "id": "nu-t-flash-a-site-from-t-roof-a",
@@ -1122,12 +1164,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Shoot out the window first. Then stand on the metal plate in the middle, between the two silver mushroom vents.",
       "aim": {
-        "description": "Stand in middle; Align to window and railing",
+        "description": "Aim at the top yellow stair railing bar, below the divider between the second and third windows from the door.",
         "pitch": 3.7,
         "yaw": 13.68
       },
-      "notes": "Position: Shoot window.\nSource: csnades.gg/nuke/flashbangs/a-site-from-t-roof-a (Dec 2026)."
+      "notes": "Position: Shoot window."
     },
     {
       "id": "nu-t-flash-a-site-from-t-roof-b",
@@ -1148,12 +1191,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Shoot out the window first. Then stand on the middle of the right-hand silver roof pipe, where it bends up the blue-striped wall.",
       "aim": {
-        "description": "Stand in middle of right conduit",
+        "description": "Aim at the top point of the silver truss triangle behind the roof railing, just right of the vertical post.",
         "pitch": -23.83,
         "yaw": -33.28
       },
-      "notes": "Position: Shoot window.\nThrow: Aim at top of triangle.\nSource: csnades.gg/nuke/flashbangs/a-site-from-t-roof-b (Dec 2026)."
+      "notes": "Position: Shoot window.\nThrow: Aim at top of triangle."
     },
     {
       "id": "nu-t-flash-t-red-from-under-silo",
@@ -1174,12 +1218,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Stand roughly on the yellow striped area next to the curved base of Silo, facing the light blue box.",
       "aim": {
-        "description": "Aim at top of fence",
+        "description": "Aim at the top bar of the far chain-link fence, aligned with the distant utility pole left of the tall light pole.",
         "pitch": -6.32,
         "yaw": -65.4
       },
-      "notes": "Position: Stand roughly here.\nBounces before landing.\nForgiving: small aim errors still work.\nSource: csnades.gg/nuke/flashbangs/t-red-from-under-silo (Dec 2026)."
+      "notes": "Position: Stand roughly here.\nBounces before landing.\nForgiving: small aim errors still work."
     },
     {
       "id": "nu-ct-flash-a-site-from-ct-spawn",
@@ -1200,12 +1245,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand against the low concrete wall under the chain-link fence in CT Spawn, right beside the left edge of the yellow Danger sign.",
       "aim": {
-        "description": "Aim at light",
+        "description": "Aim directly at the white wall light centered above the open yellow Heaven doorway.",
         "pitch": -27.6,
         "yaw": -168.27
       },
-      "notes": "Position: Stand to left of danger sign.\nSource: csnades.gg/nuke/flashbangs/a-site-from-ct-spawn (Dec 2026)."
+      "notes": "Position: Stand to left of danger sign."
     },
     {
       "id": "nu-ct-flash-a-site-from-heaven-b",
@@ -1226,12 +1272,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand in the back corner of Heaven against the yellow pillar beside the green Fire exit sign and white wall cabinet.",
       "aim": {
-        "description": "Aim at corner",
+        "description": "Aim at the far-right outer corner of the yellow-and-black striped border around the ladder hatch.",
         "pitch": 20.48,
         "yaw": -147.31
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/flashbangs/a-site-from-heaven-b (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "nu-t-molotov-top-hut-from-t-roof-a",
@@ -1252,12 +1299,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Shoot out the window first. Then jump onto the left silver mushroom vent as you face the blue logo, and stand at the seam on its rim.",
       "aim": {
-        "description": "Stand on tip of line; Aim in center of right window",
+        "description": "Aim at the center of the right pane of the roof skylight above the white wall, right of the blue logo.",
         "pitch": -6.6,
         "yaw": -42.5
       },
-      "notes": "Position: Break window.\nThrow: Run + Left click throw, release late.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/molotovs/top-hut-from-t-roof-a (Dec 2026)."
+      "notes": "Position: Break window.\nThrow: Run + Left click throw, release late.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-ct-molotov-hut-from-heaven",
@@ -1278,12 +1326,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand in the back corner of Heaven against the yellow pillar beside the green Fire exit sign and white wall cabinet.",
       "aim": {
-        "description": "Aim at lamp",
+        "description": "Aim at the bottom center of the leftmost hanging ceiling lamp in front of the bright A Site windows.",
         "pitch": -3.41,
         "yaw": -150.25
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/molotovs/hut-from-heaven (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "nu-ct-molotov-a-site-from-heaven",
@@ -1304,12 +1353,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand in the back corner of Heaven against the yellow pillar beside the red fire extinguisher, behind the ladder hatch.",
       "aim": {
-        "description": "Align to yellow sign and frame",
+        "description": "Aim at the right-side grey door frame against the yellow pillar, level with the small yellow sign on the far wall.",
         "pitch": 2.21,
         "yaw": 146.81
       },
-      "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/nuke/molotovs/a-site-from-heaven (Dec 2026)."
+      "notes": "Position: Stand in corner.\nBounces before landing."
     },
     {
       "id": "nu-t-molotov-heaven-from-t-roof",
@@ -1330,12 +1380,13 @@
       "stance": "crouch",
       "movement": "walk",
       "click": "left",
+      "positionHint": "Shoot out the window first. Then jump onto the right silver mushroom vent and stand on the middle of its rounded outer lip, facing the blue logo.",
       "aim": {
-        "description": "Stand on middle of lip; Crouch, aim at 45\u00b0 of metal",
+        "description": "Aim on the white wall just up and right of the top right corner of the small hooded metal vent.",
         "pitch": -17.68,
         "yaw": 26.69
       },
-      "notes": "Position: Shoot window.\nThrow: Crouch walk backwards + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/molotovs/heaven-from-t-roof (Dec 2026)."
+      "notes": "Position: Shoot window.\nThrow: Crouch walk backwards + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-t-molotov-a-site-from-t-roof",
@@ -1356,12 +1407,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Shoot out the window first. Then stand at the front left corner of the white corrugated skylight platform wall, facing the metal stairs.",
       "aim": {
-        "description": "Stand at edge of wall; Align to railing and first step",
+        "description": "Aim at the front face of the top stair landing, directly below the vertical yellow railing post.",
         "pitch": -1.58,
         "yaw": 10.83
       },
-      "notes": "Position: Shoot window.\nSource: csnades.gg/nuke/molotovs/a-site-from-t-roof (Dec 2026)."
+      "notes": "Position: Shoot window."
     },
     {
       "id": "nu-t-molotov-rafters-from-t-roof",
@@ -1382,12 +1434,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Shoot out the window first. Then jump onto the left silver mushroom vent as you face the blue logo, and stand at the seam on its rim.",
       "aim": {
-        "description": "Stand at tip of line; Aim at top of line",
+        "description": "Aim at the top edge of the white corrugated wall, under the right half of the square roof box, above the yellow door.",
         "pitch": -7.41,
         "yaw": 15.17
       },
-      "notes": "Position: Shoot window.\nSource: csnades.gg/nuke/molotovs/rafters-from-t-roof (Dec 2026)."
+      "notes": "Position: Shoot window."
     },
     {
       "id": "nu-ct-molotov-dark-from-b-ramp",
@@ -1408,12 +1461,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand in the corner of the grey-and-green wall at the bottom of B Ramp, directly across from the double doors.",
       "aim": {
-        "description": "Align to box and floor",
+        "description": "Aim through the double doors at the bottom right corner of the blue boxes, just above the square floor panel.",
         "pitch": 8.34,
         "yaw": -91.1
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/molotovs/dark-from-b-ramp (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "nu-ct-molotov-squeaky-from-heaven",
@@ -1434,12 +1488,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand on the threshold of the Heaven opening, pressed against the left grey door frame facing A Site.",
       "aim": {
-        "description": "Aim at bottom of second window frame",
+        "description": "Aim at the bottom center of the second bright upper window section from the left, above the yellow crane.",
         "pitch": -1.04,
         "yaw": -120.54
       },
-      "notes": "Position: Stand at frame.\nSource: csnades.gg/nuke/molotovs/squeaky-from-heaven (Dec 2026)."
+      "notes": "Position: Stand at frame."
     },
     {
       "id": "nu-t-molotov-hut-roof-from-silo",
@@ -1460,12 +1515,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand on top of silo, centered on the small metal rim support facing the roof with the yellow ladder.",
       "aim": {
-        "description": "Aim at top of line",
+        "description": "Aim at the top of the white siding seam beneath the right half of the rectangular roof vent.",
         "pitch": -11.13,
         "yaw": 29.82
       },
-      "notes": "Position: Stand on silo support.\nSource: csnades.gg/nuke/molotovs/hut-roof-from-silo (Dec 2026)."
+      "notes": "Position: Stand on silo support."
     },
     {
       "id": "nu-ct-molotov-silo-from-ct-red",
@@ -1486,12 +1542,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand in the inside corner of the blue-and-white corrugated wall behind the grey container next to Garage.",
       "aim": {
-        "description": "Aim at line on silo",
+        "description": "Aim at the vertical line near the right side of Silo, just below its top rim and small metal loop.",
         "pitch": -12.9,
         "yaw": 173.07
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/molotovs/silo-from-ct-red (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "nu-t-molotov-behind-t-red-from-under-silo",
@@ -1512,12 +1569,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand against the chain-link fence post under Silo where the two fence sections meet at the concrete base.",
       "aim": {
-        "description": "Aim at bottom corner of box",
+        "description": "Aim at the bottom-left corner of the light blue box next to Silo.",
         "pitch": 7.14,
         "yaw": -19.57
       },
-      "notes": "Position: Stand between fences.\nSource: csnades.gg/nuke/molotovs/behind-t-red-from-under-silo (Dec 2026)."
+      "notes": "Position: Stand between fences."
     },
     {
       "id": "nu-ct-molotov-outside-from-outside-ct",
@@ -1538,12 +1596,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand near the middle of the asphalt ramp past the two pipes with yellow valves, facing the grey container and yellow curb.",
       "aim": {
-        "description": "Aim at corner",
+        "description": "Aim at the yellow painted corner of the curb in front of the open yellow door, just left of the blue box.",
         "pitch": 7.81,
         "yaw": -144.15
       },
-      "notes": "Position: Stand roughly on ramp.\nThrow: Walk + Jump + Left click throw, release at end of ramp.\nWalk forward, then jump-throw.\nSource: csnades.gg/nuke/molotovs/outside-from-outside-ct (Dec 2026)."
+      "notes": "Position: Stand roughly on ramp.\nThrow: Walk + Jump + Left click throw, release at end of ramp.\nWalk forward, then jump-throw."
     },
     {
       "id": "nu-ct-molotov-top-a-main-from-ct-red",
@@ -1564,12 +1623,13 @@
       "stance": "stand",
       "movement": "walk",
       "click": "left",
+      "positionHint": "Stand past the Garage wall corner facing the grey container, aligning the container's top metal loop with the white building's left edge.",
       "aim": {
-        "description": "Aim at top left of loop",
+        "description": "Aim at the top-left curve of the U-shaped metal loop on top of the grey shipping container.",
         "pitch": -18.77,
         "yaw": -175.04
       },
-      "notes": "Position: Align lamps to top of box and loop to building.\nSource: csnades.gg/nuke/molotovs/top-a-main-from-ct-red (Dec 2026)."
+      "notes": "Position: Align lamps to top of box and loop to building."
     },
     {
       "id": "nu-t-molotov-back-vent-from-t-roof",
@@ -1590,12 +1650,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Shoot out the window first. Then stand at the corner end of the grey metal roof railing on the white ledge, aligned with the floor pipes.",
       "aim": {
-        "description": "Stand at railing; Aim edge of metal",
+        "description": "Aim at the bottom left edge of the right silver vent's metal base, where it meets the platform ledge.",
         "pitch": -2.75,
         "yaw": -23.9
       },
-      "notes": "Position: Shoot window.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/molotovs/back-vent-from-t-roof (Dec 2026)."
+      "notes": "Position: Shoot window.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-t-molotov-top-hut-from-t-roof",
@@ -1616,12 +1677,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Stand on the outer corner of the white roof border right beside the top of the yellow ladder.",
       "aim": {
-        "description": "Align to middle of second window, at blue",
+        "description": "Aim at the bottom of the blue wall stripe, under the ninth window pane, straight above the yellow hoop's left side.",
         "pitch": 1.45,
         "yaw": 3.22
       },
-      "notes": "Position: Stand at corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/nuke/molotovs/top-hut-from-t-roof (Dec 2026)."
+      "notes": "Position: Stand at corner.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-t-molotov-secret-entry-from-mini",
@@ -1642,12 +1704,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Tuck into the corner against the yellow pillar beside the red fire extinguisher, just left of the doorway leading outside.",
       "aim": {
-        "description": "Aim to top right corner of light",
+        "description": "Aim at the top right corner of the small dark light fixture above the garage shutter.",
         "pitch": -6.76,
         "yaw": -63.27
       },
-      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work.\nSource: csnades.gg/nuke/molotovs/secret-entry-from-mini (Dec 2026)."
+      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work."
     },
     {
       "id": "nu-t-molotov-a-site-from-t-roof-b",
@@ -1668,12 +1731,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Shoot out the window first. Then tuck into the corner where the silver roof pipe meets the white vent box, facing the yellow stairs.",
       "aim": {
-        "description": "Stand in corner; Align to ladder rung and between white and dark lines",
+        "description": "Aim on the blue wall halfway between the bottom white stripe and the rivet line, above the ladder's second-from-right rung.",
         "pitch": -1.68,
         "yaw": -5.29
       },
-      "notes": "Position: Break window.\nSource: csnades.gg/nuke/molotovs/a-site-from-t-roof-b (Dec 2026)."
+      "notes": "Position: Break window."
     },
     {
       "id": "nu-ct-he-silo-from-a-main",
@@ -1694,12 +1758,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand at the outside corner edge of the concrete wall with the red A sign, facing the open yellow door.",
       "aim": {
-        "description": "Align to window and ceiling",
+        "description": "Aim at the top edge of the concrete wall above the yellow door, directly above the door's narrow window.",
         "pitch": -38.72,
         "yaw": 179.97
       },
-      "notes": "Position: Stand at edge of wall.\nSource: csnades.gg/nuke/hegrenades/silo-from-a-main (Dec 2026)."
+      "notes": "Position: Stand at edge of wall."
     },
     {
       "id": "nu-ct-he-dark-from-b-ramp",
@@ -1720,12 +1785,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand in the corner of the grey-and-green wall at the bottom of B Ramp, directly across from the double doors.",
       "aim": {
-        "description": "Align to box and floor",
+        "description": "Aim through the double doors at the bottom right corner of the blue boxes, just above the square floor panel.",
         "pitch": 8.32,
         "yaw": -91.11
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/nuke/hegrenades/dark-from-b-ramp (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "nu-ct-he-trophy-from-ramp-a",
@@ -1746,12 +1812,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Stand at the top of Ramp just behind the metal floor rail, lined up with the yellow floor line facing Trophy.",
       "aim": {
-        "description": "Align to corner and ceiling",
+        "description": "Aim just under the grey lintel of the Trophy doorway, straight above the red No smoking panel.",
         "pitch": -8.41,
         "yaw": 171.14
       },
-      "notes": "Position: Stand roughly here.\nBounces before landing.\nSource: csnades.gg/nuke/hegrenades/trophy-from-ramp-a (Dec 2026)."
+      "notes": "Position: Stand roughly here.\nBounces before landing."
     },
     {
       "id": "nu-ct-he-trophy-from-ramp-b",
@@ -1772,12 +1839,13 @@
       "stance": "stand",
       "movement": "walk",
       "click": "left",
+      "positionHint": "Stand on the horizontal yellow floor line between the two metal rails at Ramp, just before the downward slope.",
       "aim": {
-        "description": "Aim at middle light",
+        "description": "Aim at the middle one of the three small far ceiling lights above the Trophy doorway, left of the yellow pillar.",
         "pitch": -13.48,
         "yaw": -118.95
       },
-      "notes": "Position: Stand roughly on line.\nSource: csnades.gg/nuke/hegrenades/trophy-from-ramp-b (Dec 2026)."
+      "notes": "Position: Stand roughly on line."
     },
     {
       "id": "nu-t-he-t-red-from-under-silo",
@@ -1798,12 +1866,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand on the bottom border of the yellow striped triangle in front of the blue box, where the second stripe from the right meets it.",
       "aim": {
-        "description": "Aim between metal and vent",
+        "description": "Aim at the distant white building, just below its small hooded vent, straight above the blue box's left handle.",
         "pitch": -11.99,
         "yaw": -17.12
       },
-      "notes": "Position: Stand on line.\nSource: csnades.gg/nuke/hegrenades/t-red-from-under-silo (Dec 2026)."
+      "notes": "Position: Stand on line."
     },
     {
       "id": "nu-t-he-squeaky-door-from-lobby",
@@ -1824,12 +1893,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Stand in the middle of the lobby entrance, just past the yellow double doors, with the coiled hose on the left wall ahead.",
       "aim": {
-        "description": "Aim at top left of sign",
+        "description": "Aim at the top left corner of the dark wall sign visible through the blue doorway.",
         "pitch": -1.92,
         "yaw": -44.4
       },
-      "notes": "Position: Stand roughly here.\nSource: csnades.gg/nuke/hegrenades/squeaky-door-from-lobby (Dec 2026)."
+      "notes": "Position: Stand roughly here."
     }
   ]
 }

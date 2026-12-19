@@ -160,6 +160,8 @@ object Views {
                 add("div", "grow") {
                     add("b", text = step.title)
                     step.detail?.let { add("p", "muted", it) }
+                    // Steps are stand, aim, throw, then an optional tip. The aim screenshot, when recorded, is shown above.
+                    if (i < 3 && !(i == 1 && l.image != null)) screenshotPlaceholder(this)
                 }
             }
         }
@@ -179,6 +181,11 @@ object Views {
                 button("Copy practice command", "link", Icons.COPY) { copy(cmd, "Command copied") }
             }
         }
+    }
+
+    /** Holds the place of a step's screenshot until one is recorded. */
+    internal fun screenshotPlaceholder(p: HTMLElement) {
+        p.add("div", "shot-empty", "Screenshot not added yet")
     }
 
     internal fun screenshot(parent: HTMLElement, path: String, title: String = "Aim point", clickable: Boolean = true) {

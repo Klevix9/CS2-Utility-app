@@ -27,9 +27,9 @@ object CardViews {
             for (card in LineupCards.of(l, Actions.map.radar)) {
                 panel(this, card.kind.title) {
                     when (card.kind) {
-                        InstructionCard.Kind.LOCATION -> spotMap(this, l)
-                        InstructionCard.Kind.AIM -> l.image?.let { Views.screenshot(this, it) }
-                        InstructionCard.Kind.THROW -> {}
+                        InstructionCard.Kind.LOCATION -> { spotMap(this, l); Views.screenshotPlaceholder(this) }
+                        InstructionCard.Kind.AIM -> l.image?.let { Views.screenshot(this, it) } ?: Views.screenshotPlaceholder(this)
+                        InstructionCard.Kind.THROW -> Views.screenshotPlaceholder(this)
                     }
                     text(this, card.headline, card.lines)
                 }

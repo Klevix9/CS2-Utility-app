@@ -28,12 +28,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Get into the corner against the plaster pillar beside the parked truck, on the side facing B.",
       "aim": {
-        "description": "Aim at tip of building",
+        "description": "Aim just above the roof peak of the tall bell tower seen through the archway.",
         "pitch": -32.12,
         "yaw": 55.05
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/ct-from-banana (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-t-smoke-coffins-from-half-wall-a",
@@ -54,12 +55,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the corner where the B block meets the wall beside the red double door.",
       "aim": {
-        "description": "Crouch, aim in orange of \"B\"",
+        "description": "Aim crouched inside the orange paint of the B, low on its upper loop.",
         "pitch": -18.79,
         "yaw": 87.28
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/coffins-from-half-wall-a (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-t-smoke-arches-from-alt-mid",
@@ -80,12 +82,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the corner just left of the red door, where the wall steps out.",
       "aim": {
-        "description": "Align to dot and edge of building",
+        "description": "Aim at the pink building's right edge, just above the upper white trim band.",
         "pitch": -20.12,
         "yaw": 42.9
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/arches-from-alt-mid (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-t-smoke-ct-from-banana-b",
@@ -106,12 +109,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Get into the corner right of the red double door, facing the two cream mailboxes on the wall.",
       "aim": {
-        "description": "Aim at tip",
+        "description": "Aim at the left tip of the small tiled awning on the red wall, beside the light string.",
         "pitch": -32.23,
         "yaw": 64.7
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/ct-from-banana-b (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-t-smoke-ct-from-car",
@@ -132,12 +136,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "both",
+      "positionHint": "Get into the corner of the barrel and leaning wooden board, on the painted wall side.",
       "aim": {
-        "description": "Aim at tip of \"H\"",
+        "description": "Aim at the bottom tip of the H's left stroke in MACCHERONI on the painted wall.",
         "pitch": -6.09,
         "yaw": 62.54
       },
-      "notes": "Position: Stand in corner of barrel and wood.\nSource: csnades.gg/inferno/smokes/ct-from-car (Dec 2026)."
+      "notes": "Position: Stand in corner of barrel and wood."
     },
     {
       "id": "in-t-smoke-ct-from-t-spawn",
@@ -158,12 +163,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the corner at the archway pillar, beside the flower barrel by the wooden door.",
       "aim": {
-        "description": "Align to dot and first antenna",
+        "description": "Aim just right of the white building's edge, level with the dark dot and above the first antenna.",
         "pitch": -41.44,
         "yaw": 52.16
       },
-      "notes": "Position: Stand in corner.\nWalk forward, then jump-throw.\nSource: csnades.gg/inferno/smokes/ct-from-t-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner.\nWalk forward, then jump-throw."
     },
     {
       "id": "in-t-smoke-b-site-from-banana",
@@ -184,12 +190,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand in the corner by the truck alcove, between the plaster pillar and the barrel with the red hand truck.",
       "aim": {
-        "description": "Aim below tip of triangle",
+        "description": "Aim in the gap between the painted advert and the B block, just above the grey base of the far wall.",
         "pitch": -1.98,
         "yaw": 44.55
       },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/smokes/b-site-from-banana (Dec 2026)."
+      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "in-t-smoke-moto-from-alt-mid",
@@ -210,12 +217,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Press against the right edge of the half-open garage shutter on the pink building.",
       "aim": {
-        "description": "Aim at bottom of wood to left of window",
+        "description": "Aim at the bottom of the wooden roof eaves, just left of the small upper shuttered window.",
         "pitch": -56.06,
         "yaw": 23.41
       },
-      "notes": "Position: Stand at right of garage door.\nSource: csnades.gg/inferno/smokes/moto-from-alt-mid (Dec 2026)."
+      "notes": "Position: Stand at right of garage door."
     },
     {
       "id": "in-both-smoke-moto-from-pit",
@@ -236,12 +244,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "both",
+      "positionHint": "Press against the middle of the boarded wooden door, centred between its two slanted beams.",
       "aim": {
-        "description": "Align to right of barrel and stone",
+        "description": "Aim at the middle of the far low stone wall, just right of the short wall with the barrel.",
         "pitch": -9.55,
         "yaw": 99.84
       },
-      "notes": "Position: Stand at center of wooden door.\nSource: csnades.gg/inferno/smokes/moto-from-pit (Dec 2026)."
+      "notes": "Position: Stand at center of wooden door."
     },
     {
       "id": "in-t-smoke-top-mid-from-t-spawn",
@@ -262,12 +271,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand against the bottom end of the white stair railing, in front of the stone steps.",
       "aim": {
-        "description": "Aim at lower flower pot",
+        "description": "Aim at the lower orange flower pot on the far white building, just above the yellow house's roof.",
         "pitch": -43.23,
         "yaw": -1.63
       },
-      "notes": "Position: Stand at railing.\nSource: csnades.gg/inferno/smokes/top-mid-from-t-spawn (Dec 2026)."
+      "notes": "Position: Stand at railing."
     },
     {
       "id": "in-t-smoke-arches-from-mid",
@@ -288,12 +298,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Press against the plywood barrier at its left edge, lined up with the middle of the green truck.",
       "aim": {
-        "description": "Aim 45\u00b0 from top of line",
+        "description": "Aim on the beige wall just above the orange paint, up-left of the stone block, left of the barred window.",
         "pitch": -7.48,
         "yaw": -44.13
       },
-      "notes": "Position: Stand at left of wood/middle of truck.\nBounces before landing.\nSource: csnades.gg/inferno/smokes/arches-from-mid (Dec 2026)."
+      "notes": "Position: Stand at left of wood/middle of truck.\nBounces before landing."
     },
     {
       "id": "in-ct-smoke-b-entrance-from-moto",
@@ -314,12 +325,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the right corner of the closed garage shutter, between the shutter and its frame.",
       "aim": {
-        "description": "Aim above right of triangle",
+        "description": "Aim up right of the red gable, under the left end of the stone building's wooden roof.",
         "pitch": -24.73,
         "yaw": 139.48
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/b-entrance-from-moto (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-ct-smoke-half-wall-from-ct-spawn",
@@ -340,12 +352,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the corner between the back of the blue truck and the open garage doorway.",
       "aim": {
-        "description": "Aim a bit right of intersection of buildings",
+        "description": "Aim at the lower pink roof edge, slightly right of where it meets the taller pink tower.",
         "pitch": -25.92,
         "yaw": -165.32
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/half-wall-from-ct-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-ct-smoke-b-entrance-from-ct",
@@ -366,12 +379,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Get into the stone corner right of the potted planter, where the arched wall meets the archway pillar.",
       "aim": {
-        "description": "Aim at brick/light pole",
+        "description": "Aim where the street lamp's curved arm meets its upright bracket, just left of the wall with the red B.",
         "pitch": -16.61,
         "yaw": -148.7
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/b-entrance-from-ct (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-t-smoke-arch-from-alt-mid",
@@ -392,12 +406,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the wall corner by the blue arrow sign pole, left of the Tabaccheria shutters.",
       "aim": {
-        "description": "Crouch, align to left of \"V\" and gutter, uncrouch",
+        "description": "Aim crouched at the roof gutter just left of the V in VIGNA, then stand up.",
         "pitch": -55.32,
         "yaw": 56.48
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/arch-from-alt-mid (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-t-smoke-boiler-from-alt-mid",
@@ -418,12 +433,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand against the pink wall, centred under the barred window between the shutter and the gate.",
       "aim": {
-        "description": "Aim between windows",
+        "description": "Aim between the two small windows on the orange wall inside the archway.",
         "pitch": -19.71,
         "yaw": 41.7
       },
-      "notes": "Position: Stand at middle of window.\nBounces before landing.\nForgiving: small aim errors still work.\nSource: csnades.gg/inferno/smokes/boiler-from-alt-mid (Dec 2026)."
+      "notes": "Position: Stand at middle of window.\nBounces before landing.\nForgiving: small aim errors still work."
     },
     {
       "id": "in-ct-smoke-top-mid-from-ct-spawn",
@@ -444,12 +460,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand at the yellow building's outer edge, beside the folding chair and orange flowers overlooking the drop.",
       "aim": {
-        "description": "Aim 1/3rd of the way of round support",
+        "description": "Aim where the curved wooden support meets the roof edge, about one-third along the eaves from the chapel end.",
         "pitch": -25.74,
         "yaw": -125.36
       },
-      "notes": "Position: Stand at edge of building.\nSource: csnades.gg/inferno/smokes/top-mid-from-ct-spawn (Dec 2026)."
+      "notes": "Position: Stand at edge of building."
     },
     {
       "id": "in-t-smoke-hay-from-apts-a",
@@ -470,12 +487,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Press against the blue door, between its middle and the handle side.",
       "aim": {
-        "description": "Align to line and door frame",
+        "description": "Aim at the right edge of the far doorway frame, just below the wall lamp.",
         "pitch": -3.22,
         "yaw": -16.67
       },
-      "notes": "Position: Stand at middle-right of door.\nBounces before landing.\nSource: csnades.gg/inferno/smokes/hay-from-apts-a (Dec 2026)."
+      "notes": "Position: Stand at middle-right of door.\nBounces before landing."
     },
     {
       "id": "in-ct-smoke-stairs-from-ct-spawn",
@@ -496,12 +514,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the stained-glass recess between the flower pots and folding chairs, against the stone rib nearest the chairs.",
       "aim": {
-        "description": "Aim at bar under wood",
+        "description": "Aim at the railing bar below the wooden balcony door on the pink building, left of centre.",
         "pitch": -38.58,
         "yaw": -158.16
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/stairs-from-ct-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-t-smoke-library-from-alt-mid",
@@ -522,12 +541,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the wall corner by the blue arrow sign pole, left of the Tabaccheria shutters.",
       "aim": {
-        "description": "Aim at top right of door frame",
+        "description": "Aim at the top right of the balcony door frame, just left of the flower pot.",
         "pitch": -48.68,
         "yaw": 40.79
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/library-from-alt-mid (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-both-smoke-front-graveyard-from-arch",
@@ -548,12 +568,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "both",
+      "positionHint": "Press into the left edge of the wooden double door's stone frame, as you face the door.",
       "aim": {
-        "description": "Aim at dot on wall",
+        "description": "Aim just below the left flower pot, left of the Vino Auty emblem.",
         "pitch": -3.77,
         "yaw": -54.13
       },
-      "notes": "Position: Stand at left of door frame.\nSource: csnades.gg/inferno/smokes/front-graveyard-from-arch (Dec 2026)."
+      "notes": "Position: Stand at left of door frame."
     },
     {
       "id": "in-t-smoke-arch-from-t-spawn",
@@ -574,12 +595,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Start behind the pole of the blue pedestrian sign, on the wall between the archway and the grey shutter.",
       "aim": {
-        "description": "Aim at dot in antenna",
+        "description": "Aim at the dot on the antenna just right of the tall yellow building's roof.",
         "pitch": -28.17,
         "yaw": 4.35
       },
-      "notes": "Position: Stand at sign.\nThrow: Run + Jump + Left click throw (Release quickly).\nSource: csnades.gg/inferno/smokes/arch-from-t-spawn (Dec 2026)."
+      "notes": "Position: Stand at sign.\nThrow: Run + Jump + Left click throw (Release quickly)."
     },
     {
       "id": "in-t-smoke-pit-from-alt-mid",
@@ -600,12 +622,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the corner of the red flower bed, against the tall stone wall on your right.",
       "aim": {
-        "description": "Aim 45\u00b0 to top right of \"A\"",
+        "description": "Aim up and right at 45 degrees from the last A in VIGNA, just above it.",
         "pitch": -22.1,
         "yaw": 3.94
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/pit-from-alt-mid (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-t-smoke-ct-boost-from-banana",
@@ -626,12 +649,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand against the wall just left of the olive-green metal panel, right of the red double door.",
       "aim": {
-        "description": "Aim slightly above inner corner",
+        "description": "Aim at the bell tower's left edge, just above the inner corner beneath the overhanging roof.",
         "pitch": -28.93,
         "yaw": 62.15
       },
-      "notes": "Position: Stand to left of panel.\nSource: csnades.gg/inferno/smokes/ct-boost-from-banana (Dec 2026)."
+      "notes": "Position: Stand to left of panel."
     },
     {
       "id": "in-ct-smoke-half-wall-from-church",
@@ -652,12 +676,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Jump onto the folding chair nearest the exit, in the pair between the two stone columns.",
       "aim": {
-        "description": "Aim left of middle of line in window",
+        "description": "Aim left of center on the lowest blue strip of the arched window immediately left of the chandelier.",
         "pitch": -42.84,
         "yaw": -120.27
       },
-      "notes": "Position: Stand on left chair.\nSource: csnades.gg/inferno/smokes/half-wall-from-church (Dec 2026)."
+      "notes": "Position: Stand on left chair."
     },
     {
       "id": "in-t-smoke-ct-from-banana-c",
@@ -678,12 +703,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the corner right of the red double door, by the two cream mailboxes on the wall.",
       "aim": {
-        "description": "Align to bottom of arrow and \"B\"",
+        "description": "Aim between the B and its arrow, level with the bottom of the arrow.",
         "pitch": 2.26,
         "yaw": 67.62
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/ct-from-banana-c (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-ct-smoke-b-entrace-from-coffins",
@@ -704,12 +730,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the corner between the rough stone wall and the church wall, right of the arched door.",
       "aim": {
-        "description": "Aim at middle of tip of building",
+        "description": "Aim at the middle of the top of the small stone turret on the round tower.",
         "pitch": -71.15,
         "yaw": -93.38
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/b-entrace-from-coffins (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-t-smoke-library-from-t-spawn",
@@ -730,12 +757,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Start in the corner at the archway pillar, beside the flower barrel by the wooden door.",
       "aim": {
-        "description": "Release at bottom of window; Aim at tip of flower pot",
+        "description": "Aim at the outer tip of the flower pot protruding from the left edge of the white building beside the pharmacy.",
         "pitch": -35.1,
         "yaw": 9.93
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/library-from-t-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-t-smoke-boiler-from-t-spawn",
@@ -756,12 +784,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the corner between the grey roller shutter and the orange house, by the white drainpipe.",
       "aim": {
-        "description": "Aim at bottom of antenna; Release at bottom of border",
+        "description": "Aim at the bottom of the antenna, right on the yellow building's roof edge.",
         "pitch": -22.8,
         "yaw": -9.43
       },
-      "notes": "Position: Stand in corner.\nWalk forward, then jump-throw.\nSource: csnades.gg/inferno/smokes/boiler-from-t-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner.\nWalk forward, then jump-throw."
     },
     {
       "id": "in-ct-smoke-half-wall-from-coffins",
@@ -782,12 +811,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Get behind the stacked sacks with the blue tarp, beside the green Coffin graffiti board.",
       "aim": {
-        "description": "Align to tip of antenna and bottom of lamp. Requires full-screen crosshair",
+        "description": "Aim straight above the leftmost distant roof antenna tip, level with the bottom of the hanging lamp.",
         "pitch": -57.18,
         "yaw": -95.96
       },
-      "notes": "Position: Stand behind coffins.\nSource: csnades.gg/inferno/smokes/half-wall-from-coffins (Dec 2026)."
+      "notes": "Position: Stand behind coffins."
     },
     {
       "id": "in-t-smoke-coffins-from-banana",
@@ -808,12 +838,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Get into the corner right of the red double door, beside the cream mailbox.",
       "aim": {
-        "description": "Align to dot and top of wall",
+        "description": "Aim at the top of the far wall under the scaffolding, just right of the blue ladder.",
         "pitch": -18.38,
         "yaw": 85.92
       },
-      "notes": "Position: Stand in corner.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/smokes/coffins-from-banana (Dec 2026)."
+      "notes": "Position: Stand in corner.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "in-t-smoke-pit-from-alt-mid-2",
@@ -834,12 +865,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Press against the right edge of the half-open garage shutter on the pink building.",
       "aim": {
-        "description": "Aim between metal lines",
+        "description": "Aim at the roof gutter between its two thin metal brackets, right of the big antenna.",
         "pitch": -60.74,
         "yaw": -5.92
       },
-      "notes": "Position: Stand to right of door.\nSource: csnades.gg/inferno/smokes/pit-from-alt-mid-2 (Dec 2026)."
+      "notes": "Position: Stand to right of door."
     },
     {
       "id": "in-t-smoke-ct-boost-from-logs",
@@ -860,12 +892,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Enter the truck doorway beside the banana poster and wedge into the corner by the big barrel and hand cart.",
       "aim": {
-        "description": "Align carefully to left tip and arch",
+        "description": "Aim at the underside of the arch, directly above the left corner of the bell tower's roof.",
         "pitch": -33.21,
         "yaw": 59.1
       },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/smokes/ct-boost-from-logs (Dec 2026)."
+      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "in-t-smoke-deep-ct-from-car",
@@ -886,12 +919,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the corner between the grey stone wall and the barrels, below the barred window.",
       "aim": {
-        "description": "Aim to left side of \"O\"",
+        "description": "Aim at the left side of the O in ORIGINAL, at the painted advert's left edge.",
         "pitch": -12.46,
         "yaw": 46.78
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/deep-ct-from-car (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-t-smoke-arches-from-under-light-room",
@@ -912,12 +946,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Climb the red stairs and stand just off the ledge edge against the stone wall, beside the wooden crate.",
       "aim": {
-        "description": "Aim between second antenna tip and roof",
+        "description": "Aim in the sky between the second antenna's tip and the grey roof gutter just below it.",
         "pitch": -62.69,
         "yaw": 60.31
       },
-      "notes": "Position: Stand off the edge at wall.\nSource: csnades.gg/inferno/smokes/arches-from-under-light-room (Dec 2026)."
+      "notes": "Position: Stand off the edge at wall."
     },
     {
       "id": "in-t-smoke-mid-arches-from-mid",
@@ -938,12 +973,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "both",
+      "positionHint": "Get into the corner between the white stone pillar and the plywood board beside the arcade.",
       "aim": {
-        "description": "Aim to pipe and tip sticking out of building",
+        "description": "Aim on the brown drainpipe where the thin wire crosses it, right of the upper flower box.",
         "pitch": -62.09,
         "yaw": 21.3
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/mid-arches-from-mid (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-t-smoke-arch-from-bottom-mid",
@@ -964,12 +1000,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the corner where the low stone wall meets the building, beside the pale blue door.",
       "aim": {
-        "description": "Aim at gutter between wire and notch",
+        "description": "Aim at the grey gutter below the lantern, between the overhead wire and the notch below it.",
         "pitch": -59.16,
         "yaw": 20.5
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/arch-from-bottom-mid (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-t-smoke-library-from-bottom-mid",
@@ -990,12 +1027,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the corner where the low stone wall meets the building, beside the pale blue door.",
       "aim": {
-        "description": "Aim at gray box on antenna",
+        "description": "Aim at the small grey box on the TV antenna above the far building.",
         "pitch": -32.96,
         "yaw": 18.02
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/library-from-bottom-mid (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-t-smoke-hay-from-alt-mid-3",
@@ -1016,12 +1054,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Crouch at the outer edge of the grey plaster wall by the flower bed opposite Zappari, lined up with the small metal wall box.",
       "aim": {
-        "description": "Aim at tip of flower pot",
+        "description": "Aim at the tip of the small flower pot right of the Casa Dolce Vigna balcony door.",
         "pitch": -17.22,
         "yaw": 2.85
       },
-      "notes": "Position: Crouch at edge of wall, aligned to metal box.\nSource: csnades.gg/inferno/smokes/hay-from-alt-mid-3 (Dec 2026)."
+      "notes": "Position: Crouch at edge of wall, aligned to metal box."
     },
     {
       "id": "in-t-smoke-moto-from-alt-mid-b",
@@ -1042,12 +1081,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Crouch at the outer edge of the grey plaster wall opposite Zappari, lined up with the small metal wall box, then stand up.",
       "aim": {
-        "description": "Align to tip of building and notch",
+        "description": "Aim in the sky just above the far tip of the pink building's roof.",
         "pitch": -28.73,
         "yaw": 24.65
       },
-      "notes": "Position: Crouch at edge of wall, aligned to metal box, uncrouch.\nSource: csnades.gg/inferno/smokes/moto-from-alt-mid-b (Dec 2026)."
+      "notes": "Position: Crouch at edge of wall, aligned to metal box, uncrouch."
     },
     {
       "id": "in-t-smoke-arches-from-alt-mid-b",
@@ -1068,12 +1108,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand at the outer edge of the grey plaster wall, beside the flower bed opposite the Zappari shop.",
       "aim": {
-        "description": "Align to bottom of black line and horizontal line",
+        "description": "Aim at the pink building's white trim, under the right shutter of the middle upper window.",
         "pitch": -23.53,
         "yaw": 41.54
       },
-      "notes": "Position: Stand at edge.\nSource: csnades.gg/inferno/smokes/arches-from-alt-mid-b (Dec 2026)."
+      "notes": "Position: Stand at edge."
     },
     {
       "id": "in-t-smoke-pit-from-mid",
@@ -1094,12 +1135,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the corner by the thin drainpipe where the arched railing wall meets the yellow house, beside the black bags.",
       "aim": {
-        "description": "Aim at top-right of white square on wall",
+        "description": "Aim at the top right of the pale square on the far stone wall, just under the tiled roof.",
         "pitch": -9.2,
         "yaw": -19.5
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/smokes/pit-from-mid (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-t-smoke-moto-from-boiler",
@@ -1120,12 +1162,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "both",
+      "positionHint": "Press against the wooden door frame of the stairway entrance, on the side nearest the white mailboxes.",
       "aim": {
-        "description": "Aim at dark spot",
+        "description": "Aim at the arch stones just above right of the Vino Auty crest, near the black disc.",
         "pitch": -16.2,
         "yaw": 25.96
       },
-      "notes": "Position: Stand at doorframe.\nSource: csnades.gg/inferno/smokes/moto-from-boiler (Dec 2026)."
+      "notes": "Position: Stand at doorframe."
     },
     {
       "id": "in-t-smoke-coffins-from-banana-b",
@@ -1146,12 +1189,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the corner right of the red double door, beside the cream mailbox.",
       "aim": {
-        "description": "Aim between the two cracks in wall, then a bit right",
+        "description": "Aim just inside the left edge of the B block, level with the top of the board behind the barrels.",
         "pitch": -1.26,
         "yaw": 82.27
       },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/smokes/coffins-from-banana-b (Dec 2026)."
+      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "in-ct-smoke-bottom-mid-from-ct-spawn-1",
@@ -1172,12 +1216,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Spawn 1: the round-start spot facing the pink chapel, its door just right of straight ahead.",
       "aim": {
-        "description": "Aim where beam meets roof",
+        "description": "Aim where the wooden roof beam meets the roof edge of the stone wine building.",
         "pitch": -31.23,
         "yaw": -141.43
       },
-      "notes": "Position: Spawn #1.\nSource: csnades.gg/inferno/smokes/bottom-mid-from-ct-spawn-1 (Dec 2026)."
+      "notes": "Position: Spawn #1."
     },
     {
       "id": "in-ct-smoke-bottom-mid-from-ct-spawn-2",
@@ -1198,12 +1243,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Spawn 2: the round-start spot facing the pink chapel, with its door almost straight ahead.",
       "aim": {
-        "description": "Aim at tip of roof",
+        "description": "Aim at the small far roof tip poking above the stone wine building's roof edge.",
         "pitch": -29.4,
         "yaw": -140.11
       },
-      "notes": "Position: Spawn #2.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/smokes/bottom-mid-from-ct-spawn-2 (Dec 2026)."
+      "notes": "Position: Spawn #2.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "in-ct-smoke-bottom-mid-from-ct-spawn-3",
@@ -1224,12 +1270,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Spawn 3: the round-start spot where the pink chapel door is ahead to the left and the green truck shows.",
       "aim": {
-        "description": "Aim between tree and tip of roof",
+        "description": "Aim in the sky between the small far treetop and the tip of the far beige roof.",
         "pitch": -29.36,
         "yaw": -137.64
       },
-      "notes": "Position: Spawn #3.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/smokes/bottom-mid-from-ct-spawn-3 (Dec 2026)."
+      "notes": "Position: Spawn #3.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "in-ct-smoke-bottom-mid-from-ct-spawn-4",
@@ -1250,12 +1297,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Spawn 4: the round-start spot close in front of the pink chapel, facing its door and two flower boxes.",
       "aim": {
-        "description": "Aim at tip of building",
+        "description": "Aim at the lower tip of the pink chapel roof, where it meets the stone building's roof.",
         "pitch": -27.16,
         "yaw": -140.27
       },
-      "notes": "Position: Spawn #4.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/smokes/bottom-mid-from-ct-spawn-4 (Dec 2026)."
+      "notes": "Position: Spawn #4.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "in-ct-smoke-bottom-mid-from-ct-spawn-5",
@@ -1276,12 +1324,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Spawn 5: the spot nearest the pink chapel, facing the wall just left of its door.",
       "aim": {
-        "description": "Aim at top corner of 2nd plank",
+        "description": "Aim at the top outer corner of the second short rafter above the recessed balcony with the barrels.",
         "pitch": -34.67,
         "yaw": -139.97
       },
-      "notes": "Position: Spawn #5.\nSource: csnades.gg/inferno/smokes/bottom-mid-from-ct-spawn-5 (Dec 2026)."
+      "notes": "Position: Spawn #5."
     },
     {
       "id": "in-ct-smoke-bottom-mid-from-ct-spawn-6",
@@ -1302,12 +1351,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Spawn 6: the spot at the pink chapel's white double door, beside the red flower box.",
       "aim": {
-        "description": "Aim at middle of crack",
+        "description": "Aim at the middle of the crack in the white corner stones left of the narrow window.",
         "pitch": -27.92,
         "yaw": -138.84
       },
-      "notes": "Position: Spawn #6.\nSource: csnades.gg/inferno/smokes/bottom-mid-from-ct-spawn-6 (Dec 2026)."
+      "notes": "Position: Spawn #6."
     },
     {
       "id": "in-ct-flash-top-banana-from-ct",
@@ -1328,12 +1378,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand against the edge of the stone wall with the red B, at its raised stone ledge.",
       "aim": {
-        "description": "Aim between border tips",
+        "description": "Aim just outside the yellow house's corner, halfway between the ends of the two stone trim bands.",
         "pitch": -29.86,
         "yaw": -146.88
       },
-      "notes": "Position: Stand at edge of wall.\nForgiving: small aim errors still work.\nSource: csnades.gg/inferno/flashbangs/top-banana-from-ct (Dec 2026)."
+      "notes": "Position: Stand at edge of wall.\nForgiving: small aim errors still work."
     },
     {
       "id": "in-ct-flash-banana-from-front-sandbags",
@@ -1354,12 +1405,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Get into the corner between the stacked cement bags and the red shop front.",
       "aim": {
-        "description": "Aim at white dot",
+        "description": "Aim at the bottom edge of the highest flat cement bag, left side of the stack.",
         "pitch": -7.88,
         "yaw": 13.83
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/flashbangs/banana-from-front-sandbags (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-ct-flash-b-entrance-from-ct",
@@ -1380,12 +1432,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Get into the back corner of the flower bed under the balcony, beside the small barred ground-level window.",
       "aim": {
-        "description": "Aim where pipe attaches to wall",
+        "description": "Aim where the bent grey drainpipe joins the yellow house wall.",
         "pitch": -27.27,
         "yaw": -172.71
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/flashbangs/b-entrance-from-ct (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-ct-flash-short-from-pit",
@@ -1406,12 +1459,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Get into the corner behind the short stone wall, against the barrels, with the wall on your right.",
       "aim": {
-        "description": "Aim at tip of roof",
+        "description": "Aim at the lower left tip of the gabled roof above the blue van.",
         "pitch": -10.61,
         "yaw": 158.62
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/flashbangs/short-from-pit (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-t-flash-top-mid-from-underpass",
@@ -1432,12 +1486,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Get into the stone trench corner where the side wall meets the low underpass arch.",
       "aim": {
-        "description": "Aim between top of chimney and wall",
+        "description": "Aim in the sky halfway between the top of the small white chimney and the wall on its right.",
         "pitch": -18.22,
         "yaw": -8.62
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/flashbangs/top-mid-from-underpass (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-t-flash-balcony-from-apts",
@@ -1458,12 +1513,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand against the middle wooden post with the exit sign, keeping the post on your right.",
       "aim": {
-        "description": "Crouch, aim at left window",
+        "description": "Aim crouched at the left window of the small white chimney above the tiled roof.",
         "pitch": -24.48,
         "yaw": -30.09
       },
-      "notes": "Position: Stand at wood pillar.\nSource: csnades.gg/inferno/flashbangs/balcony-from-apts (Dec 2026)."
+      "notes": "Position: Stand at wood pillar."
     },
     {
       "id": "in-t-flash-banana-from-t-spawn",
@@ -1484,12 +1540,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand against the edge of the low stone wall on the right side of the stairs.",
       "aim": {
-        "description": "Aim above dirt in arch",
+        "description": "Aim on the upper stone wall, just left of the blue pedestrian sign below the no-entry sign.",
         "pitch": -12.98,
         "yaw": 43.01
       },
-      "notes": "Position: Stand at edge of wall.\nSource: csnades.gg/inferno/flashbangs/banana-from-t-spawn (Dec 2026)."
+      "notes": "Position: Stand at edge of wall."
     },
     {
       "id": "in-t-flash-boiler-from-apts",
@@ -1510,12 +1567,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Press against the white radiator under the small window, in the middle of it.",
       "aim": {
-        "description": "Align to left of light and dot",
+        "description": "Aim just left of straight below the round wall light, level with the underside of the lower stairwell beam.",
         "pitch": 5.08,
         "yaw": 116.85
       },
-      "notes": "Position: Stand at radiator.\nBounces before landing.\nSource: csnades.gg/inferno/flashbangs/boiler-from-apts (Dec 2026)."
+      "notes": "Position: Stand at radiator.\nBounces before landing."
     },
     {
       "id": "in-t-flash-arches-from-safe-plant",
@@ -1536,12 +1594,13 @@
       "stance": "crouch",
       "movement": "still",
       "click": "left",
+      "positionHint": "Tuck into the porch corner between the pale crate and the big wooden double door, then crouch.",
       "aim": {
-        "description": "Crouch, aim at top left of building",
+        "description": "Aim just above the left slope of the small white chimney roof, through the far arch above the red wall.",
         "pitch": -20.88,
         "yaw": 69.01
       },
-      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work.\nSource: csnades.gg/inferno/flashbangs/arches-from-safe-plant (Dec 2026)."
+      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work."
     },
     {
       "id": "in-t-molotov-1st-oranges-from-car",
@@ -1562,12 +1621,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Get into the corner between the barrels and the leaning wooden board.",
       "aim": {
-        "description": "Aim at top of second tile",
+        "description": "Aim at the top of the second roof tile right of the wall corner, above the orange wall.",
         "pitch": -41.11,
         "yaw": 90.0
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/molotovs/1st-oranges-from-car (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-t-molotov-new-box-from-car",
@@ -1588,12 +1648,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the corner between the barrels and the leaning wooden board, facing the board.",
       "aim": {
-        "description": "Align to bottom of spot and bottom of line",
+        "description": "Aim at the bottom of the dark grain line on the leaning wooden board, below and left of the large knot.",
         "pitch": -10.59,
         "yaw": 123.03
       },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/molotovs/new-box-from-car (Dec 2026)."
+      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "in-ct-molotov-new-box-from-ct",
@@ -1614,12 +1675,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Start in the flower bed under the balcony, in the corner where the grey wall meets the yellow house.",
       "aim": {
-        "description": "Aim to left of edge/tip",
+        "description": "Aim in the sky just right of the yellow house's edge, level with the distant statue.",
         "pitch": -17.53,
         "yaw": -179.07
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/molotovs/new-box-from-ct (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-both-molotov-mini-pit-from-short",
@@ -1640,12 +1702,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get on the larger flower pot against the orange wall beside the sealed door.",
       "aim": {
-        "description": "Aim above wood near edge of wall",
+        "description": "Aim just above the right end of the wooden board, slightly left of the wall corner.",
         "pitch": 7.87,
         "yaw": 55.34
       },
-      "notes": "Position: Stand on flower pot.\nBounces before landing.\nSource: csnades.gg/inferno/molotovs/mini-pit-from-short (Dec 2026)."
+      "notes": "Position: Stand on flower pot.\nBounces before landing."
     },
     {
       "id": "in-ct-molotov-car-from-oranges",
@@ -1666,12 +1729,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Climb onto the wooden scaffold planks and stand on the front corner beside the blue-topped plywood.",
       "aim": {
-        "description": "Aim at ring on metal bar",
+        "description": "Aim at the ring on the thin scaffold pole in front of the red house.",
         "pitch": -15.17,
         "yaw": -136.26
       },
-      "notes": "Position: Stand on corner.\nSource: csnades.gg/inferno/molotovs/car-from-oranges (Dec 2026)."
+      "notes": "Position: Stand on corner."
     },
     {
       "id": "in-ct-molotov-banana-from-top-banana",
@@ -1692,12 +1756,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Start at the tip of the shadow on the paving, near the round manhole cover by the orange building.",
       "aim": {
-        "description": "Aim at right of flower pot",
+        "description": "Aim just above and right of the far flower pot, where the grey wall starts beneath the string lights.",
         "pitch": -5.24,
         "yaw": -144.06
       },
-      "notes": "Position: Stand roughly at tip of shadow.\nSource: csnades.gg/inferno/molotovs/banana-from-top-banana (Dec 2026)."
+      "notes": "Position: Stand roughly at tip of shadow."
     },
     {
       "id": "in-t-molotov-quad-from-top-mid",
@@ -1718,12 +1783,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Stand facing the middle of the brown roller garage door, close up against it.",
       "aim": {
-        "description": "Aim at roof support",
+        "description": "Aim at the right end of the tiled roof edge on the stone wall, beside the white wall.",
         "pitch": -19.88,
         "yaw": -44.79
       },
-      "notes": "Position: Stand at middle of garage door.\nThrow: Run + Left click throw, release after a step.\nBounces before landing.\nSource: csnades.gg/inferno/molotovs/quad-from-top-mid (Dec 2026)."
+      "notes": "Position: Stand at middle of garage door.\nThrow: Run + Left click throw, release after a step.\nBounces before landing."
     },
     {
       "id": "in-t-molotov-car-from-bottom-banana",
@@ -1744,12 +1810,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Start against the orange wall just left of the white double door numbered 41.",
       "aim": {
-        "description": "Align with black window and wood",
+        "description": "Aim just left of the orange wall's edge, at the dark opening among the string lights.",
         "pitch": -15.71,
         "yaw": 87.57
       },
-      "notes": "Position: Stand next to door.\nThrow: Run + Left click throw, release at light.\nBounces before landing.\nSource: csnades.gg/inferno/molotovs/car-from-bottom-banana (Dec 2026)."
+      "notes": "Position: Stand next to door.\nThrow: Run + Left click throw, release at light.\nBounces before landing."
     },
     {
       "id": "in-t-molotov-second-oranges-from-car",
@@ -1770,12 +1837,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Get into the corner between the barrels and the leaning wooden board.",
       "aim": {
-        "description": "Aim between roof tiles",
+        "description": "Aim between the roof tiles just above the gutter, in the first gap right of the orange cone.",
         "pitch": -39.31,
         "yaw": 115.42
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/molotovs/second-oranges-from-car (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-ct-molotov-pit-from-arch-side",
@@ -1796,12 +1864,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Start against the protruding stone block between the wooden double door and the flower bed.",
       "aim": {
-        "description": "Align to second brick and tip of building",
+        "description": "Aim just below and right of the yellow roof tip, in the gap beside the Vino Auty wall.",
         "pitch": -13.46,
         "yaw": -63.49
       },
-      "notes": "Position: Stand at brick, between door and edge.\nSource: csnades.gg/inferno/molotovs/pit-from-arch-side (Dec 2026)."
+      "notes": "Position: Stand at brick, between door and edge."
     },
     {
       "id": "in-t-molotov-coffins-from-half-wall-b",
@@ -1822,12 +1891,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Press into the corner of the red wood-panelled wall of the Il Monaco Ubria wine shop, beside the flower box.",
       "aim": {
-        "description": "Aim at tip of \"A\"",
+        "description": "Aim at the lower-left tip of the A in MACCHERONI, just past the leaning wooden board's right edge.",
         "pitch": 0.79,
         "yaw": 84.97
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/molotovs/coffins-from-half-wall-b (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-t-molotov-oranges-from-car",
@@ -1848,12 +1918,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Get into the corner by the red hand truck, between the barrels and the leaning wooden board.",
       "aim": {
-        "description": "Aim at bottom right corner of pipe",
+        "description": "Aim at the bottom right corner of the thin grey pipe on the pink house.",
         "pitch": -37.57,
         "yaw": 136.3
       },
-      "notes": "Position: Stand in corner of chair.\nSource: csnades.gg/inferno/molotovs/oranges-from-car (Dec 2026)."
+      "notes": "Position: Stand in corner of chair."
     },
     {
       "id": "in-t-molotov-pit-from-short",
@@ -1874,12 +1945,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Start back by the yellow wall, lined up with the right corner of the arched stone building.",
       "aim": {
-        "description": "Aim at rock",
+        "description": "Aim at the rock on the ground just right of the stone corner, where paving meets dirt.",
         "pitch": 12.51,
         "yaw": -23.25
       },
-      "notes": "Position: Align to corner.\nSource: csnades.gg/inferno/molotovs/pit-from-short (Dec 2026)."
+      "notes": "Position: Align to corner."
     },
     {
       "id": "in-t-molotov-dark-from-banana",
@@ -1900,12 +1972,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the corner where the red wine shop's wooden wall meets the grey stone wall, right of the flower box.",
       "aim": {
-        "description": "Crouch, align dark dot and edge of plank",
+        "description": "Aim crouched at the left edge of the leaning wooden board, above the barrels, below the drain pipe.",
         "pitch": 2.63,
         "yaw": 99.02
       },
-      "notes": "Position: Stand in corner.\nCrouch-jump while throwing.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/inferno/molotovs/dark-from-banana (Dec 2026)."
+      "notes": "Position: Stand in corner.\nCrouch-jump while throwing.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "in-t-molotov-dark-from-sandbags",
@@ -1926,12 +1999,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the corner between the sandbag stack and the red pillar beside the half-open metal shutter.",
       "aim": {
-        "description": "Aim bottom left part of \"H\"",
+        "description": "Aim at the bottom left of the \"H\" in MACCHERONI on the orange pasta sign.",
         "pitch": 4.23,
         "yaw": 115.14
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/molotovs/dark-from-sandbags (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-ct-he-banana-from-b-entrance",
@@ -1952,12 +2026,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "both",
+      "positionHint": "Start pressed against the right edge of the door frame, as you face the yellow building's double door.",
       "aim": {
-        "description": "Aim at tip of railing",
+        "description": "Aim at the left tip of the balcony railing, between the red building and the yellow one.",
         "pitch": -22.76,
         "yaw": -125.49
       },
-      "notes": "Position: Stand at right of door frame.\nSource: csnades.gg/inferno/hegrenades/banana-from-b-entrance (Dec 2026)."
+      "notes": "Position: Stand at right of door frame."
     },
     {
       "id": "in-ct-he-new-box-from-ct",
@@ -1978,12 +2053,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Start in the flower bed under the balcony, in the corner where the grey wall meets the yellow house.",
       "aim": {
-        "description": "Aim right of tip of border",
+        "description": "Aim in the sky just right of the yellow house's edge, level with the distant statue.",
         "pitch": -16.67,
         "yaw": -179.15
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/hegrenades/new-box-from-ct (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-ct-he-b-default-from-outside-church",
@@ -2004,12 +2080,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Stand against the bricked-up church arch, at its left inner edge, just left of the signpost and planter.",
       "aim": {
-        "description": "Aim in middle of bottom border",
+        "description": "Aim midway along the bottom trim of the yellow house's exposed grey base, just left of the red B wall.",
         "pitch": 4.31,
         "yaw": -139.82
       },
-      "notes": "Position: Stand roughly here.\nBounces before landing.\nSource: csnades.gg/inferno/hegrenades/b-default-from-outside-church (Dec 2026)."
+      "notes": "Position: Stand roughly here.\nBounces before landing."
     },
     {
       "id": "in-ct-he-car-from-dark",
@@ -2030,12 +2107,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Start at the red wheelbarrow, pressed against the stacked cement bags beside the wooden boards.",
       "aim": {
-        "description": "Aim at intersection of lines",
+        "description": "Aim at the mortar seam just above the orange dashes, immediately left of the scaffold upright below the green shutter.",
         "pitch": -13.32,
         "yaw": -76.3
       },
-      "notes": "Position: Stand at wheelbarrow.\nSource: csnades.gg/inferno/hegrenades/car-from-dark (Dec 2026)."
+      "notes": "Position: Stand at wheelbarrow."
     },
     {
       "id": "in-ct-he-ramp-from-mid",
@@ -2056,12 +2134,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Get into the right corner of the bricked-up stone arch with the small narrow window.",
       "aim": {
-        "description": "Aim at top left corner of window in boiler",
+        "description": "Aim at the upper-left corner of the barred Boiler window, where it lines up with the yellow house's door jamb.",
         "pitch": -7.52,
         "yaw": 167.86
       },
-      "notes": "Position: Stand in corner.\nThrow: Go to corner of next pillar, Run + Left click throw.\nSource: csnades.gg/inferno/hegrenades/ramp-from-mid (Dec 2026)."
+      "notes": "Position: Stand in corner.\nThrow: Go to corner of next pillar, Run + Left click throw."
     },
     {
       "id": "in-t-he-first-orange-from-car",
@@ -2082,12 +2161,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Get into the corner by the leaning wooden board, on the painted wall side, board on your left.",
       "aim": {
-        "description": "Aim at dirt on lamp",
+        "description": "Aim at the dirt mark on the upper right of the left wall lamp's round shade.",
         "pitch": -41.58,
         "yaw": 90.46
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/inferno/hegrenades/first-orange-from-car (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "in-t-he-mini-pit-from-short",
@@ -2108,12 +2188,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand on the larger of the two clay flower pots beside door 19.",
       "aim": {
-        "description": "Aim stone/floor under middle of first wood",
+        "description": "Aim at the foot of the stone wall beneath the low wooden rail, between its two posts nearest the steps.",
         "pitch": 12.53,
         "yaw": 55.72
       },
-      "notes": "Position: Stand on flower pot.\nWalk forward, then jump-throw.\nSource: csnades.gg/inferno/hegrenades/mini-pit-from-short (Dec 2026)."
+      "notes": "Position: Stand on flower pot.\nWalk forward, then jump-throw."
     }
   ]
 }

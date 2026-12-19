@@ -4,6 +4,7 @@ import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -79,18 +80,17 @@ class LineupInstructionsTest {
         assertFalse("Source:" in step.detail.orEmpty())
     }
 
-    @Test fun `bundled legacy position cues appear in every reader`() {
+    @Test fun `every bundled lineup shows its landmark instructions in every reader`() {
         val maps = File(System.getProperty("dataDir"), "maps").listFiles()!!.filter { it.extension == "json" }
         var checked = 0
-        for (file in maps) for (l in MapParser.parse(file.readText()).lineups) {
-            val legacy = l.notes.orEmpty().lines().firstOrNull { it.startsWith("Position:") } ?: continue
-            if (!l.positionHint.isNullOrBlank()) continue
-            val expected = legacy.substringAfter(':').trim()
+        for (file in maps) for (l in MapParser.parse(file.readText()).lineups.filter { !it.placeholder }) {
+            val expected = assertNotNull(l.positionHint, l.id)
+            assertTrue(l.aim!!.description.startsWith("Aim"), l.id)
             assertEquals(expected, LineupSteps.of(l)[0].detail, l.id)
             assertEquals(listOf(expected), LineupCards.location(l).lines, l.id)
             assertEquals(expected, QuickPicks.cues(l)[0].detail, l.id)
             checked++
         }
-        assertTrue(checked > 500, "Expected the imported catalogue to exercise legacy cues")
+        assertTrue(checked > 500, "Expected the whole bundled catalogue to have instructions")
     }
 }

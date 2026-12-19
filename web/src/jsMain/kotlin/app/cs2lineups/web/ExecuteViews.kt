@@ -147,7 +147,7 @@ object ExecuteViews {
         }
         when (s.kind) {
             ExecStep.Kind.POSITION -> p.add("p", "muted", "From ${l.fromName} to ${l.targetName}")
-            ExecStep.Kind.AIM -> l.image?.let { Views.screenshot(p, it) }
+            ExecStep.Kind.AIM -> l.image?.let { Views.screenshot(p, it) } ?: Views.screenshotPlaceholder(p)
             ExecStep.Kind.THROW -> s.at?.let { p.add("small", text = "At +${it.toInt()} s in team mode") }
         }
     }

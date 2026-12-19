@@ -28,12 +28,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Get on top of the domed trash can and press into the tan wall corner behind it.",
       "aim": {
-        "description": "Aim at tip of antenna",
+        "description": "Aim just below the lower prong on the right antenna, slightly in from its tip.",
         "pitch": -33.43,
         "yaw": -160.99
       },
-      "notes": "Position: Stand in corner on garbage.\nSource: csnades.gg/mirage/smokes/top-mid-from-t-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner on garbage."
     },
     {
       "id": "mi-t-smoke-catwalk-from-top-mid",
@@ -54,12 +55,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Tuck into the corner between the barrel cart and the cardboard boxes beside its open metal end.",
       "aim": {
-        "description": "Aim at bottom tip of antenna",
+        "description": "Aim at the lower end of the small diagonal antenna just above the barrel cart's top rail.",
         "pitch": -23.79,
         "yaw": 160.85
       },
-      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/smokes/catwalk-from-top-mid (Dec 2026)."
+      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work."
     },
     {
       "id": "mi-t-smoke-market-window-from-back-alley",
@@ -80,12 +82,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Press into the corner where the gray wall with paper notices meets the pale pillar of the lit archway.",
       "aim": {
-        "description": "Aim at corner of bottom border",
+        "description": "Aim where the two sides of the tan tower's roof trim meet below the highest stone point.",
         "pitch": -50.28,
         "yaw": -146.49
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/market-window-from-back-alley (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-smoke-ticket-booth-from-a-ramp",
@@ -106,12 +109,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Press against the center of the small wooden door, lined up with the middle of its metal grille.",
       "aim": {
-        "description": "Aim at bottom corner of border",
+        "description": "Aim at the lower left corner of the stone trim above the plastered recess beside the red A.",
         "pitch": -13.9,
         "yaw": -142.19
       },
-      "notes": "Position: Stand aligned to middle of door.\nSource: csnades.gg/mirage/smokes/ticket-booth-from-a-ramp (Dec 2026)."
+      "notes": "Position: Stand aligned to middle of door."
     },
     {
       "id": "mi-t-smoke-jungle-from-tetris",
@@ -132,12 +136,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Tuck into the corner between the low wooden crate at the end of Tetris and the brick wall.",
       "aim": {
-        "description": "Aim at gap",
+        "description": "Aim in the sky gap just under the green awning's support rod and immediately left of the stone edge.",
         "pitch": -70.38,
         "yaw": -179.0
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/jungle-from-tetris (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-smoke-market-door-from-back-alley",
@@ -158,12 +163,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand beside the trash bags at the base of the leaning boards by the wall with the red A.",
       "aim": {
-        "description": "Align to top and edge of window",
+        "description": "Aim just above and right of the nearest arched window under the awning, at the edge of its stone frame.",
         "pitch": -11.54,
         "yaw": -161.97
       },
-      "notes": "Position: Stand next to garbage.\nSource: csnades.gg/mirage/smokes/market-door-from-back-alley (Dec 2026)."
+      "notes": "Position: Stand next to garbage."
     },
     {
       "id": "mi-ct-smoke-palace-from-ct-spawn",
@@ -184,12 +190,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Tuck into the corner beside the vehicle arch where its brick pier meets the plain high brick wall.",
       "aim": {
-        "description": "Aim at top left of inner window",
+        "description": "Aim at the upper left of the recessed window above the blue building's ledge.",
         "pitch": -28.19,
         "yaw": -10.93
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/palace-from-ct-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-smoke-left-arch-from-back-alley",
@@ -210,12 +217,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Crouch directly in front of the upright wooden post at the end of the railing beside the red B arrow.",
       "aim": {
-        "description": "Crouch and aim at left tip of lamp",
+        "description": "Aim at the left tip of the lantern's cap beside the barred doorway.",
         "pitch": -34.36,
         "yaw": 140.79
       },
-      "notes": "Position: Stand in front of wood.\nCrouch-jump while throwing.\nBounces before landing.\nSource: csnades.gg/mirage/smokes/left-arch-from-back-alley (Dec 2026)."
+      "notes": "Position: Stand in front of wood.\nCrouch-jump while throwing.\nBounces before landing."
     },
     {
       "id": "mi-ct-smoke-palace-from-outside-market",
@@ -236,12 +244,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Tuck into the corner outside Market where the water poster wall meets the white brick wall with electrical conduit.",
       "aim": {
-        "description": "Aim next to tip of plank",
+        "description": "Aim at the pale trim just above the tip of the diagonal scaffold brace, below the paired grilles.",
         "pitch": -23.47,
         "yaw": -38.54
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/palace-from-outside-market (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-smoke-right-arch-from-back-alley",
@@ -262,12 +271,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand against the chipped red wall at the right edge of the narrow shuttered window as you approach it.",
       "aim": {
-        "description": "Aim between edge and stick",
+        "description": "Aim between the projecting roof corner and the tip of the lower rod sticking out from the red building.",
         "pitch": -72.6,
         "yaw": -171.37
       },
-      "notes": "Position: Stand at right side of window.\nSource: csnades.gg/mirage/smokes/right-arch-from-back-alley (Dec 2026)."
+      "notes": "Position: Stand at right side of window."
     },
     {
       "id": "mi-t-smoke-ticket-booth-from-t-spawn-fence",
@@ -288,12 +298,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand against the end post of the iron fence beside the tiled walkway toward the arched doorway.",
       "aim": {
-        "description": "Aim at edge of invisible triangle",
+        "description": "Aim just left of the slanted upper corner of the flower ledge, level with its top edge.",
         "pitch": -27.0,
         "yaw": -144.54
       },
-      "notes": "Position: Stand at grill.\nSource: csnades.gg/mirage/smokes/ticket-booth-from-t-spawn-fence (Dec 2026)."
+      "notes": "Position: Stand at grill."
     },
     {
       "id": "mi-t-smoke-jungle-and-connector-from-t-roof-a",
@@ -314,12 +325,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Press against the center of the narrow stone pillar between the two recessed windows on the raised walkway.",
       "aim": {
-        "description": "Aim 1/4 down from trapezoid, left of it",
+        "description": "Aim just left of the trapezoid cap above the rounded brick pillar, a quarter of the way down from its top.",
         "pitch": -28.11,
         "yaw": -173.48
       },
-      "notes": "Position: Stand at pillar between windows.\nSource: csnades.gg/mirage/smokes/jungle-and-connector-from-t-roof-a (Dec 2026)."
+      "notes": "Position: Stand at pillar between windows."
     },
     {
       "id": "mi-t-smoke-jungle-and-connector-from-t-roof-b",
@@ -340,12 +352,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand between the last two stone pillars beside the covered end of the walkway, lined up with the shadow on the sill.",
       "aim": {
-        "description": "Align to line and 1/3 up pillar",
+        "description": "Aim just above the parapet between the two caps, level with a third of the way up the right cap.",
         "pitch": -26.88,
         "yaw": -174.57
       },
-      "notes": "Position: Stand between last 2 pillars, aligned to shadow.\nSource: csnades.gg/mirage/smokes/jungle-and-connector-from-t-roof-b (Dec 2026)."
+      "notes": "Position: Stand between last 2 pillars, aligned to shadow."
     },
     {
       "id": "mi-t-smoke-bottom-connector-from-apts-ramp",
@@ -366,12 +379,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Press into the tan brick corner over the scattered debris, where the low wall with plants meets the taller wall.",
       "aim": {
-        "description": "Aim at empty spot between carpet decorations",
+        "description": "Aim at the gap between the pale motifs in the lower wide band of the hanging red rug.",
         "pitch": -31.14,
         "yaw": -140.85
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/bottom-connector-from-apts-ramp (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-ct-smoke-catwalk-from-b-short",
@@ -392,12 +406,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Press against the right inner edge of the wooden doorframe beside the arch with the red canopy.",
       "aim": {
-        "description": "Aim at middle of shadow/crack",
+        "description": "Aim halfway down the dark vertical seam near the right end of the top row of blocks.",
         "pitch": -7.49,
         "yaw": -56.92
       },
-      "notes": "Position: Stand at right of door frame.\nSource: csnades.gg/mirage/smokes/catwalk-from-b-short (Dec 2026)."
+      "notes": "Position: Stand at right of door frame."
     },
     {
       "id": "mi-t-smoke-top-of-ticket-booth-from-a-ramp",
@@ -418,12 +433,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Press against the middle of the rounded tan brick corner where the small wooden door wall meets the uphill passage.",
       "aim": {
-        "description": "Aim to left of stick",
+        "description": "Aim just left of the short stick projecting from the pale tower above its narrow slit window.",
         "pitch": -29.22,
         "yaw": -143.68
       },
-      "notes": "Position: Stand at corner.\nSource: csnades.gg/mirage/smokes/top-of-ticket-booth-from-a-ramp (Dec 2026)."
+      "notes": "Position: Stand at corner."
     },
     {
       "id": "mi-t-smoke-stairs-from-a-ramp",
@@ -444,12 +460,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand against the low wall at the upright wooden strip beside the stone steps under the red A.",
       "aim": {
-        "description": "Aim in center of gap/rectangle",
+        "description": "Aim in the middle of the narrow sky gap between the building and the nearest upright scaffold pole.",
         "pitch": -41.64,
         "yaw": -165.24
       },
-      "notes": "Position: Stand in front of edge.\nSource: csnades.gg/mirage/smokes/stairs-from-a-ramp (Dec 2026)."
+      "notes": "Position: Stand in front of edge."
     },
     {
       "id": "mi-t-smoke-mid-window-from-t-spawn-b",
@@ -470,12 +487,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Tuck into the recessed corner by the domed trash can on the tiled landing above the B stairs.",
       "aim": {
-        "description": "Aim at top right of window, a bit to the left",
+        "description": "Aim along the top of the rightmost balcony opening, just left of its upper right corner.",
         "pitch": -30.81,
         "yaw": -165.15
       },
-      "notes": "Position: Stand in corner.\nThrow: Hold D (Right) for 0.5s, Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/mid-window-from-t-spawn-b (Dec 2026)."
+      "notes": "Position: Stand in corner.\nThrow: Hold D (Right) for 0.5s, Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "mi-t-smoke-mid-window-from-t-spawn-a",
@@ -496,12 +514,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Tuck into the recessed corner next to the domed trash can on the tiled landing above the B stairs.",
       "aim": {
-        "description": "Crouch, aim at bottom of door frame",
+        "description": "Aim while crouched at the bottom right of the balcony door frame, where it meets the pale ledge.",
         "pitch": -24.19,
         "yaw": -166.49
       },
-      "notes": "Position: Stand in corner next to trash can.\nThrow: Crouch walk 3/4th down border, Jump + Left click throw.\nCrouch-jump while throwing.\nSource: csnades.gg/mirage/smokes/mid-window-from-t-spawn-a (Dec 2026)."
+      "notes": "Position: Stand in corner next to trash can.\nThrow: Crouch walk 3/4th down border, Jump + Left click throw.\nCrouch-jump while throwing."
     },
     {
       "id": "mi-t-smoke-mid-window-from-underpass",
@@ -522,12 +541,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Tuck into the corner where the exposed brick wall meets the arch support at the bottom of the stairs.",
       "aim": {
-        "description": "Aim at ridge in window",
+        "description": "Aim at the chipped white ridge along the upper edge of the broken window in the red wall.",
         "pitch": -38.3,
         "yaw": -111.7
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/mid-window-from-underpass (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-smoke-jungle-and-connector-from-palace",
@@ -548,12 +568,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Tuck into the inside corner beneath the glowing wall lamp beside the red A arrow.",
       "aim": {
-        "description": "Aim above left of plank",
+        "description": "Aim just above and left of the exposed end of the wooden scaffold plank outside the doorway.",
         "pitch": -11.65,
         "yaw": 79.8
       },
-      "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/mirage/smokes/jungle-and-connector-from-palace (Dec 2026)."
+      "notes": "Position: Stand in corner.\nBounces before landing."
     },
     {
       "id": "mi-ct-smoke-b-apts-from-market-window",
@@ -574,12 +595,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Press against the left edge of the Market window frame, beside the stack of cardboard boxes.",
       "aim": {
-        "description": "Aim at edge of border",
+        "description": "Aim at the right end of the blue building's pale roof trim, just above the air conditioner.",
         "pitch": -21.73,
         "yaw": 71.28
       },
-      "notes": "Position: Stand at edge of doorframe.\nSource: csnades.gg/mirage/smokes/b-apts-from-market-window (Dec 2026)."
+      "notes": "Position: Stand at edge of doorframe."
     },
     {
       "id": "mi-t-smoke-jungle-and-connector-from-underpass",
@@ -600,12 +622,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Tuck into the corner at the foot of the stairs where the sloping plaster wall meets the tunnel arch.",
       "aim": {
-        "description": "Aim at tip of pole tip",
+        "description": "Aim at the rounded tip of the pale pipe beside the loop of black cable.",
         "pitch": -58.95,
         "yaw": -75.99
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/jungle-and-connector-from-underpass (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-smoke-bench-from-back-alley",
@@ -626,12 +649,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Press against the upright wooden post in the railing in front of the three arched windows under the awning.",
       "aim": {
-        "description": "Aim a bit right of tip of building",
+        "description": "Aim just right of the tan tower's vertical edge, level with the underside of the short projecting crossbeam.",
         "pitch": -41.38,
         "yaw": -178.65
       },
-      "notes": "Position: Stand at plank.\nSource: csnades.gg/mirage/smokes/bench-from-back-alley (Dec 2026)."
+      "notes": "Position: Stand at plank."
     },
     {
       "id": "mi-ct-smoke-back-apts-from-b-site",
@@ -652,12 +676,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Stand near the foot of the van ramp, beside the outer brick corner of the green-canopy shelter.",
       "aim": {
-        "description": "Align roughly to pillar and border",
+        "description": "Aim on the brickwork just right of the tall pole, level with the stone trim above the arch.",
         "pitch": -10.29,
         "yaw": -0.82
       },
-      "notes": "Position: Stand roughly here.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/smokes/back-apts-from-b-site (Dec 2026)."
+      "notes": "Position: Stand roughly here.\nForgiving: small aim errors still work."
     },
     {
       "id": "mi-t-smoke-b-short-from-back-alley",
@@ -678,12 +703,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Press into the corner where the gray wall with paper notices meets the pale pillar of the lit archway.",
       "aim": {
-        "description": "Aim at tip of building",
+        "description": "Aim at the far left tip of the tan tower's roofline, just above the wire.",
         "pitch": -45.79,
         "yaw": -134.5
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/b-short-from-back-alley (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-smoke-mid-window-from-t-roof",
@@ -704,12 +730,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand against the slim wooden pole on the narrow walkway beside the wall with the red A arrows.",
       "aim": {
-        "description": "Align to end of wire and bottom of loop",
+        "description": "Aim directly below where the overhead wire meets the wall, level with the bottom of the hanging cable loop.",
         "pitch": -21.3,
         "yaw": 166.89
       },
-      "notes": "Position: Stand at pole.\nSource: csnades.gg/mirage/smokes/mid-window-from-t-roof (Dec 2026)."
+      "notes": "Position: Stand at pole."
     },
     {
       "id": "mi-t-smoke-right-arch-from-outside-t-apts",
@@ -730,12 +757,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Tuck into the corner where the wooden awning post meets the plaster wall beside the chair.",
       "aim": {
-        "description": "Aim between tip and divet, aligned to edge of building",
+        "description": "Aim in the sky between the reed tips and the raised roof corner, just above the green awning.",
         "pitch": -51.5,
         "yaw": -172.09
       },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/right-arch-from-outside-t-apts (Dec 2026)."
+      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "mi-t-smoke-b-site-from-back-alley",
@@ -756,12 +784,13 @@
       "stance": "crouch",
       "movement": "still",
       "click": "left",
+      "positionHint": "Crouch against the chipped red wall, centered beneath the seam between the two shutters of the narrow window.",
       "aim": {
-        "description": "Crouch, aim between 2 supports",
+        "description": "Aim into the sky above the middle of the three low roof supports, just left of the diagonal wires.",
         "pitch": -44.83,
         "yaw": -171.11
       },
-      "notes": "Position: Stand in middle of window.\nSource: csnades.gg/mirage/smokes/b-site-from-back-alley (Dec 2026)."
+      "notes": "Position: Stand in middle of window."
     },
     {
       "id": "mi-ct-smoke-apts-from-ct-spawn",
@@ -782,12 +811,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Tuck into the corner beside the vehicle arch where its brick pier meets the low wall topped by iron fencing.",
       "aim": {
-        "description": "Aim at building between wood and building",
+        "description": "Aim at the low roofline between the dark wall torch and the pale building with satellite dishes.",
         "pitch": -20.42,
         "yaw": 84.51
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/apts-from-ct-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-ct-smoke-apts-from-market",
@@ -808,12 +838,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Tuck into the corner beside the shelf with bottles on top, where it meets the projecting wall with green posters.",
       "aim": {
-        "description": "Aim at tip of shadow",
+        "description": "Aim at the pointed end of the floor shadow, just below the window's right jamb.",
         "pitch": 9.62,
         "yaw": 81.5
       },
-      "notes": "Position: Stand in corner.\nThrow: Run + Jump + Left click throw, release after a step.\nSource: csnades.gg/mirage/smokes/apts-from-market (Dec 2026)."
+      "notes": "Position: Stand in corner.\nThrow: Run + Jump + Left click throw, release after a step."
     },
     {
       "id": "mi-t-smoke-deep-stairs-from-t-spawn",
@@ -834,12 +865,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Start in the tan wall corner beside the domed trash can on the tiled landing.",
       "aim": {
-        "description": "Aim between top of windows",
+        "description": "Aim at the strip of red plaster between the top corners of the two small balcony windows.",
         "pitch": -27.19,
         "yaw": -151.02
       },
-      "notes": "Position: Stand in corner.\nThrow: Walk + Jump + Left click throw, release at rug.\nWalk forward, then jump-throw.\nSource: csnades.gg/mirage/smokes/deep-stairs-from-t-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner.\nThrow: Walk + Jump + Left click throw, release at rug.\nWalk forward, then jump-throw."
     },
     {
       "id": "mi-t-smoke-connector-from-t-spawn",
@@ -860,12 +892,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Tuck into the corner beside the domed trash can, against the projecting tan wall overlooking the B stairs.",
       "aim": {
-        "description": "Align to middle of door and bottom of border",
+        "description": "Aim at the bottom edge of the pale balcony ledge, directly below the center of the wooden door.",
         "pitch": -20.8,
         "yaw": -157.15
       },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/connector-from-t-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "mi-t-smoke-left-arch-from-back-alley-b",
@@ -886,12 +919,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Tuck into the corner beside the trash bags and leaning boards, against the pale wall with the gray conduit.",
       "aim": {
-        "description": "Align to middle of arch/dot and corner of rug",
+        "description": "Aim just off the arched window's outer trim at mid-height, directly above the near upper corner of the red rug.",
         "pitch": -62.09,
         "yaw": -173.26
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/left-arch-from-back-alley-b (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-smoke-stairs-from-a-ramp-b",
@@ -912,12 +946,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Press against the right jamb of the small wooden door with the metal grille as you approach it.",
       "aim": {
-        "description": "Aim at tip of building",
+        "description": "Aim at the upper left tip of the pale building's projecting roof trim, above the cable holder.",
         "pitch": -65.01,
         "yaw": -159.9
       },
-      "notes": "Position: Stand at right of door frame.\nSource: csnades.gg/mirage/smokes/stairs-from-a-ramp-b (Dec 2026)."
+      "notes": "Position: Stand at right of door frame."
     },
     {
       "id": "mi-t-smoke-jungle-from-a-ramp",
@@ -938,12 +973,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Press against the right jamb of the small wooden door with the metal grille as you approach it.",
       "aim": {
-        "description": "Aim at right of rope holder",
+        "description": "Aim at the right edge of the cable holder on the pale building, where the diagonal wire meets it.",
         "pitch": -56.23,
         "yaw": -161.66
       },
-      "notes": "Position: Stand at right of door frame.\nSource: csnades.gg/mirage/smokes/jungle-from-a-ramp (Dec 2026)."
+      "notes": "Position: Stand at right of door frame."
     },
     {
       "id": "mi-t-smoke-ticket-booth-from-a-ramp-b",
@@ -964,12 +1000,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Press against the right jamb of the small wooden door with the metal grille as you approach it.",
       "aim": {
-        "description": "Aim at corner of dark brick",
+        "description": "Aim at the lower right corner of the dark brick just left of the trim above the plastered recess.",
         "pitch": -12.09,
         "yaw": -142.7
       },
-      "notes": "Position: Stand at right of door frame.\nSource: csnades.gg/mirage/smokes/ticket-booth-from-a-ramp-b (Dec 2026)."
+      "notes": "Position: Stand at right of door frame."
     },
     {
       "id": "mi-t-smoke-jungle-from-back-alley",
@@ -990,12 +1027,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Press against the thick gray drainpipe on the chipped red wall between the narrow shuttered window and the potted plant.",
       "aim": {
-        "description": "Align to left of tip of leaves and antenna",
+        "description": "Aim just left of the lower cluster of leaves overhanging the red wall, above the rooftop antenna.",
         "pitch": -46.51,
         "yaw": -95.0
       },
-      "notes": "Position: Stand at gray pipe.\nSource: csnades.gg/mirage/smokes/jungle-from-back-alley (Dec 2026)."
+      "notes": "Position: Stand at gray pipe."
     },
     {
       "id": "mi-t-smoke-window-from-t-spawn-c",
@@ -1016,12 +1054,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Press into the corner to the left of the domed trash can, against the projecting tan wall.",
       "aim": {
-        "description": "Aim at top corner of fence",
+        "description": "Aim at the top corner of the balcony railing where it turns back toward the red wall.",
         "pitch": -28.9,
         "yaw": -162.63
       },
-      "notes": "Position: Stand in corner to left of trash.\nThrow: Hold D (Right), Jump + Left click throw.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-c (Dec 2026)."
+      "notes": "Position: Stand in corner to left of trash.\nThrow: Hold D (Right), Jump + Left click throw."
     },
     {
       "id": "mi-ct-smoke-a-ramp-from-ct-spawn",
@@ -1042,12 +1081,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Tuck into the corner beside the vehicle arch where its brick pier meets the low wall topped by iron fencing.",
       "aim": {
-        "description": "Aim above leftmost support",
+        "description": "Aim at the top edge of the blue building's ledge, directly above its leftmost support.",
         "pitch": -23.65,
         "yaw": 15.2
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/a-ramp-from-ct-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-smoke-jungle-from-a-ramp-b",
@@ -1068,12 +1108,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Press against the middle of the rounded tan brick corner where the small wooden door wall meets the uphill passage.",
       "aim": {
-        "description": "Aim at bottom right of chimney",
+        "description": "Aim at the bottom right corner of the small pale chimney above the wall with the lantern.",
         "pitch": -25.81,
         "yaw": -164.37
       },
-      "notes": "Position: Stand at center of corner.\nSource: csnades.gg/mirage/smokes/jungle-from-a-ramp-b (Dec 2026)."
+      "notes": "Position: Stand at center of corner."
     },
     {
       "id": "mi-t-smoke-stairs-from-back-alley",
@@ -1094,12 +1135,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand on the exposed edge of the raised platform where it meets the gray wall with paper notices.",
       "aim": {
-        "description": "Aim above tip of antenna",
+        "description": "Aim just above the far left tip of the rooftop antenna's long upper rod.",
         "pitch": -39.4,
         "yaw": -93.03
       },
-      "notes": "Position: Stand on edge.\nSource: csnades.gg/mirage/smokes/stairs-from-back-alley (Dec 2026)."
+      "notes": "Position: Stand on edge."
     },
     {
       "id": "mi-t-smoke-mid-window-from-t-roof-b",
@@ -1120,12 +1162,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Press into the corner where the pale wall beneath the iron fence meets the low tan step.",
       "aim": {
-        "description": "Aim right of dirt",
+        "description": "Aim just right of the dirt smear on the white tower below the shuttered window.",
         "pitch": -27.56,
         "yaw": 168.31
       },
-      "notes": "Position: Stand in corner.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/mid-window-from-t-roof-b (Dec 2026)."
+      "notes": "Position: Stand in corner.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "mi-t-smoke-window-from-back-alley-b",
@@ -1146,12 +1189,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Press into the corner where the gray wall with paper notices meets the pale pillar of the lit archway.",
       "aim": {
-        "description": "Aim at chip on edge of building",
+        "description": "Aim at the chip on the tan tower's nearest vertical corner, just below the projecting roof trim.",
         "pitch": -48.32,
         "yaw": -146.48
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/window-from-back-alley-b (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-smoke-window-from-t-spawn-d",
@@ -1172,12 +1216,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand flush against the center of the studded wooden door at the top of the short steps.",
       "aim": {
-        "description": "Crouch, align to top of chair and edge of window",
+        "description": "Aim while crouched at the top of the white chair, in line with the left window frame.",
         "pitch": -23.01,
         "yaw": -170.05
       },
-      "notes": "Position: Stand at middle of door.\nThrow: Crouch walk + Jump + Left click throw, release at bottom of chair.\nCrouch-jump while throwing.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-d (Dec 2026)."
+      "notes": "Position: Stand at middle of door.\nThrow: Crouch walk + Jump + Left click throw, release at bottom of chair.\nCrouch-jump while throwing."
     },
     {
       "id": "mi-t-smoke-market-door-from-back-alley-b",
@@ -1198,12 +1243,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Press into the corner where the gray wall with paper notices meets the pale pillar of the lit archway.",
       "aim": {
-        "description": "Aim at tip of wood",
+        "description": "Aim at the wooden tip in the rightmost upper arch on the tower face beside the red building.",
         "pitch": -42.08,
         "yaw": -152.02
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/market-door-from-back-alley-b (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-smoke-bench-from-back-alley-b",
@@ -1224,12 +1270,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Press into the corner where the gray wall with paper notices meets the pale pillar of the lit archway.",
       "aim": {
-        "description": "Aim in between corner of window and plank",
+        "description": "Aim between the left arched window's upper left corner and the upright wooden plank beside the cable.",
         "pitch": -44.62,
         "yaw": -166.45
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/bench-from-back-alley-b (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-smoke-jungle-and-connector-from-back-alley",
@@ -1250,12 +1297,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand on the exposed edge of the raised platform where it meets the gray wall with paper notices.",
       "aim": {
-        "description": "Aim above top tip of antenna",
+        "description": "Aim above the leftmost raised prong of the rooftop antenna, about one prong length above its tip.",
         "pitch": -40.76,
         "yaw": -96.54
       },
-      "notes": "Position: Stand on edge.\nSource: csnades.gg/mirage/smokes/jungle-and-connector-from-back-alley (Dec 2026)."
+      "notes": "Position: Stand on edge."
     },
     {
       "id": "mi-t-smoke-stairs-from-t-spawn",
@@ -1276,12 +1324,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Press into the tan wall corner between the low stair curb and the row of recessed windows.",
       "aim": {
-        "description": "Align to right of dirt line and horizontal line",
+        "description": "Aim on the horizontal roof trim, just right of the dark dirt streak above the two narrow windows.",
         "pitch": -46.86,
         "yaw": -146.53
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/stairs-from-t-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-smoke-jungle-from-t-spawn",
@@ -1302,12 +1351,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Press into the tan wall corner between the low stair curb and the row of recessed windows.",
       "aim": {
-        "description": "Aim where wood and border meet",
+        "description": "Aim where the right edge of the wooden bracket meets the stone trim above the right narrow window.",
         "pitch": -35.55,
         "yaw": -148.86
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/jungle-from-t-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-smoke-stairs-from-t-roof",
@@ -1328,12 +1378,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "both",
+      "positionHint": "Tuck into the corner at the end of the narrow stone ledge under the wooden overhang.",
       "aim": {
-        "description": "Aim at top right corner of brick",
+        "description": "Aim at the top right corner of the long brick above the stair arch, left of the stone pillar.",
         "pitch": -4.9,
         "yaw": -178.5
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/stairs-from-t-roof (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-smoke-jungle-and-connector-from-t-roof-c",
@@ -1354,12 +1405,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Tuck into the corner where the wooden support meets the window wall at the covered end of the walkway.",
       "aim": {
-        "description": "Aim at left corner of pillar",
+        "description": "Aim at the upper-left corner of the trapezoid stone cap nearest the wooden overhang.",
         "pitch": -29.32,
         "yaw": -176.9
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/jungle-and-connector-from-t-roof-c (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-smoke-market-window-from-default-b",
@@ -1380,12 +1432,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Tuck into the corner formed by the orange-striped crate and the pale brick pillar at the B site entrance.",
       "aim": {
-        "description": "Aim at center of bar between 2 corners",
+        "description": "Aim halfway along the horizontal canopy bar between the last two diagonal supports left of the yellow shell rack.",
         "pitch": -5.21,
         "yaw": -138.94
       },
-      "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/mirage/smokes/market-window-from-default-b (Dec 2026)."
+      "notes": "Position: Stand in corner.\nBounces before landing."
     },
     {
       "id": "mi-t-smoke-window-from-t-spawn-1",
@@ -1406,12 +1459,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Spawn 1: the tiled landing at the head of the steps facing the iron gate.",
       "aim": {
-        "description": "Aim at red corner",
+        "description": "Aim at the red building's outer corner where it meets the underside of the pale balcony ledge.",
         "pitch": -28.91,
         "yaw": -165.96
       },
-      "notes": "Position: Spawn #1.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-1 (Dec 2026)."
+      "notes": "Position: Spawn #1.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "mi-t-smoke-window-from-t-spawn-2",
@@ -1432,12 +1486,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Spawn 2: the cobbles facing the pale wall between the lantern and the trash bags.",
       "aim": {
-        "description": "Aim between the two spots on the wall",
+        "description": "Aim between the two small dark spots on the pale wall just left of the single shuttered window.",
         "pitch": -42.46,
         "yaw": -173.25
       },
-      "notes": "Position: Spawn #2.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-2 (Dec 2026)."
+      "notes": "Position: Spawn #2.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "mi-t-smoke-window-from-t-spawn-3",
@@ -1458,12 +1513,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Spawn 3: the cobbled landing by the chain link fence between the A and B walls.",
       "aim": {
-        "description": "Align to left of doorframe and middle of railing",
+        "description": "Aim just left of the pale doorframe, at the base of the iron railing to the rug's right.",
         "pitch": -44.58,
         "yaw": -165.67
       },
-      "notes": "Position: Spawn #3.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-3 (Dec 2026)."
+      "notes": "Position: Spawn #3.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "mi-t-smoke-window-from-t-spawn-4",
@@ -1484,12 +1540,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Spawn 4: the cobbles directly in front of the red A wall, between the trash bags and fence.",
       "aim": {
-        "description": "Aim between both circles on carpet",
+        "description": "Aim between the two small circular motifs in the rug's lower left inner border.",
         "pitch": -44.46,
         "yaw": -167.67
       },
-      "notes": "Position: Spawn #4.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-4 (Dec 2026)."
+      "notes": "Position: Spawn #4.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "mi-t-smoke-window-from-t-spawn-5",
@@ -1510,12 +1567,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Spawn 5: the cobbles by the trash bags below the paired arched shutters on the red wall.",
       "aim": {
-        "description": "Align to top of white mark and metal tip in railing",
+        "description": "Aim at the pointed iron curl above the top of the white mark, left of the balcony windows.",
         "pitch": -46.03,
         "yaw": -170.32
       },
-      "notes": "Position: Spawn #5.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-5 (Dec 2026)."
+      "notes": "Position: Spawn #5.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "mi-t-smoke-window-from-t-spawn-6",
@@ -1536,12 +1594,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Spawn 6: the cobbled lane beside the pale wall, near the trash bags and raised walkway.",
       "aim": {
-        "description": "Align to left of window frame and top of dirt spot; Move right until aiming under 3rd railing pole",
+        "description": "Aim at the top of the dirt spot below the shuttered window, just inside the frame's right edge. Then move right until you aim under the third railing pole.",
         "pitch": -46.43,
         "yaw": -170.93
       },
-      "notes": "Position: Spawn #6.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-6 (Dec 2026)."
+      "notes": "Position: Spawn #6.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "mi-t-smoke-window-from-t-spawn-7",
@@ -1562,12 +1621,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Spawn 7: the cobbles close to the chain link fence beside the red A wall.",
       "aim": {
-        "description": "Align with square mark and tip of fence; Move back until aiming at dark brick",
+        "description": "Aim at the faint square mark on the pale brick above the fence, just right of the red corner. Then move back until you aim at the dark brick.",
         "pitch": -45.48,
         "yaw": -164.38
       },
-      "notes": "Position: Spawn #7.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-7 (Dec 2026)."
+      "notes": "Position: Spawn #7.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "mi-t-smoke-window-from-t-spawn-8",
@@ -1588,12 +1648,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Spawn 8: the spot close to the red A wall, beside the chain link fence.",
       "aim": {
-        "description": "Align to dirt inside \"A\" and red lines; Move back until aiming at bottom of railing",
+        "description": "Aim on the right stroke of the painted A, level with the dirt mark inside the triangle. Then move back until you aim at the bottom of the railing.",
         "pitch": -42.43,
         "yaw": -166.3
       },
-      "notes": "Position: Spawn #8.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-8 (Dec 2026)."
+      "notes": "Position: Spawn #8.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "mi-t-smoke-window-from-t-spawn-9",
@@ -1614,12 +1675,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Spawn 9: the cobbles close to the trash bags beneath the paired arched shutters.",
       "aim": {
-        "description": "Aim at dark spot, aligning both lines coming from window; Move back until aiming swirl in railing",
+        "description": "Aim at the dark spot just right of the double window frame, below its two projecting trim lines. Then move back until you aim at the swirl in the railing.",
         "pitch": -42.88,
         "yaw": -168.19
       },
-      "notes": "Position: Spawn #9.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-9 (Dec 2026)."
+      "notes": "Position: Spawn #9.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "mi-t-smoke-window-from-t-spawn-10",
@@ -1640,12 +1702,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Spawn 10: the cobbled lane beside the pale wall, near the trash bags under the paired shutters.",
       "aim": {
-        "description": "Align between 2 dark dots and bottom of dirt line; Move back until aiming at bottom of border",
+        "description": "Aim between the two dark pockmarks by the pale corner trim, at the bottom of the dirt streak. Then move back until you aim at the bottom of the border.",
         "pitch": -27.58,
         "yaw": -171.16
       },
-      "notes": "Position: Spawn #10.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-10 (Dec 2026)."
+      "notes": "Position: Spawn #10.\nThrow: Hold \"W\" + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "mi-t-smoke-triple-from-a-ramp",
@@ -1666,12 +1729,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand tight to the tan brick corner just outside the right jamb of the small wooden door with the metal grille.",
       "aim": {
-        "description": "Aim at tip of pillar",
+        "description": "Aim just above the tip of the short stone pillar on the wall between the slit window and lantern.",
         "pitch": -29.29,
         "yaw": -148.52
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/smokes/triple-from-a-ramp (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-smoke-catwalk-from-t-spawn",
@@ -1692,12 +1756,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Wedge yourself between the domed trash can and the tan wall on its right.",
       "aim": {
-        "description": "Aim where buildings meet",
+        "description": "Aim along the top of the pale wall just right of the red balcony building, beneath the palm frond.",
         "pitch": -29.74,
         "yaw": -173.69
       },
-      "notes": "Position: Stand to right of trash can.\nSource: csnades.gg/mirage/smokes/catwalk-from-t-spawn (Dec 2026)."
+      "notes": "Position: Stand to right of trash can."
     },
     {
       "id": "mi-t-smoke-window-from-t-spawn-e",
@@ -1718,12 +1783,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Tuck into the recessed corner at the domed trash can beside the arched doorway.",
       "aim": {
-        "description": "Aim at center of cross",
+        "description": "Aim where the lowest crossbar meets the slanted rod on the right antenna above the red building.",
         "pitch": -37.24,
         "yaw": -164.37
       },
-      "notes": "Position: Stand in corner.\nThrow: Hold D (right) for 0.5s Jump + Left click throw.\nSource: csnades.gg/mirage/smokes/window-from-t-spawn-e (Dec 2026)."
+      "notes": "Position: Stand in corner.\nThrow: Hold D (right) for 0.5s Jump + Left click throw."
     },
     {
       "id": "mi-t-smoke-connector-from-t-spawn-b",
@@ -1744,12 +1810,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get stuck between the garbage can and the wall to its right.",
       "aim": {
-        "description": "Aim at first bottom corner on carpet",
+        "description": "Aim at the right of the carpet, at the bottom of the white ledge.",
         "pitch": -19.95,
         "yaw": -157.93
       },
-      "notes": "Position: Stand to right of trash can.\nSource: csnades.gg/mirage/smokes/connector-from-t-spawn-b (Dec 2026)."
+      "notes": "Position: Stand to right of trash can."
     },
     {
       "id": "mi-t-flash-b-site-from-back-alley",
@@ -1770,12 +1837,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Stand against the pale wall, lined up with the end of the low ledge that holds the potted plant.",
       "aim": {
-        "description": "Aim at middle pillar (lower is fine too)",
+        "description": "Aim at the middle roof support on the pale wall between the tan tower and the red building.",
         "pitch": -16.75,
         "yaw": -179.42
       },
-      "notes": "Position: Stand roughly at line.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/flashbangs/b-site-from-back-alley (Dec 2026)."
+      "notes": "Position: Stand roughly at line.\nForgiving: small aim errors still work."
     },
     {
       "id": "mi-t-flash-b-site-from-back-apts",
@@ -1796,12 +1864,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Tuck into the green kitchen corner between the exterior doorway and the tiled wall beside the counter.",
       "aim": {
-        "description": "Aim at top middle of wall",
+        "description": "Aim high on the far tan wall, just past the near pillar and left of the louvered doors.",
         "pitch": -7.08,
         "yaw": 143.02
       },
-      "notes": "Position: Stand at corner.\nBounces before landing.\nSource: csnades.gg/mirage/flashbangs/b-site-from-back-apts (Dec 2026)."
+      "notes": "Position: Stand at corner.\nBounces before landing."
     },
     {
       "id": "mi-t-flash-b-site-from-apts",
@@ -1822,12 +1891,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Tuck into the corner beside the wooden doorway at the top of the steps by the potted plant.",
       "aim": {
-        "description": "Aim on small mark",
+        "description": "Aim through the doorway at the small scuff on the tan wall above the sofa, just below the pale patch.",
         "pitch": -5.66,
         "yaw": 110.63
       },
-      "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/mirage/flashbangs/b-site-from-apts (Dec 2026)."
+      "notes": "Position: Stand in corner.\nBounces before landing."
     },
     {
       "id": "mi-ct-flash-mid-from-b-short",
@@ -1848,12 +1918,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand by the tan block stack and line up the middle of its top block with the blue building's second support.",
       "aim": {
-        "description": "Aim at second pillar",
+        "description": "Aim at the second gray support under the blue building's overhang, just above the top block.",
         "pitch": -37.55,
         "yaw": -55.72
       },
-      "notes": "Position: Align middle of box to second pillar.\nSource: csnades.gg/mirage/flashbangs/mid-from-b-short (Dec 2026)."
+      "notes": "Position: Align middle of box to second pillar."
     },
     {
       "id": "mi-ct-flash-tetris-from-under-balcony",
@@ -1874,12 +1945,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Tuck into the back corner under the balcony beside the narrow metal ladder and the wooden ladder.",
       "aim": {
-        "description": "Aim at right half of plank",
+        "description": "Aim at the right half of the upright plank, just beneath the plywood balcony floor.",
         "pitch": -14.74,
         "yaw": -104.51
       },
-      "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/mirage/flashbangs/tetris-from-under-balcony (Dec 2026)."
+      "notes": "Position: Stand in corner.\nBounces before landing."
     },
     {
       "id": "mi-t-flash-a-ramp-from-a-ramp",
@@ -1900,12 +1972,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand against the tan brick wall on the left side of the small wooden door's frame as you approach it.",
       "aim": {
-        "description": "Aim at top of lamp",
+        "description": "Aim at the center of the top rim of the lantern on the curled bracket.",
         "pitch": -39.12,
         "yaw": -148.34
       },
-      "notes": "Position: Stand to left of door frame.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/flashbangs/a-ramp-from-a-ramp (Dec 2026)."
+      "notes": "Position: Stand to left of door frame.\nForgiving: small aim errors still work."
     },
     {
       "id": "mi-t-flash-balcony-from-palace",
@@ -1926,12 +1999,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Line up with the edge of the square pillar beside the barred window, on the side nearest the cushioned benches.",
       "aim": {
-        "description": "Stand at edge of pillar; Aim at spot",
+        "description": "Aim at the faint spot on the plaster just left of the lamp pillar, below the diagonal ceiling beam.",
         "pitch": -8.25,
         "yaw": -127.36
       },
-      "notes": "Position: Notice this spot.\nBounces before landing.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/flashbangs/balcony-from-palace (Dec 2026)."
+      "notes": "Position: Notice this spot.\nBounces before landing.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "mi-ct-flash-a-ramp-from-jungle",
@@ -1952,12 +2026,13 @@
       "stance": "stand",
       "movement": "walk",
       "click": "left",
+      "positionHint": "Tuck into the recessed corner beneath the pink overhang, beside the chipped blue wall.",
       "aim": {
-        "description": "Align to line and wood",
+        "description": "Aim at the tan wall beyond the arch, above the short wooden stub and right of the vertical seam.",
         "pitch": -10.63,
         "yaw": -1.78
       },
-      "notes": "Position: Stand in corner.\nThrow: Walk + Left click throw, release at wood.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/flashbangs/a-ramp-from-jungle (Dec 2026)."
+      "notes": "Position: Stand in corner.\nThrow: Walk + Left click throw, release at wood.\nForgiving: small aim errors still work."
     },
     {
       "id": "mi-t-flash-connector-from-top-mid-boxes",
@@ -1978,12 +2053,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Tuck into the corner between the barrel cart's open metal end and the cardboard boxes on its left.",
       "aim": {
-        "description": "Aim to left of middle of stick",
+        "description": "Aim just left of the cart's upright post, halfway between the top rail and the slanting rail behind it.",
         "pitch": -12.63,
         "yaw": -175.67
       },
-      "notes": "Position: Stand in cart corner.\nSource: csnades.gg/mirage/flashbangs/connector-from-top-mid-boxes (Dec 2026)."
+      "notes": "Position: Stand in cart corner."
     },
     {
       "id": "mi-ct-flash-mid-window-from-jungle",
@@ -2004,12 +2080,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Tuck into the corner beside the wooden sawhorse, where the plaster partition meets the wall by the boarded opening.",
       "aim": {
-        "description": "Aim at wood",
+        "description": "Aim at the exposed ceiling boards just right of the plaster partition and below the thick crossbeam.",
         "pitch": -35.79,
         "yaw": 58.19
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/flashbangs/mid-window-from-jungle (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-flash-mid-from-outside-t-apts",
@@ -2030,12 +2107,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Line up with the middle of the upright wooden awning post beside the potted plant on the landing.",
       "aim": {
-        "description": "Aim at top left of splash/dirt",
+        "description": "Aim at the upper-left edge of the speckled dirt patch beneath the middle bracket of the blue overhang.",
         "pitch": -2.7,
         "yaw": -133.45
       },
-      "notes": "Position: Stand at middle of wood.\nSource: csnades.gg/mirage/flashbangs/mid-from-outside-t-apts (Dec 2026)."
+      "notes": "Position: Stand at middle of wood."
     },
     {
       "id": "mi-ct-flash-stairs-from-stairs",
@@ -2056,12 +2134,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Tuck into the stone corner at the foot of the stairs, beside the upright post of the wooden panel.",
       "aim": {
-        "description": "Aim at bottom of wood",
+        "description": "Aim at the bottom edge of the horizontal plank, just left of the pale mortar joint beneath it.",
         "pitch": -57.22,
         "yaw": 90.71
       },
-      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/flashbangs/stairs-from-stairs (Dec 2026)."
+      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work."
     },
     {
       "id": "mi-t-flash-underpass-from-back-alley-stairs",
@@ -2082,12 +2161,13 @@
       "stance": "stand",
       "movement": "walk",
       "click": "right",
+      "positionHint": "Stand on the upper steps under the broken awning, between the arched windows and the wooden railing.",
       "aim": {
-        "description": "Aim at right half of bricks",
+        "description": "Aim at the right half of the tan brick wall above the stair opening, above and right of the green lamp.",
         "pitch": -10.32,
         "yaw": 173.28
       },
-      "notes": "Position: Throw from stairs.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/flashbangs/underpass-from-back-alley-stairs (Dec 2026)."
+      "notes": "Position: Throw from stairs.\nForgiving: small aim errors still work."
     },
     {
       "id": "mi-t-flash-window-from-top-mid-boxes",
@@ -2108,12 +2188,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Line up with the corner where the barrel cart's wooden side meets the cardboard boxes beside its wheel.",
       "aim": {
-        "description": "Aim at edge of building",
+        "description": "Aim at the upper-right edge of the red building, just above the trim over its arched window.",
         "pitch": -14.18,
         "yaw": -178.1
       },
-      "notes": "Position: Align to cart corner.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/flashbangs/window-from-top-mid-boxes (Dec 2026)."
+      "notes": "Position: Align to cart corner.\nForgiving: small aim errors still work."
     },
     {
       "id": "mi-t-flash-b-short-from-catwalk",
@@ -2134,12 +2215,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Stand close to the recessed white wall, roughly halfway between the two small shuttered windows.",
       "aim": {
-        "description": "Aim on B panel",
+        "description": "Aim at the right edge of the lower loop of the red B on the corrugated panel.",
         "pitch": 4.22,
         "yaw": -165.68
       },
-      "notes": "Position: Stand roughly between windows.\nBounces before landing.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/flashbangs/b-short-from-catwalk (Dec 2026)."
+      "notes": "Position: Stand roughly between windows.\nBounces before landing.\nForgiving: small aim errors still work."
     },
     {
       "id": "mi-ct-flash-top-mid-from-triple",
@@ -2160,12 +2242,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Stand in the shade beside the tan brick wall and the rack of round canisters, facing into A site.",
       "aim": {
-        "description": "Aim between dots, at line",
+        "description": "Aim along the plaster-to-brick seam on the far wall, midway between the two leftmost dark pegs.",
         "pitch": -13.4,
         "yaw": 60.33
       },
-      "notes": "Position: Stand roughly here.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/flashbangs/top-mid-from-triple (Dec 2026)."
+      "notes": "Position: Stand roughly here.\nForgiving: small aim errors still work."
     },
     {
       "id": "mi-t-flash-a-ramp-from-t-spawn",
@@ -2186,12 +2269,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Stand against the left edge of the recessed window, beside the square stone block at the end of its sill.",
       "aim": {
-        "description": "Aim at corner",
+        "description": "Aim through the fence at the right corner of the pale stone ledge where it meets the brick wall.",
         "pitch": 0.61,
         "yaw": -148.27
       },
-      "notes": "Position: Stand to left of window.\nSource: csnades.gg/mirage/flashbangs/a-ramp-from-t-spawn (Dec 2026)."
+      "notes": "Position: Stand to left of window."
     },
     {
       "id": "mi-both-flash-underpass-from-connector",
@@ -2212,12 +2296,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "both",
+      "positionHint": "Press against the pale brick wall midway down the Connector stairs, below the potted plant's ledge.",
       "aim": {
-        "description": "Aim at lamp",
+        "description": "Aim at the lamp below the roof ledge, just left of the paired arched windows.",
         "pitch": -20.47,
         "yaw": 130.59
       },
-      "notes": "Position: Stand at middle of stairs at wall.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/flashbangs/underpass-from-connector (Dec 2026)."
+      "notes": "Position: Stand at middle of stairs at wall.\nForgiving: small aim errors still work."
     },
     {
       "id": "mi-ct-molotov-a-ramp-from-triple-box",
@@ -2238,12 +2323,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Stand on the shallow steps beside the round canister rack, close to the tan brick wall.",
       "aim": {
-        "description": "Aim at right windows",
+        "description": "Aim at the rightmost upper window of the distant gray tower just past the brick wall.",
         "pitch": -16.47,
         "yaw": 43.68
       },
-      "notes": "Position: Stand roughly on the stairs.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/molotovs/a-ramp-from-triple-box (Dec 2026)."
+      "notes": "Position: Stand roughly on the stairs.\nForgiving: small aim errors still work."
     },
     {
       "id": "mi-t-molotov-dark-from-tetris",
@@ -2264,12 +2350,13 @@
       "stance": "crouch",
       "movement": "still",
       "click": "left",
+      "positionHint": "Crouch in the corner between the low wooden crate at the end of Tetris and the brick wall.",
       "aim": {
-        "description": "Crouch, aim at left of top wood",
+        "description": "Aim at the left end of the top wooden beam above the crate marked with a red A.",
         "pitch": -6.63,
         "yaw": -104.81
       },
-      "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/mirage/molotovs/dark-from-tetris (Dec 2026)."
+      "notes": "Position: Stand in corner.\nBounces before landing."
     },
     {
       "id": "mi-t-molotov-triple-box-from-tetris",
@@ -2290,12 +2377,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Tuck into the corner between the low wooden crate at the end of Tetris and the brick wall.",
       "aim": {
-        "description": "Aim at corner",
+        "description": "Aim at the corner where the top edge of the wooden crate crosses the sloping edge of the stacked blocks.",
         "pitch": -19.26,
         "yaw": -137.6
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/molotovs/triple-box-from-tetris (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-ct-molotov-firebox-from-stairs",
@@ -2316,12 +2404,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Press against the middle of the light vertical plank on the wooden panel between the arch and the stairs.",
       "aim": {
-        "description": "Aim at first stair",
+        "description": "Aim at the left end of the highest stair riser, just in from the brick wall.",
         "pitch": -15.87,
         "yaw": -73.78
       },
-      "notes": "Position: Stand in middle of light plank.\nSource: csnades.gg/mirage/molotovs/firebox-from-stairs (Dec 2026)."
+      "notes": "Position: Stand in middle of light plank."
     },
     {
       "id": "mi-t-molotov-dark-from-palace-safe",
@@ -2342,12 +2431,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Line up with the edge of the middle square pillar beside the hallway with the striped bench and red A arrow.",
       "aim": {
-        "description": "Aim at top middle of corner",
+        "description": "Aim where the far ceiling trim turns the corner, directly above the lamp beside the red A.",
         "pitch": -9.68,
         "yaw": -164.34
       },
-      "notes": "Position: Stand at edge of middle pillar.\nThrow: Run + Left click throw, release at doorframe.\nBounces before landing.\nSource: csnades.gg/mirage/molotovs/dark-from-palace-safe (Dec 2026)."
+      "notes": "Position: Stand at edge of middle pillar.\nThrow: Run + Left click throw, release at doorframe.\nBounces before landing."
     },
     {
       "id": "mi-t-molotov-van-from-b-apts",
@@ -2368,12 +2458,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Stand by the end of the red couch next to the green rug, facing the wooden stairs.",
       "aim": {
-        "description": "Aim 1/3th of window, at ledge",
+        "description": "Aim at the ledge above the far opening, aligned about a third of the way in from its left edge.",
         "pitch": -6.91,
         "yaw": 172.81
       },
-      "notes": "Position: Stand roughly at couch.\nSource: csnades.gg/mirage/molotovs/van-from-b-apts (Dec 2026)."
+      "notes": "Position: Stand roughly at couch."
     },
     {
       "id": "mi-t-molotov-bench-from-b-apts",
@@ -2394,12 +2485,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Stand in the middle of the approach to the wooden stairs beside the potted plant.",
       "aim": {
-        "description": "Aim middle of window",
+        "description": "Aim halfway up the nearer barred window, around the middle of the grille.",
         "pitch": -6.77,
         "yaw": -161.05
       },
-      "notes": "Position: Stand in middle.\nSource: csnades.gg/mirage/molotovs/bench-from-b-apts (Dec 2026)."
+      "notes": "Position: Stand in middle."
     },
     {
       "id": "mi-ct-molotov-b-apts-from-b-site",
@@ -2420,12 +2512,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand on the tiled B site floor between the yellow canister rack and the wooden crate beside the opening.",
       "aim": {
-        "description": "Aim at bottom of window",
+        "description": "Aim low in the barred arched window on the blue wall, just above the sill.",
         "pitch": -11.59,
         "yaw": 28.37
       },
-      "notes": "Position: Stand roughly here.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/molotovs/b-apts-from-b-site (Dec 2026)."
+      "notes": "Position: Stand roughly here.\nForgiving: small aim errors still work."
     },
     {
       "id": "mi-ct-molotov-underpass-from-catwalk",
@@ -2446,12 +2539,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Tuck into the littered corner where the exposed brick wall meets the pale wall with the small grated window.",
       "aim": {
-        "description": "Aim next to arrow/panel",
+        "description": "Aim at the narrow dark post immediately right of the red B arrow, level with its tip.",
         "pitch": 0.28,
         "yaw": -102.94
       },
-      "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/mirage/molotovs/underpass-from-catwalk (Dec 2026)."
+      "notes": "Position: Stand in corner.\nBounces before landing."
     },
     {
       "id": "mi-ct-molotov-chair-from-b-short",
@@ -2472,12 +2566,13 @@
       "stance": "stand",
       "movement": "walk",
       "click": "left",
+      "positionHint": "Press against the outer right edge of the wooden doorframe beside the arch with the red canopy.",
       "aim": {
-        "description": "Aim at antenna",
+        "description": "Aim at the right half of the distant antenna in the gap between the blue wall and the palm trunk.",
         "pitch": -15.58,
         "yaw": -58.09
       },
-      "notes": "Position: Stand at right of doorframe.\nSource: csnades.gg/mirage/molotovs/chair-from-b-short (Dec 2026)."
+      "notes": "Position: Stand at right of doorframe."
     },
     {
       "id": "mi-ct-molotov-underpass-from-jungle",
@@ -2498,12 +2593,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Press against the wall at the middle of the rightmost upright plank, beside the low boarded opening.",
       "aim": {
-        "description": "Aim at middle of window",
+        "description": "Aim near the middle of the open window, just left of the leaning shutter.",
         "pitch": 0.11,
         "yaw": 63.78
       },
-      "notes": "Position: Stand at middle of right plank.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/molotovs/underpass-from-jungle (Dec 2026)."
+      "notes": "Position: Stand at middle of right plank.\nForgiving: small aim errors still work."
     },
     {
       "id": "mi-t-molotov-window-from-top-mid-boxes",
@@ -2524,12 +2620,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Stand back from the barrel cart, lined up with the end of its wooden side beside the wheel and boxes.",
       "aim": {
-        "description": "Aim at bottom of antenna",
+        "description": "Aim at the base of the antenna mast just right of the red building, where it meets the pale roofline.",
         "pitch": -13.77,
         "yaw": 179.75
       },
-      "notes": "Position: Stand behind cart.\nSource: csnades.gg/mirage/molotovs/window-from-top-mid-boxes (Dec 2026)."
+      "notes": "Position: Stand behind cart."
     },
     {
       "id": "mi-ct-molotov-a-default-from-top-connector",
@@ -2550,12 +2647,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Hug the left stone jamb at the top of Connector, facing out toward the stairs and A site.",
       "aim": {
-        "description": "Aim at stairs corner",
+        "description": "Aim at the pointed top corner of the stair sidewall, where the two sloping edges meet.",
         "pitch": -13.66,
         "yaw": -71.64
       },
-      "notes": "Position: Stand at left of top connector.\nSource: csnades.gg/mirage/molotovs/a-default-from-top-connector (Dec 2026)."
+      "notes": "Position: Stand at left of top connector."
     },
     {
       "id": "mi-ct-molotov-top-mid-boxes-from-window-blind",
@@ -2576,12 +2674,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Tuck into the corner by the wooden sawhorse at the back of Window.",
       "aim": {
-        "description": "Align vertically to line and aim straight; Move to back wall of window",
+        "description": "Aim level with the faint horizontal plaster seam, directly below the first narrow ceiling joist beside the wide beam. Keep that aim and move to the back wall before you throw.",
         "pitch": -17.39,
         "yaw": 0.43
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/molotovs/top-mid-boxes-from-window-blind (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-molotov-empty-pillar-from-b-apts",
@@ -2602,12 +2701,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Stand on the second wooden step up, tight to the right wall with the doorway ahead.",
       "aim": {
-        "description": "Aim at dark spot between grill",
+        "description": "Aim at the dark patch just below the top rail between the leftmost bars of the nearer window.",
         "pitch": -8.55,
         "yaw": -142.44
       },
-      "notes": "Position: Stand at second step up.\nSource: csnades.gg/mirage/molotovs/empty-pillar-from-b-apts (Dec 2026)."
+      "notes": "Position: Stand at second step up."
     },
     {
       "id": "mi-ct-molotov-tetris-from-behind-triple",
@@ -2628,12 +2728,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Hug the tan brick wall beside the stacked round canisters, lining up at its edge facing the site.",
       "aim": {
-        "description": "Aim at tip of building",
+        "description": "Aim just above the left roof spike of the small square tower beside the brick wall.",
         "pitch": -20.24,
         "yaw": 46.56
       },
-      "notes": "Position: Stand at edge.\nSource: csnades.gg/mirage/molotovs/tetris-from-behind-triple (Dec 2026)."
+      "notes": "Position: Stand at edge."
     },
     {
       "id": "mi-t-molotov-default-a-from-ramp",
@@ -2654,12 +2755,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Press against the flat inner face of the ramp arch, near the orange plaster wall beside the exit.",
       "aim": {
-        "description": "Align to hole in wall and top border",
+        "description": "Aim at the top border above the row of narrow openings, vertically aligned with the small square hole below.",
         "pitch": -16.2,
         "yaw": -122.12
       },
-      "notes": "Position: Stand at wall.\nSource: csnades.gg/mirage/molotovs/default-a-from-ramp (Dec 2026)."
+      "notes": "Position: Stand at wall."
     },
     {
       "id": "mi-t-molotov-market-from-default-b",
@@ -2680,12 +2782,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "both",
+      "positionHint": "Tuck into the corner formed by the orange-striped crate and the pale brick pillar at the B site entrance.",
       "aim": {
-        "description": "Align to bright line and center of vertical plank",
+        "description": "Aim where the bright horizontal seam meets the center of the crate's narrow vertical end plank.",
         "pitch": 6.27,
         "yaw": -86.7
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/molotovs/market-from-default-b (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-molotov-top-ladder-from-under-chair",
@@ -2706,12 +2809,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Start against the pale plaster wall directly under the vertical seam where it meets the low brick wall.",
       "aim": {
-        "description": "Aim a bit below center of vertical white box",
+        "description": "Aim slightly below the middle of the tall white paint patch just left of the writing.",
         "pitch": 6.51,
         "yaw": 129.45
       },
-      "notes": "Position: Stand at wall under line.\nThrow: Run + Left click throw, release late.\nSource: csnades.gg/mirage/molotovs/top-ladder-from-under-chair (Dec 2026)."
+      "notes": "Position: Stand at wall under line.\nThrow: Run + Left click throw, release late."
     },
     {
       "id": "mi-ct-he-top-mid-boxes-from-window",
@@ -2732,12 +2836,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Start at the back wall opposite the window, using the corner by the wooden sawhorse to line up.",
       "aim": {
-        "description": "Align to line and dirt on wall",
+        "description": "Aim at the faint scuff just below the horizontal plaster seam, directly beneath the first narrow ceiling joist.",
         "pitch": -15.73,
         "yaw": 0.71
       },
-      "notes": "Position: Stand in corner.\nThrow: Walk to back of window, Run + Left click throw.\nSource: csnades.gg/mirage/hegrenades/top-mid-boxes-from-window (Dec 2026)."
+      "notes": "Position: Stand in corner.\nThrow: Walk to back of window, Run + Left click throw."
     },
     {
       "id": "mi-t-he-window-from-top-mid-boxes",
@@ -2758,12 +2863,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Line up with the corner where the barrel cart's wooden side meets the cardboard boxes beside its wheel.",
       "aim": {
-        "description": "Aim at edge of building",
+        "description": "Aim at the upper-right edge of the red building, just above the trim over its arched window.",
         "pitch": -14.14,
         "yaw": -178.11
       },
-      "notes": "Position: Align to cart corner.\nForgiving: small aim errors still work.\nSource: csnades.gg/mirage/hegrenades/window-from-top-mid-boxes (Dec 2026)."
+      "notes": "Position: Align to cart corner.\nForgiving: small aim errors still work."
     },
     {
       "id": "mi-ct-he-a-ramp-from-jungle",
@@ -2784,12 +2890,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Tuck into the recessed corner beneath the pink overhang, beside the chipped blue wall.",
       "aim": {
-        "description": "Aim at wooden stick",
+        "description": "Aim at the short wooden stub on the tan wall beyond the arch, just above the brick base.",
         "pitch": -8.69,
         "yaw": -1.83
       },
-      "notes": "Position: Stand in corner.\nThrow: Run + Left click throw, release at stairs.\nSource: csnades.gg/mirage/hegrenades/a-ramp-from-jungle (Dec 2026)."
+      "notes": "Position: Stand in corner.\nThrow: Run + Left click throw, release at stairs."
     },
     {
       "id": "mi-ct-he-default-from-top-connector",
@@ -2810,12 +2917,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Hug the left stone jamb at the top of Connector, facing out toward the stairs and A site.",
       "aim": {
-        "description": "Aim at corner of stairs",
+        "description": "Aim at the pointed top corner of the stair sidewall, where the two sloping edges meet.",
         "pitch": -13.9,
         "yaw": -71.62
       },
-      "notes": "Position: Stand at edge of wall.\nSource: csnades.gg/mirage/hegrenades/default-from-top-connector (Dec 2026)."
+      "notes": "Position: Stand at edge of wall."
     },
     {
       "id": "mi-ct-he-deep-apts-from-van",
@@ -2836,12 +2944,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Tuck into the corner beside the gray barrel at the far end of the white van, against the graffiti wall.",
       "aim": {
-        "description": "Align to deep ceiling and door frame",
+        "description": "Aim just left of center on the opening's upper inner frame, where it meets the wooden ceiling.",
         "pitch": -14.64,
         "yaw": -7.62
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/hegrenades/deep-apts-from-van (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-ct-he-tetris-from-jungle",
@@ -2862,12 +2971,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Tuck into the recessed corner beneath the pink overhang, beside the chipped blue wall.",
       "aim": {
-        "description": "Aim to top middle of wood shadow",
+        "description": "Aim at the horizontal molding just right of the wall edge, below the rightmost wooden peg and its shadow.",
         "pitch": -18.1,
         "yaw": 0.43
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/mirage/hegrenades/tetris-from-jungle (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "mi-t-he-jungle-from-underpass",
@@ -2888,12 +2998,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand on the narrow stone cap at the edge of the underpass wall beside the arched stairwell.",
       "aim": {
-        "description": "Aim at above white dirt, aligned to dot",
+        "description": "Aim just above the chipped white patch on the red wall, in line with the small dark dot.",
         "pitch": 8.28,
         "yaw": -99.86
       },
-      "notes": "Position: Stand at edge of underpass wall.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/mirage/hegrenades/jungle-from-underpass (Dec 2026)."
+      "notes": "Position: Stand at edge of underpass wall.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "mi-ct-he-underpass-from-catwalk",
@@ -2914,12 +3025,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Tuck into the littered corner where the exposed brick wall meets the pale wall with the small grated window.",
       "aim": {
-        "description": "Aim to right of B panel",
+        "description": "Aim at the narrow dark post immediately right of the red B panel, slightly below the arrow tip.",
         "pitch": 1.15,
         "yaw": -102.98
       },
-      "notes": "Position: Stand in corner.\nBounces before landing.\nSource: csnades.gg/mirage/hegrenades/underpass-from-catwalk (Dec 2026)."
+      "notes": "Position: Stand in corner.\nBounces before landing."
     },
     {
       "id": "mi-ct-he-chair-from-b-short",
@@ -2940,12 +3052,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Press against the right inner edge of the wooden doorframe beside the arch with the red canopy.",
       "aim": {
-        "description": "Aim at antenna",
+        "description": "Aim at the distant antenna in the gap between the blue building and the wall with the green street sign.",
         "pitch": -15.41,
         "yaw": -57.46
       },
-      "notes": "Position: Stand at right of door frame.\nSource: csnades.gg/mirage/hegrenades/chair-from-b-short (Dec 2026)."
+      "notes": "Position: Stand at right of door frame."
     }
   ],
   "executes": [

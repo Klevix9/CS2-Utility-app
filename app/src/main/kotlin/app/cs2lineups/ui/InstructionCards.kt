@@ -2,12 +2,14 @@ package app.cs2lineups.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -51,7 +53,10 @@ internal fun InstructionCards(
         for (card in LineupCards.of(l, repo.map.radar)) {
             CardPanel(card.kind.title) {
                 when (card.kind) {
-                    InstructionCard.Kind.LOCATION -> Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { SpotRadar(l, repo) }
+                    InstructionCard.Kind.LOCATION -> {
+                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { SpotRadar(l, repo) }
+                        ScreenshotPlaceholder()
+                    }
                     InstructionCard.Kind.AIM -> image?.let { img ->
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Image(
@@ -69,8 +74,8 @@ internal fun InstructionCards(
                                 Text("Tap image to zoom", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
-                    }
-                    InstructionCard.Kind.THROW -> {}
+                    } ?: ScreenshotPlaceholder()
+                    InstructionCard.Kind.THROW -> ScreenshotPlaceholder()
                 }
                 CardText(card.headline, card.lines)
             }
@@ -100,6 +105,20 @@ internal fun PracticeDetails(l: Lineup, onCopied: (String) -> Unit) {
                 }
             }
         }
+    }
+}
+
+/** Holds the place of a step's screenshot until one is recorded. */
+@Composable
+internal fun ScreenshotPlaceholder() {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .aspectRatio(16f / 9f)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.medium),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text("Screenshot not added yet", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

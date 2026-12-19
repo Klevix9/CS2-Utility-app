@@ -1873,7 +1873,8 @@ internal fun ThrowInstructions(
             }
         }
         LineupSteps.of(l, radar).forEachIndexed { i, step ->
-            Step(i + 1, step.title, step.detail)
+            // Steps are stand, aim, throw, then an optional tip. The aim screenshot, when recorded, is shown above.
+            Step(i + 1, step.title, step.detail, screenshotSlot = i < 3 && !(i == 1 && image != null))
         }
         PracticeDetails(l, notify)
     }
@@ -1881,7 +1882,7 @@ internal fun ThrowInstructions(
 
 /** One numbered step of the throw instructions. */
 @Composable
-private fun Step(n: Int, title: String, detail: String?) {
+private fun Step(n: Int, title: String, detail: String?, screenshotSlot: Boolean = false) {
     Row(verticalAlignment = Alignment.Top) {
         Box(
             Modifier.size(28.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
@@ -1894,6 +1895,7 @@ private fun Step(n: Int, title: String, detail: String?) {
             detail?.let {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            if (screenshotSlot) Box(Modifier.padding(top = 8.dp)) { ScreenshotPlaceholder() }
         }
     }
 }

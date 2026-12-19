@@ -28,12 +28,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Start beside the flat blue crate on the floor, by the blue based wall on your right.",
       "aim": {
-        "description": "Aim above light at support beam",
+        "description": "Aim just above the hanging ceiling light, on the concrete support beam.",
         "pitch": -20.96,
         "yaw": -135.07
       },
-      "notes": "Position: Stand by the box on floor.\nThrow: Run + Left click throw, release before corner.\nSource: csnades.gg/cache/smokes/b-main-from-b-halls (Dec 2026)."
+      "notes": "Position: Stand by the box on floor.\nThrow: Run + Left click throw, release before corner."
     },
     {
       "id": "ca-t-smoke-ct-from-sun-room",
@@ -54,12 +55,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "both",
+      "positionHint": "Tuck into the corner where the green gate meets the yellow brick wall, by the rusty pipe.",
       "aim": {
-        "description": "Aim at corner in bricks",
+        "description": "Aim at the tile joint above the small broken patch, level with the green door's warning sign.",
         "pitch": -2.87,
         "yaw": 151.28
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/cache/smokes/ct-from-sun-room (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "ca-ct-smoke-a-main-from-quad",
@@ -80,12 +82,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand in the corner by the green metal gate, where the thick green post meets the tiled wall.",
       "aim": {
-        "description": "Aim above \"H\", in middle of rhombus",
+        "description": "Aim on the yellow netted crate marked 3, in the mesh diamond just above the letter H.",
         "pitch": -2.16,
         "yaw": -30.75
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/cache/smokes/a-main-from-quad (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "ca-ct-smoke-garage-from-connector",
@@ -106,12 +109,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Start inside Connector a few steps back from the open green doorway, facing out, door leaf on your left.",
       "aim": {
-        "description": "Aim at top of railing, aligned with garage door",
+        "description": "Aim at the top bar of the outside railing, directly below the red garage door.",
         "pitch": 5.91,
         "yaw": 10.41
       },
-      "notes": "Position: Stand in Connector.\nSource: csnades.gg/cache/smokes/garage-from-connector (Dec 2026)."
+      "notes": "Position: Stand in Connector."
     },
     {
       "id": "ca-ct-smoke-b-main-from-heaven",
@@ -132,12 +136,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Stand on the Heaven metal platform, close beside the green corrugated wall with the yellow corner post.",
       "aim": {
-        "description": "Aim at line to right of pole",
+        "description": "Aim at the short dark line on the concrete wall just right of the vertical yellow pipe.",
         "pitch": 14.11,
         "yaw": 38.13
       },
-      "notes": "Position: Stand on heaven as shown.\nForgiving: small aim errors still work.\nSource: csnades.gg/cache/smokes/b-main-from-heaven (Dec 2026)."
+      "notes": "Position: Stand on heaven as shown.\nForgiving: small aim errors still work."
     },
     {
       "id": "ca-t-smoke-forklift-from-outside-squeaky",
@@ -158,12 +163,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Tuck into the leafy vine corner between the tiled wall beside the 04 panel and the white gridded wall.",
       "aim": {
-        "description": "Aim at corner of roof",
+        "description": "Aim at the top outer corner of the brown canopy over the 04 doorway.",
         "pitch": -54.79,
         "yaw": -178.07
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/cache/smokes/forklift-from-outside-squeaky (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "ca-t-smoke-back-a-site-from-outside-squeaky",
@@ -184,12 +190,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Tuck into the leafy vine corner between the tiled wall beside the 04 panel and the white gridded wall.",
       "aim": {
-        "description": "Align corner of wall with railing below",
+        "description": "Aim in the sky just left of the brown doorway canopy, slightly below its top corner.",
         "pitch": -48.43,
         "yaw": -174.42
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/cache/smokes/back-a-site-from-outside-squeaky (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "ca-t-smoke-left-mid-from-garage",
@@ -210,12 +217,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Press into the pink tiled doorframe post on the right side of the garage entrance.",
       "aim": {
-        "description": "Aim above left square, to top-left beam",
+        "description": "Aim at the lower edge of the crossbeam, directly above the left edge of the red container's second window from the left.",
         "pitch": -11.3,
         "yaw": -174.08
       },
-      "notes": "Position: Stand at right doorframe.\nSource: csnades.gg/cache/smokes/left-mid-from-garage (Dec 2026)."
+      "notes": "Position: Stand at right doorframe."
     },
     {
       "id": "ca-t-smoke-forklift-from-a-main",
@@ -236,12 +244,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Stand beside the yellow pipes under the large lattice window, just past the pale green cabinet.",
       "aim": {
-        "description": "Aim between two blank squares on crate",
+        "description": "Aim between the two blank squares on the green crate stack seen through the doorway.",
         "pitch": -2.66,
         "yaw": 126.08
       },
-      "notes": "Position: Stand in A Main as shown.\nBounces before landing.\nSource: csnades.gg/cache/smokes/forklift-from-a-main (Dec 2026)."
+      "notes": "Position: Stand in A Main as shown.\nBounces before landing."
     },
     {
       "id": "ca-ct-smoke-a-main-from-truck",
@@ -262,12 +271,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand against the front of the green truck, right at its yellow light.",
       "aim": {
-        "description": "Aim above vertical line on building, up to middle of gray area",
+        "description": "Aim halfway up the grey band below the roof of the far white building, directly above the vertical seam.",
         "pitch": -21.87,
         "yaw": 22.54
       },
-      "notes": "Position: Stand at yellow light on truck.\nSource: csnades.gg/cache/smokes/a-main-from-truck (Dec 2026)."
+      "notes": "Position: Stand at yellow light on truck."
     },
     {
       "id": "ca-t-smoke-right-mid-from-garage",
@@ -288,12 +298,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Press into the pink tiled doorframe post on the right side of the garage entrance.",
       "aim": {
-        "description": "Aim above left square, to top-left beam",
+        "description": "Aim at the lower edge of the white crossbeam, directly above the center of the container's second window from the left.",
         "pitch": -11.61,
         "yaw": 173.97
       },
-      "notes": "Position: Stand at right doorframe.\nSource: csnades.gg/cache/smokes/right-mid-from-garage (Dec 2026)."
+      "notes": "Position: Stand at right doorframe."
     },
     {
       "id": "ca-t-smoke-connector-from-t-spawn",
@@ -314,12 +325,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "left",
+      "positionHint": "Stand just behind the third white road stripe, beside the blue trailer.",
       "aim": {
-        "description": "Aim at \"\u0418\"",
+        "description": "Aim at the single letter \"И\" on the green banner under the red rooftop lettering.",
         "pitch": -8.66,
         "yaw": -179.4
       },
-      "notes": "Position: Stand behind 3rd hash mark.\nThrow: Run + Jump + Left click throw, release at end of hash mark.\nSource: csnades.gg/cache/smokes/connector-from-t-spawn (Dec 2026)."
+      "notes": "Position: Stand behind 3rd hash mark.\nThrow: Run + Jump + Left click throw, release at end of hash mark."
     },
     {
       "id": "ca-ct-smoke-a-main-from-ct-spawn",
@@ -340,12 +352,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Stand in the corner of the teal mesh fence where the small green plant grows.",
       "aim": {
-        "description": "Aim at corner of building, release at lower roof",
+        "description": "Aim at the top right corner of the left building with rooftop letters, on its protruding pillar.",
         "pitch": -26.88,
         "yaw": 42.53
       },
-      "notes": "Position: Stand in corner.\nThrow: Walk + Jump + Left clickn throw, release after low roof.\nWalk forward, then jump-throw.\nSource: csnades.gg/cache/smokes/a-main-from-ct-spawn (Dec 2026)."
+      "notes": "Position: Stand in corner.\nThrow: Walk + Jump + Left clickn throw, release after low roof.\nWalk forward, then jump-throw."
     },
     {
       "id": "ca-t-smoke-ct-from-b-main",
@@ -366,12 +379,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Stand against the brick wall just left of the yellow B doorway, close to its frame.",
       "aim": {
-        "description": "Aim at left edge of pipe",
+        "description": "Aim at the left edge of the vertical yellow pipe through the B doorway, just below the upper coupling.",
         "pitch": -22.52,
         "yaw": 136.73
       },
-      "notes": "Position: Stand next to door as shown.\nBounces before landing.\nSource: csnades.gg/cache/smokes/ct-from-b-main (Dec 2026)."
+      "notes": "Position: Stand next to door as shown.\nBounces before landing."
     },
     {
       "id": "ca-t-smoke-back-a-site-from-outside-garage",
@@ -392,12 +406,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the corner between the white brick wall under the 02 sign and the open teal garage door.",
       "aim": {
-        "description": "Aim at shadow on pole",
+        "description": "Aim at the tall lamp pole, on the dark collar just below its platform.",
         "pitch": -34.54,
         "yaw": 154.42
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/cache/smokes/back-a-site-from-outside-garage (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "ca-t-smoke-nbk-from-outside-a-main",
@@ -418,12 +433,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the corner where the orange barrel meets the white brick wall, on the garage door side.",
       "aim": {
-        "description": "Align vertical gray line, up to edge",
+        "description": "Aim up the tall thin pole, at the left edge of its lamp platform.",
         "pitch": -56.18,
         "yaw": 131.61
       },
-      "notes": "Position: Stand in corner of barrel.\nSource: csnades.gg/cache/smokes/nbk-from-outside-a-main (Dec 2026)."
+      "notes": "Position: Stand in corner of barrel."
     },
     {
       "id": "ca-t-smoke-heaven-from-b-main",
@@ -444,12 +460,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand against the brick wall just left of the yellow B doorway, close to its frame.",
       "aim": {
-        "description": "Aim at wall above yellow rod",
+        "description": "Aim at the wall just above the upper yellow brace and just left of the vertical yellow pipe.",
         "pitch": -33.83,
         "yaw": 137.57
       },
-      "notes": "Position: Stand next to doorway as shown.\nBounces before landing.\nSource: csnades.gg/cache/smokes/heaven-from-b-main (Dec 2026)."
+      "notes": "Position: Stand next to doorway as shown.\nBounces before landing."
     },
     {
       "id": "ca-t-smoke-highway-from-truck",
@@ -470,12 +487,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Get into the corner between the red truck's rear box and the green tiled wall, by the vine.",
       "aim": {
-        "description": "Aim at bottom-left corner of platform",
+        "description": "Aim at the bottom left corner of the lamp platform on top of the tall pole.",
         "pitch": -35.41,
         "yaw": 172.31
       },
-      "notes": "Position: Stand in corner of truck.\nSource: csnades.gg/cache/smokes/highway-from-truck (Dec 2026)."
+      "notes": "Position: Stand in corner of truck."
     },
     {
       "id": "ca-t-smoke-heaven-from-garbage",
@@ -496,12 +514,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Crouch in the corner where the long white brick wall meets the tiled wall beside the red warning door.",
       "aim": {
-        "description": "Aim at edge of pipe, down to dark line, and align -2y on crosshair to that position",
+        "description": "Aim in the sky above and left of the tip of the pale triangular bracket on the brick wall.",
         "pitch": -53.34,
         "yaw": -166.37
       },
-      "notes": "Position: Stand in corner, crouch.\nThrow: Still crouched, Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/cache/smokes/heaven-from-garbage (Dec 2026)."
+      "notes": "Position: Stand in corner, crouch.\nThrow: Still crouched, Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "ca-ct-smoke-garbage-from-connector",
@@ -522,12 +541,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Go out the Connector door and press against the railing, facing the short upright post under the top bar joint.",
       "aim": {
-        "description": "Aim at corner of brick wall",
+        "description": "Aim at the top left corner of the higher section of the pink brick shed.",
         "pitch": -8.45,
         "yaw": -9.79
       },
-      "notes": "Position: Stand at bar on railing.\nSource: csnades.gg/cache/smokes/garbage-from-connector (Dec 2026)."
+      "notes": "Position: Stand at bar on railing."
     },
     {
       "id": "ca-t-smoke-front-b-site-from-sun-room",
@@ -548,12 +568,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Get into the corner where the two yellow brick walls meet, above the grey ledge and green paint.",
       "aim": {
-        "description": "Aim at bottom of window sill and vertical line",
+        "description": "Aim at the far building, at the sill under the window group left of the blue sign, on the vertical line.",
         "pitch": -29.06,
         "yaw": 167.17
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/cache/smokes/front-b-site-from-sun-room (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "ca-t-smoke-forklift-from-squeaky",
@@ -574,12 +595,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Stand against the window sill, lined up with the third bar from the left as you face the grille.",
       "aim": {
-        "description": "Aim at bottom-right of gray square",
+        "description": "Aim at the bottom right of the grey square on the upper-right green crate panel through the blue doorway.",
         "pitch": -17.67,
         "yaw": -56.55
       },
-      "notes": "Position: Stand at 3rd bar in windows.\nThrow: Walk 1 step forward, Left click throw.\nBounces before landing.\nSource: csnades.gg/cache/smokes/forklift-from-squeaky (Dec 2026)."
+      "notes": "Position: Stand at 3rd bar in windows.\nThrow: Walk 1 step forward, Left click throw.\nBounces before landing."
     },
     {
       "id": "ca-ct-smoke-garage-from-ct-spawn-2",
@@ -600,12 +622,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "both",
+      "positionHint": "Spawn 2: the spot with the old blue shelving on your left and a pillar just ahead of it.",
       "aim": {
-        "description": "Align vertical line, down speck at middle of beam",
+        "description": "Aim at the middle of the concrete balcony beam, directly below the seam between two tiles on top.",
         "pitch": -69.42,
         "yaw": 1.87
       },
-      "notes": "Position: Spawn #2.\nThrow: Hold \"D\" until aiming at sky, then Run + Jump + Left+Right click throw, release at the height of the corner of the building on left.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/cache/smokes/garage-from-ct-spawn-2 (Dec 2026)."
+      "notes": "Position: Spawn #2.\nThrow: Hold \"D\" until aiming at sky, then Run + Jump + Left+Right click throw, release at the height of the corner of the building on left.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "ca-ct-smoke-garage-from-ct-spawn-3",
@@ -626,12 +649,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "both",
+      "positionHint": "Spawn 3: the spot with the long counter and MACO sign on your left, green armoured vehicle far right.",
       "aim": {
-        "description": "Aim between 4 panels",
+        "description": "Aim where four ceiling squares meet, at the bottom middle of the large dark double opening.",
         "pitch": -65.91,
         "yaw": 0.62
       },
-      "notes": "Position: Spawn #3.\nThrow: Hold \"D\" until aiming at sky, then Run + Jump + Left+Right click throw, release at the height of the corner of the building on left.\nSource: csnades.gg/cache/smokes/garage-from-ct-spawn-3 (Dec 2026)."
+      "notes": "Position: Spawn #3.\nThrow: Hold \"D\" until aiming at sky, then Run + Jump + Left+Right click throw, release at the height of the corner of the building on left."
     },
     {
       "id": "ca-ct-smoke-garage-from-ct-spawn-4",
@@ -652,12 +676,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "both",
+      "positionHint": "Spawn 4: the spot just behind the near pillar, with the blue shelving on your left.",
       "aim": {
-        "description": "Align vertical smudge on beam, up to line",
+        "description": "Aim at the balcony beam, just under its top edge, where the pale tiles above turn to cracked stone.",
         "pitch": -71.37,
         "yaw": 2.29
       },
-      "notes": "Position: Spawn #4.\nThrow: Hold \"D\" until aiming at sky, then Run + Jump + Left+Right click throw, release at the height of the corner of the building on left.\nVery precise: use the exact setpos/setang to learn it.\nSource: csnades.gg/cache/smokes/garage-from-ct-spawn-4 (Dec 2026)."
+      "notes": "Position: Spawn #4.\nThrow: Hold \"D\" until aiming at sky, then Run + Jump + Left+Right click throw, release at the height of the corner of the building on left.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "ca-ct-smoke-garage-from-ct-spawn-1",
@@ -678,12 +703,13 @@
       "stance": "stand",
       "movement": "run_jump",
       "click": "both",
+      "positionHint": "Spawn 1: the spot facing the broken window exit, with a thick pillar at the far left edge of view.",
       "aim": {
-        "description": "Aim at edge above the the dark square",
+        "description": "Aim at the middle of the top edge of the single dark ceiling square.",
         "pitch": -65.79,
         "yaw": 0.64
       },
-      "notes": "Position: Spawn #1.\nThrow: Hold \"D\" until aiming at sky, then Run + Jump + Left+Right click throw, release at the height of the corner of the building on left.\nSource: csnades.gg/cache/smokes/garage-from-ct-spawn-1 (Dec 2026)."
+      "notes": "Position: Spawn #1.\nThrow: Hold \"D\" until aiming at sky, then Run + Jump + Left+Right click throw, release at the height of the corner of the building on left."
     },
     {
       "id": "ca-t-flash-a-main-from-a-main",
@@ -704,12 +730,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "both",
+      "positionHint": "Tuck into the corner where the yellow pillar juts from the window wall, pillar on your right.",
       "aim": {
-        "description": "Aim at bottom-left corner of light",
+        "description": "Aim at the bottom left corner of the long ceiling light hanging on the right.",
         "pitch": -31.2,
         "yaw": 118.88
       },
-      "notes": "Position: Stand in corner, crouch.\nThrow: Still crouched, Left+Right click throw.\nForgiving: small aim errors still work.\nSource: csnades.gg/cache/flashbangs/a-main-from-a-main (Dec 2026)."
+      "notes": "Position: Stand in corner, crouch.\nThrow: Still crouched, Left+Right click throw.\nForgiving: small aim errors still work."
     },
     {
       "id": "ca-t-molotov-headshot-from-sun-room",
@@ -730,12 +757,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Step onto the grey ledge along the brick wall, left of the electrical cabinets, and line up with the dark spot on the ledge.",
       "aim": {
-        "description": "Aim at notch on the box",
+        "description": "Aim at the notch on top of the tan cabinets, where the left door meets the open box.",
         "pitch": 5.45,
         "yaw": 172.24
       },
-      "notes": "Position: Stand up on railing, to the left of the track, aligned with the dark spot.\nSource: csnades.gg/cache/molotovs/headshot-from-sun-room (Dec 2026)."
+      "notes": "Position: Stand up on railing, to the left of the track, aligned with the dark spot."
     },
     {
       "id": "ca-t-molotov-newbox-from-sun-room",
@@ -756,12 +784,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Tuck into the corner where the green gate meets the yellow brick wall, by the rusty pipe.",
       "aim": {
-        "description": "Aim at corner in bricks",
+        "description": "Aim at the tile corner up and left of the green door, below the broken stone patch.",
         "pitch": -11.54,
         "yaw": 146.68
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/cache/molotovs/newbox-from-sun-room (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "ca-t-molotov-backsite-from-sun-room",
@@ -782,12 +811,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Tuck into the corner where the green gate meets the yellow brick wall, by the rusty pipe.",
       "aim": {
-        "description": "Align window edge, down to roof",
+        "description": "Aim at the grey ledge, directly below the window frame just left of the street lamp.",
         "pitch": -39.3,
         "yaw": 177.75
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/cache/molotovs/backsite-from-sun-room (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "ca-t-molotov-forklift-from-a-main",
@@ -808,12 +838,13 @@
       "stance": "stand",
       "movement": "run",
       "click": "left",
+      "positionHint": "Start at the corner of the green drawer shelf that faces you, near the yellow window pipes.",
       "aim": {
-        "description": "Aim at right of door hinge",
+        "description": "Aim just right of the hinge on the blue frame of the doorway.",
         "pitch": -2.75,
         "yaw": 100.88
       },
-      "notes": "Position: Stand at corner of drawers.\nSource: csnades.gg/cache/molotovs/forklift-from-a-main (Dec 2026)."
+      "notes": "Position: Stand at corner of drawers."
     },
     {
       "id": "ca-ct-molotov-boost-from-connector",
@@ -834,12 +865,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Go out the green Connector door and stand at the left end of the metal railing.",
       "aim": {
-        "description": "Aim where red meets door",
+        "description": "Aim at the lower right of the small green door, where the red wall strip meets it.",
         "pitch": 4.83,
         "yaw": 22.98
       },
-      "notes": "Position: Stand at end of railing.\nSource: csnades.gg/cache/molotovs/boost-from-connector (Dec 2026)."
+      "notes": "Position: Stand at end of railing."
     },
     {
       "id": "ca-t-molotov-sandbags-from-garage",
@@ -860,12 +892,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Tuck into the right corner of the garage doorway, against the green door frame and the white wall.",
       "aim": {
-        "description": "Aim at corner to top-left of pipes",
+        "description": "Aim at the roof edge corner of the left building, just up and left of the twin grey pipes.",
         "pitch": -20.21,
         "yaw": -148.91
       },
-      "notes": "Position: Stand in corner of door.\nSource: csnades.gg/cache/molotovs/sandbags-from-garage (Dec 2026)."
+      "notes": "Position: Stand in corner of door."
     },
     {
       "id": "ca-ct-molotov-boost-from-connector-b",
@@ -886,12 +919,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Go out the green Connector door and tuck into the corner where the railing meets the wall with mesh windows.",
       "aim": {
-        "description": "Aim at top-right corner of door",
+        "description": "Aim at the top right corner of the small green door under the red roof.",
         "pitch": 0.75,
         "yaw": 29.69
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/cache/molotovs/boost-from-connector-b (Dec 2026)."
+      "notes": "Position: Stand in corner."
     },
     {
       "id": "ca-t-molotov-headshot-from-sun-room-b",
@@ -912,12 +946,13 @@
       "stance": "stand",
       "movement": "jump",
       "click": "left",
+      "positionHint": "Jump up into the corner between the brick wall and the tan electrical cabinets, keeping the wall on your left.",
       "aim": {
-        "description": "Aim at middle of dark line",
+        "description": "Aim at the lower edge of the nearer dark bar behind the cabinets, just right of the two pale blocks.",
         "pitch": 5.69,
         "yaw": 170.79
       },
-      "notes": "Position: Jump into corner.\nSource: csnades.gg/cache/molotovs/headshot-from-sun-room-b (Dec 2026)."
+      "notes": "Position: Jump into corner."
     },
     {
       "id": "ca-t-he-backsite-from-sun-room",
@@ -938,12 +973,13 @@
       "stance": "stand",
       "movement": "still",
       "click": "left",
+      "positionHint": "Tuck into the corner where the green gate meets the yellow brick wall, by the rusty pipe.",
       "aim": {
-        "description": "Align window sill, down to roof",
+        "description": "Aim at the grey ledge, directly below the window frame just left of the street lamp.",
         "pitch": -39.3,
         "yaw": 177.77
       },
-      "notes": "Position: Stand in corner.\nSource: csnades.gg/cache/hegrenades/backsite-from-sun-room (Dec 2026)."
+      "notes": "Position: Stand in corner."
     }
   ]
 }

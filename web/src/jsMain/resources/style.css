@@ -127,6 +127,7 @@ canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: none; borde
 .star.on { color: var(--warn); }
 .warnbox { color: var(--warn); background: rgba(255,183,77,.1); border-radius: 8px; padding: 10px; font-size: 14px; }
 .shot { width: 100%; border-radius: 12px; margin: 8px 0; }
+.shot-empty { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; margin: 8px 0; border: 1px solid var(--outline); border-radius: 12px; color: var(--muted); font-size: 13px; }
 .step { display: flex; gap: 12px; margin: 14px 0; }
 .step .n { width: 28px; height: 28px; border-radius: 50%; background: #4A3712; color: #FFDEA6; font-weight: 700; display: grid; place-items: center; flex: none; }
 .step p { margin: 2px 0 0; word-break: break-word; }
