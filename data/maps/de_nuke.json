@@ -35,8 +35,7 @@
         "description": "Aim in the sky just right of Silo's vertical pipe, level with a small pipe bracket and above the white shed.",
         "pitch": -22.23,
         "yaw": -16.96
-      },
-      "notes": "Position: Stand between fences."
+      }
     },
     {
       "id": "nu-t-smoke-secret-far-from-outside-t-spawn",
@@ -62,8 +61,7 @@
         "description": "Aim at the top right corner of the blue metal box's front panel, right where it meets the corner post.",
         "pitch": -11.18,
         "yaw": -22.4
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "nu-t-smoke-secret-far-from-t-spawn",
@@ -89,8 +87,7 @@
         "description": "Aim where the overhead wire meets the top-left corner of the concrete building wall, just below the roof railing.",
         "pitch": -44.94,
         "yaw": -24.9
-      },
-      "notes": "Position: Stand at edge of container."
+      }
     },
     {
       "id": "nu-t-smoke-garage-from-under-silo",
@@ -116,8 +113,7 @@
         "description": "Aim at the top overhead wire directly above the right edge of the white corrugated shed attached to Silo.",
         "pitch": -19.71,
         "yaw": 0.36
-      },
-      "notes": "Position: Stand under left of sign."
+      }
     },
     {
       "id": "nu-t-smoke-vent-from-t-spawn-a",
@@ -144,7 +140,7 @@
         "pitch": -15.34,
         "yaw": -11.16
       },
-      "notes": "Position: Break window.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Very precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-t-smoke-vent-from-t-spawn-b",
@@ -171,7 +167,7 @@
         "pitch": -19.72,
         "yaw": -10.65
       },
-      "notes": "Position: Shoot windows.\nCrouch-jump while throwing."
+      "notes": "Crouch-jump while throwing."
     },
     {
       "id": "nu-t-smoke-t-red-from-under-silo",
@@ -198,7 +194,7 @@
         "pitch": -5.24,
         "yaw": -55.16
       },
-      "notes": "Position: Run along shadow.\nBounces before landing.\nForgiving: small aim errors still work."
+      "notes": "Bounces before landing.\nForgiving: small aim errors still work."
     },
     {
       "id": "nu-t-smoke-ct-red-from-under-silo",
@@ -224,8 +220,7 @@
         "description": "Aim at the middle horizontal support bracket on the vertical grey pipe along the right edge of Silo.",
         "pitch": -36.35,
         "yaw": 17.49
-      },
-      "notes": "Position: Stand next to line on dot."
+      }
     },
     {
       "id": "nu-t-smoke-a-main-from-t-roof",
@@ -251,8 +246,7 @@
         "description": "Aim inside the yellow doorway above the red dot on the ladder's left side, level with the small window's top edge.",
         "pitch": -11.5,
         "yaw": -58.41
-      },
-      "notes": "Position: Break window."
+      }
     },
     {
       "id": "nu-t-smoke-outside-main-from-outside-t-spawn",
@@ -278,8 +272,7 @@
         "description": "Aim at the grey silo's horizontal seam below the white band, aligned vertically with the right end of the roof railing.",
         "pitch": -18.4,
         "yaw": -11.94
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "nu-t-smoke-garage-from-outside-t-spawn",
@@ -305,8 +298,7 @@
         "description": "Aim at the second rung from the top of the yellow ladder, where the dark rail shadow meets it.",
         "pitch": -20.38,
         "yaw": -20.68
-      },
-      "notes": "Position: Stand at edge of wall."
+      }
     },
     {
       "id": "nu-t-smoke-heaven-from-silo",
@@ -333,7 +325,7 @@
         "pitch": -21.66,
         "yaw": 47.2
       },
-      "notes": "Position: Stand on silo support.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Very precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-t-smoke-lockers-from-t-spawn-b",
@@ -360,7 +352,7 @@
         "pitch": -37.19,
         "yaw": 1.33
       },
-      "notes": "Position: Stand in corner on box.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Very precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-t-smoke-top-a-main-from-t-spawn",
@@ -386,8 +378,7 @@
         "description": "Aim at the small grey vent high on the right concrete wall, just below the metal roof railing.",
         "pitch": -25.7,
         "yaw": -10.04
-      },
-      "notes": "Position: Stand at pillar."
+      }
     },
     {
       "id": "nu-t-smoke-ramp-from-trophy-a",
@@ -414,7 +405,7 @@
         "pitch": -8.55,
         "yaw": 131.84
       },
-      "notes": "Position: Stand under logo.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "nu-t-smoke-secret-close-from-under-silo",
@@ -440,8 +431,7 @@
         "description": "Aim at the top-left corner tip of the light blue box next to Silo.",
         "pitch": -2.32,
         "yaw": -10.39
-      },
-      "notes": "Position: Stand between fences."
+      }
     },
     {
       "id": "nu-t-smoke-a-main-from-under-silo",
@@ -468,7 +458,7 @@
         "pitch": -19.51,
         "yaw": 9.88
       },
-      "notes": "Position: Stand roughly at fence.\nThrow: Run + Left click throw, let go at bottom wire.\nBounces before landing."
+      "notes": "Throw: Run + Left click throw, let go at bottom wire.\nBounces before landing."
     },
     {
       "id": "nu-t-smoke-ramp-from-trophy-b",
@@ -495,7 +485,7 @@
         "pitch": -1.63,
         "yaw": 107.37
       },
-      "notes": "Position: Stand in corner.\nBounces before landing.\nForgiving: small aim errors still work."
+      "notes": "Bounces before landing.\nForgiving: small aim errors still work."
     },
     {
       "id": "nu-ct-smoke-t-red-from-ct-red",
@@ -522,7 +512,7 @@
         "pitch": 1.69,
         "yaw": -134.53
       },
-      "notes": "Position: Stand roughly here.\nThrow: Run + Left click throw, release at CT red.\nForgiving: small aim errors still work."
+      "notes": "Throw: Run + Left click throw, release at CT red.\nForgiving: small aim errors still work."
     },
     {
       "id": "nu-ct-smoke-squeaky-from-heaven",
@@ -548,8 +538,7 @@
         "description": "Aim at the bottom of the silver ceiling lamp below and left of the big nearest lamp, above the yellow crane.",
         "pitch": -8.19,
         "yaw": -120.16
-      },
-      "notes": "Position: Stand at edge of door frame."
+      }
     },
     {
       "id": "nu-ct-smoke-top-silo-from-ct-spawn",
@@ -575,8 +564,7 @@
         "description": "Aim on the white wall just below the right side of the round silver roof vent, slightly higher than the small grey vents.",
         "pitch": -17.62,
         "yaw": -155.53
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "nu-t-smoke-lockers-from-t-spawn-a",
@@ -603,7 +591,7 @@
         "pitch": -18.5,
         "yaw": 0.32
       },
-      "notes": "Position: Stand in corner.\nThrow: Run + Jump + Left click throw, release at box."
+      "notes": "Throw: Run + Jump + Left click throw, release at box."
     },
     {
       "id": "nu-ct-smoke-double-doors-from-b-ramp",
@@ -629,8 +617,7 @@
         "description": "Aim through the double doors at the curved white wall below the yellow railing, just right of the vertical yellow corner.",
         "pitch": 5.73,
         "yaw": -59.95
-      },
-      "notes": "Position: Stand at wall."
+      }
     },
     {
       "id": "nu-t-smoke-decon-cross-from-back-vents",
@@ -657,7 +644,7 @@
         "pitch": -0.81,
         "yaw": 143.43
       },
-      "notes": "Position: Have door open.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "nu-t-smoke-secret-close-from-outside-t-spawn",
@@ -684,7 +671,7 @@
         "pitch": -24.4,
         "yaw": -21.9
       },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Very precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-t-smoke-a-main-from-t-roof-b",
@@ -711,7 +698,7 @@
         "pitch": -2.86,
         "yaw": -61.55
       },
-      "notes": "Position: Break glass.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Very precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-t-smoke-outside-garage-from-outside-t-spawn",
@@ -737,8 +724,7 @@
         "description": "Aim above the grey silo rim, level with the pipe tip and just right of the notch in the rim.",
         "pitch": -25.33,
         "yaw": -21.38
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "nu-ct-smoke-trophy-from-ramp",
@@ -764,8 +750,7 @@
         "description": "Aim at the far-right corner of the middle floor section, where the right metal rail meets the top edge.",
         "pitch": 10.31,
         "yaw": -119.92
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "nu-t-smoke-lockers-from-under-silo",
@@ -792,7 +777,7 @@
         "pitch": -6.73,
         "yaw": 28.16
       },
-      "notes": "Position: Stand in corner.\nThrow: Run + Jump + Left click throw, release when aiming at box."
+      "notes": "Throw: Run + Jump + Left click throw, release when aiming at box."
     },
     {
       "id": "nu-t-smoke-secret-far-from-t-spawn-b",
@@ -818,8 +803,7 @@
         "description": "Aim at the second small clip from the left on the thin white wire along the concrete wall.",
         "pitch": -37.72,
         "yaw": -22.87
-      },
-      "notes": "Position: Stand at edge of truck."
+      }
     },
     {
       "id": "nu-t-smoke-outside-main-from-t-spawn",
@@ -846,7 +830,7 @@
         "pitch": -18.91,
         "yaw": -18.06
       },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Very precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-t-smoke-front-garage-from-t-spawn",
@@ -872,8 +856,7 @@
         "description": "Aim where the black latch shadow crosses the white strip along the top edge of the red container.",
         "pitch": -34.38,
         "yaw": -18.42
-      },
-      "notes": "Position: Stand at edge of truck."
+      }
     },
     {
       "id": "nu-t-smoke-top-main-from-t-spawn-b",
@@ -899,8 +882,7 @@
         "description": "Aim at the left edge of the left lightbulb on the twin streetlamp above the concrete building.",
         "pitch": -44.91,
         "yaw": -18.11
-      },
-      "notes": "Position: Stand at line on wall."
+      }
     },
     {
       "id": "nu-t-smoke-outside-main-from-t-spawn-b",
@@ -926,8 +908,7 @@
         "description": "Aim at the right edge of the left lightbulb on the twin streetlamp above the concrete building.",
         "pitch": -44.86,
         "yaw": -19.53
-      },
-      "notes": "Position: Stand at line in wall."
+      }
     },
     {
       "id": "nu-t-smoke-front-garage-from-t-spawn-b",
@@ -953,8 +934,7 @@
         "description": "Aim at the top-left corner of the metal roof railing on the concrete building above the red container.",
         "pitch": -30.59,
         "yaw": -22.05
-      },
-      "notes": "Position: Stand at line on wall."
+      }
     },
     {
       "id": "nu-t-smoke-a-main-from-t-roof-c",
@@ -981,7 +961,7 @@
         "pitch": -7.13,
         "yaw": -47.25
       },
-      "notes": "Position: Shoot window, stand in corner of pipe.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Very precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-t-flash-ramp-from-trophy",
@@ -1008,7 +988,7 @@
         "pitch": -1.79,
         "yaw": 106.18
       },
-      "notes": "Position: Stand roughly under logo.\nBounces before landing.\nForgiving: small aim errors still work."
+      "notes": "Bounces before landing.\nForgiving: small aim errors still work."
     },
     {
       "id": "nu-t-flash-hut-from-lobby-a",
@@ -1035,7 +1015,7 @@
         "pitch": -2.92,
         "yaw": -61.28
       },
-      "notes": "Position: Stand roughly at corner.\nBounces before landing.\nForgiving: small aim errors still work."
+      "notes": "Bounces before landing.\nForgiving: small aim errors still work."
     },
     {
       "id": "nu-t-flash-hut-from-lobby",
@@ -1062,7 +1042,7 @@
         "pitch": -3.68,
         "yaw": 29.15
       },
-      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work."
+      "notes": "Forgiving: small aim errors still work."
     },
     {
       "id": "nu-ct-flash-a-site-from-heaven",
@@ -1088,8 +1068,7 @@
         "description": "Aim at the floor lines at the bottom of the A Site opening, just below the right end of the white pipes.",
         "pitch": 12.71,
         "yaw": 165.67
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "nu-ct-flash-vent-from-tetris",
@@ -1115,8 +1094,7 @@
         "description": "Aim at the outer top-right curve of the silver ceiling air duct elbow, just above the bend toward the windows.",
         "pitch": -66.34,
         "yaw": -89.91
-      },
-      "notes": "Position: Stand at hut, align to top vent."
+      }
     },
     {
       "id": "nu-t-flash-a-main-from-a-main-roof",
@@ -1143,7 +1121,7 @@
         "pitch": -56.63,
         "yaw": 3.06
       },
-      "notes": "Position: Stand at intersection of lines.\nForgiving: small aim errors still work."
+      "notes": "Forgiving: small aim errors still work."
     },
     {
       "id": "nu-t-flash-a-site-from-t-roof-a",
@@ -1169,8 +1147,7 @@
         "description": "Aim at the top yellow stair railing bar, below the divider between the second and third windows from the door.",
         "pitch": 3.7,
         "yaw": 13.68
-      },
-      "notes": "Position: Shoot window."
+      }
     },
     {
       "id": "nu-t-flash-a-site-from-t-roof-b",
@@ -1197,7 +1174,7 @@
         "pitch": -23.83,
         "yaw": -33.28
       },
-      "notes": "Position: Shoot window.\nThrow: Aim at top of triangle."
+      "notes": "Throw: Aim at top of triangle."
     },
     {
       "id": "nu-t-flash-t-red-from-under-silo",
@@ -1224,7 +1201,7 @@
         "pitch": -6.32,
         "yaw": -65.4
       },
-      "notes": "Position: Stand roughly here.\nBounces before landing.\nForgiving: small aim errors still work."
+      "notes": "Bounces before landing.\nForgiving: small aim errors still work."
     },
     {
       "id": "nu-ct-flash-a-site-from-ct-spawn",
@@ -1250,8 +1227,7 @@
         "description": "Aim directly at the white wall light centered above the open yellow Heaven doorway.",
         "pitch": -27.6,
         "yaw": -168.27
-      },
-      "notes": "Position: Stand to left of danger sign."
+      }
     },
     {
       "id": "nu-ct-flash-a-site-from-heaven-b",
@@ -1277,8 +1253,7 @@
         "description": "Aim at the far-right outer corner of the yellow-and-black striped border around the ladder hatch.",
         "pitch": 20.48,
         "yaw": -147.31
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "nu-t-molotov-top-hut-from-t-roof-a",
@@ -1305,7 +1280,7 @@
         "pitch": -6.6,
         "yaw": -42.5
       },
-      "notes": "Position: Break window.\nThrow: Run + Left click throw, release late.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Throw: Run + Left click throw, release late.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-ct-molotov-hut-from-heaven",
@@ -1331,8 +1306,7 @@
         "description": "Aim at the bottom center of the leftmost hanging ceiling lamp in front of the bright A Site windows.",
         "pitch": -3.41,
         "yaw": -150.25
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "nu-ct-molotov-a-site-from-heaven",
@@ -1359,7 +1333,7 @@
         "pitch": 2.21,
         "yaw": 146.81
       },
-      "notes": "Position: Stand in corner.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "nu-t-molotov-heaven-from-t-roof",
@@ -1386,7 +1360,7 @@
         "pitch": -17.68,
         "yaw": 26.69
       },
-      "notes": "Position: Shoot window.\nThrow: Crouch walk backwards + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Throw: Crouch walk backwards + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-t-molotov-a-site-from-t-roof",
@@ -1412,8 +1386,7 @@
         "description": "Aim at the front face of the top stair landing, directly below the vertical yellow railing post.",
         "pitch": -1.58,
         "yaw": 10.83
-      },
-      "notes": "Position: Shoot window."
+      }
     },
     {
       "id": "nu-t-molotov-rafters-from-t-roof",
@@ -1439,8 +1412,7 @@
         "description": "Aim at the top edge of the white corrugated wall, under the right half of the square roof box, above the yellow door.",
         "pitch": -7.41,
         "yaw": 15.17
-      },
-      "notes": "Position: Shoot window."
+      }
     },
     {
       "id": "nu-ct-molotov-dark-from-b-ramp",
@@ -1466,8 +1438,7 @@
         "description": "Aim through the double doors at the bottom right corner of the blue boxes, just above the square floor panel.",
         "pitch": 8.34,
         "yaw": -91.1
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "nu-ct-molotov-squeaky-from-heaven",
@@ -1493,8 +1464,7 @@
         "description": "Aim at the bottom center of the second bright upper window section from the left, above the yellow crane.",
         "pitch": -1.04,
         "yaw": -120.54
-      },
-      "notes": "Position: Stand at frame."
+      }
     },
     {
       "id": "nu-t-molotov-hut-roof-from-silo",
@@ -1520,8 +1490,7 @@
         "description": "Aim at the top of the white siding seam beneath the right half of the rectangular roof vent.",
         "pitch": -11.13,
         "yaw": 29.82
-      },
-      "notes": "Position: Stand on silo support."
+      }
     },
     {
       "id": "nu-ct-molotov-silo-from-ct-red",
@@ -1547,8 +1516,7 @@
         "description": "Aim at the vertical line near the right side of Silo, just below its top rim and small metal loop.",
         "pitch": -12.9,
         "yaw": 173.07
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "nu-t-molotov-behind-t-red-from-under-silo",
@@ -1574,8 +1542,7 @@
         "description": "Aim at the bottom-left corner of the light blue box next to Silo.",
         "pitch": 7.14,
         "yaw": -19.57
-      },
-      "notes": "Position: Stand between fences."
+      }
     },
     {
       "id": "nu-ct-molotov-outside-from-outside-ct",
@@ -1602,7 +1569,7 @@
         "pitch": 7.81,
         "yaw": -144.15
       },
-      "notes": "Position: Stand roughly on ramp.\nThrow: Walk + Jump + Left click throw, release at end of ramp.\nWalk forward, then jump-throw."
+      "notes": "Throw: Walk + Jump + Left click throw, release at end of ramp.\nWalk forward, then jump-throw."
     },
     {
       "id": "nu-ct-molotov-top-a-main-from-ct-red",
@@ -1628,8 +1595,7 @@
         "description": "Aim at the top-left curve of the U-shaped metal loop on top of the grey shipping container.",
         "pitch": -18.77,
         "yaw": -175.04
-      },
-      "notes": "Position: Align lamps to top of box and loop to building."
+      }
     },
     {
       "id": "nu-t-molotov-back-vent-from-t-roof",
@@ -1656,7 +1622,7 @@
         "pitch": -2.75,
         "yaw": -23.9
       },
-      "notes": "Position: Shoot window.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Very precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-t-molotov-top-hut-from-t-roof",
@@ -1683,7 +1649,7 @@
         "pitch": 1.45,
         "yaw": 3.22
       },
-      "notes": "Position: Stand at corner.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Very precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "nu-t-molotov-secret-entry-from-mini",
@@ -1710,7 +1676,7 @@
         "pitch": -6.76,
         "yaw": -63.27
       },
-      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work."
+      "notes": "Forgiving: small aim errors still work."
     },
     {
       "id": "nu-t-molotov-a-site-from-t-roof-b",
@@ -1736,8 +1702,7 @@
         "description": "Aim on the blue wall halfway between the bottom white stripe and the rivet line, above the ladder's second-from-right rung.",
         "pitch": -1.68,
         "yaw": -5.29
-      },
-      "notes": "Position: Break window."
+      }
     },
     {
       "id": "nu-ct-he-silo-from-a-main",
@@ -1763,8 +1728,7 @@
         "description": "Aim at the top edge of the concrete wall above the yellow door, directly above the door's narrow window.",
         "pitch": -38.72,
         "yaw": 179.97
-      },
-      "notes": "Position: Stand at edge of wall."
+      }
     },
     {
       "id": "nu-ct-he-dark-from-b-ramp",
@@ -1790,8 +1754,7 @@
         "description": "Aim through the double doors at the bottom right corner of the blue boxes, just above the square floor panel.",
         "pitch": 8.32,
         "yaw": -91.11
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "nu-ct-he-trophy-from-ramp-a",
@@ -1818,7 +1781,7 @@
         "pitch": -8.41,
         "yaw": 171.14
       },
-      "notes": "Position: Stand roughly here.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "nu-ct-he-trophy-from-ramp-b",
@@ -1844,8 +1807,7 @@
         "description": "Aim at the middle one of the three small far ceiling lights above the Trophy doorway, left of the yellow pillar.",
         "pitch": -13.48,
         "yaw": -118.95
-      },
-      "notes": "Position: Stand roughly on line."
+      }
     },
     {
       "id": "nu-t-he-t-red-from-under-silo",
@@ -1871,8 +1833,7 @@
         "description": "Aim at the distant white building, just below its small hooded vent, straight above the blue box's left handle.",
         "pitch": -11.99,
         "yaw": -17.12
-      },
-      "notes": "Position: Stand on line."
+      }
     },
     {
       "id": "nu-t-he-squeaky-door-from-lobby",
@@ -1898,8 +1859,7 @@
         "description": "Aim at the top left corner of the dark wall sign visible through the blue doorway.",
         "pitch": -1.92,
         "yaw": -44.4
-      },
-      "notes": "Position: Stand roughly here."
+      }
     }
   ]
 }

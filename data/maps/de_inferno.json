@@ -33,8 +33,7 @@
         "description": "Aim just above the roof peak of the tall bell tower seen through the archway.",
         "pitch": -32.12,
         "yaw": 55.05
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-t-smoke-coffins-from-half-wall-a",
@@ -60,8 +59,7 @@
         "description": "Aim crouched inside the orange paint of the B, low on its upper loop.",
         "pitch": -18.79,
         "yaw": 87.28
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-t-smoke-arches-from-alt-mid",
@@ -87,8 +85,7 @@
         "description": "Aim at the pink building's right edge, just above the upper white trim band.",
         "pitch": -20.12,
         "yaw": 42.9
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-t-smoke-ct-from-banana-b",
@@ -114,8 +111,7 @@
         "description": "Aim at the left tip of the small tiled awning on the red wall, beside the light string.",
         "pitch": -32.23,
         "yaw": 64.7
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-t-smoke-ct-from-car",
@@ -141,8 +137,7 @@
         "description": "Aim at the bottom tip of the H's left stroke in MACCHERONI on the painted wall.",
         "pitch": -6.09,
         "yaw": 62.54
-      },
-      "notes": "Position: Stand in corner of barrel and wood."
+      }
     },
     {
       "id": "in-t-smoke-ct-from-t-spawn",
@@ -169,7 +164,7 @@
         "pitch": -41.44,
         "yaw": 52.16
       },
-      "notes": "Position: Stand in corner.\nWalk forward, then jump-throw."
+      "notes": "Walk forward, then jump-throw."
     },
     {
       "id": "in-t-smoke-b-site-from-banana",
@@ -196,7 +191,7 @@
         "pitch": -1.98,
         "yaw": 44.55
       },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Very precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "in-t-smoke-moto-from-alt-mid",
@@ -222,8 +217,7 @@
         "description": "Aim at the bottom of the wooden roof eaves, just left of the small upper shuttered window.",
         "pitch": -56.06,
         "yaw": 23.41
-      },
-      "notes": "Position: Stand at right of garage door."
+      }
     },
     {
       "id": "in-both-smoke-moto-from-pit",
@@ -249,8 +243,7 @@
         "description": "Aim at the middle of the far low stone wall, just right of the short wall with the barrel.",
         "pitch": -9.55,
         "yaw": 99.84
-      },
-      "notes": "Position: Stand at center of wooden door."
+      }
     },
     {
       "id": "in-t-smoke-top-mid-from-t-spawn",
@@ -276,8 +269,7 @@
         "description": "Aim at the lower orange flower pot on the far white building, just above the yellow house's roof.",
         "pitch": -43.23,
         "yaw": -1.63
-      },
-      "notes": "Position: Stand at railing."
+      }
     },
     {
       "id": "in-t-smoke-arches-from-mid",
@@ -304,7 +296,7 @@
         "pitch": -7.48,
         "yaw": -44.13
       },
-      "notes": "Position: Stand at left of wood/middle of truck.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "in-ct-smoke-b-entrance-from-moto",
@@ -330,8 +322,7 @@
         "description": "Aim up right of the red gable, under the left end of the stone building's wooden roof.",
         "pitch": -24.73,
         "yaw": 139.48
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-ct-smoke-half-wall-from-ct-spawn",
@@ -357,8 +348,7 @@
         "description": "Aim at the lower pink roof edge, slightly right of where it meets the taller pink tower.",
         "pitch": -25.92,
         "yaw": -165.32
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-ct-smoke-b-entrance-from-ct",
@@ -384,8 +374,7 @@
         "description": "Aim where the street lamp's curved arm meets its upright bracket, just left of the wall with the red B.",
         "pitch": -16.61,
         "yaw": -148.7
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-t-smoke-arch-from-alt-mid",
@@ -411,8 +400,7 @@
         "description": "Aim crouched at the roof gutter just left of the V in VIGNA, then stand up.",
         "pitch": -55.32,
         "yaw": 56.48
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-t-smoke-boiler-from-alt-mid",
@@ -439,7 +427,7 @@
         "pitch": -19.71,
         "yaw": 41.7
       },
-      "notes": "Position: Stand at middle of window.\nBounces before landing.\nForgiving: small aim errors still work."
+      "notes": "Bounces before landing.\nForgiving: small aim errors still work."
     },
     {
       "id": "in-ct-smoke-top-mid-from-ct-spawn",
@@ -465,8 +453,7 @@
         "description": "Aim where the curved wooden support meets the roof edge, about one-third along the eaves from the chapel end.",
         "pitch": -25.74,
         "yaw": -125.36
-      },
-      "notes": "Position: Stand at edge of building."
+      }
     },
     {
       "id": "in-t-smoke-hay-from-apts-a",
@@ -493,7 +480,7 @@
         "pitch": -3.22,
         "yaw": -16.67
       },
-      "notes": "Position: Stand at middle-right of door.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "in-ct-smoke-stairs-from-ct-spawn",
@@ -519,8 +506,7 @@
         "description": "Aim at the railing bar below the wooden balcony door on the pink building, left of centre.",
         "pitch": -38.58,
         "yaw": -158.16
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-t-smoke-library-from-alt-mid",
@@ -546,8 +532,7 @@
         "description": "Aim at the top right of the balcony door frame, just left of the flower pot.",
         "pitch": -48.68,
         "yaw": 40.79
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-both-smoke-front-graveyard-from-arch",
@@ -573,8 +558,7 @@
         "description": "Aim just below the left flower pot, left of the Vino Auty emblem.",
         "pitch": -3.77,
         "yaw": -54.13
-      },
-      "notes": "Position: Stand at left of door frame."
+      }
     },
     {
       "id": "in-t-smoke-arch-from-t-spawn",
@@ -601,7 +585,7 @@
         "pitch": -28.17,
         "yaw": 4.35
       },
-      "notes": "Position: Stand at sign.\nThrow: Run + Jump + Left click throw (Release quickly)."
+      "notes": "Throw: Run + Jump + Left click throw (Release quickly)."
     },
     {
       "id": "in-t-smoke-pit-from-alt-mid",
@@ -627,8 +611,7 @@
         "description": "Aim up and right at 45 degrees from the last A in VIGNA, just above it.",
         "pitch": -22.1,
         "yaw": 3.94
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-t-smoke-ct-boost-from-banana",
@@ -654,8 +637,7 @@
         "description": "Aim at the bell tower's left edge, just above the inner corner beneath the overhanging roof.",
         "pitch": -28.93,
         "yaw": 62.15
-      },
-      "notes": "Position: Stand to left of panel."
+      }
     },
     {
       "id": "in-ct-smoke-half-wall-from-church",
@@ -681,8 +663,7 @@
         "description": "Aim left of center on the lowest blue strip of the arched window immediately left of the chandelier.",
         "pitch": -42.84,
         "yaw": -120.27
-      },
-      "notes": "Position: Stand on left chair."
+      }
     },
     {
       "id": "in-t-smoke-ct-from-banana-c",
@@ -708,8 +689,7 @@
         "description": "Aim between the B and its arrow, level with the bottom of the arrow.",
         "pitch": 2.26,
         "yaw": 67.62
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-ct-smoke-b-entrace-from-coffins",
@@ -735,8 +715,7 @@
         "description": "Aim at the middle of the top of the small stone turret on the round tower.",
         "pitch": -71.15,
         "yaw": -93.38
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-t-smoke-library-from-t-spawn",
@@ -762,8 +741,7 @@
         "description": "Aim at the outer tip of the flower pot protruding from the left edge of the white building beside the pharmacy.",
         "pitch": -35.1,
         "yaw": 9.93
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-t-smoke-boiler-from-t-spawn",
@@ -790,7 +768,7 @@
         "pitch": -22.8,
         "yaw": -9.43
       },
-      "notes": "Position: Stand in corner.\nWalk forward, then jump-throw."
+      "notes": "Walk forward, then jump-throw."
     },
     {
       "id": "in-ct-smoke-half-wall-from-coffins",
@@ -816,8 +794,7 @@
         "description": "Aim straight above the leftmost distant roof antenna tip, level with the bottom of the hanging lamp.",
         "pitch": -57.18,
         "yaw": -95.96
-      },
-      "notes": "Position: Stand behind coffins."
+      }
     },
     {
       "id": "in-t-smoke-coffins-from-banana",
@@ -844,7 +821,7 @@
         "pitch": -18.38,
         "yaw": 85.92
       },
-      "notes": "Position: Stand in corner.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Throw: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "in-t-smoke-pit-from-alt-mid-2",
@@ -870,8 +847,7 @@
         "description": "Aim at the roof gutter between its two thin metal brackets, right of the big antenna.",
         "pitch": -60.74,
         "yaw": -5.92
-      },
-      "notes": "Position: Stand to right of door."
+      }
     },
     {
       "id": "in-t-smoke-ct-boost-from-logs",
@@ -898,7 +874,7 @@
         "pitch": -33.21,
         "yaw": 59.1
       },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Very precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "in-t-smoke-deep-ct-from-car",
@@ -924,8 +900,7 @@
         "description": "Aim at the left side of the O in ORIGINAL, at the painted advert's left edge.",
         "pitch": -12.46,
         "yaw": 46.78
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-t-smoke-arches-from-under-light-room",
@@ -951,8 +926,7 @@
         "description": "Aim in the sky between the second antenna's tip and the grey roof gutter just below it.",
         "pitch": -62.69,
         "yaw": 60.31
-      },
-      "notes": "Position: Stand off the edge at wall."
+      }
     },
     {
       "id": "in-t-smoke-mid-arches-from-mid",
@@ -978,8 +952,7 @@
         "description": "Aim on the brown drainpipe where the thin wire crosses it, right of the upper flower box.",
         "pitch": -62.09,
         "yaw": 21.3
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-t-smoke-arch-from-bottom-mid",
@@ -1005,8 +978,7 @@
         "description": "Aim at the grey gutter below the lantern, between the overhead wire and the notch below it.",
         "pitch": -59.16,
         "yaw": 20.5
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-t-smoke-library-from-bottom-mid",
@@ -1032,8 +1004,7 @@
         "description": "Aim at the small grey box on the TV antenna above the far building.",
         "pitch": -32.96,
         "yaw": 18.02
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-t-smoke-hay-from-alt-mid-3",
@@ -1059,8 +1030,7 @@
         "description": "Aim at the tip of the small flower pot right of the Casa Dolce Vigna balcony door.",
         "pitch": -17.22,
         "yaw": 2.85
-      },
-      "notes": "Position: Crouch at edge of wall, aligned to metal box."
+      }
     },
     {
       "id": "in-t-smoke-moto-from-alt-mid-b",
@@ -1086,8 +1056,7 @@
         "description": "Aim in the sky just above the far tip of the pink building's roof.",
         "pitch": -28.73,
         "yaw": 24.65
-      },
-      "notes": "Position: Crouch at edge of wall, aligned to metal box, uncrouch."
+      }
     },
     {
       "id": "in-t-smoke-arches-from-alt-mid-b",
@@ -1113,8 +1082,7 @@
         "description": "Aim at the pink building's white trim, under the right shutter of the middle upper window.",
         "pitch": -23.53,
         "yaw": 41.54
-      },
-      "notes": "Position: Stand at edge."
+      }
     },
     {
       "id": "in-t-smoke-pit-from-mid",
@@ -1140,8 +1108,7 @@
         "description": "Aim at the top right of the pale square on the far stone wall, just under the tiled roof.",
         "pitch": -9.2,
         "yaw": -19.5
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-t-smoke-moto-from-boiler",
@@ -1167,8 +1134,7 @@
         "description": "Aim at the arch stones just above right of the Vino Auty crest, near the black disc.",
         "pitch": -16.2,
         "yaw": 25.96
-      },
-      "notes": "Position: Stand at doorframe."
+      }
     },
     {
       "id": "in-t-smoke-coffins-from-banana-b",
@@ -1195,7 +1161,7 @@
         "pitch": -1.26,
         "yaw": 82.27
       },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Very precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "in-ct-smoke-bottom-mid-from-ct-spawn-1",
@@ -1221,8 +1187,7 @@
         "description": "Aim where the wooden roof beam meets the roof edge of the stone wine building.",
         "pitch": -31.23,
         "yaw": -141.43
-      },
-      "notes": "Position: Spawn #1."
+      }
     },
     {
       "id": "in-ct-smoke-bottom-mid-from-ct-spawn-2",
@@ -1249,7 +1214,7 @@
         "pitch": -29.4,
         "yaw": -140.11
       },
-      "notes": "Position: Spawn #2.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Throw: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "in-ct-smoke-bottom-mid-from-ct-spawn-3",
@@ -1276,7 +1241,7 @@
         "pitch": -29.36,
         "yaw": -137.64
       },
-      "notes": "Position: Spawn #3.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Throw: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "in-ct-smoke-bottom-mid-from-ct-spawn-4",
@@ -1303,7 +1268,7 @@
         "pitch": -27.16,
         "yaw": -140.27
       },
-      "notes": "Position: Spawn #4.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Throw: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "in-ct-smoke-bottom-mid-from-ct-spawn-5",
@@ -1329,8 +1294,7 @@
         "description": "Aim at the top outer corner of the second short rafter above the recessed balcony with the barrels.",
         "pitch": -34.67,
         "yaw": -139.97
-      },
-      "notes": "Position: Spawn #5."
+      }
     },
     {
       "id": "in-ct-smoke-bottom-mid-from-ct-spawn-6",
@@ -1356,8 +1320,7 @@
         "description": "Aim at the middle of the crack in the white corner stones left of the narrow window.",
         "pitch": -27.92,
         "yaw": -138.84
-      },
-      "notes": "Position: Spawn #6."
+      }
     },
     {
       "id": "in-ct-flash-top-banana-from-ct",
@@ -1384,7 +1347,7 @@
         "pitch": -29.86,
         "yaw": -146.88
       },
-      "notes": "Position: Stand at edge of wall.\nForgiving: small aim errors still work."
+      "notes": "Forgiving: small aim errors still work."
     },
     {
       "id": "in-ct-flash-banana-from-front-sandbags",
@@ -1410,8 +1373,7 @@
         "description": "Aim at the bottom edge of the highest flat cement bag, left side of the stack.",
         "pitch": -7.88,
         "yaw": 13.83
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-ct-flash-b-entrance-from-ct",
@@ -1437,8 +1399,7 @@
         "description": "Aim where the bent grey drainpipe joins the yellow house wall.",
         "pitch": -27.27,
         "yaw": -172.71
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-ct-flash-short-from-pit",
@@ -1464,8 +1425,7 @@
         "description": "Aim at the lower left tip of the gabled roof above the blue van.",
         "pitch": -10.61,
         "yaw": 158.62
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-t-flash-top-mid-from-underpass",
@@ -1491,8 +1451,7 @@
         "description": "Aim in the sky halfway between the top of the small white chimney and the wall on its right.",
         "pitch": -18.22,
         "yaw": -8.62
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-t-flash-balcony-from-apts",
@@ -1518,8 +1477,7 @@
         "description": "Aim crouched at the left window of the small white chimney above the tiled roof.",
         "pitch": -24.48,
         "yaw": -30.09
-      },
-      "notes": "Position: Stand at wood pillar."
+      }
     },
     {
       "id": "in-t-flash-banana-from-t-spawn",
@@ -1545,8 +1503,7 @@
         "description": "Aim on the upper stone wall, just left of the blue pedestrian sign below the no-entry sign.",
         "pitch": -12.98,
         "yaw": 43.01
-      },
-      "notes": "Position: Stand at edge of wall."
+      }
     },
     {
       "id": "in-t-flash-boiler-from-apts",
@@ -1573,7 +1530,7 @@
         "pitch": 5.08,
         "yaw": 116.85
       },
-      "notes": "Position: Stand at radiator.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "in-t-flash-arches-from-safe-plant",
@@ -1600,7 +1557,7 @@
         "pitch": -20.88,
         "yaw": 69.01
       },
-      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work."
+      "notes": "Forgiving: small aim errors still work."
     },
     {
       "id": "in-t-molotov-1st-oranges-from-car",
@@ -1626,8 +1583,7 @@
         "description": "Aim at the top of the second roof tile right of the wall corner, above the orange wall.",
         "pitch": -41.11,
         "yaw": 90.0
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-t-molotov-new-box-from-car",
@@ -1654,7 +1610,7 @@
         "pitch": -10.59,
         "yaw": 123.03
       },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Very precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "in-ct-molotov-new-box-from-ct",
@@ -1680,8 +1636,7 @@
         "description": "Aim in the sky just right of the yellow house's edge, level with the distant statue.",
         "pitch": -17.53,
         "yaw": -179.07
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-both-molotov-mini-pit-from-short",
@@ -1708,7 +1663,7 @@
         "pitch": 7.87,
         "yaw": 55.34
       },
-      "notes": "Position: Stand on flower pot.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "in-ct-molotov-car-from-oranges",
@@ -1734,8 +1689,7 @@
         "description": "Aim at the ring on the thin scaffold pole in front of the red house.",
         "pitch": -15.17,
         "yaw": -136.26
-      },
-      "notes": "Position: Stand on corner."
+      }
     },
     {
       "id": "in-ct-molotov-banana-from-top-banana",
@@ -1761,8 +1715,7 @@
         "description": "Aim just above and right of the far flower pot, where the grey wall starts beneath the string lights.",
         "pitch": -5.24,
         "yaw": -144.06
-      },
-      "notes": "Position: Stand roughly at tip of shadow."
+      }
     },
     {
       "id": "in-t-molotov-quad-from-top-mid",
@@ -1789,7 +1742,7 @@
         "pitch": -19.88,
         "yaw": -44.79
       },
-      "notes": "Position: Stand at middle of garage door.\nThrow: Run + Left click throw, release after a step.\nBounces before landing."
+      "notes": "Throw: Run + Left click throw, release after a step.\nBounces before landing."
     },
     {
       "id": "in-t-molotov-car-from-bottom-banana",
@@ -1816,7 +1769,7 @@
         "pitch": -15.71,
         "yaw": 87.57
       },
-      "notes": "Position: Stand next to door.\nThrow: Run + Left click throw, release at light.\nBounces before landing."
+      "notes": "Throw: Run + Left click throw, release at light.\nBounces before landing."
     },
     {
       "id": "in-t-molotov-second-oranges-from-car",
@@ -1842,8 +1795,7 @@
         "description": "Aim between the roof tiles just above the gutter, in the first gap right of the orange cone.",
         "pitch": -39.31,
         "yaw": 115.42
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-ct-molotov-pit-from-arch-side",
@@ -1869,8 +1821,7 @@
         "description": "Aim just below and right of the yellow roof tip, in the gap beside the Vino Auty wall.",
         "pitch": -13.46,
         "yaw": -63.49
-      },
-      "notes": "Position: Stand at brick, between door and edge."
+      }
     },
     {
       "id": "in-t-molotov-coffins-from-half-wall-b",
@@ -1896,8 +1847,7 @@
         "description": "Aim at the lower-left tip of the A in MACCHERONI, just past the leaning wooden board's right edge.",
         "pitch": 0.79,
         "yaw": 84.97
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-t-molotov-oranges-from-car",
@@ -1923,8 +1873,7 @@
         "description": "Aim at the bottom right corner of the thin grey pipe on the pink house.",
         "pitch": -37.57,
         "yaw": 136.3
-      },
-      "notes": "Position: Stand in corner of chair."
+      }
     },
     {
       "id": "in-t-molotov-pit-from-short",
@@ -1950,8 +1899,7 @@
         "description": "Aim at the rock on the ground just right of the stone corner, where paving meets dirt.",
         "pitch": 12.51,
         "yaw": -23.25
-      },
-      "notes": "Position: Align to corner."
+      }
     },
     {
       "id": "in-t-molotov-dark-from-banana",
@@ -1978,7 +1926,7 @@
         "pitch": 2.63,
         "yaw": 99.02
       },
-      "notes": "Position: Stand in corner.\nCrouch-jump while throwing.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Crouch-jump while throwing.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "in-t-molotov-dark-from-sandbags",
@@ -2004,8 +1952,7 @@
         "description": "Aim at the bottom left of the \"H\" in MACCHERONI on the orange pasta sign.",
         "pitch": 4.23,
         "yaw": 115.14
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-ct-he-banana-from-b-entrance",
@@ -2031,8 +1978,7 @@
         "description": "Aim at the left tip of the balcony railing, between the red building and the yellow one.",
         "pitch": -22.76,
         "yaw": -125.49
-      },
-      "notes": "Position: Stand at right of door frame."
+      }
     },
     {
       "id": "in-ct-he-new-box-from-ct",
@@ -2058,8 +2004,7 @@
         "description": "Aim in the sky just right of the yellow house's edge, level with the distant statue.",
         "pitch": -16.67,
         "yaw": -179.15
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-ct-he-b-default-from-outside-church",
@@ -2086,7 +2031,7 @@
         "pitch": 4.31,
         "yaw": -139.82
       },
-      "notes": "Position: Stand roughly here.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "in-ct-he-car-from-dark",
@@ -2112,8 +2057,7 @@
         "description": "Aim at the mortar seam just above the orange dashes, immediately left of the scaffold upright below the green shutter.",
         "pitch": -13.32,
         "yaw": -76.3
-      },
-      "notes": "Position: Stand at wheelbarrow."
+      }
     },
     {
       "id": "in-ct-he-ramp-from-mid",
@@ -2140,7 +2084,7 @@
         "pitch": -7.52,
         "yaw": 167.86
       },
-      "notes": "Position: Stand in corner.\nThrow: Go to corner of next pillar, Run + Left click throw."
+      "notes": "Throw: Go to corner of next pillar, Run + Left click throw."
     },
     {
       "id": "in-t-he-first-orange-from-car",
@@ -2166,8 +2110,7 @@
         "description": "Aim at the dirt mark on the upper right of the left wall lamp's round shade.",
         "pitch": -41.58,
         "yaw": 90.46
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "in-t-he-mini-pit-from-short",
@@ -2194,7 +2137,7 @@
         "pitch": 12.53,
         "yaw": 55.72
       },
-      "notes": "Position: Stand on flower pot.\nWalk forward, then jump-throw."
+      "notes": "Walk forward, then jump-throw."
     }
   ]
 }

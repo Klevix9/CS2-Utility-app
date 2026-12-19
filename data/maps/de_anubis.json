@@ -33,8 +33,7 @@
         "description": "Aim at the top left of the middle wooden peg above and right of the small wooden door.",
         "pitch": -8.48,
         "yaw": 80.72
-      },
-      "notes": "Position: Stand at middle pillar."
+      }
     },
     {
       "id": "au-t-smoke-heaven-from-water",
@@ -61,7 +60,7 @@
         "pitch": -4.61,
         "yaw": 96.96
       },
-      "notes": "Position: Stand in corner.\nWalk forward, then jump-throw."
+      "notes": "Walk forward, then jump-throw."
     },
     {
       "id": "au-t-smoke-canals-from-t-spawn",
@@ -87,8 +86,7 @@
         "description": "Aim at the bottom left corner of the yellow hanging sheet, right of the two-window house.",
         "pitch": -16.7,
         "yaw": 96.09
-      },
-      "notes": "Position: Stand at middle pillar."
+      }
     },
     {
       "id": "au-t-smoke-heaven-from-door",
@@ -115,7 +113,7 @@
         "pitch": -29.82,
         "yaw": 80.03
       },
-      "notes": "Position: Stand at middle of door.\nThrow: Walk + Left click throw, release at hieroglyphs."
+      "notes": "Throw: Walk + Left click throw, release at hieroglyphs."
     },
     {
       "id": "au-t-smoke-heaven-from-water-b",
@@ -142,7 +140,7 @@
         "pitch": -4.42,
         "yaw": 93.99
       },
-      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work."
+      "notes": "Forgiving: small aim errors still work."
     },
     {
       "id": "au-t-smoke-heaven-from-t-upper",
@@ -168,8 +166,7 @@
         "description": "Aim between the second and third rounded roof battlements left of the awning, above the double doors.",
         "pitch": -20.23,
         "yaw": 101.99
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-smoke-connector-from-t-upper",
@@ -195,8 +192,7 @@
         "description": "Aim at the top of the arched doorway across the water, on its patterned stone panel.",
         "pitch": -11.48,
         "yaw": 125.52
-      },
-      "notes": "Position: Stand at edge of wall."
+      }
     },
     {
       "id": "au-ct-smoke-a-main-from-ct-spawn",
@@ -222,8 +218,7 @@
         "description": "Aim level with the far roof edge, above the vines, straight above the right edge of the stone block.",
         "pitch": -22.65,
         "yaw": -31.57
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-smoke-platform-from-water",
@@ -249,8 +244,7 @@
         "description": "Aim at the crack on the far wall, between the stacked pale jars and the wicker urn.",
         "pitch": -5.44,
         "yaw": 117.8
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-smoke-mid-b-door-from-street",
@@ -276,8 +270,7 @@
         "description": "Aim at the fourth small arched square from the left, on the building's right-hand face.",
         "pitch": -33.08,
         "yaw": 107.76
-      },
-      "notes": "Position: Stand between phones."
+      }
     },
     {
       "id": "au-t-smoke-mid-from-t-spawn",
@@ -303,8 +296,7 @@
         "description": "Aim at the middle right of the last small rectangle on the parapet below the laundry.",
         "pitch": -10.77,
         "yaw": 80.99
-      },
-      "notes": "Position: Stand at middle pillar."
+      }
     },
     {
       "id": "au-t-smoke-mid-from-t-spawn-b",
@@ -330,8 +322,7 @@
         "description": "Aim at the small wooden piece on the right edge of the white wall, below the hanging vine.",
         "pitch": -3.21,
         "yaw": 122.82
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-ct-smoke-bridge-from-mid",
@@ -358,7 +349,7 @@
         "pitch": -12.49,
         "yaw": -115.3
       },
-      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work."
+      "notes": "Forgiving: small aim errors still work."
     },
     {
       "id": "au-ct-smoke-bridge-from-ct-spawn",
@@ -384,8 +375,7 @@
         "description": "Aim at the right tip of the ledge above the archway, right of the jagged bricks.",
         "pitch": -31.76,
         "yaw": -82.27
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-smoke-canals-from-t-spawn-b",
@@ -411,8 +401,7 @@
         "description": "Aim at the top left of the small distant window, between the two front buildings.",
         "pitch": -11.04,
         "yaw": 103.33
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-smoke-temple-from-ruins",
@@ -438,8 +427,7 @@
         "description": "Aim at the leftmost bump of the scalloped trim above the gap between the middle and right columns.",
         "pitch": -46.65,
         "yaw": 73.84
-      },
-      "notes": "Position: Stand at edge of first step."
+      }
     },
     {
       "id": "au-t-smoke-ebox-from-ruins-b",
@@ -465,8 +453,7 @@
         "description": "Aim between the petals on the right side of the left column's flower-shaped head.",
         "pitch": -36.26,
         "yaw": 66.2
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-smoke-b-site-from-ruins",
@@ -492,8 +479,7 @@
         "description": "Aim at the bottom of the third scallop on the ledge between the two painted columns.",
         "pitch": -25.04,
         "yaw": 86.64
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-smoke-b-site-from-ruins-c",
@@ -519,8 +505,7 @@
         "description": "Aim at the middle of the dark stone block seen through the gateway.",
         "pitch": 0.74,
         "yaw": 75.32
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-smoke-ct-from-ruins",
@@ -546,8 +531,7 @@
         "description": "Aim between the two rightmost scallops above the gap between the left and middle columns.",
         "pitch": -35.33,
         "yaw": 80.22
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-smoke-temple-from-canals",
@@ -573,8 +557,7 @@
         "description": "Aim at the lower line of the roof trim, halfway between the palm fronds and the protruding stone wall.",
         "pitch": -73.73,
         "yaw": 125.63
-      },
-      "notes": "Position: Stand at edge."
+      }
     },
     {
       "id": "au-t-smoke-ct-from-ruins-b",
@@ -600,8 +583,7 @@
         "description": "Aim at the top of the middle column's flower-shaped head, slightly left of its centre.",
         "pitch": -44.3,
         "yaw": 84.14
-      },
-      "notes": "Position: Stand on first step."
+      }
     },
     {
       "id": "au-t-smoke-temple-from-ruins-b",
@@ -627,8 +609,7 @@
         "description": "Aim at the rightmost bump of the scalloped trim above the gap between the middle and right columns.",
         "pitch": -38.59,
         "yaw": 83.66
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-smoke-back-site-from-ruins",
@@ -654,8 +635,7 @@
         "description": "Aim at the right edge of the gateway's left pillar, on its flat face just below the overhang.",
         "pitch": -17.13,
         "yaw": 80.33
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-smoke-b-site-from-ruins-b",
@@ -681,8 +661,7 @@
         "description": "Aim in the V between the petals on top of the middle painted column.",
         "pitch": -36.72,
         "yaw": 54.94
-      },
-      "notes": "Position: Stand at leaves."
+      }
     },
     {
       "id": "au-t-smoke-top-mid-from-t-spawn-b",
@@ -708,8 +687,7 @@
         "description": "Aim at the bottom right corner of the large pale blanket hanging above the low wall.",
         "pitch": -12.88,
         "yaw": 85.06
-      },
-      "notes": "Position: Stand at middle pillar."
+      }
     },
     {
       "id": "au-t-smoke-ebox-from-ruins",
@@ -736,7 +714,7 @@
         "pitch": -48.09,
         "yaw": 126.99
       },
-      "notes": "Position: Stand in middle of door.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "au-t-smoke-back-site-from-ruins-b",
@@ -763,7 +741,7 @@
         "pitch": -28.16,
         "yaw": 126.11
       },
-      "notes": "Position: Stand in middle of door.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "au-t-smoke-b-site-from-ruins-d",
@@ -790,7 +768,7 @@
         "pitch": -47.93,
         "yaw": 125.47
       },
-      "notes": "Position: Stand at door.\nBounces before landing.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Bounces before landing.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "au-ct-smoke-b-main-from-ct-spawn",
@@ -817,7 +795,7 @@
         "pitch": -19.5,
         "yaw": -119.05
       },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Very precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "au-t-smoke-top-mid-from-outside-mid",
@@ -843,8 +821,7 @@
         "description": "Aim at the middle of the lattice grate on the nearer small tower.",
         "pitch": -13.35,
         "yaw": 65.6
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-smoke-temple-from-t-spawn",
@@ -870,8 +847,7 @@
         "description": "Aim at the bottom left corner of the top opening on the broken painted tower.",
         "pitch": -45.2,
         "yaw": 89.32
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-smoke-b-site-from-t-spawn",
@@ -897,8 +873,7 @@
         "description": "Aim at the bottom left of the hieroglyph row on the painted tower, above the arched niche.",
         "pitch": -12.92,
         "yaw": 100.22
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-smoke-ebox-from-t-spawn",
@@ -924,8 +899,7 @@
         "description": "Aim halfway up the short vertical stone edge on the right of the broken painted tower's top opening.",
         "pitch": -49.57,
         "yaw": 80.73
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-smoke-top-mid-from-t-spawn-1",
@@ -951,8 +925,7 @@
         "description": "Aim at the top left corner of the wooden peg above the pole left of the small door.",
         "pitch": -16.78,
         "yaw": 82.03
-      },
-      "notes": "Position: Spawn #1."
+      }
     },
     {
       "id": "au-t-smoke-top-mid-from-t-spawn-2",
@@ -978,8 +951,7 @@
         "description": "Aim at the bottom left corner of the middle of the five small slots atop the low wall.",
         "pitch": -20.55,
         "yaw": 83.82
-      },
-      "notes": "Position: Spawn #2."
+      }
     },
     {
       "id": "au-t-smoke-top-mid-from-t-spawn-3",
@@ -1005,8 +977,7 @@
         "description": "Aim at the bottom right corner of the wooden peg right of the small door's top.",
         "pitch": -18.67,
         "yaw": 86.21
-      },
-      "notes": "Position: Spawn #3."
+      }
     },
     {
       "id": "au-t-smoke-top-mid-from-t-spawn-4",
@@ -1032,8 +1003,7 @@
         "description": "Aim at the bottom left brick corner between the two wooden pegs, about two-thirds of the way from the left peg.",
         "pitch": -19.32,
         "yaw": 87.32
-      },
-      "notes": "Position: Spawn #4."
+      }
     },
     {
       "id": "au-t-smoke-top-mid-from-t-spawn-6",
@@ -1059,8 +1029,7 @@
         "description": "Aim at the bottom right corner of the wooden beam above the small door.",
         "pitch": -9.87,
         "yaw": 84.61
-      },
-      "notes": "Position: Spawn #6."
+      }
     },
     {
       "id": "au-t-smoke-top-mid-from-t-spawn-5",
@@ -1086,8 +1055,7 @@
         "description": "Aim between the right window's bottom right corner and the right edge of the tall house.",
         "pitch": -24.2,
         "yaw": 82.55
-      },
-      "notes": "Position: Spawn #5."
+      }
     },
     {
       "id": "au-t-smoke-top-mid-from-t-spawn-7",
@@ -1113,8 +1081,7 @@
         "description": "Aim at the brick just left of the rightmost small slot, level with the bottom of the slot.",
         "pitch": -18.36,
         "yaw": 85.16
-      },
-      "notes": "Position: Spawn #7."
+      }
     },
     {
       "id": "au-t-smoke-top-mid-from-t-spawn-10",
@@ -1140,8 +1107,7 @@
         "description": "Aim at the faint dark speck just left of the right-hand wooden peg, level with its bottom edge.",
         "pitch": -12.04,
         "yaw": 89.04
-      },
-      "notes": "Position: Spawn #10."
+      }
     },
     {
       "id": "au-t-smoke-top-mid-from-t-spawn-8",
@@ -1167,8 +1133,7 @@
         "description": "Aim at the middle of the brick directly above the small dark square window, near the wall's top.",
         "pitch": -15.12,
         "yaw": 87.17
-      },
-      "notes": "Position: Spawn #8."
+      }
     },
     {
       "id": "au-t-smoke-top-mid-from-t-spawn-9",
@@ -1194,8 +1159,7 @@
         "description": "Aim at the faint triangular seam two brick rows below the parapet top, above and left of the right-hand peg.",
         "pitch": -19.24,
         "yaw": 88.39
-      },
-      "notes": "Position: Spawn #9."
+      }
     },
     {
       "id": "au-t-smoke-top-mid-from-t-spawn-11",
@@ -1221,8 +1185,7 @@
         "description": "Aim at the right edge of the tall house, level with the bottom of the low wall's small slots.",
         "pitch": -10.57,
         "yaw": 81.92
-      },
-      "notes": "Position: Spawn #11."
+      }
     },
     {
       "id": "au-ct-smoke-canals-from-ct-spawn",
@@ -1249,7 +1212,7 @@
         "pitch": -30.44,
         "yaw": -71.98
       },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Very precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "au-t-smoke-ebox-from-t-spawn-b",
@@ -1276,7 +1239,7 @@
         "pitch": -31.11,
         "yaw": 95.5
       },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Very precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "au-t-smoke-connector-from-mid-doors",
@@ -1303,7 +1266,7 @@
         "pitch": -0.27,
         "yaw": 126.08
       },
-      "notes": "Position: Stand in corner.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "au-t-smoke-window-from-t-spawn",
@@ -1329,8 +1292,7 @@
         "description": "Aim at the top corner between the last two rounded battlements on the wall left of the white tower.",
         "pitch": -28.75,
         "yaw": 83.54
-      },
-      "notes": "Position: Stand at edge."
+      }
     },
     {
       "id": "au-ct-flash-a-main-from-connector",
@@ -1356,8 +1318,7 @@
         "description": "Aim through the far doorway at the left tip of the tall pillar's top, above the blue cloth.",
         "pitch": -14.11,
         "yaw": 20.03
-      },
-      "notes": "Position: Stand at door frame."
+      }
     },
     {
       "id": "au-t-flash-a-main-from-water",
@@ -1383,8 +1344,7 @@
         "description": "Aim through the stone arch at the right tip of the pale ledge above the blue zigzag band.",
         "pitch": -6.75,
         "yaw": 29.05
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-flash-bridge-from-ruins",
@@ -1410,8 +1370,7 @@
         "description": "Aim at the horizontal brick seam above the wicker baskets, left of the table with jars.",
         "pitch": 8.13,
         "yaw": 63.83
-      },
-      "notes": "Position: Stand at edge."
+      }
     },
     {
       "id": "au-ct-flash-water-from-heaven",
@@ -1437,8 +1396,7 @@
         "description": "Aim at the right tip of the rounded rock lying on the wooden scaffold platform.",
         "pitch": -21.47,
         "yaw": -81.19
-      },
-      "notes": "Position: Stand at middle of pillar."
+      }
     },
     {
       "id": "au-ct-flash-bridge-from-connector",
@@ -1464,8 +1422,7 @@
         "description": "Aim where the top of the stone ledge above the wooden gate meets the right corner.",
         "pitch": -20.33,
         "yaw": -118.34
-      },
-      "notes": "Position: Stand at edge near door frame."
+      }
     },
     {
       "id": "au-t-flash-a-site-from-water",
@@ -1491,8 +1448,7 @@
         "description": "Aim at the brick line junction on the far wall, left of the wicker urn below the A sign.",
         "pitch": -6.91,
         "yaw": 62.0
-      },
-      "notes": "Position: Stand on lily pad flower."
+      }
     },
     {
       "id": "au-t-flash-b-site-from-ruins",
@@ -1518,8 +1474,7 @@
         "description": "Aim at the shadowed edge under the top beam, between the two left column tops.",
         "pitch": -48.45,
         "yaw": 122.51
-      },
-      "notes": "Position: Stand at middle of door."
+      }
     },
     {
       "id": "au-t-flash-canals-from-t-mid",
@@ -1546,7 +1501,7 @@
         "pitch": 0.61,
         "yaw": 57.5
       },
-      "notes": "Position: Stand roughly on shadow.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "au-t-flash-b-site-from-ruins-b",
@@ -1572,8 +1527,7 @@
         "description": "Aim at the elbow of the carved figure between the two left painted columns.",
         "pitch": -16.05,
         "yaw": 112.03
-      },
-      "notes": "Position: Stand at corner."
+      }
     },
     {
       "id": "au-ct-flash-b-long-from-ct",
@@ -1599,8 +1553,7 @@
         "description": "Aim at the top tip of the jagged stone block column at the start of the right wall.",
         "pitch": -17.66,
         "yaw": -115.44
-      },
-      "notes": "Position: Stand at edge."
+      }
     },
     {
       "id": "au-t-molotov-a-corner-from-water",
@@ -1626,8 +1579,7 @@
         "description": "Aim at the letter A in \"Ancient bath house\", the second line of the red A sign.",
         "pitch": 0.77,
         "yaw": 105.67
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-molotov-plat-from-a-main",
@@ -1653,8 +1605,7 @@
         "description": "Aim between the pale rounded roof ornaments, just right of the blue cloth tip beside the ladder.",
         "pitch": -25.49,
         "yaw": 175.69
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-molotov-a-site-from-water",
@@ -1680,8 +1631,7 @@
         "description": "Aim at the brick line junction on the far wall, above and right of the stacked pale jars.",
         "pitch": 8.47,
         "yaw": 76.74
-      },
-      "notes": "Position: Stand on barrels."
+      }
     },
     {
       "id": "au-t-molotov-heaven-from-water",
@@ -1708,7 +1658,7 @@
         "pitch": 10.78,
         "yaw": 99.44
       },
-      "notes": "Position: Stand in corner.\nWalk forward, then jump-throw."
+      "notes": "Walk forward, then jump-throw."
     },
     {
       "id": "au-t-molotov-plat-from-water",
@@ -1734,8 +1684,7 @@
         "description": "Aim just above the left arched doorway, where its patterned panel meets the border above.",
         "pitch": -25.91,
         "yaw": 105.62
-      },
-      "notes": "Position: Stand in water in front of door."
+      }
     },
     {
       "id": "au-t-molotov-fountain-from-a-main",
@@ -1761,8 +1710,7 @@
         "description": "Aim at the small black dot on the carved lintel, below and left of the hanging lantern.",
         "pitch": -13.17,
         "yaw": 60.66
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-molotov-top-mid-from-bridge",
@@ -1789,7 +1737,7 @@
         "pitch": -16.37,
         "yaw": 63.63
       },
-      "notes": "Position: Stand at edge of wall, align with notch in bricks.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Very precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "au-ct-molotov-backsite-from-temple",
@@ -1816,7 +1764,7 @@
         "pitch": -8.13,
         "yaw": -155.3
       },
-      "notes": "Position: Stand on brick line.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "au-t-molotov-top-mid-from-street",
@@ -1843,7 +1791,7 @@
         "pitch": -16.02,
         "yaw": 113.9
       },
-      "notes": "Position: Stand at dirt square.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "au-t-molotov-b-pillar-from-ruins",
@@ -1870,7 +1818,7 @@
         "pitch": -16.6,
         "yaw": 104.01
       },
-      "notes": "Position: Stand aligned to brick lines.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "au-t-molotov-b-pillar-from-ruins-b",
@@ -1896,8 +1844,7 @@
         "description": "Aim between the two painted columns, on the stonework just above the scalloped ledge.",
         "pitch": -54.59,
         "yaw": 103.2
-      },
-      "notes": "Position: Stand at black dot."
+      }
     },
     {
       "id": "au-t-molotov-mid-doors-from-bridge",
@@ -1923,8 +1870,7 @@
         "description": "Aim at the top right of the right-hand tall narrow window on the far white tower.",
         "pitch": -18.63,
         "yaw": 41.92
-      },
-      "notes": "Position: Stand at edge of table."
+      }
     },
     {
       "id": "au-t-molotov-backsite-from-ebox",
@@ -1951,7 +1897,7 @@
         "pitch": -4.58,
         "yaw": 169.27
       },
-      "notes": "Position: Stand at dot next to brick.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "au-ct-molotov-b-default-from-sniper",
@@ -1977,8 +1923,7 @@
         "description": "Aim at the far scaffolding between the two decorated columns, just below the window openings.",
         "pitch": -8.4,
         "yaw": -92.14
-      },
-      "notes": "Position: Stand at pillar/corner."
+      }
     },
     {
       "id": "au-ct-molotov-pillar-from-back-heaven",
@@ -2004,8 +1949,7 @@
         "description": "Aim where the sloping roof border meets the top of the far wall, just inside the left door frame.",
         "pitch": -18.82,
         "yaw": -11.19
-      },
-      "notes": "Position: Stand on third step from top, on tip of trangle."
+      }
     },
     {
       "id": "au-t-molotov-backsite-from-ebox-b",
@@ -2031,8 +1975,7 @@
         "description": "Aim at the small notch on the wire along the lower edge of the ceiling opening.",
         "pitch": -23.75,
         "yaw": 72.05
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-molotov-window-from-ruins",
@@ -2059,7 +2002,7 @@
         "pitch": 9.26,
         "yaw": 47.99
       },
-      "notes": "Position: Stand in corner.\nThrow: Run + Jump + Left click throw Release at 2nd stair."
+      "notes": "Throw: Run + Jump + Left click throw Release at 2nd stair."
     },
     {
       "id": "au-t-molotov-window-from-alley",
@@ -2085,8 +2028,7 @@
         "description": "Aim at the top of the recessed arch, just above the tip of the left building's stone ledge.",
         "pitch": 3.8,
         "yaw": 122.9
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-t-he-fountain-from-a-main",
@@ -2112,8 +2054,7 @@
         "description": "Aim at the black dot on the edge of the carved lintel, below and left of the lantern.",
         "pitch": -13.17,
         "yaw": 60.65
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "au-ct-he-a-main-from-plat",
@@ -2139,8 +2080,7 @@
         "description": "Aim at the faint T-shaped seam below the left arched window, about halfway between the hieroglyph band and lower trim.",
         "pitch": -1.49,
         "yaw": -63.74
-      },
-      "notes": "Position: Stand at middle of railing."
+      }
     },
     {
       "id": "au-t-he-top-mid-from-street",
@@ -2167,7 +2107,7 @@
         "pitch": 10.74,
         "yaw": 110.57
       },
-      "notes": "Position: Stand at right square.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "au-t-he-b-pillar-from-ruins",
@@ -2193,8 +2133,7 @@
         "description": "Aim between the two painted columns, at the stone line just above the scalloped ledge.",
         "pitch": -54.69,
         "yaw": 103.11
-      },
-      "notes": "Position: Stand at dark notch."
+      }
     },
     {
       "id": "au-t-he-backsite-from-ebox",
@@ -2221,7 +2160,7 @@
         "pitch": -4.58,
         "yaw": 169.27
       },
-      "notes": "Position: Stand at black dot next to bricks.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "au-ct-he-water-stairs-from-plat",
@@ -2248,7 +2187,7 @@
         "pitch": 13.39,
         "yaw": -93.22
       },
-      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work."
+      "notes": "Forgiving: small aim errors still work."
     },
     {
       "id": "au-ct-he-water-corner-from-plat",
@@ -2274,8 +2213,7 @@
         "description": "Aim at a middle tooth of the scalloped trim inside the arched window.",
         "pitch": -53.71,
         "yaw": -90.05
-      },
-      "notes": "Position: Stand roughly in front to wall."
+      }
     }
   ]
 }

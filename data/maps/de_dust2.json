@@ -1101,8 +1101,7 @@
         "description": "Aim just above the middle of the green cover on the box beyond the arch.",
         "pitch": -2.85,
         "yaw": 2.71
-      },
-      "notes": "Position: Stand in middle of box."
+      }
     },
     {
       "id": "d2-ct-smoke-bottom-mid-from-ct-mid",
@@ -1128,8 +1127,7 @@
         "description": "Aim at the protruding tip of the wooden scaffold above Mid Doors, just above the small ladder.",
         "pitch": -21.13,
         "yaw": -101.76
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "d2-t-smoke-car-from-outside-a-long",
@@ -1155,8 +1153,7 @@
         "description": "Aim where the bottom left of the palm trunk meets the sloping white wall cap.",
         "pitch": -8.22,
         "yaw": 66.12
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "d2-t-smoke-xbox-from-t-spawn-corner",
@@ -1182,8 +1179,7 @@
         "description": "Aim just above the short antenna left of the taller aerial, over the corner where the shaded wall meets the facade.",
         "pitch": -16.52,
         "yaw": 90.55
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "d2-t-smoke-a-cross-from-long-doors",
@@ -1210,7 +1206,7 @@
         "pitch": -25.43,
         "yaw": 43.54
       },
-      "notes": "Position: Stand in corner.\nThrow: Run + Left click throw, release halfway to lamp.\nBounces before landing."
+      "notes": "Throw: Run + Left click throw, release halfway to lamp.\nBounces before landing."
     },
     {
       "id": "d2-t-smoke-a-cross-from-a-long",
@@ -1237,7 +1233,7 @@
         "pitch": -25.72,
         "yaw": 42.4
       },
-      "notes": "Position: Stand at brick corner at tip of shadow.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "d2-t-smoke-xbox-from-t-spawn",
@@ -1263,8 +1259,7 @@
         "description": "Aim inside the small square window, near its lower left corner just above the sill.",
         "pitch": -4.64,
         "yaw": 84.62
-      },
-      "notes": "Position: Stand slight to right of edge of wall."
+      }
     },
     {
       "id": "d2-ct-smoke-long-doors-from-car",
@@ -1291,7 +1286,6 @@
         "pitch": -7.31,
         "yaw": -132.51
       },
-      "notes": "Position: Stand below taxi sign.",
       "replaces": "d2-ct-smoke-long-doors-from-long-a"
     },
     {
@@ -1319,7 +1313,7 @@
         "pitch": -37.48,
         "yaw": 131.79
       },
-      "notes": "Position: Stand in corner.\nBounces before landing.",
+      "notes": "Bounces before landing.",
       "replaces": "d2-t-smoke-short-stairs-from-t-spawn"
     },
     {
@@ -1347,7 +1341,6 @@
         "pitch": -6.5,
         "yaw": 88.29
       },
-      "notes": "Position: Stand in corner.",
       "replaces": "d2-t-smoke-ct-cross-from-outside-long"
     },
     {
@@ -1374,8 +1367,7 @@
         "description": "Aim where the bright palm frond crosses the right edge of the ornate doorway's stone cornice.",
         "pitch": -37.64,
         "yaw": 69.33
-      },
-      "notes": "Position: Stand at corner of taxi."
+      }
     },
     {
       "id": "d2-t-smoke-xbox-from-outside-long",
@@ -1401,8 +1393,7 @@
         "description": "Aim at the lower dark dot on the left pink shutter of the open upstairs arched window.",
         "pitch": -11.32,
         "yaw": 114.02
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "d2-t-smoke-ct-spawn-from-a-ramp",
@@ -1429,7 +1420,7 @@
         "pitch": -35.3,
         "yaw": -114.16
       },
-      "notes": "Position: Stand in corner.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "d2-t-smoke-xbox-from-top-mid",
@@ -1456,7 +1447,7 @@
         "pitch": -17.06,
         "yaw": 129.26
       },
-      "notes": "Position: Stand roughly here.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "d2-t-smoke-b-doors-from-upper-tunnels-a",
@@ -1483,7 +1474,6 @@
         "pitch": -66.12,
         "yaw": 64.14
       },
-      "notes": "Position: Stand in middle of box.",
       "replaces": "d2-t-smoke-b-doors-from-upper-tunnels"
     },
     {
@@ -1510,8 +1500,7 @@
         "description": "Aim in the sky just below the end of the short roof plank beside the stone arch.",
         "pitch": -61.38,
         "yaw": 67.82
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "d2-t-smoke-b-doors-from-catwalk",
@@ -1538,7 +1527,7 @@
         "pitch": -20.09,
         "yaw": 113.31
       },
-      "notes": "Position: Stand at right of door.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "d2-t-smoke-long-corner-from-t-spawn",
@@ -1564,8 +1553,7 @@
         "description": "Aim at the bottom of the small electrical box on the vertical pipe at the white building's corner.",
         "pitch": -14.0,
         "yaw": 52.71
-      },
-      "notes": "Position: Stand at edge of railing."
+      }
     },
     {
       "id": "d2-ct-smoke-b-tunnels-from-ct-mid",
@@ -1592,7 +1580,7 @@
         "pitch": -4.92,
         "yaw": -162.73
       },
-      "notes": "Position: Stand in corner.\nWalk forward, then jump-throw.",
+      "notes": "Walk forward, then jump-throw.",
       "replaces": "d2-ct-smoke-tunnel-exit-from-b-site"
     },
     {
@@ -1620,7 +1608,7 @@
         "pitch": -29.37,
         "yaw": 133.8
       },
-      "notes": "Position: Stand in middle of door.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "d2-t-smoke-tunnels-entry-from-upper-tunnels",
@@ -1647,7 +1635,7 @@
         "pitch": -11.4,
         "yaw": 119.49
       },
-      "notes": "Position: Stand in middle of box.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "d2-t-smoke-b-window-from-outside-b-tunnels",
@@ -1674,7 +1662,6 @@
         "pitch": -49.1,
         "yaw": 89.17
       },
-      "notes": "Position: Stand in corner.",
       "replaces": "d2-t-smoke-b-window-from-outside-tunnels"
     },
     {
@@ -1701,8 +1688,7 @@
         "description": "Aim in the sky below the right tip of the middle roof plank, just left of the stone arch.",
         "pitch": -61.15,
         "yaw": 100.21
-      },
-      "notes": "Position: Stand in middle of pillar."
+      }
     },
     {
       "id": "d2-ct-smoke-deep-tunnels-from-b-plat",
@@ -1728,8 +1714,7 @@
         "description": "Aim where the upper scaffold rail meets the post immediately left of the rooftop ladder.",
         "pitch": -17.88,
         "yaw": -88.97
-      },
-      "notes": "Position: Stand in corner of barrel."
+      }
     },
     {
       "id": "d2-t-smoke-b-window-from-outside-b-tunnels-b",
@@ -1755,8 +1740,7 @@
         "description": "Aim at the top tip of the highest patterned diamond in the tall, narrow tiled recess.",
         "pitch": -38.48,
         "yaw": 72.2
-      },
-      "notes": "Position: Stand between bricks."
+      }
     },
     {
       "id": "d2-ct-smoke-mid-doors-from-ct-spawn",
@@ -1783,7 +1767,7 @@
         "pitch": -6.82,
         "yaw": -153.17
       },
-      "notes": "Position: Stand roughly in spawn.\nBounces before landing.\nForgiving: small aim errors still work."
+      "notes": "Bounces before landing.\nForgiving: small aim errors still work."
     },
     {
       "id": "d2-ct-smoke-ct-mid-from-ct-spawn",
@@ -1810,7 +1794,7 @@
         "pitch": -5.44,
         "yaw": -141.8
       },
-      "notes": "Position: Stand roughly in spawn.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "d2-t-smoke-b-doors-from-outside-b-tunnels",
@@ -1836,8 +1820,7 @@
         "description": "Aim at the inner notch of the large chipped patch above and right of the square tiled recess.",
         "pitch": -54.97,
         "yaw": 88.34
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "d2-ct-smoke-long-doors-from-elevator",
@@ -1864,7 +1847,7 @@
         "pitch": -25.19,
         "yaw": -102.17
       },
-      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work."
+      "notes": "Forgiving: small aim errors still work."
     },
     {
       "id": "d2-t-smoke-xbox-from-outside-t-spawn",
@@ -1890,8 +1873,7 @@
         "description": "Aim where the metal awning bars intersect, just left of the closed pink shutters.",
         "pitch": -10.39,
         "yaw": 107.7
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "d2-t-smoke-mid-doors-from-t-spawn-railing",
@@ -1918,7 +1900,6 @@
         "pitch": -4.39,
         "yaw": 88.64
       },
-      "notes": "Position: Stand in corner.",
       "replaces": "d2-t-smoke-mid-doors-from-top-mid"
     },
     {
@@ -1945,8 +1926,7 @@
         "description": "Aim in the sky between the taller building's right edge and the conduit bend, just above the lower roofline.",
         "pitch": -56.28,
         "yaw": 81.64
-      },
-      "notes": "Position: Stand to right of edge of dumpster."
+      }
     },
     {
       "id": "d2-t-smoke-hinge-from-mid-doors",
@@ -1973,7 +1953,7 @@
         "pitch": -79.46,
         "yaw": 114.61
       },
-      "notes": "Position: Stand in corner.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Very precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "d2-t-smoke-long-doors-anti-molly-from-t-spawn",
@@ -1999,8 +1979,7 @@
         "description": "Aim midway up the dark opening between the two wooden Long Doors.",
         "pitch": 1.09,
         "yaw": 57.31
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "d2-t-smoke-ct-spawn-from-top-mid",
@@ -2026,8 +2005,7 @@
         "description": "Aim at the top right corner of the gray cover on the upper crate marked 14.",
         "pitch": -23.64,
         "yaw": 56.51
-      },
-      "notes": "Position: Stand at edge aligned to dot."
+      }
     },
     {
       "id": "d2-t-smoke-b-lurk-from-upper-tunnels",
@@ -2053,8 +2031,7 @@
         "description": "Aim just below the dark speck inside the right edge of the arch, slightly above the B sign.",
         "pitch": -4.31,
         "yaw": 111.91
-      },
-      "notes": "Position: Stand at edge."
+      }
     },
     {
       "id": "d2-t-smoke-xbox-from-t-spawn-railing-a",
@@ -2080,8 +2057,7 @@
         "description": "Aim along the top of the corrugated sheet, directly below the dark strip on the distant building.",
         "pitch": -8.36,
         "yaw": 86.6
-      },
-      "notes": "Position: Stand in railing corner."
+      }
     },
     {
       "id": "d2-t-smoke-xbox-from-t-spawn-railing-b",
@@ -2107,8 +2083,7 @@
         "description": "Aim at the right tip of the low roof, where it meets the taller white building below the sloped edge.",
         "pitch": -8.51,
         "yaw": 87.79
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "d2-t-smoke-a-cross-from-long-doors-b",
@@ -2135,7 +2110,7 @@
         "pitch": 5.05,
         "yaw": 42.68
       },
-      "notes": "Position: Stand in corner.\nThrow: Run + Jump + Left click throw, release after 2 steps.\nBounces before landing."
+      "notes": "Throw: Run + Jump + Left click throw, release after 2 steps.\nBounces before landing."
     },
     {
       "id": "d2-ct-smoke-long-doors-from-car-b",
@@ -2161,8 +2136,7 @@
         "description": "Aim just left of the upper left roof corner of the tan building, beside the bundle of overhead wires.",
         "pitch": -37.82,
         "yaw": -129.81
-      },
-      "notes": "Position: Stand at car wheel."
+      }
     },
     {
       "id": "d2-t-smoke-b-doors-from-upper-tunnels-c",
@@ -2188,8 +2162,7 @@
         "description": "Aim just past the long plank beside the stone arch, level with the seam across the arch.",
         "pitch": -57.45,
         "yaw": 69.34
-      },
-      "notes": "Position: Stand at pillar."
+      }
     },
     {
       "id": "d2-t-smoke-ct-mid-from-outside-long",
@@ -2216,7 +2189,7 @@
         "pitch": -11.96,
         "yaw": 123.94
       },
-      "notes": "Position: Stand in corner.\nThrow: Run + Jump + Left click throw, release at bottom of window.\nBounces before landing."
+      "notes": "Throw: Run + Jump + Left click throw, release at bottom of window.\nBounces before landing."
     },
     {
       "id": "d2-t-smoke-ct-spawn-boost-from-xbox",
@@ -2243,7 +2216,7 @@
         "pitch": -11.13,
         "yaw": 129.58
       },
-      "notes": "Position: Stand in corner.\nThrow: Uncrouch, Jump + Left click throw.\nBounces before landing."
+      "notes": "Throw: Uncrouch, Jump + Left click throw.\nBounces before landing."
     },
     {
       "id": "d2-t-smoke-mid-doors-from-t-spawn",
@@ -2269,8 +2242,7 @@
         "description": "Aim at the dark speck just right of the small square window, level with its top.",
         "pitch": -10.09,
         "yaw": 88.5
-      },
-      "notes": "Position: Stand at line."
+      }
     },
     {
       "id": "d2-t-smoke-ct-spawn-boost-from-cat",
@@ -2297,7 +2269,7 @@
         "pitch": -0.28,
         "yaw": 129.18
       },
-      "notes": "Position: Stand at middle of gate.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "d2-t-smoke-b-doors-from-t-spawn",
@@ -2324,7 +2296,7 @@
         "pitch": -21.0,
         "yaw": 91.85
       },
-      "notes": "Position: Stand in corner.\nThrow: Run + Jump + Left click throw, release at building."
+      "notes": "Throw: Run + Jump + Left click throw, release at building."
     },
     {
       "id": "d2-t-smoke-window-from-t-spawn",
@@ -2351,7 +2323,7 @@
         "pitch": -21.03,
         "yaw": 91.71
       },
-      "notes": "Position: Stand in corner.\nThrow: Walk + Jump + Left click throw, release at building.\nWalk forward, then jump-throw."
+      "notes": "Throw: Walk + Jump + Left click throw, release at building.\nWalk forward, then jump-throw."
     },
     {
       "id": "d2-ct-smoke-suicide-from-ct-mid",
@@ -2378,7 +2350,6 @@
         "pitch": -15.05,
         "yaw": -93.3
       },
-      "notes": "Position: Stand at edge of wall.",
       "replaces": "d2-ct-smoke-top-mid-from-mid-doors"
     },
     {
@@ -2406,7 +2377,7 @@
         "pitch": -35.95,
         "yaw": 170.93
       },
-      "notes": "Position: Stand at edge of wall.\nForgiving: small aim errors still work."
+      "notes": "Forgiving: small aim errors still work."
     },
     {
       "id": "d2-t-flash-b-site-from-upper-tunnels",
@@ -2432,8 +2403,7 @@
         "description": "Aim at the stained plaster above the B tunnel arch, on the lower edge of the bright diagonal band.",
         "pitch": -19.5,
         "yaw": 126.1
-      },
-      "notes": "Position: Stand at edge of wall."
+      }
     },
     {
       "id": "d2-ct-flash-bottom-mid-from-ct-mid",
@@ -2460,7 +2430,7 @@
         "pitch": -23.93,
         "yaw": -60.87
       },
-      "notes": "Position: Stand roughly on path.\nBounces before landing.\nForgiving: small aim errors still work."
+      "notes": "Bounces before landing.\nForgiving: small aim errors still work."
     },
     {
       "id": "d2-t-flash-b-site-from-upper-tunnels-b",
@@ -2487,7 +2457,7 @@
         "pitch": -19.77,
         "yaw": 117.61
       },
-      "notes": "Position: Stand at bricks.\nBounces before landing.\nForgiving: small aim errors still work."
+      "notes": "Bounces before landing.\nForgiving: small aim errors still work."
     },
     {
       "id": "d2-t-flash-a-site-from-a-short",
@@ -2513,8 +2483,7 @@
         "description": "Aim at the bottom tip of the small wall lamp beneath the slatted awning, left of the planted balcony.",
         "pitch": -28.61,
         "yaw": 61.01
-      },
-      "notes": "Position: Stand at edge of wall."
+      }
     },
     {
       "id": "d2-t-flash-a-long-from-long-doors",
@@ -2540,8 +2509,7 @@
         "description": "Aim where the edge of the shadow crosses the ridge of the wooden post beside the hanging rope.",
         "pitch": -61.6,
         "yaw": 53.18
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "d2-t-flash-short-from-catwalk",
@@ -2568,7 +2536,7 @@
         "pitch": -1.03,
         "yaw": 90.38
       },
-      "notes": "Position: Stand roughly here.\nThrow: Run + Jump + Left click throw, release halfway of catwalk.\nBounces before landing."
+      "notes": "Throw: Run + Jump + Left click throw, release halfway of catwalk.\nBounces before landing."
     },
     {
       "id": "d2-ct-flash-long-doors-from-long-corner",
@@ -2595,7 +2563,7 @@
         "pitch": -30.79,
         "yaw": 77.73
       },
-      "notes": "Position: Stand in corner.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "d2-t-flash-a-long-from-outside-long",
@@ -2621,8 +2589,7 @@
         "description": "Aim at the bottom left of the palm trunk where it meets the white wall cap.",
         "pitch": -7.04,
         "yaw": 49.58
-      },
-      "notes": "Position: Stand at edge of wall."
+      }
     },
     {
       "id": "d2-ct-flash-a-site-from-ct-spawn",
@@ -2648,8 +2615,7 @@
         "description": "Aim just above the red-shuttered window, on the narrow strip of wall below the roof overhang.",
         "pitch": -26.88,
         "yaw": -28.36
-      },
-      "notes": "Position: Stand at edge of wall."
+      }
     },
     {
       "id": "d2-t-flash-short-from-lower-tunnels",
@@ -2675,8 +2641,7 @@
         "description": "Aim at the left tip of the white building's roof above the red shutters and the wire bracket.",
         "pitch": -39.25,
         "yaw": -6.45
-      },
-      "notes": "Position: Stand at middle of door frame."
+      }
     },
     {
       "id": "d2-ct-flash-a-long-from-ct-cross",
@@ -2703,7 +2668,7 @@
         "pitch": -42.49,
         "yaw": -177.9
       },
-      "notes": "Position: Stand to right of street sign.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "d2-t-flash-fence-from-upper-tunnels",
@@ -2729,8 +2694,7 @@
         "description": "Aim directly above the little pale-framed window outside, just inside the curve of the far arch.",
         "pitch": -12.79,
         "yaw": 102.33
-      },
-      "notes": "Position: Stand roughly here."
+      }
     },
     {
       "id": "d2-t-flash-mid-doors-from-xbox",
@@ -2757,7 +2721,6 @@
         "pitch": -36.41,
         "yaw": 61.36
       },
-      "notes": "Position: Stand in corner.",
       "replaces": "d2-t-flash-xbox-from-top-mid"
     },
     {
@@ -2785,7 +2748,6 @@
         "pitch": 3.62,
         "yaw": -0.56
       },
-      "notes": "Position: Stand in corner.",
       "replaces": "d2-t-flash-long-corner-from-long-doors"
     },
     {
@@ -2812,8 +2774,7 @@
         "description": "Aim along the tan rooftop pillar's left edge at the height of the white roofline behind it.",
         "pitch": -28.85,
         "yaw": 112.42
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "d2-ct-flash-short-from-short",
@@ -2840,7 +2801,6 @@
         "pitch": -11.71,
         "yaw": -85.35
       },
-      "notes": "Position: Stand in corner.",
       "replaces": "d2-ct-flash-catwalk-from-ct-spawn"
     },
     {
@@ -2867,8 +2827,7 @@
         "description": "Aim at the top center of Long Doors, directly below the round rivet in the arch's wooden crossbeam.",
         "pitch": -17.22,
         "yaw": 92.2
-      },
-      "notes": "Position: Stand at car corner, crouch."
+      }
     },
     {
       "id": "d2-ct-flash-long-doors-from-ct-cross",
@@ -2894,8 +2853,7 @@
         "description": "Aim at the top edge of the white pharmacy sign, directly above its green cross.",
         "pitch": -42.12,
         "yaw": -81.23
-      },
-      "notes": "Position: Stand at edge of wall."
+      }
     },
     {
       "id": "d2-t-molotov-short-from-lower-tunnel",
@@ -2921,8 +2879,7 @@
         "description": "Aim at the upper-right corner of the cover on the wooden box across from the tunnel.",
         "pitch": -6.08,
         "yaw": -2.05
-      },
-      "notes": "Position: Stand in door frame."
+      }
     },
     {
       "id": "d2-ct-molotov-short-from-goose",
@@ -2948,8 +2905,7 @@
         "description": "Aim at the pointed tip of the painted goose tail beside the shutter.",
         "pitch": 11.82,
         "yaw": -134.85
-      },
-      "notes": "Position: Stand under 3rd."
+      }
     },
     {
       "id": "d2-ct-molotov-a-site-from-ct-spawn",
@@ -2975,8 +2931,7 @@
         "description": "Aim just right of the high roof corner of the white building, between the second and third overhead wires.",
         "pitch": -23.17,
         "yaw": 31.83
-      },
-      "notes": "Position: Stand at frame."
+      }
     },
     {
       "id": "d2-ct-molotov-back-plat-from-outside-b-doors",
@@ -3002,8 +2957,7 @@
         "description": "Aim on the right doorpost between its middle and bottom rivets, slightly closer to the middle one.",
         "pitch": 10.24,
         "yaw": 136.73
-      },
-      "notes": "Position: Stand at corner on top of box."
+      }
     },
     {
       "id": "d2-ct-molotov-under-b-window-from-scaffolding",
@@ -3030,7 +2984,7 @@
         "pitch": 0.81,
         "yaw": 10.79
       },
-      "notes": "Position: Stand in corner.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "d2-ct-molotov-catwalk-from-mid-doors",
@@ -3057,7 +3011,7 @@
         "pitch": -13.21,
         "yaw": -138.33
       },
-      "notes": "Position: Stand in corner.\nBounces before landing.",
+      "notes": "Bounces before landing.",
       "replaces": "d2-ct-molotov-short-bottom-from-ct-spawn"
     },
     {
@@ -3085,7 +3039,7 @@
         "pitch": 5.79,
         "yaw": 54.69
       },
-      "notes": "Position: Stand in corner on barrel.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Very precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "d2-t-molotov-a-default-from-short",
@@ -3112,7 +3066,7 @@
         "pitch": 17.44,
         "yaw": 56.56
       },
-      "notes": "Position: Stand halfway up stairs.\nForgiving: small aim errors still work.",
+      "notes": "Forgiving: small aim errors still work.",
       "replaces": "d2-t-molotov-a-default-from-long-a"
     },
     {
@@ -3140,7 +3094,7 @@
         "pitch": -15.88,
         "yaw": 94.01
       },
-      "notes": "Position: Stand in corner.\nThrow: Run + Left click throw, release on 3rd footstep.",
+      "notes": "Throw: Run + Left click throw, release on 3rd footstep.",
       "replaces": "d2-t-molotov-b-car-from-upper-tunnels"
     },
     {
@@ -3168,7 +3122,7 @@
         "pitch": -10.25,
         "yaw": -133.8
       },
-      "notes": "Position: Stand at shadow corner.\nBounces before landing.\nForgiving: small aim errors still work."
+      "notes": "Bounces before landing.\nForgiving: small aim errors still work."
     },
     {
       "id": "d2-both-molotov-a-default-from-plat",
@@ -3195,7 +3149,7 @@
         "pitch": 5.32,
         "yaw": 108.67
       },
-      "notes": "Position: Stand on stairs, align to edge.\nThrow: Run + Jump + Left click throw, release after 1 step."
+      "notes": "Throw: Run + Jump + Left click throw, release after 1 step."
     },
     {
       "id": "d2-t-molotov-mid-doors-from-lower-tunnels",
@@ -3222,7 +3176,7 @@
         "pitch": -2.67,
         "yaw": 26.03
       },
-      "notes": "Position: Stand in corner.\nBounces before landing."
+      "notes": "Bounces before landing."
     },
     {
       "id": "d2-t-molotov-goose-from-cat-stairs",
@@ -3249,7 +3203,7 @@
         "pitch": 0.65,
         "yaw": 57.13
       },
-      "notes": "Position: Stand on 4th step.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.",
+      "notes": "Throw: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it.",
       "replaces": "d2-t-molotov-goose-from-long-a"
     },
     {
@@ -3276,8 +3230,7 @@
         "description": "Aim between the dark marks on the left door, above its ring and between the middle metal bands.",
         "pitch": 5.6,
         "yaw": 155.0
-      },
-      "notes": "Position: Stand in corner."
+      }
     },
     {
       "id": "d2-t-molotov-boost-from-upper-tunnels",
@@ -3304,7 +3257,7 @@
         "pitch": -61.79,
         "yaw": 108.11
       },
-      "notes": "Position: Stand at edge of wall aligned to rock.\nThrow: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
+      "notes": "Throw: W + Jump + Left click throw.\nVery precise: use the exact setpos/setang to learn it."
     },
     {
       "id": "d2-t-he-short-from-lower-tunnels",
@@ -3330,8 +3283,7 @@
         "description": "Aim at the upper-right corner of the cover on the wooden box across from the tunnel.",
         "pitch": -5.87,
         "yaw": -2.17
-      },
-      "notes": "Position: Stand at edge of wall."
+      }
     },
     {
       "id": "d2-t-he-mid-doors-from-xbox",
@@ -3358,7 +3310,6 @@
         "pitch": -37.31,
         "yaw": 59.88
       },
-      "notes": "Position: Stand in corner.",
       "replaces": "d2-t-he-mid-doors-from-top-mid"
     },
     {
@@ -3385,8 +3336,7 @@
         "description": "Aim at lamp height in the narrow gap between the tan tower and the white building.",
         "pitch": -15.25,
         "yaw": 31.14
-      },
-      "notes": "Position: Stand at line."
+      }
     },
     {
       "id": "d2-ct-he-b-main-from-b-site",
@@ -3413,7 +3363,6 @@
         "pitch": -12.28,
         "yaw": -108.71
       },
-      "notes": "Position: Stand next to box.",
       "replaces": "d2-ct-he-tunnel-stairs-from-b-platform"
     },
     {
@@ -3441,7 +3390,7 @@
         "pitch": -14.83,
         "yaw": 93.93
       },
-      "notes": "Position: Stand in corner.\nForgiving: small aim errors still work.",
+      "notes": "Forgiving: small aim errors still work.",
       "replaces": "d2-t-he-b-car-from-upper-tunnels"
     },
     {
@@ -3468,8 +3417,7 @@
         "description": "Aim at the corner of the road shadow just left of the thin railing shadow.",
         "pitch": 0.09,
         "yaw": 127.72
-      },
-      "notes": "Position: Stand in corner."
+      }
     }
   ],
   "executes": [
